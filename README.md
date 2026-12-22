@@ -265,6 +265,9 @@ chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le 
   arriva un messaggio ⚙️.
 - **Volume relativo.** Confronta il volume di oggi con la media delle ultime 20 sedute alla stessa ora, sempre sulle barre a 5 minuti.
   Il volume giornaliero di Yahoo comprende le aste, che in Europa pesano oltre metà degli scambi, e a seduta aperta ingannerebbe.
+- **Volumi sbagliati di Yahoo.** A seduta aperta, in qualche barra a 5 minuti Yahoo scrive il volume di tutta la giornata: la sera del
+  22 dicembre 2026 succedeva in 182 titoli USA su 516, e il volume risultava fino a 3,6 volte quello vero. Il bot riconosce queste
+  barre dal volume ufficiale di giornata e le corregge prima di ogni calcolo; gli scambi veri di grossa taglia restano.
 - **Certificati.** Il bot non conosce i prodotti di Scalable (ISIN, barriere, spread vero): il prezzo limite sul prodotto lo ricavi tu.
 - **Euro Stoxx 50.** L'elenco iniziale è ricostruito dai comunicati di STOXX di settembre 2026; poi si aggiorna da Wikipedia.
 - **GitHub.** Nei repository pubblici i minuti di Actions sono gratuiti, ma codice, memoria e log sono visibili a tutti; i segreti no.

@@ -202,6 +202,65 @@ def in_griglia(A, passo=300):
             "c": A["c"][np.r_[i[1:], len(g)] - 1], "v": np.add.reduceat(A["v"], i)}
 
 
+def _mediana(x):
+    x, n = sorted(x), len(x)
+    return (x[(n - 1) // 2] + x[n // 2]) / 2 if n else 0.0
+
+
+def _ultima_seduta(t):
+    """Posizione della prima barra dell'ultima seduta (fra una seduta e l'altra passano più di 4 ore)."""
+    import numpy as np
+    k = np.flatnonzero(np.diff(t) > 4 * 3600)
+    return int(k[-1]) + 1 if len(k) else 0
+
+
+def volumi_puliti(A, meta=None, stima=False):
+    """In qualche barra a 5 minuti Yahoo scrive il volume di tutta la giornata fino a lì al posto di quello dei 5 minuti: il
+    22/12/2026 alle 20:23 succedeva in 182 titoli USA su 516, SPY e QQQ compresi, e il volume di oggi usciva fino a 3,6 volte
+    quello vero. Qui la barra sbagliata prende il volume delle vicine. Si riconosce così:
+    - nella seduta in corso Yahoo dà anche il volume ufficiale (meta). Tolte le barre dopo, resta quello ufficiale a quell'ora:
+      una barra che da sola lo riempie, quando anche quelle prima pesano, non può essere vera;
+    - in ogni seduta: viene subito dopo una barra a zero e vale quasi quanto tutte quelle prima;
+    - con stima=True, per l'ultima seduta senza volume ufficiale (yf.download non lo dà): dopo la prima mezz'ora, vale quasi
+      quanto tutte quelle prima e più di 5 volte le vicine.
+    Se la somma di oggi supera ancora il volume ufficiale, si riporta a quello. Se va tutto bene ritorna A stesso."""
+    import numpy as np
+    t, w = A["t"], A["v"].tolist()
+    if not any(w):
+        return A
+    ufficiale, ora = (float((meta or {}).get(k) or 0) for k in ("regularMarketVolume", "regularMarketTime"))
+    tagli = [0, *(np.flatnonzero(np.diff(t) > 4 * 3600) + 1).tolist(), len(t)]
+    for a, b in zip(tagli, tagli[1:]):
+        ultima = b == len(t) > a
+        in_corso = ultima and ufficiale > 0 and 0 <= ora - t[a] < 14 * 3600
+        a_occhio = ultima and stima
+        if in_corso:
+            resta = ufficiale
+            for i in range(b - 1, a, -1):
+                if resta > 0 and w[i] >= 0.75 * resta and (w[i] > 1.03 * resta or w[i] <= 2.5 * sum(w[a:i])):
+                    w[i] = _mediana(w[max(a, i - 3):i] + w[i + 1:min(b, i + 4)])
+                resta -= w[i]
+        if a_occhio or 0 in w[a:b]:
+            prima = w[a]
+            for i in range(a + 1, b):
+                m = _mediana(w[max(a, i - 6):i])
+                if m > 0 and w[i] > 5 * m and w[i] >= 0.8 * (prima + m) and (
+                        w[i - 1] == 0 or (a_occhio and i - a >= 6 and w[i] <= 2.5 * (prima + m))):
+                    w[i] = m
+                prima += w[i]
+        if in_corso and sum(w[a:b]) > 1.03 * ufficiale:
+            k = ufficiale / sum(w[a:b])
+            w[a:b] = [x * k for x in w[a:b]]
+    return A if w == A["v"].tolist() else dict(A, v=np.array(w))
+
+
+def volume_dubbio(A):
+    """True se nell'ultima seduta una barra vale quasi quanto tutte quelle prima: può essere l'errore di volumi_puliti o uno
+    scambio vero, e per saperlo serve il volume ufficiale, che yf.download non dà."""
+    v = A["v"][_ultima_seduta(A["t"]):]
+    return bool(((v[2:] > 0) & (v[2:] >= 0.8 * v.cumsum()[1:-1])).any())
+
+
 def grafico(sym, rng, intervallo, timeout=TIMEOUT, tentativi=2):
     """Candele di Yahoo (v8/finance/chart): ({t, o, h, l, c, v} come array numpy, meta). rng: il periodo ("1d", "6mo", "2y") o
     la coppia (da, a) in epoch. Un titolo che oggi non ha ancora scambiato dà zero barre, non un errore."""
@@ -222,7 +281,8 @@ def grafico(sym, rng, intervallo, timeout=TIMEOUT, tentativi=2):
             for n in ("open", "high", "low", "close"):
                 A[n[0]] = np.array([q[n][k] for k in keep], dtype=float)
             A["v"] = np.array([vol[k] or 0 for k in keep], dtype=float)
-            return in_griglia(A) if intervallo == "5m" else A, res.get("meta") or {}
+            meta = res.get("meta") or {}
+            return volumi_puliti(in_griglia(A), meta) if intervallo == "5m" else A, meta
         except Exception as e:
             err = e
             if "404" in str(e) or "400" in str(e):
@@ -791,7 +851,7 @@ def stato_oggi_vivo(simboli, log=print):
     """Prezzo, apertura, massimo, minimo e volume di oggi di tutto il paniere, dalle barre a 5 minuti: yf.download a blocchi
     entro il tempo massimo, poi richieste dirette in parallelo per i titoli rimasti o mancanti."""
     t0 = time.time()
-    out, motore = {}, []
+    out, motore, dubbi = {}, [], []
     resto = list(simboli)
     if not solo_diretto():
         try:
@@ -801,18 +861,19 @@ def stato_oggi_vivo(simboli, log=print):
                 t1 = time.time()
                 df = yf.download(blocco, period="1d", interval="5m", group_by="ticker", auto_adjust=False,
                                  actions=False, threads=THREADS, progress=False, timeout=TIMEOUT)
-                presi = {s: stato_da_barre(s, A) for s, A in barre_da_yfinance(df, blocco).items()}
-                out.update(presi)
+                presi = barre_da_yfinance(df, blocco)
+                dubbi += [s for s, A in presi.items() if volume_dubbio(A)]
+                out.update({s: stato_da_barre(s, volumi_puliti(A, stima=True)) for s, A in presi.items()})
                 if len(presi) < 0.8 * len(blocco) or time.time() - t1 > BUDGET_YF / 2:
                     break                                  # yfinance lento o incompleto: si passa alla riserva
             motore.append(f"yfinance {len(out)}")
         except Exception as e:
             log(f"yfinance non disponibile ({type(e).__name__}: {str(e)[:80]}): uso le richieste dirette")
     mancanti = [s for s in simboli if s not in out]
-    if mancanti:
-        ris = in_parallelo(_da_grafico, mancanti)
+    if mancanti or dubbi:                                      # i volumi dubbi si verificano con quello ufficiale
+        ris = in_parallelo(_da_grafico, mancanti + dubbi)
         out.update(ris)
-        motore.append(f"richieste dirette {len(ris)}")
+        motore.append(f"richieste dirette {len(ris)}" + (f", {len(dubbi)} per un volume dubbio" if dubbi else ""))
     return out, f"{len(out)}/{len(simboli)} titoli in {time.time() - t0:.1f} s ({', '.join(motore)})"
 
 
@@ -858,7 +919,8 @@ def contesto_vivo(simboli, log=print):
                                                 actions=False, threads=THREADS, progress=False, timeout=TIMEOUT), simboli)
         except Exception as e:
             log(f"contesto: yfinance non disponibile ({type(e).__name__}: {str(e)[:80]}), uso le richieste dirette")
-    mancanti = [s for s in simboli if s not in out]
+    mancanti = [s for s in simboli if s not in out or volume_dubbio(out[s])]
+    out = {s: volumi_puliti(A, stima=True) for s, A in out.items()}
     out.update({s: r[0] for s, r in in_parallelo(lambda s: grafico(s, "5d", "5m"), mancanti).items() if len(r[0]["t"])})
     log(f"contesto (indici, settori, VIX, Treasury, cambio): {len(out)}/{len(simboli)} in {time.time() - t0:.1f} s")
     return out
@@ -1014,9 +1076,12 @@ def carica5(sym, adesso=None, rete=True):
     if rete:
         primo = int(Z["t"][0]) if Z is not None and len(Z["t"]) else adesso
         ultimo = int(Z["t"][-1]) if Z is not None and len(Z["t"]) else 0
+
+        def oggi(t):                       # il primo giro del giorno riprende anche le ultime sedute: ieri la cache può
+            return dt.datetime.fromtimestamp(t, tz_di(sym)).date()        # essersi fermata prima della chiusura
         if primo > adesso - 50 * 86400:
             rng = "60d"
-        elif adesso - ultimo < 20 * 3600:
+        elif oggi(ultimo) == oggi(adesso):
             rng = "1d"
         elif adesso - ultimo < 5 * 86400:
             rng = "5d"

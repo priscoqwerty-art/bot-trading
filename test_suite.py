@@ -2908,8 +2908,8 @@ def test_paniere_e_contesto_con_yfinance():
     chiamate, dirette = [], []
 
     class Finta:
-        def __init__(self, mancano=(), guasto=False):
-            self.mancano, self.guasto = mancano, guasto
+        def __init__(self, mancano=(), guasto=False, gonfi=()):
+            self.mancano, self.guasto, self.gonfi = mancano, guasto, gonfi
 
         def download(self, simboli, **k):
             chiamate.append((len(simboli), k["period"], k["interval"]))
@@ -2919,6 +2919,8 @@ def test_paniere_e_contesto_con_yfinance():
             for s in simboli:
                 if s not in self.mancano:
                     b = A[MD.mercato_di(s) or "US"]
+                    if s in self.gonfi:
+                        b = dict(b, v=np.r_[b["v"][:-3], 116000.0 if s.endswith(".DE") else 20000.0, b["v"][-2:]])
                     serie.update({(s, n): pd.Series(b[n[0].lower()], index=pd.to_datetime(b["t"], unit="s", utc=True)) for n in ("Open", "High", "Low", "Close", "Volume")})
             return pd.DataFrame(serie)
 
@@ -2943,6 +2945,20 @@ def test_paniere_e_contesto_con_yfinance():
             sys.modules["yfinance"] = Finta(mancano=("SMH",))
             C = MD.contesto_vivo(simboli, SILENZIO)
             assert chiamate == [(len(simboli), "5d", "5m")] and dirette == ["SMH"] and set(C) == set(simboli) and list(C["XLK"]["c"]) == list(A["US"]["c"])
+            # una barra con il volume di tutta la giornata: si chiede di nuovo a Yahoo, che lì dà anche il volume ufficiale; se non risponde resta la stima
+            chiamate.clear(), dirette.clear()
+            sys.modules["yfinance"] = Finta(gonfi=("T7", "PROVA.DE"))
+            stato, info = MD.stato_oggi_vivo(paniere, SILENZIO)
+            assert sorted(dirette) == ["PROVA.DE", "T7"] and stato["T7"]["volume"] == 24000 and stato["T7"]["prezzo"] == 77 and stato["T1"]["prezzo"] == 51
+            assert info.endswith("(yfinance 201, richieste dirette 2, 2 per un volume dubbio)")
+            with Sostituisci(MD, in_parallelo=lambda f, elementi: {}):
+                stato, info = MD.stato_oggi_vivo(paniere, SILENZIO)
+                assert stato["T7"]["volume"] == 24000 and stato["T7"]["prezzo"] == 51 and stato["PROVA.DE"]["volume"] == 120000 and len(stato) == 201
+                sys.modules["yfinance"] = Finta(gonfi=("XLK",))
+                assert MD.contesto_vivo(simboli, SILENZIO)["XLK"]["v"][-12:].sum() == 24000
+            dirette.clear()
+            C = MD.contesto_vivo(simboli, SILENZIO)
+            assert dirette == ["XLK"] and C["XLK"] is A["US"] and C["XLF"]["v"][-12:].sum() == 24000
             chiamate.clear(), dirette.clear()
             log = []
             sys.modules["yfinance"] = Finta(guasto=True)
@@ -3046,7 +3062,8 @@ def test_quanto_storico_scaricare():
     def rete(sym, rng, passo, timeout=0):
         chieste.append((rng, passo))
         return {k: np.array([adesso - 600], dtype=np.int64) if k == "t" else np.full(1, 2.0) for k in "tohlcv"}, {"currency": None, "regularMarketPrice": 2.0}
-    casi = {"60d": [(), (49 * giorno, 3600)], "1d": [(51 * giorno, 19 * 3600)], "5d": [(51 * giorno, 21 * 3600), (51 * giorno, 4 * giorno)], "1mo": [(80 * giorno, 6 * giorno)]}
+    casi = {"60d": [(), (49 * giorno, 3600)], "1d": [(51 * giorno, 1200), (51 * giorno, 11 * 3600)],         # le 11:40 e l'una di notte: stesso giorno
+            "5d": [(51 * giorno, 13 * 3600), (51 * giorno, 19 * 3600), (51 * giorno, 4 * giorno)], "1mo": [(80 * giorno, 6 * giorno)]}
     for attesa, liste in casi.items():
         for eta in liste:
             with Sostituisci(MD, leggi5=lambda sym, e=eta: cache(*e) if e else (None, None), grafico=rete, _scrivi5=SILENZIO):
@@ -3159,6 +3176,91 @@ def test_barre_di_yahoo():
         assert len(MD.carica5("PROVA.DE", adesso=t0 + 86400)[0]["t"]) == 3
         A, meta = MD.grafico("PROVA.DE", "1d", "5m")
         assert not len(A["t"]) and MD.statistiche(A, meta, dt.date(2026, 12, 22)) is None
+
+
+def test_volumi_sbagliati_di_yahoo():
+    """In qualche barra Yahoo scrive il volume di tutta la giornata: torna al volume delle vicine. Gli scambi veri di grossa taglia restano."""
+    t0 = int(ora("2026-12-22 15:30").timestamp())
+    vero = [9000.0] + [1000.0 + 10 * (i % 7) for i in range(1, 60)]
+
+    def sedute(*liste):
+        """Barre a 5 minuti di più sedute, l'ultima oggi: una lista di volumi per seduta."""
+        t = [t0 - 86400 * (len(liste) - 1 - n) + 300 * i for n, x in enumerate(liste) for i in range(len(x))]
+        return dict({k: np.ones(len(t)) for k in "ohlc"}, t=np.array(t, dtype=np.int64), v=np.array([y for x in liste for y in x], dtype=float))
+
+    def con(base, **sbagliate):
+        return [sbagliate.get(f"b{i}", x) for i, x in enumerate(base)]
+
+    def meta(volume, dopo=59 * 300 + 60):
+        return {"regularMarketVolume": volume, "regularMarketTime": t0 + dopo}
+
+    def fino(base, i):
+        return sum(base[:i + 1])
+    sana = sedute(vero, vero)
+    for m in (None, {}, meta(sum(vero)), meta(sum(vero) * 2)):             # in Europa quello ufficiale è il doppio: comprende le aste
+        assert MD.volumi_puliti(sana, m) is sana and MD.volumi_puliti(sana, m, stima=True) is sana
+    assert not MD.volume_dubbio(sana)
+
+    # nella seduta in corso, con il volume ufficiale: ogni barra che vale quanto tutta la giornata fino a lì torna normale
+    storta = con(vero, b2=fino(vero, 2), b12=fino(vero, 12), b30=2 * fino(vero, 30), b59=fino(vero, 59))
+    A = sedute(vero, storta)
+    for ufficiale in (sum(vero), sum(vero) * 1.04):
+        P = MD.volumi_puliti(A, meta(ufficiale))
+        oggi = list(P["v"][60:])
+        assert P is not A and list(P["v"][:60]) == vero and [i for i in range(60) if abs(oggi[i] - vero[i]) > 60] == [] and abs(sum(oggi) / sum(vero) - 1) < 0.01, oggi
+        assert MD.volumi_puliti(P, meta(ufficiale)) is P and all(P[k] is A[k] for k in "tohlc") and A["v"][72] == fino(vero, 12)      # la seconda volta non cambia niente
+    assert MD.volume_dubbio(A) and not MD.volume_dubbio(P)
+    P = MD.volumi_puliti(sedute(con(vero, b33=fino(vero, 33))), meta(sum(vero)))
+    assert P["v"][33] == 1025.0                                            # la mediana delle tre barre prima e delle tre dopo
+    asta = sum(vero) + 60000                                               # in Europa la barra sbagliata comprende l'asta di apertura
+    P = MD.volumi_puliti(sedute(con(vero, b40=fino(vero, 40) + 60000)), meta(asta))
+    assert abs(P["v"][40] - vero[40]) <= 60
+
+    # uno scambio vero, anche enorme, sta dentro il volume ufficiale: resta; senza quello ufficiale non si può sapere
+    for i, q in ((20, 1.1), (20, 2.4), (45, 0.9), (20, 30.0), (1, 5.0)):
+        blocco = con(vero, **{f"b{i}": round(q * fino(vero, i - 1))})
+        A = sedute(vero, blocco)
+        assert MD.volumi_puliti(A, meta(sum(blocco))) is A and MD.volumi_puliti(A, meta(sum(blocco) * 1.02)) is A and MD.volumi_puliti(A) is A, (i, q)
+        S = MD.volumi_puliti(A, stima=True)
+        assert (S is A) == (i < 6 or q > 2.5) and (S is A or abs(S["v"][60 + i] - vero[i]) <= 60), (i, q)
+        assert MD.volume_dubbio(A) == (i >= 2)
+
+    # la stima vale solo per l'ultima seduta, dopo la prima mezz'ora e per barre molto più grandi delle vicine
+    for i in (5, 6, 7):
+        A = sedute(con(vero, b30=fino(vero, 30)), con(vero, **{f"b{i}": fino(vero, i)}))
+        S = MD.volumi_puliti(A, stima=True)
+        assert (S is A) == (i < 6) and S["v"][30] == fino(vero, 30), i
+
+    # dopo una barra a zero vale in ogni seduta, anche senza volume ufficiale; prima il volume mancava, dopo c'è tutto
+    buco = con(vero, b29=0.0, b30=fino(vero, 30))
+    P = MD.volumi_puliti(sedute(buco, vero))
+    assert abs(P["v"][30] - vero[30]) <= 60 and P["v"][29] == 0 and list(P["v"][60:]) == vero
+    for caso in (con(vero, b29=0.0), con(vero, b29=0.0, b30=round(0.7 * fino(vero, 28))), con(vero, b29=0.0, b31=fino(vero, 31)), [0.0] + vero[1:], [0.0, 0.0] + vero,
+                 [1000.0, 0.0, 2400.0] + vero[3:]):                        # all'apertura barre così sono normali
+        A = sedute(caso, vero)
+        assert MD.volumi_puliti(A) is A, caso[28:33]
+
+    # il volume ufficiale di un altro giorno non conta; se la somma resta troppo alta si riporta a quella ufficiale
+    A = sedute(vero, con(vero, b30=fino(vero, 30)))
+    for m in (meta(sum(vero), -3600), meta(sum(vero), 15 * 3600), meta(None), meta(0)):
+        assert MD.volumi_puliti(A, m) is A, m
+    parziale = sedute(vero, con(vero, b30=9000.0))                         # la barra ne vale 9, non tutta la giornata: non è riconoscibile
+    P = MD.volumi_puliti(parziale, meta(sum(vero)))
+    assert abs(P["v"][60:].sum() - sum(vero)) < 1e-6 and list(P["v"][:60]) == vero and abs(P["v"][90] / P["v"][91] - 9000 / vero[31]) < 1e-9
+    assert MD.volumi_puliti(parziale, meta(sum(parziale["v"][60:]) / 1.02)) is parziale
+
+    for A in (sedute([]), sedute([5.0]), sedute([0.0] * 10, [0.0] * 10)):
+        assert MD.volumi_puliti(A, meta(100.0), stima=True) is A or A["v"].any(), A["v"]
+        assert not MD.volume_dubbio(A)
+
+    # dalla risposta di Yahoo al volume relativo
+    def yahoo(*a, **k):
+        q = dict({n: [10.0] * 60 for n in ("open", "high", "low", "close")}, volume=storta)
+        return json.dumps({"chart": {"result": [{"meta": dict(meta(sum(vero)), regularMarketPrice=10.0), "timestamp": [t0 + 300 * i for i in range(60)],
+                                                 "indicators": {"quote": [q]}}]}}).encode()
+    with Sostituisci(MD, http=yahoo):
+        assert abs(MD._da_grafico("PROVA")["volume"] / sum(vero) - 1) < 0.01 < sum(storta) / sum(vero) - 1
+        assert list(MD.grafico("PROVA", "1d", "1h")[0]["v"]) == storta      # solo le barre a 5 minuti hanno questo difetto
 
 
 def test_finnhub():
