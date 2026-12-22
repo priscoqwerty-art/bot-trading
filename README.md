@@ -58,8 +58,9 @@ settimana. Obbedisce solo alla chat di `TELEGRAM_CHAT_ID` e a ogni comando rispo
 2. **Prova.** Apri Actions → Bot di trading → Run workflow, scegli `solo-conferma` e avvia. Entro un minuto arriva su Telegram la
    conferma, con lo stato delle borse e quali segreti sono presenti (mai il loro valore). Se il giro diventa rosso, aprilo: il motivo
    è scritto in rosso, di solito un segreto mancante o sbagliato.
-3. **Timer della staffetta.** Il cron di GitHub può tardare di ore: ad avviare il bot ogni 5 minuti pensa il workflow «Staffetta»,
-   che aspetta con due timer. In Settings → Environments apri `attesa-5-minuti`, spunta «Wait timer», scrivi 5 e salva con «Save
+3. **Facoltativo: i timer della staffetta.** Il cron di GitHub può tardare di ore: ad avviare il bot ogni 5 minuti pensa il workflow
+   «Staffetta», che di notte si ferma e la mattina riparte da solo. Con due timer non si ferma mai e, mentre aspetta, non occupa una
+   macchina di GitHub. Dal browser: Settings → Environments → `attesa-5-minuti`, spunta «Wait timer», scrivi 5 e salva con «Save
    protection rules»; poi lo stesso per `attesa-60-minuti`, con 60. Se un ambiente non c'è ancora, crealo con «New environment».
 4. **Fatto.** Da qui il bot va da solo. Finché mancano i segreti di Telegram, i giri automatici partono ma non fanno nulla. Per
    fermare tutto: Actions → Bot di trading → «...» → Disable workflow. Per ripartire: Enable workflow, poi Run workflow.
@@ -247,10 +248,11 @@ aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di s
 | Sabato e domenica, un giro all'ora | Solo i comandi `/stato`, `/pausa`, `/riprendi` |
 
 Ogni compito della sera si fa una volta sola: se GitHub ritarda o salta la finestra, parte al primo giro utile della stessa sera.
-**Chi avvia i giri.** Il workflow «Staffetta» (`staffetta.py`): ogni passaggio aspetta, prenota il passaggio dopo e avvia il bot.
-Aspetta 5 minuti nelle ore di lavoro del bot e un'ora di notte e nei festivi. L'attesa è il timer di un ambiente di GitHub, che non
-occupa nessuna macchina; senza il timer, nelle ore di lavoro aspetta il programma, e di notte la staffetta si ferma. Il cron di
-GitHub resta come riserva: un giro di troppo esce subito, e ogni giro del bot riavvia la staffetta se si è fermata.
+**Chi avvia i giri.** Il workflow «Staffetta» (`staffetta.py`): nelle ore di lavoro del bot ogni passaggio aspetta 5 minuti, prenota
+il passaggio dopo e avvia il bot. Di notte e nei festivi la staffetta si ferma. La mattina la riavvia il cron di GitHub:
+dalle 5 di Roma (le 6 d'estate) ha un'occasione ogni 5 minuti e gliene basta una. Se parte prima dell'apertura, la staffetta la
+aspetta. Con i due timer del punto 3 continua anche di notte, con un passaggio l'ora. Un giro di
+troppo esce subito, e ogni giro del bot riavvia la staffetta se si è fermata.
 
 Festivi e mezze sedute sono calcolati (per esempio, il 24 dicembre Xetra è chiusa e New York chiude alle 19:00; il 30 dicembre Xetra
 chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le fasce americane si spostano da sole.

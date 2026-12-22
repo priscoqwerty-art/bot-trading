@@ -3574,13 +3574,13 @@ def test_staffetta_orari():
             assert sum(p.astimezone(R).date() == giorno for p in passaggi) < 200, giorno
 
 
-def staffetta(altre=(), stato="active", guasti=(), adesso=None, **ambiente):
+def staffetta(altre=(), stato="active", guasti=(), adesso=None, torna=None, **ambiente):
     """Un passaggio con un GitHub finto: (continua, avvii chiesti, secondi aspettati, log). altre: (id, titolo, stato, minuti fa)."""
     adesso, avvii, dormite, log, prima = adesso or ora("2026-12-23 11:00").timestamp(), [], [], [], dict(os.environ)
 
     def github(metodo, percorso, corpo=None):
         nome = percorso.split("/")[2].split("?")[0]
-        if (metodo, nome) in guasti:
+        if (metodo, nome) in guasti and (torna is None or sum(dormite) < torna):
             raise urllib.error.URLError("prova")
         if metodo == "POST":
             assert percorso.endswith("/dispatches") and corpo["ref"] == "main"
@@ -3618,21 +3618,54 @@ def test_staffetta_passaggio():
     assert staffetta(stato="disabled_manually")[:2] == (False, [])
     assert staffetta(guasti=[("GET", "staffetta.yml"), ("GET", "auto_trading.yml")])[:2] == (True, [dopo(500), bot])
     r = staffetta(guasti=[("POST", "staffetta.yml")])
-    assert r[:2] == (False, [bot]) and "::warning title=GitHub non risponde" in r[3] and "prenotato: no" in r[3]
+    assert r[:3] == (False, [bot], [60] * 10) and "::warning title=GitHub non risponde" in r[3] and "prenotato: no" in r[3]
+    r = staffetta(guasti=[("POST", "staffetta.yml")], torna=180)                                              # GitHub torna dopo tre minuti
+    assert r[:3] == (True, [bot, dopo(500, dalle=t + 180)], [60] * 3) and "prenotato: sì" in r[3]
     r = staffetta(guasti=[("POST", "auto_trading.yml")])
     assert r[:2] == (True, [dopo(500)]) and "bot avviato: no" in r[3] and "bot avviato: sì" in staffetta()[3]
 
 
 def test_staffetta_timer_mancante():
-    """Senza il timer dell'ambiente il passaggio parte subito: 5 minuti si aspettano qui, un'ora no."""
+    """Senza il timer dell'ambiente il passaggio parte subito: 5 minuti si aspettano qui, un'ora solo se il lavoro è vicino."""
     t = int(ora("2026-12-23 11:00").timestamp())
     continua, avvii, dormite, _ = staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 10))
     assert continua and dormite == [290] and avvii[0][1]["dalle"] == str(t + 290)
     assert staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 239))[2] == [61] and staffetta(ATTESA="attesa-5-minuti", DALLE=str(t - 240))[2] == []
     assert staffetta(ATTESA="attesa-5-minuti", DALLE=str(t + 900))[2] == [300]                                # orologi sfasati: mai più di 5 minuti
-    continua, avvii, dormite, log = staffetta(CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 10))
-    assert (continua, avvii, dormite) == (False, [], []) and "attesa-60-minuti imposta il Wait timer a 60 minuti" in log
-    assert staffetta(CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 3540))[0] is True
+    # la notte si ferma, da 3 ore prima dell'inizio del lavoro (le 8 di Roma) aspetta; nei festivi e nel fine settimana si ferma
+    for quando, continua in (("2026-12-22 22:51", False), ("2026-12-23 04:59", False), ("2026-12-23 05:00", True), ("2026-12-23 07:44", True), ("2026-12-25 07:44", False),
+                             ("2026-12-24 08:00", False), ("2026-12-24 11:30", True), ("2026-12-26 12:00", False), ("2026-12-27 13:54", False), ("2026-12-27 13:55", True),
+                             ("2026-12-27 18:30", False), ("2026-12-27 23:00", False), ("2026-12-28 05:30", True)):
+        t = int(ora(quando).timestamp())
+        r = staffetta(adesso=t, CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 10))
+        assert r[0] is continua and r[2] == ([3590] if continua else []) and len(r[1]) == 2 * continua and ("riparte da sola" in r[3]) is not continua, quando
+        assert staffetta(adesso=t, CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 3540))[0::2] == (True, []), quando      # con il timer l'attesa è già finita
+
+
+def test_staffetta_riparte_la_mattina():
+    """Tre settimane senza timer, con il cron di GitHub che parte di rado: da qualunque orario la riavvii, il bot lavora dall'apertura."""
+    def corsa(partenza, fine):
+        """Le ore dei passaggi, da un avvio del cron fino a quando la staffetta si ferma o alla `fine`."""
+        t, attesa, fuori = partenza, None, []
+        while t < fine:
+            orologio, dormite = t, []
+            if attesa and not ST.aspetta(attesa, t, lambda: orologio, dormite.append):
+                break
+            t += sum(dormite) + 20
+            fuori.append(t)
+            attesa = ST.prossima_attesa(dt.datetime.fromtimestamp(t, R))
+        return fuori
+    for giorno in [dt.date(2026, 12, 21) + dt.timedelta(days=g) for g in range(21)] + [dt.date(2027, 3, 29), dt.date(2027, 4, 5)]:
+        ore = ST.lavoro(giorno)
+        if not ore:
+            continue
+        apre, chiude = (x.timestamp() for x in ore)
+        for anticipo in (4 * 3600 - 60, 3 * 3600 + 61, 2 * 3600, 3660, 3540, 60, 0, -600):
+            passi = corsa(apre - anticipo, chiude + 7200)
+            dentro = [p for p in passi if apre <= p <= chiude]
+            assert dentro and dentro[0] - max(apre, apre - anticipo) < 330 and chiude - dentro[-1] < 330, (giorno, anticipo)
+            assert max(b - a for a, b in zip(dentro, dentro[1:])) == 320 and passi[-1] - chiude < 330, (giorno, anticipo)      # poi si ferma
+        assert len(corsa(apre - 5 * 3600, chiude)) == 1, giorno                                                    # troppo presto: si ferma subito
 
 
 def test_staffetta_controllata_dal_bot():
@@ -3689,7 +3722,7 @@ def test_staffetta_workflow():
         for k in dati:
             assert re.search(rf"^      {k}:$", testi[nome], re.M), (nome, k)
     y = testi[ST.STAFFETTA]
-    for pezzo in ("run-name: Staffetta ${{ inputs.catena }}", "environment: ${{ inputs.attesa }}", "actions: write", "- cron: '23 * * * *'", "run: python3 staffetta.py\n",
+    for pezzo in ("run-name: Staffetta ${{ inputs.catena }}", "environment: ${{ inputs.attesa }}", "actions: write", "- cron: '23 * * * *'", "- cron: '3-58/5 4-8 * * 1-5'", "run: python3 staffetta.py\n",
                   "ATTESA: ${{ inputs.attesa }}", "DALLE: ${{ inputs.dalle }}", "CATENA: ${{ inputs.catena }}", "GH_TOKEN: ${{ github.token }}"):
         assert pezzo in y, pezzo
     b = testi[ST.BOT]

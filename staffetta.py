@@ -1,8 +1,9 @@
 """Staffetta: avvia il bot ogni 5 minuti senza dipendere dal cron di GitHub, che può tardare di ore o saltare.
 
-Ogni passaggio (.github/workflows/staffetta.yml) aspetta, prenota il passaggio dopo e avvia il bot (auto_trading.yml). L'attesa è il
-timer di un ambiente di GitHub (Settings, Environments) e non occupa nessuna macchina. Se il timer non è impostato, nelle ore di
-lavoro del bot aspetta il programma stesso; di notte e nei festivi la staffetta si ferma, e la riavvia il primo giro del bot.
+Ogni passaggio (.github/workflows/staffetta.yml) aspetta, prenota il passaggio dopo e avvia il bot (auto_trading.yml). Nelle ore di
+lavoro del bot aspetta il programma stesso. Di notte e nei festivi la staffetta si ferma; prima dell'apertura la riavvia il cron di
+GitHub, che ha molte occasioni a partire da 3 ore prima, e da lì aspetta l'apertura. Chi vuole può impostare i timer dei due ambienti
+(Settings, Environments): allora l'attesa non occupa nessuna macchina e la staffetta non si ferma nemmeno di notte.
 
 Uso, solo dentro GitHub Actions:
   python3 staffetta.py              un passaggio
@@ -23,6 +24,7 @@ import cloud_entrypoint as CE
 BOT, STAFFETTA = "auto_trading.yml", "staffetta.yml"
 ATTESE = {"attesa-5-minuti": 5, "attesa-60-minuti": 60}      # ambienti di GitHub e minuti del loro timer
 FINE_LAVORO = dt.time(22, 50)                                # dopo l'allenamento serale
+VICINE = 3                                                   # ore prima del lavoro in cui, senza timer, si aspetta anche per un'ora
 FERMA = 2 * 3600                                             # secondi: un passaggio più vecchio di così non conta come in corso
 
 
@@ -82,11 +84,13 @@ def prossima_attesa(ora):
 
 
 def aspetta(attesa, dalle, adesso=time.time, dormi=time.sleep):
-    """True quando l'attesa prenotata alle `dalle` è finita. Se l'ambiente non ha il timer aspetta qui, ma non per un'ora: False."""
+    """True quando l'attesa prenotata alle `dalle` è finita. Se l'ambiente non ha il timer aspetta qui; l'ora intera solo quando
+    il lavoro è vicino, altrimenti False: una macchina di GitHub resterebbe ferma ad aspettare tutta la notte."""
     manca = min(ATTESE[attesa] * 60, dalle + ATTESE[attesa] * 60 - adesso())
     if manca <= 60:
         return True
-    if ATTESE[attesa] > 5:
+    ora = dt.datetime.fromtimestamp(adesso(), CE.ROME)
+    if ATTESE[attesa] > 5 and not any(prossima_attesa(ora + dt.timedelta(hours=h)) == "attesa-5-minuti" for h in range(1, VICINE + 1)):
         return False
     dormi(manca)
     return True
@@ -97,8 +101,7 @@ def passaggio(adesso=time.time, dormi=time.sleep, log=print):
     giro, attesa = int(os.environ.get("GITHUB_RUN_ID") or 0), os.environ.get("ATTESA")
     catena = int(os.environ.get("CATENA") or giro)
     if attesa in ATTESE and not aspetta(attesa, float(os.environ.get("DALLE") or 0), adesso, dormi):
-        log(f"::notice title=Timer mancante::In Settings, Environments, {attesa} imposta il Wait timer a {ATTESE[attesa]} minuti: senza, "
-            "la staffetta si ferma quando le borse sono chiuse e riparte con il primo giro del bot.")
+        log("::notice title=Borse chiuse::La staffetta si ferma e riparte da sola prima della prossima apertura.")
         return False
 
     def prova(cosa, altrimenti=None):                        # un errore dell'API non deve fermare la staffetta
@@ -116,8 +119,16 @@ def passaggio(adesso=time.time, dormi=time.sleep, log=print):
         log("il workflow «Bot di trading» è disattivato: la staffetta si ferma")
         return False
     dopo = prossima_attesa(dt.datetime.fromtimestamp(adesso(), CE.ROME))
-    prenotato = prova(lambda: avvia(STAFFETTA, attesa=dopo, dalle=int(adesso()), catena=catena) or True, False)
+
+    def prenota():
+        return prova(lambda: avvia(STAFFETTA, attesa=dopo, dalle=int(adesso()), catena=catena) or True, False)
+    prenotato = prenota()
     avviato = prova(lambda: avvia(BOT, azione="auto", automatico="true") or True, False)
+    for _ in range(10):                                      # GitHub non risponde: senza prenotazione la staffetta finirebbe qui
+        if prenotato:
+            break
+        dormi(60)
+        prenotato = prenota()
     log(f"bot avviato: {'sì' if avviato else 'no'} · passaggio dopo prenotato: {'sì' if prenotato else 'no'} ({dopo})")
     return prenotato
 
