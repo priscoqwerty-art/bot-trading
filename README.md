@@ -40,7 +40,7 @@ La prima riga dice sempre di che cosa si tratta:
 | `/pausa` | Niente nuovi segnali intraday. Quelli già aperti si seguono fino alla chiusura, gli investimenti continuano. |
 | `/riprendi` | I segnali intraday ripartono. |
 
-Il bot legge i comandi all'inizio di ogni giro: risponde di solito entro 5-15 minuti a borse aperte, entro un'ora nel fine
+Il bot legge i comandi all'inizio di ogni giro: risponde di solito entro 5-6 minuti a borse aperte, entro un'ora di notte e nel fine
 settimana. Obbedisce solo alla chat di `TELEGRAM_CHAT_ID` e a ogni comando risponde una volta sola.
 
 ## 3. Installazione (una volta sola)
@@ -58,8 +58,11 @@ settimana. Obbedisce solo alla chat di `TELEGRAM_CHAT_ID` e a ogni comando rispo
 2. **Prova.** Apri Actions → Bot di trading → Run workflow, scegli `solo-conferma` e avvia. Entro un minuto arriva su Telegram la
    conferma, con lo stato delle borse e quali segreti sono presenti (mai il loro valore). Se il giro diventa rosso, aprilo: il motivo
    è scritto in rosso, di solito un segreto mancante o sbagliato.
-3. **Fatto.** Da qui il bot va da solo. Finché mancano i segreti di Telegram, i giri automatici partono ma non fanno nulla. Per
-   fermare il bot: Actions → Bot di trading → «...» → Disable workflow.
+3. **Timer della staffetta.** Il cron di GitHub può tardare di ore: ad avviare il bot ogni 5 minuti pensa il workflow «Staffetta»,
+   che aspetta con due timer. In Settings → Environments apri `attesa-5-minuti`, spunta «Wait timer», scrivi 5 e salva con «Save
+   protection rules»; poi lo stesso per `attesa-60-minuti`, con 60. Se un ambiente non c'è ancora, crealo con «New environment».
+4. **Fatto.** Da qui il bot va da solo. Finché mancano i segreti di Telegram, i giri automatici partono ma non fanno nulla. Per
+   fermare tutto: Actions → Bot di trading → «...» → Disable workflow. Per ripartire: Enable workflow, poi Run workflow.
 
 Con Run workflow puoi avviare a mano anche `scansione`, `investimenti`, `settimanale` e `allenamento`.
 
@@ -244,6 +247,11 @@ aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di s
 | Sabato e domenica, un giro all'ora | Solo i comandi `/stato`, `/pausa`, `/riprendi` |
 
 Ogni compito della sera si fa una volta sola: se GitHub ritarda o salta la finestra, parte al primo giro utile della stessa sera.
+**Chi avvia i giri.** Il workflow «Staffetta» (`staffetta.py`): ogni passaggio aspetta, prenota il passaggio dopo e avvia il bot.
+Aspetta 5 minuti nelle ore di lavoro del bot e un'ora di notte e nei festivi. L'attesa è il timer di un ambiente di GitHub, che non
+occupa nessuna macchina; senza il timer, nelle ore di lavoro aspetta il programma, e di notte la staffetta si ferma. Il cron di
+GitHub resta come riserva: un giro di troppo esce subito, e ogni giro del bot riavvia la staffetta se si è fermata.
+
 Festivi e mezze sedute sono calcolati (per esempio, il 24 dicembre Xetra è chiusa e New York chiude alle 19:00; il 30 dicembre Xetra
 chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le fasce americane si spostano da sole.
 
@@ -260,8 +268,10 @@ chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le 
 - **Certificati.** Il bot non conosce i prodotti di Scalable (ISIN, barriere, spread vero): il prezzo limite sul prodotto lo ricavi tu.
 - **Euro Stoxx 50.** L'elenco iniziale è ricostruito dai comunicati di STOXX di settembre 2026; poi si aggiorna da Wikipedia.
 - **GitHub.** Nei repository pubblici i minuti di Actions sono gratuiti, ma codice, memoria e log sono visibili a tutti; i segreti no.
-  In uno privato i 2.000 minuti gratuiti al mese non bastano. I giri possono partire in ritardo o saltare, e dopo 60 giorni senza
-  attività GitHub sospende gli orari: si riattivano da Actions.
+  In uno privato i 2.000 minuti gratuiti al mese non bastano. Il cron può tardare o saltare, per questo c'è la staffetta (punto 8).
+- **Condizioni di GitHub.** Actions è pensato per attività legate al progetto del repository, senza carichi sproporzionati
+  ([condizioni](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features)): GitHub
+  potrebbe limitare o fermare un bot come questo. I giri durano meno di un minuto e l'attesa non occupa macchine.
 
 ## 10. File
 
@@ -273,6 +283,7 @@ chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le 
 | `paper_portfolio.py` | Conto di prova. |
 | `daily_trainer.py` | Verifica, diagnosi, shadow trades, correzioni, report. |
 | `notifier.py` | Testi e invio dei messaggi, comandi. |
+| `staffetta.py` | Avvia il bot ogni 5 minuti senza dipendere dal cron di GitHub. |
 | `cloud_entrypoint.py`, `.github/workflows/auto_trading.yml` | Orari, calendario, salvataggio della memoria. |
 | `test_suite.py` | Prove automatiche, senza rete. |
 

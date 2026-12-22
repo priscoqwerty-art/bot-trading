@@ -1,7 +1,9 @@
 name: Bot di trading
+run-name: Bot di trading, ${{ inputs.automatico && 'avviato dalla staffetta' || inputs.azione && format('a mano ({0})', inputs.azione) || 'avviato dal cron' }}
 
-# Gli orari del cron sono in UTC e coprono sia l'ora solare sia l'ora legale: l'ora vera di Roma la controlla
-# cloud_entrypoint.py, che nei giri fuori orario esce subito.
+# Lo avvia la staffetta (staffetta.yml) ogni 5 minuti; il cron, che GitHub può far tardare o saltare, è la riserva. Gli orari del
+# cron sono in UTC e coprono sia l'ora solare sia l'ora legale: l'ora vera di Roma la controlla cloud_entrypoint.py, che nei
+# giri fuori orario esce subito. Un giro di troppo non fa danni: se la scansione è appena stata fatta, esce.
 on:
   schedule:
     # Lun-Ven: scansione ogni 5 minuti a borsa aperta, investimenti tra le 18:25 e le 18:45, allenamento tra le 22:25 e le 22:45
@@ -23,9 +25,14 @@ on:
           - allenamento
           - solo-conferma
         default: auto
+      automatico:
+        description: Uso interno, non spuntare (giro avviato dalla staffetta)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: trading-bot
@@ -38,7 +45,7 @@ jobs:
     env:
       PYTHONUNBUFFERED: '1'
       BOT_AZIONE: ${{ inputs.azione || 'auto' }}
-      BOT_MANUALE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+      BOT_MANUALE: ${{ github.event_name == 'workflow_dispatch' && !inputs.automatico && '1' || '' }}
     steps:
       # La punta del ramo adesso, non il commit di quando il giro è stato creato: un giro rimasto in coda dietro
       # al precedente parte così con la memoria che il precedente ha appena salvato (niente avvisi doppi).
@@ -56,6 +63,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 cloud_entrypoint.py --decidi
+
+      - name: Riavvia la staffetta se si è fermata
+        if: always() && !inputs.automatico
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 staffetta.py --controlla
 
       - name: Prepara Python 3.13 (con la cache di pip)
         if: steps.decidi.outputs.azione != ''

@@ -1,0 +1,41 @@
+name: Staffetta
+run-name: Staffetta ${{ inputs.catena }}
+
+# Avvia il bot ogni 5 minuti senza dipendere dal cron di GitHub, che può tardare di ore o saltare: ogni passaggio aspetta, prenota
+# il passaggio dopo e avvia il bot (staffetta.py). Il cron qui sotto serve solo a farla ripartire se si ferma.
+# Per fermare tutto basta disattivare il workflow «Bot di trading»: al passaggio dopo si ferma anche la staffetta.
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/staffetta.yml]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      attesa:
+        description: Uso interno, lascia vuoto (ambiente con il timer dell'attesa)
+      dalle:
+        description: Uso interno, lascia vuoto (ora della prenotazione)
+      catena:
+        description: Uso interno, lascia vuoto (numero della staffetta)
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  passaggio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # L'attesa è il timer dell'ambiente (Settings, Environments, Wait timer) e non occupa nessuna macchina. Il primo passaggio non aspetta.
+    environment: ${{ inputs.attesa }}
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v5
+      - name: Avvia il bot e prenota il passaggio dopo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTESA: ${{ inputs.attesa }}
+          DALLE: ${{ inputs.dalle }}
+          CATENA: ${{ inputs.catena }}
+        run: python3 staffetta.py

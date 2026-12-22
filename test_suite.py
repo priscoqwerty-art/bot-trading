@@ -15,7 +15,8 @@ Che cosa controllano:
   correzioni e occasioni mancate solo dalla seconda ripetizione, controprova, penalità, registro di 90 sedute, report serale;
 - conto di prova da €10.000: acquisti, vendite, intraday, liquidità, niente doppi conteggi;
 - investimenti di lungo termine: ogni condizione di acquisto e di vendita, limiti, pausa del mercato, split, riepilogo;
-- dati simulati di Yahoo, Finnhub e Telegram, rete assente, chiavi, contenuto del workflow.
+- dati simulati di Yahoo, Finnhub e Telegram, rete assente, chiavi, contenuto dei workflow;
+- staffetta: orari delle attese, una sola in corso, timer mancante, GitHub che non risponde, bot disattivato.
 """
 import ast
 import contextlib
@@ -46,6 +47,7 @@ import market_discovery as MD  # noqa: E402
 import notifier as NT  # noqa: E402
 import paper_portfolio as PP  # noqa: E402
 import signal_engine as SE  # noqa: E402
+import staffetta as ST  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = CE.ROME
@@ -3446,7 +3448,157 @@ def test_rete_assente():
     azzera_memoria()
 
 
-# ---------------------------------------------------------------- regole del codice e del workflow
+# ---------------------------------------------------------------- la staffetta che avvia il bot
+
+def test_staffetta_orari():
+    for quando, minuti in (("2026-12-23 07:59", 60), ("2026-12-23 08:00", 5), ("2026-12-23 22:50", 5), ("2026-12-23 22:51", 60), ("2026-12-24 14:29", 60),
+                           ("2026-12-24 14:30", 5), ("2026-12-25 12:00", 60), ("2026-12-26 12:00", 60), ("2026-12-27 16:54", 60), ("2026-12-27 16:55", 5),
+                           ("2026-12-27 18:20", 5), ("2026-12-27 18:21", 60), ("2027-01-18 08:00", 5)):          # 18/01: chiusa solo New York
+        assert ST.ATTESE[ST.prossima_attesa(ora(quando))] == minuti, quando
+    # tre settimane di passaggi, da qualunque minuto si parta e a cavallo dell'ora legale: nessuna ora di lavoro resta scoperta
+    for partenza in ("2026-12-19 00:00", "2026-12-21 07:47", "2027-03-20 03:33"):
+        t, fine = ora(partenza).astimezone(dt.timezone.utc), ora(partenza).astimezone(dt.timezone.utc) + dt.timedelta(days=21)
+        passaggi = []
+        while t < fine:
+            passaggi.append(t)
+            t += dt.timedelta(minutes=ST.ATTESE[ST.prossima_attesa(t.astimezone(R))], seconds=20)
+        for g in range(1, 20):
+            giorno = ora(partenza).date() + dt.timedelta(days=g)
+            ore = ST.lavoro(giorno)
+            dentro = [p for p in passaggi if ore and ore[0] <= p <= ore[1]]
+            if ore:
+                assert (dentro[0] - ore[0]).total_seconds() < 330 and (ore[1] - dentro[-1]).total_seconds() < 330, giorno
+                assert max((b - a).total_seconds() for a, b in zip(dentro, dentro[1:])) == 320, giorno
+            assert sum(p.astimezone(R).date() == giorno for p in passaggi) < 200, giorno
+
+
+def staffetta(altre=(), stato="active", guasti=(), adesso=None, **ambiente):
+    """Un passaggio con un GitHub finto: (continua, avvii chiesti, secondi aspettati, log). altre: (id, titolo, stato, minuti fa)."""
+    adesso, avvii, dormite, log, prima = adesso or ora("2026-12-23 11:00").timestamp(), [], [], [], dict(os.environ)
+
+    def github(metodo, percorso, corpo=None):
+        nome = percorso.split("/")[2].split("?")[0]
+        if (metodo, nome) in guasti:
+            raise urllib.error.URLError("prova")
+        if metodo == "POST":
+            assert percorso.endswith("/dispatches") and corpo["ref"] == "main"
+            return avvii.append((nome, corpo["inputs"])) or {}
+        if percorso.endswith("/runs?per_page=50"):
+            return {"workflow_runs": [{"id": i, "display_title": t, "status": s, "created_at":
+                                       dt.datetime.fromtimestamp(adesso - 60 * m, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")} for i, t, s, m in altre]}
+        return {"state": stato}
+    os.environ.update({"GITHUB_RUN_ID": "500", "GITHUB_REF_NAME": "main", **ambiente})
+    try:
+        with Sostituisci(ST, github=github):
+            if ambiente.get("GITHUB_RUN_ID") == "controlla":
+                return ST.controlla(lambda: adesso, log.append), avvii, dormite, " ".join(log)
+            return ST.passaggio(lambda: adesso + sum(dormite), dormite.append, log.append), avvii, dormite, " ".join(log)
+    finally:
+        os.environ.clear()
+        os.environ.update(prima)
+
+
+def test_staffetta_passaggio():
+    t = int(ora("2026-12-23 11:00").timestamp())
+    bot = ("auto_trading.yml", {"azione": "auto", "automatico": "true"})
+    def dopo(catena, attesa="attesa-5-minuti", dalle=t):  # noqa: E306
+        return ("staffetta.yml", {"attesa": attesa, "dalle": str(dalle), "catena": str(catena)})
+    assert staffetta()[:3] == (True, [dopo(500), bot], [])                                                    # il primo passaggio non aspetta
+    assert staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 305))[:3] == (True, [dopo(300), bot], [])
+    assert staffetta(adesso=ora("2026-12-23 23:00").timestamp())[1][0] == dopo(500, "attesa-60-minuti", int(ora("2026-12-23 23:00").timestamp()))
+    # più staffette insieme: resta quella più vecchia; dentro la stessa, il giro più nuovo
+    for altre, continua in (([(400, "Staffetta", "waiting", 3)], False), ([(600, "Staffetta 400", "in_progress", 3)], False), ([(600, "Staffetta 550", "queued", 1)], True),
+                            ([(400, "Staffetta", "completed", 3)], True), ([(400, "Staffetta", "waiting", 121)], True), ([(500, "Staffetta", "in_progress", 0)], True)):
+        assert staffetta(altre)[:2] == (continua, [dopo(500), bot] if continua else []), altre
+    for giro, continua in ((501, False), (499, True)):
+        assert staffetta([(giro, "Staffetta 300", "waiting", 1)], CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 300))[0] is continua, giro
+    # bot disattivato, e GitHub che risponde a metà: un errore non ferma né il bot né la staffetta
+    assert staffetta(stato="disabled_manually")[:2] == (False, [])
+    assert staffetta(guasti=[("GET", "staffetta.yml"), ("GET", "auto_trading.yml")])[:2] == (True, [dopo(500), bot])
+    r = staffetta(guasti=[("POST", "staffetta.yml")])
+    assert r[:2] == (False, [bot]) and "::warning title=GitHub non risponde" in r[3] and "prenotato: no" in r[3]
+    r = staffetta(guasti=[("POST", "auto_trading.yml")])
+    assert r[:2] == (True, [dopo(500)]) and "bot avviato: no" in r[3] and "bot avviato: sì" in staffetta()[3]
+
+
+def test_staffetta_timer_mancante():
+    """Senza il timer dell'ambiente il passaggio parte subito: 5 minuti si aspettano qui, un'ora no."""
+    t = int(ora("2026-12-23 11:00").timestamp())
+    continua, avvii, dormite, _ = staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 10))
+    assert continua and dormite == [290] and avvii[0][1]["dalle"] == str(t + 290)
+    assert staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 239))[2] == [61] and staffetta(ATTESA="attesa-5-minuti", DALLE=str(t - 240))[2] == []
+    assert staffetta(ATTESA="attesa-5-minuti", DALLE=str(t + 900))[2] == [300]                                # orologi sfasati: mai più di 5 minuti
+    continua, avvii, dormite, log = staffetta(CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 10))
+    assert (continua, avvii, dormite) == (False, [], []) and "attesa-60-minuti imposta il Wait timer a 60 minuti" in log
+    assert staffetta(CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 3540))[0] is True
+
+
+def test_staffetta_controllata_dal_bot():
+    c = {"GITHUB_RUN_ID": "controlla"}
+    assert staffetta(**c)[:2] == (True, [("staffetta.yml", {})])
+    assert staffetta([(400, "Staffetta 300", "waiting", 4)], **c)[:2] == (False, []) and staffetta([(400, "Staffetta", "waiting", 200)], **c)[0] is True
+    r = staffetta(guasti=[("GET", "staffetta.yml")], **c)
+    assert r[:2] == (False, []) and "::warning title=Staffetta non controllata" in r[3]
+
+
+def test_staffetta_api_di_github():
+    risposte, chieste, dormite = [], [], []
+
+    def finta(req, timeout=0):
+        chieste.append(req)
+        r = risposte.pop(0)
+        if isinstance(r, int):
+            raise urllib.error.HTTPError(req.full_url, r, "prova", {}, None)
+        if isinstance(r, Exception):
+            raise r
+        return io.BytesIO(r)
+    prima = dict(os.environ)
+    os.environ.update(GITHUB_REPOSITORY="chi/bot", GH_TOKEN="gettone", GITHUB_REF_NAME="main")
+    os.environ.pop("GITHUB_API_URL", None)
+    try:
+        with Sostituisci(ST.urllib.request, urlopen=finta):
+            risposte[:] = [502, urllib.error.URLError("prova"), 429, b'{"state": "active"}']
+            assert ST.github("GET", "actions/workflows/x.yml", dormi=dormite.append) == {"state": "active"} and dormite == [3, 6, 9]
+            assert chieste[0].full_url == "https://api.github.com/repos/chi/bot/actions/workflows/x.yml" and chieste[0].data is None
+            assert chieste[0].get_header("Authorization") == "Bearer gettone" and chieste[0].get_method() == "GET"
+            for guasti, tentativi in (([403], 1), ([404], 1), ([500] * 4, 4), ([TimeoutError("prova")] * 4, 4)):
+                risposte[:], chieste[:] = guasti, []
+                assert errore(ST.github, "GET", "x", dormi=SILENZIO) is not None and len(chieste) == tentativi and not risposte
+            risposte[:], chieste[:] = [b""], []
+            ST.avvia("staffetta.yml", dalle=12)
+            assert chieste[0].get_method() == "POST" and chieste[0].full_url.endswith("/actions/workflows/staffetta.yml/dispatches")
+            assert json.loads(chieste[0].data) == {"ref": "main", "inputs": {"dalle": "12"}}
+            for ramo in ("altro", ""):
+                risposte[:], chieste[:] = [b"{}"], []
+                os.environ["GITHUB_REF_NAME"] = ramo
+                ST.avvia("staffetta.yml")
+                assert json.loads(chieste[0].data) == {"ref": ramo or "main", "inputs": {}}
+    finally:
+        os.environ.clear()
+        os.environ.update(prima)
+
+
+def test_staffetta_workflow():
+    """Gli input che la staffetta manda esistono nei due workflow, i permessi ci sono e il programma gira senza installare niente."""
+    def leggi(nome):
+        return open(os.path.join(HERE, ".github", "workflows", nome), encoding="utf-8").read()
+    testi = {n: leggi(n) for n in (ST.BOT, ST.STAFFETTA)}
+    for nome, dati in staffetta()[1]:
+        for k in dati:
+            assert re.search(rf"^      {k}:$", testi[nome], re.M), (nome, k)
+    y = testi[ST.STAFFETTA]
+    for pezzo in ("run-name: Staffetta ${{ inputs.catena }}", "environment: ${{ inputs.attesa }}", "actions: write", "- cron: '23 * * * *'", "run: python3 staffetta.py\n",
+                  "ATTESA: ${{ inputs.attesa }}", "DALLE: ${{ inputs.dalle }}", "CATENA: ${{ inputs.catena }}", "GH_TOKEN: ${{ github.token }}"):
+        assert pezzo in y, pezzo
+    b = testi[ST.BOT]
+    assert "github.event_name == 'workflow_dispatch' && !inputs.automatico && '1'" in b and "contents: write\n  actions: write" in b
+    assert "if: always() && !inputs.automatico" in b and b.index("staffetta.py --controlla") > b.index("cloud_entrypoint.py --decidi")
+    p = subprocess.run([sys.executable, "-c", "import sys\nfor m in ('numpy', 'pandas', 'yfinance', 'requests'):\n    sys.modules[m] = None\nimport staffetta"],
+                       cwd=MEMORIA, env=dict(os.environ, PYTHONPATH=HERE), capture_output=True, text=True, timeout=60)
+    assert p.returncode == 0, p.stderr[-1500:]
+
+
+# ---------------------------------------------------------------- regole del codice e dei workflow
 
 def test_chiavi_solo_con_environ_get():
     """Le chiavi si leggono solo con os.environ.get: niente os.environ[...] né os.getenv nel codice del bot."""
