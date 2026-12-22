@@ -10087,19 +10087,6 @@
     "ctrl": "2026-12-22:sera",
     "adv5": 14637142
    },
-   "BBAR": {
-    "val20": 6682356,
-    "atr14": 0.52378,
-    "rsi14": 59.68,
-    "beta": 0.863,
-    "prec": 10.19,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Banco BBVA Argentina S.A.",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 744742
-   },
    "ONTO": {
     "val20": 167378696,
     "atr14": 13.61602,
@@ -10321,19 +10308,6 @@
     "ctrl": "2026-12-22:sera",
     "adv5": 433213
    },
-   "BZ": {
-    "val20": 69781969,
-    "atr14": 0.63236,
-    "rsi14": 51.44,
-    "beta": 0.044,
-    "prec": 14.92,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Kanzhun Limited",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 3583269
-   },
    "FPS": {
     "val20": 161039966,
     "atr14": 1.86358,
@@ -10346,19 +10320,6 @@
     "nome": "Forgent Power Solutions, Inc.",
     "ctrl": "2026-12-22:sera",
     "adv5": 6729342
-   },
-   "VRDN": {
-    "val20": 92274849,
-    "atr14": 1.60204,
-    "rsi14": 68.12,
-    "beta": 0.662,
-    "prec": 39.55,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Viridian Therapeutics, Inc.",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 1961187
    },
    "CLF": {
     "val20": 206145158,
@@ -10857,19 +10818,6 @@
     "ctrl": "2026-12-22:sera",
     "adv5": 1470263
    },
-   "NVO": {
-    "val20": 428567695,
-    "atr14": 1.02117,
-    "rsi14": 37.95,
-    "beta": 0.387,
-    "prec": 38.14,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Novo Nordisk A/S",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 10090586
-   },
    "ALGM": {
     "val20": 77604661,
     "atr14": 2.19379,
@@ -10882,19 +10830,6 @@
     "nome": "Allegro MicroSystems, Inc.",
     "ctrl": "2026-12-22:sera",
     "adv5": 1909852
-   },
-   "TSM": {
-    "val20": 5318664297,
-    "atr14": 16.46355,
-    "rsi14": 50.34,
-    "beta": 2.328,
-    "prec": 358.04001,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Taiwan Semiconductor Manufacturing Company Limited",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 13671071
    },
    "BELFB": {
     "val20": 32523105,
@@ -10948,19 +10883,6 @@
     "ctrl": "2026-12-22:sera",
     "adv5": 1548760
    },
-   "ROG": {
-    "val20": 23998099,
-    "atr14": 5.55627,
-    "rsi14": 52.87,
-    "beta": 2.01,
-    "prec": 125.36,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Rogers Corporation",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 138137
-   },
    "XMTR": {
     "val20": 74366722,
     "atr14": 7.30692,
@@ -10986,19 +10908,6 @@
     "nome": "Unity Software Inc.",
     "ctrl": "2026-12-22:sera",
     "adv5": 8357093
-   },
-   "BHE": {
-    "val20": 19825225,
-    "atr14": 2.79069,
-    "rsi14": 53.75,
-    "beta": 1.875,
-    "prec": 62.65,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Benchmark Electronics, Inc.",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 197228
    },
    "AEIS": {
     "val20": 127257631,
@@ -11026,19 +10935,6 @@
     "ctrl": "2026-12-22:sera",
     "adv5": 910216
    },
-   "LASR": {
-    "val20": 26448578,
-    "atr14": 2.73574,
-    "rsi14": 63.73,
-    "beta": 2.863,
-    "prec": 46.51,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "nLIGHT, Inc.",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 485065
-   },
    "STM": {
     "val20": 399437672,
     "atr14": 2.23928,
@@ -11065,47 +10961,138 @@
     "ctrl": "2026-12-22:sera",
     "adv5": 1251343
    },
-   "AGX": {
-    "val20": 96856845,
-    "atr14": 19.89895,
-    "rsi14": 67.91,
-    "beta": 2.258,
-    "prec": 380.25,
+   "WULF": {
+    "val20": 528106913,
+    "atr14": 1.19,
+    "rsi14": 46.83,
+    "beta": 3.339,
+    "prec": 10.38,
     "data_prec": "2026-12-21",
     "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Argan, Inc.",
+    "borsa": "NasdaqCM",
+    "nome": "TeraWulf Inc.",
     "ctrl": "2026-12-22:sera",
-    "adv5": 253297
+    "adv5": 46250201
    },
-   "MDA": {
-    "val20": 32906924,
-    "atr14": 1.48756,
-    "rsi14": 65.73,
-    "beta": 1.591,
-    "prec": 33.59,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "MDA Space Ltd.",
-    "ctrl": "2026-12-22:sera",
-    "adv5": 619597
-   },
-   "STRL": {
-    "val20": 227948778,
-    "atr14": 23.23393,
-    "rsi14": 51.61,
-    "beta": 2.652,
-    "prec": 310.10001,
+   "MBX": {
+    "val20": 100831754,
+    "atr14": 6.05184,
+    "rsi14": 52.29,
+    "beta": 0.758,
+    "prec": 69.86,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Sterling Infrastructure, Inc.",
+    "nome": "MBX Biosciences, Inc.",
     "ctrl": "2026-12-22:sera",
-    "adv5": 645023
+    "adv5": 1167402
+   },
+   "AR": {
+    "val20": 138494037,
+    "atr14": 1.14704,
+    "rsi14": 33.93,
+    "beta": 0.006,
+    "prec": 32.76,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Antero Resources Corporation",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 3249568
+   },
+   "CELC": {
+    "val20": 63484081,
+    "atr14": 4.12796,
+    "rsi14": 38.47,
+    "beta": 1.088,
+    "prec": 58.55,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Celcuity Inc.",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 715956
+   },
+   "MANE": {
+    "val20": 76099675,
+    "atr14": 7.48178,
+    "rsi14": 60.67,
+    "beta": 1.21,
+    "prec": 147.35001,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Veradermics, Incorporated",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 459851
+   },
+   "KOD": {
+    "val20": 151467956,
+    "atr14": 8.43042,
+    "rsi14": 52.74,
+    "beta": 0.162,
+    "prec": 117.3,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Kodiak Sciences Inc.",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 1031991
+   },
+   "CORT": {
+    "val20": 80539054,
+    "atr14": 4.28731,
+    "rsi14": 62.46,
+    "beta": 1.54,
+    "prec": 83.99,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Corcept Therapeutics Incorporated",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 783028
+   },
+   "TXG": {
+    "val20": 148740260,
+    "atr14": 5.43192,
+    "rsi14": 63.47,
+    "beta": 2.44,
+    "prec": 73.09,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "10x Genomics, Inc.",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 1873230
+   },
+   "STEP": {
+    "val20": 48375040,
+    "atr14": 2.34724,
+    "rsi14": 47.06,
+    "beta": 1.538,
+    "prec": 42.83,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "StepStone Group Inc.",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 825524
+   },
+   "TEM": {
+    "val20": 317591441,
+    "atr14": 5.03533,
+    "rsi14": 61.81,
+    "beta": 2.568,
+    "prec": 71.22,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Tempus AI, Inc.",
+    "ctrl": "2026-12-22:sera",
+    "adv5": 4534584
    }
   },
-  "aggiornate": "2026-12-22T20:16+01:00"
+  "aggiornate": "2026-12-22T20:36+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
@@ -11912,7 +11899,8 @@
   "SN": "Consumer Cyclical|Furnishings, Fixtures & Appliances",
   "TREX": "Industrials|Building Products & Equipment",
   "FRO": "Energy|Oil & Gas Midstream",
-  "RIVN": "Consumer Cyclical|Auto Manufacturers"
+  "RIVN": "Consumer Cyclical|Auto Manufacturers",
+  "AR": "Energy|Oil & Gas E&P"
  },
  "conti": {
   "data": "2026-12-22",
