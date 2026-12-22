@@ -1,7 +1,11 @@
 {
- "ultimo_controllo": null,
+ "ultimo_controllo": "2026-12-22",
  "ultimo_riepilogo": null,
- "in_pausa_dal": null,
- "cambio": null,
+ "in_pausa_dal": "2026-12-22",
+ "cambio": {
+  "valore": 1.0707,
+  "ts": 1797966188,
+  "fonte": "Yahoo"
+ },
  "attivi": []
 }

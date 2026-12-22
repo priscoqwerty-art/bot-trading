@@ -1,8 +1,11 @@
 {
- "attivato_il": null,
+ "attivato_il": "2026-12-22",
  "capitale_iniziale": 10000.0,
  "liquidita": 10000.0,
- "riferimento": null,
+ "riferimento": {
+  "sp500": 7349.16,
+  "cambio": 1.0707
+ },
  "operazioni": [],
  "andamento": []
 }

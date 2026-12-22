@@ -1,5 +1,5 @@
 {
- "data": "",
+ "data": "2026-12-22",
  "segnali": {},
  "osservati": {},
  "ombre": {},
@@ -11,5 +11,10 @@
  "invii": [],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": null
+ "ultima_scansione": "2026-12-22T20:03+01:00",
+ "cambio": {
+  "valore": 1.0706638097763062,
+  "ts": 1797966189,
+  "fonte": "Yahoo"
+ }
 }
