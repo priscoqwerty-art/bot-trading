@@ -1,0 +1,310 @@
+# Bot di trading per Scalable Capital, su GitHub Actions
+
+Il bot gira da solo su GitHub, con il PC spento, e scrive su Telegram. Ha due motori separati:
+
+- ⚡ **Intraday a leva:** ogni 5 minuti scansiona circa 600 titoli e manda segnali LEVA LONG o LEVA SHORT da chiudere in
+  giornata.
+- 🏛️ **Investimenti di lungo termine, senza leva:** ogni sera tra le 18:25 e le 18:45 dice quali azioni comprare e, per quelle
+  già comprate, quando venderle.
+
+Ogni sera tra le 22:25 e le 22:45 confronta le previsioni con quello che è successo davvero, spiega ogni perdita, controlla i
+segnali scartati per poco e corregge i parametri quando la stessa causa si ripete. Un conto di prova da €10.000 virtuali
+misura, in euro, se tutto questo rende.
+
+> Non è consulenza finanziaria personalizzata. Il bot può perdere e **non ha un vantaggio dimostrato**: leggi il punto 7
+> prima di usarlo con soldi veri. Non invia ordini: su Scalable Capital li metti tu, sempre con un Ordine Limite.
+
+## 1. Messaggi su Telegram
+
+La prima riga dice sempre di che cosa si tratta:
+
+| Prima riga | Che cosa contiene |
+|---|---|
+| `⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]` | `-> LEVA LONG` o `-> LEVA SHORT`: ingresso, stop-loss, target, leva massima e ora entro cui chiudere. `-> CHIUDI ORA`: stop o target toccato, oppure promemoria di fine seduta. `-> ANNULLA L'ORDINE`: ingresso non raggiunto in tempo. `-> NESSUN SEGNALE`: Radar. `-> STOP AI NUOVI SEGNALI`: due stop-loss di fila. `-> SEGNALI IN PAUSA` e `-> SEGNALI ATTIVI`: risposte ai comandi. |
+| `🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]` | `-> ACQUISTO AZIONE/ETF`: prezzo, stop-loss, target e quota. `-> VENDI ORA`: motivo e risultato in euro. `-> ACQUISTI IN PAUSA`: mercato debole. `-> STATO DEL PORTAFOGLIO`: risposta a /stato. `-> RIEPILOGO SETTIMANALE`: la domenica. |
+| `⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]` | Report serale, risposta a un comando sconosciuto, conferma dell'avvio a mano, avviso se il bot ha un problema. |
+
+- **Prezzi.** I titoli americani sono in dollari ed euro, al cambio EUR/USD del momento; quelli europei in euro. I livelli
+  scattano sul prezzo del titolo, non su quello del certificato.
+- **Niente doppioni.** Gli avvisi già mandati stanno in `sent_alerts_today.json`: un titolo si ripete solo se passa da
+  MODERATO a FORTE. È una conferma della stessa operazione: valgono i livelli del primo avviso, senza altro capitale.
+- **Radar Anti-Silenzio.** Se alle 10:30 (Europa) o alle 16:15 (USA) non è partito nessun segnale, arrivano i 3 titoli con lo
+  score più alto, solo da osservare.
+- **Promemoria di chiusura:** 17:15 per l'Europa, 21:40 per gli USA, solo se c'è un segnale ancora aperto.
+
+## 2. Comandi da scrivere al bot
+
+| Comando | Che cosa fa |
+|---|---|
+| `/stato` | Saldo del conto di prova da €10.000 e investimenti attivi, ai prezzi di adesso. |
+| `/pausa` | Niente nuovi segnali intraday. Quelli già aperti si seguono fino alla chiusura, gli investimenti continuano. |
+| `/riprendi` | I segnali intraday ripartono. |
+
+Il bot legge i comandi all'inizio di ogni giro: risponde di solito entro 5-15 minuti a borse aperte, entro un'ora nel fine
+settimana. Obbedisce solo alla chat di `TELEGRAM_CHAT_ID` e a ogni comando risponde una volta sola.
+
+## 3. Installazione (una volta sola)
+
+1. **Segreti.** Nel repository apri Settings → Secrets and variables → Actions → New repository secret e aggiungi:
+
+   | Segreto | Da dove viene |
+   |---|---|
+   | `TELEGRAM_BOT_TOKEN` | Su Telegram scrivi a @BotFather, comando /newbot: ti dà il token. |
+   | `TELEGRAM_CHAT_ID` | Manda un messaggio qualsiasi al tuo bot, poi apri nel browser `https://api.telegram.org/bot<TOKEN>/getUpdates` e copia il numero in `"chat":{"id": ...}`. |
+   | `FINNHUB_API_KEY` | Chiave gratuita dopo la registrazione su finnhub.io. Senza, il bot usa solo Yahoo. |
+
+   Le chiavi restano nei segreti di GitHub: il codice le legge solo con `os.environ.get` e non le scrive mai nei log. Non
+   incollarle in chat né in un file.
+2. **Prova.** Apri Actions → Bot di trading → Run workflow, scegli `solo-conferma` e avvia. Entro un minuto arriva su Telegram la
+   conferma, con lo stato delle borse e quali segreti sono presenti (mai il loro valore). Se il giro diventa rosso, aprilo: il motivo
+   è scritto in rosso, di solito un segreto mancante o sbagliato.
+3. **Fatto.** Da qui il bot va da solo. Finché mancano i segreti di Telegram, i giri automatici partono ma non fanno nulla. Per
+   fermare il bot: Actions → Bot di trading → «...» → Disable workflow.
+
+Con Run workflow puoi avviare a mano anche `scansione`, `investimenti`, `settimanale` e `allenamento`.
+
+Se carichi i file a mano, prendi anche la cartella nascosta `.github`: senza, il bot non parte. Se il passo «Salva la memoria
+del bot» fallisce con un errore 403, in Settings → Actions → General → Workflow permissions scegli «Read and write permissions».
+
+## 4. Motore intraday a leva
+
+**Titoli.** A ogni giro il bot filtra i componenti di S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50 e FTSE MIB, più i migliori, i
+peggiori e i più scambiati del giorno negli USA. Tiene i 18 più interessanti, al rialzo e al ribasso, con prezzo sopra 10 e
+volume relativo sopra 1,25; in più guarda S&P 500, Nasdaq 100, DAX ed Euro Stoxx 50.
+
+**Le tre regole di ingresso.** Un segnale parte solo se vale una di queste, tutta intera:
+
+| Regola | Quando (Roma) | Condizioni | Stop | Target |
+|---|---|---|---|---|
+| **FORZA USA**, LEVA LONG | 17:15-17:45 | titolo molto volatile (ATR giornaliero ≥ 5% del prezzo) salito di almeno 1 ATR dall'apertura; indice in rialzo di almeno lo 0,30% dall'apertura | 1 ATR giornaliero | R:R netto 1,15 |
+| **RIMBALZO FALLITO USA**, LEVA SHORT | 16:20-16:45 | RSI di ieri ≤ 30; apertura in rialzo di almeno 0,25 ATR, poi prezzo sotto l'apertura di 0,25-0,50 ATR | 0,5 ATR | R:R netto 1,65 |
+| **CROLLO EUROPA**, LEVA SHORT | 11:00-11:30 | beta ≥ 1; perde almeno 4 punti più del DAX da ieri; vicino al minimo della seduta | 0,5 ATR | R:R netto 1,65 |
+
+Per tutte: volume relativo ≥ 1,25 e prezzo dalla parte giusta dell'apertura e del VWAP. Se non scatta né lo stop né il target si
+chiude a fine seduta. Quindi **i segnali arrivano solo in quelle tre fasce orarie**, circa 2-5 a settimana.
+
+- In Europa nessuna regola LONG ha retto alle prove, e sugli indici nessuna supera lo spread: lì il bot osserva soltanto.
+- **Score.** 70 punti per la regola, fino a 10 per i volumi, poi indice, settore, orizzonti a 5 minuti, 15 minuti e 1 ora,
+  tassi, correzioni dell'allenamento. Di base da 80 SEGNALE FORTE (leva fino a 5x), da 65 MODERATO (fino a 3x), sotto 65
+  niente. Con il VIX sopra 25 servono 75 punti. L'allenamento iniziale ha già alzato le due soglie a 90 e 75 (punto 6).
+
+**Protezioni**
+
+| Protezione | Regola |
+|---|---|
+| VWAP | Mai LONG sotto, mai SHORT sopra. |
+| Orari | Niente ingressi nei primi 15 minuti e nell'ultima ora di seduta. |
+| FED e BCE | Da 30 minuti prima a 30 minuti dopo l'annuncio sui tassi (BCE alle 14:15, FED alle 20:00) nessun nuovo ingresso a leva. |
+| Settore | Se l'ETF di settore (`SMH`, `XLK`, `XLF` e gli altri; in Europa gli indici STOXX) va contro il segnale, niente segnale. |
+| Tassi | Con `^TNX` in rialzo di oltre l'1,5% in giornata, 10 punti in meno ai LONG su tecnologia e crescita. |
+| Gap di apertura | Oltre 1,5 ATR è vietato entrare subito: ordine limite tra VWAP ed EMA9, valido 30 minuti. |
+| Notizie e trimestrali | Una notizia critica contraria nelle ultime 12 ore blocca il segnale. Conti entro 24 ore: leva massima 2x. Entro un'ora: niente segnale. |
+| Liquidità ridotta | Dal 20 dicembre al 3 gennaio, nelle mezze sedute e con volumi sotto il 70% della media: avviso `[ATTENZIONE: LIQUIDITÀ FESTIVA RIDOTTA - VERIFICARE SPREAD SU SCALABLE]` e leva massima 3x. |
+| Concentrazione | Un segnale per settore a seduta, due posizioni aperte insieme. |
+| Circuit breaker | Due stop-loss di fila: nessun nuovo segnale fino al giorno dopo. |
+| Leva | La più alta con cui lo stop costa al massimo il 10% del capitale investito. Se nemmeno 2x ci sta si usa 2x, purché lo stop costi al massimo il 20%. |
+
+Le date di FED e BCE stanno in `signal_engine.py` (`DECISIONI_TASSI`), copiate dai calendari ufficiali: la
+[FED](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) fino a gennaio 2028, la
+[BCE](https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html) fino a dicembre 2028. Il riepilogo della domenica
+avvisa 60 giorni prima che finiscano. Oggi nessuna delle tre fasce orarie cade vicino a un annuncio: lo scudo serve se le
+fasce cambieranno.
+
+**Dimensione:** 15% del conto per un'azione, 8% per un indice. Lo stop di FORZA USA è largo, in media il 6,8% dal prezzo: con
+leva 2x costa circa il 14% della cifra investita, cioè circa il 2% del conto.
+
+## 5. Motore degli investimenti di lungo termine
+
+Azioni comprate direttamente, senza leva, da tenere settimane o mesi. Titoli: S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50.
+
+**COMPRA**, dal lunedì al venerdì tra le 18:25 e le 18:45. Servono tutte queste condizioni:
+
+- prezzo > SMA 50 > SMA 200;
+- negli ultimi 3 mesi il titolo è salito più dell'S&P 500;
+- RSI 14 tra 50 e 68;
+- ricavi e utili in crescita sull'anno prima, e utile positivo;
+- target medio degli analisti almeno l'8% sopra il prezzo;
+- S&P 500 sopra la sua media a 200 sedute.
+
+Vince la forza relativa più alta. Al massimo 2 acquisti a sera, 2 titoli per settore e 5 investimenti attivi, il 15% del conto
+ciascuno (75% in tutto: il resto serve per l'intraday). Stop-loss: la SMA 50 del giorno dell'acquisto. Target a 1-3 mesi: il
+movimento tipico di 63 sedute, almeno l'8% e mai oltre il target degli analisti. Il cambio EUR/USD dell'acquisto resta in
+`active_investments.json`: il rendimento si calcola in euro, cambio compreso.
+
+**VENDI ORA**, allo stesso controllo e prima dei nuovi acquisti, alla prima di queste condizioni:
+
+1. **TAKE PROFIT:** target raggiunto, oppure RSI sopra 78.
+2. **TRAILING STOP:** dopo un guadagno di almeno l'8%, prezzo sceso del 4% dal massimo raggiunto.
+3. **STOP-LOSS STRUTTURALE:** ultima chiusura sotto la SMA 50 o sotto lo stop iniziale.
+
+**Il filtro sull'S&P 500** non era tra le condizioni richieste: l'ha aggiunto chi ha scritto il bot, perché nella prova storica
+senza di lui la perdita massima passa dal 34,2% al 65,8%. Quando l'indice è sotto la media arriva una volta il messaggio ACQUISTI
+IN PAUSA, con i titoli che passerebbero il resto; le vendite continuano. Per toglierlo, in `investment_engine.py` scrivi
+`"filtro_mercato": False`.
+
+## 6. Conto di prova e allenamento serale
+
+**Conto di prova** (`paper_portfolio.json`): €10.000 virtuali dal primo giorno in cui il bot gira. Segue tutti gli avvisi, al
+netto dello 0,20% di spread e con l'effetto del cambio EUR/USD, e non mette mai più soldi di quelli che ha. Le operazioni
+intraday entrano solo se il prezzo di ingresso è stato raggiunto davvero. Il saldo arriva ogni sera nel report, la domenica
+nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stato`. Non conta dividendi, tasse e commissioni.
+
+**Allenamento**, dal lunedì al venerdì tra le 22:25 e le 22:45, una volta a sera:
+
+1. **Verifica** ogni segnale candela per candela: ingresso, stop, target o chiusura, risultato netto in euro dal prezzo di
+   ingresso, massimo movimento contro (MAE) e a favore (MFE).
+2. **Diagnosi di ogni perdita, previsione contro realtà.** La causa è la prima che trova:
+
+   | Causa | Quando |
+   |---|---|
+   | Notizia contraria | È uscita dopo l'ingresso. |
+   | Stop troppo stretto | Con uno stop più largo l'operazione avrebbe guadagnato, o perso meno della metà. |
+   | Mercato girato | Indice, settore, VIX o tassi sono andati contro. |
+   | Volumi esauriti | I volumi dopo l'ingresso sono scesi sotto il 60% di quelli del segnale. |
+   | Falso breakout o ingresso tardivo | Nessuna delle altre: il movimento si è girato o non è mai partito. |
+   | Cambio | Il titolo ha guadagnato, ma il dollaro ha perso di più. Non corregge nessun parametro. |
+
+3. **Shadow trades.** I 3 candidati migliori scartati per poco si verificano come segnali veri: il report dice se il filtro è
+   stato provvidenziale o troppo timido. Quelli che non rispettavano una regola si raccontano soltanto.
+4. **Correzione, solo dalla seconda volta.** Un errore isolato si scrive e basta. Se la stessa causa torna almeno 2 volte nelle
+   ultime 20 operazioni, il parametro collegato si muove di un passo, ma solo se nei casi recenti la correzione avrebbe
+   migliorato il risultato. Torna indietro di un passo dopo 10 operazioni senza ripetizioni, oppure dopo almeno 2 occasioni
+   mancate, se in tutto avrebbero guadagnato. Non scende mai sotto il valore di base.
+
+   | Causa | Parametro | Da | Al massimo |
+   |---|---|---|---|
+   | Volumi | volume relativo minimo | 1,25 | 2,00 |
+   | Mercato | punti tolti se indice o settore non sono allineati | 0 | 15 |
+   | Stop | ampiezza dello stop | 1,0 | 1,3 volte |
+   | Falso breakout | soglia dello score | 65 | 80 |
+   | Notizia | ore di notizie lette | 12 | 24 |
+   | Mercato (lungo termine) | margine dell'S&P 500 sulla media | 0% | 3% |
+   | Falso breakout (lungo termine) | forza relativa minima | 0 | 40 punti |
+
+5. **Penalità.** Una regola che perde in media negli ultimi 60 giorni perde punti, fino a non mandare più segnali.
+6. **Report** con il risultato netto del giorno in euro, il perché delle perdite, gli shadow trades e i parametri per domani.
+
+I parametri sono in `model_weights.json`, con la storia di ogni modifica; per azzerare le correzioni basta cancellare la voce
+`appresi`. Il registro tiene le ultime 90 sedute.
+
+**Allenamento iniziale.** Il bot parte con quello che ha imparato dalle 36 sedute dal 2 novembre al 21 dicembre 2026, simulate con
+dati veri: soglie dello score a 75 e 90 invece di 65 e 80, e 5 punti in meno se l'indice o il settore non è allineato. I loro casi,
+segnati `simulazione` nel registro, servono all'allenamento e non entrano né nei risultati del report né nel conto di prova.
+
+## 7. Che cosa dicono le prove (leggilo)
+
+**Intraday.** Le tre regole sono le sopravvissute di quasi 1,9 milioni di combinazioni provate su 3.664 azioni e 689 sedute, dal 22
+aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di spread:
+
+| Regola | Casi | In guadagno | Guadagno medio | Valore atteso |
+|---|---|---|---|---|
+| FORZA USA | 608 | 51,5% | +0,198% | +0,019R |
+| RIMBALZO FALLITO USA | 352 | 53,1% | +0,432% | +0,144R |
+| CROLLO EUROPA | 163 | 56,4% | +0,498% | +0,212R |
+
+- **Non sono una prova di guadagno futuro.** Con così tante combinazioni qualcuna resta positiva per caso. Quando le migliori
+  regole del 2024-2025 sono state provate sul 2026, hanno perso in media circa lo spread: tra −0,03% e −0,28% a operazione.
+- **Le ultime 36 sedute** (2 novembre - 21 dicembre 2026) rifatte con questo codice, €10.000, leva degli avvisi, spread e cambio
+  compresi: +€722 senza allenamento (34 segnali, 31 eseguiti, 48% in guadagno), +€645 con l'allenamento. Ma quelle sedute sono
+  tra i dati usati per scegliere le regole.
+- **Il 21 dicembre 2026** nessun segnale: €0.
+- **L'allenamento serale finora non ha migliorato il risultato.** Su 689 sedute, somma dei rendimenti senza leva: +153,2% con 436
+  segnali senza allenamento, +136,7% con 384 segnali con l'allenamento; la media per segnale è quasi la stessa (+0,351% e +0,356%).
+- **I filtri sui quasi-segnali funzionano.** I 60 shadow trades di quelle 36 sedute avrebbero perso in media lo 0,21% l'uno.
+
+**Lungo termine.** Prova storica con le stesse regole tecniche, 5 posizioni, costi compresi, senza dividendi:
+
+| Periodo | Metodo, all'anno | Dopo il 26% di tasse | Perdita massima | Gli stessi titoli sempre in mano | S&P 500 |
+|---|---|---|---|---|---|
+| 2006-2015 | +13,3% | +9,8% | −21,0% | +12,4% | +4,9% |
+| 2016-2026 | +20,7% | +16,2% | −34,2% | +15,3% | +12,6% |
+| 2006-2026 | +17,0% | +13,1% | −34,2% | +13,9% | +8,8% |
+
+- **I numeri sono più alti del vero:** i titoli sono quelli che OGGI stanno negli indici, cioè quelli andati bene. Dopo le tasse il
+  metodo rende meno degli stessi titoli tenuti fermi.
+- **Il vantaggio sull'S&P 500 non è dimostrato.** La stessa prova 2016-2026 su metà dei titoli presi a sorte, ripetuta 60 volte, rende
+  +12,8% all'anno (valore di mezzo; 8 volte su 10 tra +8,7% e +17,2%) contro +12,6% dell'indice, e lo batte nel 53% delle volte.
+- **Negli ultimi due anni è andato peggio dell'indice:** 2025 +10,4% contro +16,8%, 2026 +6,3% contro +7,4%.
+- **Il motore vero, rifatto sera per sera** con i prezzi delle 18:30, spread e cambio compresi, da febbraio 2024 al 21 dicembre 2026:
+  +39,9% in euro contro +53,4% dell'S&P 500, perdita massima −28,2%, 259 vendite. Anno per anno: 2024 +19,2% contro +26,0%, 2025
+  +13,8% contro +3,1%, 2026 −15,0% contro +18,1%. Con 5 titoli il caso pesa molto: un anno solo dice poco.
+- Va in guadagno circa un acquisto su due (53,0%), in media +1,97%; il peggiore ha perso il 44,5%.
+- Crescita dei conti e target degli analisti non hanno uno storico gratuito: nella prova non ci sono.
+
+**Consiglio:** qualche settimana di solo conto di prova, prima di metterci soldi veri.
+
+## 8. Orari (ora di Roma, ora legale compresa)
+
+| Quando | Che cosa fa |
+|---|---|
+| Lun-Ven, 09:15-22:00 | Scansione ogni 5 minuti se almeno una borsa è aperta |
+| Lun-Ven, 18:25-18:45 | Controllo degli investimenti: prima le vendite, poi gli acquisti |
+| Lun-Ven, 22:25-22:45 | Allenamento e report |
+| Domenica, 17:55-18:20 | Riepilogo settimanale |
+| Sabato e domenica, un giro all'ora | Solo i comandi `/stato`, `/pausa`, `/riprendi` |
+
+Ogni compito della sera si fa una volta sola: se GitHub ritarda o salta la finestra, parte al primo giro utile della stessa sera.
+Festivi e mezze sedute sono calcolati (per esempio, il 24 dicembre Xetra è chiusa e New York chiude alle 19:00; il 30 dicembre Xetra
+chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le fasce americane si spostano da sole.
+
+## 9. Dati e limiti
+
+- **Europa in ritardo.** I prezzi europei di Yahoo arrivano con circa 15 minuti di ritardo: ogni avviso scrive l'ora dei dati.
+  Guarda sempre il prezzo su Scalable prima di un ordine.
+- **USA.** Prezzo dal vivo di Finnhub per i titoli selezionati, al massimo 55 chiamate al minuto. Se Finnhub non copre un titolo vale
+  Yahoo.
+- **Yahoo è gratuito e senza garanzie.** Se non risponde, il giro si salta e si riprova dopo 5 minuti; dopo tre giri falliti di fila
+  arriva un messaggio ⚙️.
+- **Volume relativo.** Confronta il volume di oggi con la media delle ultime 20 sedute alla stessa ora, sempre sulle barre a 5 minuti.
+  Il volume giornaliero di Yahoo comprende le aste, che in Europa pesano oltre metà degli scambi, e a seduta aperta ingannerebbe.
+- **Certificati.** Il bot non conosce i prodotti di Scalable (ISIN, barriere, spread vero): il prezzo limite sul prodotto lo ricavi tu.
+- **Euro Stoxx 50.** L'elenco iniziale è ricostruito dai comunicati di STOXX di settembre 2026; poi si aggiorna da Wikipedia.
+- **GitHub.** Nei repository pubblici i minuti di Actions sono gratuiti, ma codice, memoria e log sono visibili a tutti; i segreti no.
+  In uno privato i 2.000 minuti gratuiti al mese non bastano. I giri possono partire in ritardo o saltare, e dopo 60 giorni senza
+  attività GitHub sospende gli orari: si riattivano da Actions.
+
+## 10. File
+
+| File | Contenuto |
+|---|---|
+| `market_discovery.py` | Universo, prezzi, settori, notizie, cambio. |
+| `signal_engine.py` | Regole intraday, score, protezioni, leva, date di FED e BCE. |
+| `investment_engine.py` | Investimenti di lungo termine. |
+| `paper_portfolio.py` | Conto di prova. |
+| `daily_trainer.py` | Verifica, diagnosi, shadow trades, correzioni, report. |
+| `notifier.py` | Testi e invio dei messaggi, comandi. |
+| `cloud_entrypoint.py`, `.github/workflows/auto_trading.yml` | Orari, calendario, salvataggio della memoria. |
+| `test_suite.py` | Prove automatiche, senza rete. |
+
+Memoria, salvata nel repository a ogni giro che la cambia (non modificarla mentre il bot lavora): `predictions_log.csv` (ogni
+segnale e ogni caso osservato, con esito e diagnosi), `model_weights.json`, `active_investments.json`, `paper_portfolio.json`,
+`sent_alerts_today.json`, `bot_state.json` (ultimo comando letto, pausa, ultimo allenamento), `daily_universe_cache.json`.
+
+## 11. Prove in locale (facoltative)
+
+Servono Python 3.11 o più recente e `pip install -r requirements.txt pytest`.
+
+```bash
+python3 -m pytest -q test_suite.py
+```
+
+```bash
+python3 cloud_entrypoint.py --simula 2026-12-21
+```
+
+Rifà a secco una giornata passata, al massimo 60 giorni fa, senza mandare messaggi.
+
+```bash
+python3 investment_engine.py
+```
+
+Il controllo degli investimenti di adesso, a secco.
+
+```bash
+python3 investment_engine.py --prova-storica
+```
+
+Rifà la prova storica del motore di lungo termine.
+
+Variabili d'ambiente: `BOT_ORA="AAAA-MM-GG HH:MM"` (ora di Roma simulata), `BOT_DRY=1` (stampa i messaggi invece di mandarli),
+`BOT_MEMORIA` e `BOT_CACHE` (cartelle della memoria e delle barre), `BOT_MOTORE=diretto` (richieste dirette a Yahoo, senza yfinance).

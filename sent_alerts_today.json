@@ -1,0 +1,15 @@
+{
+ "data": "",
+ "segnali": {},
+ "osservati": {},
+ "ombre": {},
+ "radar": {},
+ "promemoria": {},
+ "stop_di_fila": [],
+ "sospeso": null,
+ "pausa": null,
+ "invii": [],
+ "errori_consecutivi": 0,
+ "avviso_errori": null,
+ "ultima_scansione": null
+}

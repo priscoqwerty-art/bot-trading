@@ -1,0 +1,114 @@
+name: Bot di trading
+
+# Gli orari del cron sono in UTC e coprono sia l'ora solare sia l'ora legale: l'ora vera di Roma la controlla
+# cloud_entrypoint.py, che nei giri fuori orario esce subito.
+on:
+  schedule:
+    # Lun-Ven: scansione ogni 5 minuti a borsa aperta, investimenti tra le 18:25 e le 18:45, allenamento tra le 22:25 e le 22:45
+    - cron: '*/5 7-22 * * 1-5'
+    # Domenica: riepilogo alle 18:00 di Roma (le 17 UTC d'inverno, le 16 d'estate), al primo giro nella finestra 17:55-18:20
+    - cron: '*/10 15-17 * * 0'
+    # Fine settimana, un giro l'ora: solo i comandi /stato, /pausa e /riprendi (Telegram li conserva per 24 ore)
+    - cron: '25 7-20 * * 6,0'
+  workflow_dispatch:
+    inputs:
+      azione:
+        description: "Cosa fare (auto = secondo l'orario di Roma)"
+        type: choice
+        options:
+          - auto
+          - scansione
+          - investimenti
+          - settimanale
+          - allenamento
+          - solo-conferma
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+      BOT_AZIONE: ${{ inputs.azione || 'auto' }}
+      BOT_MANUALE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+    steps:
+      # La punta del ramo adesso, non il commit di quando il giro è stato creato: un giro rimasto in coda dietro
+      # al precedente parte così con la memoria che il precedente ha appena salvato (niente avvisi doppi).
+      - name: Scarica il repository (memoria più recente)
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      # Solo libreria standard: decide in un attimo, senza installare niente. Risponde ai comandi Telegram e, all'avvio a mano,
+      # manda subito la conferma. Fuori orario, nel fine settimana e nei festivi di entrambe le borse il giro finisce qui.
+      - name: Decidi cosa fare (ora di Roma e calendario delle borse)
+        id: decidi
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 cloud_entrypoint.py --decidi
+
+      - name: Prepara Python 3.13 (con la cache di pip)
+        if: steps.decidi.outputs.azione != ''
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Installa le dipendenze
+        if: steps.decidi.outputs.azione != ''
+        run: python -m pip install -r requirements.txt
+
+      - name: Ripristina le barre a 5 minuti degli ultimi 60 giorni
+        if: steps.decidi.outputs.azione != ''
+        uses: actions/cache@v5
+        with:
+          path: cache_5m
+          key: barre5m-${{ steps.decidi.outputs.ora }}
+          restore-keys: barre5m-
+
+      - name: Esegui il bot
+        if: steps.decidi.outputs.azione != ''
+        env:
+          BOT_DECISO: ${{ steps.decidi.outputs.azione }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python cloud_entrypoint.py
+
+      - name: Salva la memoria del bot nel repository
+        if: always() && steps.decidi.outputs.salva != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in bot_state.json active_investments.json paper_portfolio.json model_weights.json predictions_log.csv sent_alerts_today.json daily_universe_cache.json; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da salvare"
+            exit 0
+          fi
+          git commit -m "Memoria del bot $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for tentativo in 1 2 3 4; do
+            if git pull --rebase --autostash; then
+              if git push; then
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "Salvataggio non riuscito (tentativo $tentativo): riprovo"
+            sleep $((tentativo * 5))
+          done
+          echo "La memoria di questo giro non è stata salvata"
+          exit 1

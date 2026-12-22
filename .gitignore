@@ -1,0 +1,5 @@
+__pycache__/
+cache_5m/
+*.tmp
+*.tmp.npz
+.bot.lock

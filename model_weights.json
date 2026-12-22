@@ -1,0 +1,174 @@
+{
+ "versione": 4,
+ "pesi": {
+  "regola": 70,
+  "rvol": 10,
+  "indice": 5,
+  "settore_bonus": 5,
+  "orizzonte": 2,
+  "tassi_malus": 10
+ },
+ "filtri": {
+  "gap_max_atr": 1.5,
+  "volume_mercato_min": 0.7,
+  "leva_scudo": 3,
+  "tnx_max_pct": 1.5,
+  "vix_max": 25,
+  "soglia_con_vix": 75,
+  "utili_leva2_ore": 24,
+  "utili_flat_ore": 1,
+  "scudo_macro_min": 30,
+  "segnali_per_settore": 1,
+  "posizioni_max": 2,
+  "stop_di_fila_max": 2
+ },
+ "soglie": {
+  "moderato": 65.0,
+  "forte": 80.0
+ },
+ "appresi": {
+  "rvol_min": 1.25,
+  "malus_contesto": 5.0,
+  "stop_x": 1.0,
+  "soglia_extra": 10.0,
+  "notizie_ore": 12
+ },
+ "appresi_lungo": {
+  "margine_mercato_pct": 0,
+  "forza_min": 0
+ },
+ "appresi_dal": {
+  "appresi.rvol_min": 1795129140,
+  "appresi.malus_contesto": 1795474740,
+  "appresi.soglia_extra": 1796079540
+ },
+ "leve": {
+  "FORTE": 5,
+  "MODERATO": 3
+ },
+ "dimensionamento": {
+  "azione_pct": 15,
+  "indice_pct": 8,
+  "conto_esempio_eur": 10000
+ },
+ "parametri": {
+  "spread_pct": 0.2,
+  "rvol_pieno": 2.2,
+  "indice_piatto_pct": 0.1,
+  "limite_entra_atr": 0.1,
+  "validita_entra_min": 10,
+  "validita_attesa_min": 30,
+  "perdita_stop_ideale_pct": 10.0,
+  "perdita_stop_max_pct": 20.0,
+  "ritardo_max_min": 20,
+  "scarto_finnhub_max_pct": 0.5,
+  "minuti_iniziali_esclusi": 15,
+  "minuti_finali_esclusi": 60
+ },
+ "apprendimento": {
+  "penalita_max": 35,
+  "perdita_piena_r": 0.3,
+  "peso_prove": 20,
+  "min_prove": 5,
+  "finestra_giorni": 60,
+  "ripetizioni": 2,
+  "ultime_operazioni": 20,
+  "operazioni_per_tornare": 10
+ },
+ "penalita": {
+  "FORZA USA": {
+   "punti": 0.0,
+   "casi": 74,
+   "dal_vivo": 0,
+   "media_r": 0.072,
+   "aggiornata": "2026-12-21"
+  },
+  "RIMBALZO FALLITO USA": {
+   "punti": 0.0,
+   "casi": 40,
+   "dal_vivo": 0,
+   "media_r": 0.248,
+   "aggiornata": "2026-12-21"
+  },
+  "CROLLO EUROPA": {
+   "punti": 0.0,
+   "casi": 3,
+   "dal_vivo": 0,
+   "media_r": 0.059,
+   "aggiornata": "2026-12-21"
+  }
+ },
+ "regole_spente": [],
+ "storia": [
+  {
+   "data": "2026-11-03",
+   "chiave": "penalita FORZA USA",
+   "prima": 0.0,
+   "dopo": 2.5,
+   "prova": "5 casi, media -0.107R"
+  },
+  {
+   "data": "2026-11-04",
+   "chiave": "penalita FORZA USA",
+   "prima": 2.5,
+   "dopo": 3.6,
+   "prova": "10 casi, media -0.093R"
+  },
+  {
+   "data": "2026-11-06",
+   "chiave": "penalita FORZA USA",
+   "prima": 3.6,
+   "dopo": 0.0,
+   "prova": "19 casi, media +0.206R"
+  },
+  {
+   "data": "2026-11-12",
+   "chiave": "rvol_min",
+   "prima": 1.25,
+   "dopo": 1.5,
+   "prova": "esaurimento dei volumi, 2 volte nelle ultime 13 operazioni; avrebbe fermato 16 dei casi recenti, −0,80% netto in tutto"
+  },
+  {
+   "data": "2026-11-16",
+   "chiave": "penalita RIMBALZO FALLITO USA",
+   "prima": 0.0,
+   "dopo": 0.1,
+   "prova": "22 casi, media -0.001R"
+  },
+  {
+   "data": "2026-11-19",
+   "chiave": "penalita RIMBALZO FALLITO USA",
+   "prima": 0.1,
+   "dopo": 0.0,
+   "prova": "27 casi, media +0.139R"
+  },
+  {
+   "data": "2026-11-19",
+   "chiave": "rvol_min",
+   "prima": 1.5,
+   "dopo": 1.25,
+   "prova": "filtro troppo timido, 3 occasioni mancate; con il valore più largo i 3 casi recenti fermati avrebbero dato +12,64% netto in tutto"
+  },
+  {
+   "data": "2026-11-23",
+   "chiave": "malus_contesto",
+   "prima": 0,
+   "dopo": 5,
+   "prova": "inversione del mercato (indice, settore, VIX o tassi), 2 volte nelle ultime 19 operazioni; avrebbe fermato 2 dei casi recenti, −1,83% netto in tutto"
+  },
+  {
+   "data": "2026-11-23",
+   "chiave": "soglia_extra",
+   "prima": 0,
+   "dopo": 5,
+   "prova": "falso breakout o ingresso tardivo, 5 volte nelle ultime 19 operazioni; avrebbe fermato 7 dei casi recenti, −0,74% netto in tutto"
+  },
+  {
+   "data": "2026-11-30",
+   "chiave": "soglia_extra",
+   "prima": 5.0,
+   "dopo": 10.0,
+   "prova": "falso breakout o ingresso tardivo, 2 volte nelle ultime 2 operazioni; avrebbe fermato 11 dei casi recenti, −0,05% netto in tutto"
+  }
+ ]
+}
