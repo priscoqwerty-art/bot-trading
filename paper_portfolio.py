@@ -5,7 +5,9 @@ Parte dal primo giorno in cui il bot gira e segue tutti gli avvisi mandati, al n
   euro, cambio compreso. Lo tiene aggiornato investment_engine.py al controllo serale;
 - segnali intraday a leva: 15% del saldo (8% per gli indici) con la leva dell'avviso. Entrano la sera, dopo la verifica candela
   per candela di daily_trainer.py: solo se il prezzo di ingresso è stato raggiunto davvero, con lo stop, il target o la
-  chiusura che si sono verificati e con il cambio EUR/USD di entrata e di uscita.
+  chiusura che si sono verificati e con il cambio EUR/USD di entrata e di uscita;
+- segnali di ogni ora sugli indici americani (hourly_engine.py): nello stesso modo, con l'8% e uno spread dello 0,02%, in un conto a
+  parte («ogni ora»).
 Saldo = liquidità + valore degli investimenti attivi ai prezzi dell'ultimo controllo. Se la liquidità non basta entra solo
 quella che c'è. Non conta dividendi, tasse, commissioni e costi di finanziamento dei certificati.
 Contenuto del file: attivato_il, capitale_iniziale, liquidita, operazioni (chiuse, una riga ciascuna), andamento ([data,
@@ -16,6 +18,7 @@ import datetime as dt
 import cloud_entrypoint as CE
 
 FILE = "paper_portfolio.json"
+MOTORI = ("intraday", "ogni ora", "lungo termine")
 CAPITALE = 10000.0
 VUOTO = {"attivato_il": None, "capitale_iniziale": CAPITALE, "liquidita": CAPITALE, "riferimento": None, "operazioni": [], "andamento": []}
 
@@ -68,18 +71,18 @@ def vendi(P, p, ora):
 def chiudi_intraday(P, attivi, righe, oggi):
     """Mette nel conto le operazioni intraday chiuse che non ci sono ancora e scrive nella riga del registro il loro risultato
     in euro. righe: segnali inviati dal vivo con l'esito, in ordine di tempo. Ritorna quante ne ha aggiunte."""
-    fatte = {(o["ticker"], o["dal"]) for o in P["operazioni"] if o["motore"] == "intraday"}
+    fatte = {(o["motore"], o["ticker"], o["dal"]) for o in P["operazioni"]}
     nuove, base = [], saldo(P, attivi)
     for r in righe:
-        dal = f"{r['data']} {r['ora_ingresso']}"
-        if (r["ticker"], dal) in fatte or r["data"] < P["attivato_il"]:
+        dal, motore = f"{r['data']} {r['ora_ingresso']}", r.get("motore") or "intraday"
+        if (motore, r["ticker"], dal) in fatte or r["data"] < P["attivato_il"]:
             continue
         insieme = sum(x for quando, fino, x in nuove if quando <= dal < fino)      # soldi ancora fermi in operazioni aperte
         investito = min(round(base * float(r["quota_pct"]) / 100, 2), max(0.0, round(P["liquidita"] - insieme, 2)))
         netto = round(investito * float(r["netto_leva_pct"]) / 100, 2)
         r["netto_eur"] = netto
         P["liquidita"] = round(P["liquidita"] + netto, 2)
-        _chiusa(P, oggi, "intraday", r["ticker"], r["lato"], int(float(r["leva"])), investito, netto, dal, f"{r['data_uscita']} {r['ora_uscita']}")
+        _chiusa(P, oggi, motore, r["ticker"], r["lato"], int(float(r["leva"])), investito, netto, dal, f"{r['data_uscita']} {r['ora_uscita']}")
         nuove.append((dal, f"{r['data_uscita']} {r['ora_uscita']}", investito))
     return len(nuove)
 
@@ -109,7 +112,7 @@ def riassunto(P, attivi, oggi, sp500=None, cambio=None):
         massimo = max(massimo, v)
         calo = min(calo, v / massimo - 1)
     motori = {}
-    for m in ("intraday", "lungo termine"):
+    for m in MOTORI:
         netti = [o["netto_eur"] for o in P["operazioni"] if o["motore"] == m]
         motori[m] = {"chiuse": len(netti), "in_guadagno": sum(1 for x in netti if x > 0), "netto_eur": round(sum(netti), 2)}
     rif, indice = P["riferimento"], None
@@ -117,6 +120,6 @@ def riassunto(P, attivi, oggi, sp500=None, cambio=None):
         indice = (sp500 / float(cambio["valore"])) / (rif["sp500"] / rif["cambio"]) * 100 - 100
     return {"dal": P["attivato_il"], "saldo": adesso, "iniziale": inizio, "rend_pct": (adesso / inizio - 1) * 100,
             "settimana_eur": adesso - (prima[-1] if prima else inizio), "da_ieri_eur": adesso - (ieri[-1] if ieri else inizio),
-            "oggi": {m: round(sum(o["netto_eur"] for o in di_oggi if o["motore"] == m), 2) for m in ("intraday", "lungo termine")},
+            "oggi": {m: round(sum(o["netto_eur"] for o in di_oggi if o["motore"] == m), 2) for m in MOTORI},
             "chiuse_oggi": len(di_oggi), "liquidita": P["liquidita"], "investito": valore_investito(attivi),
             "perdita_massima_pct": calo * 100, "motori": motori, "sp500_eur_pct": indice}

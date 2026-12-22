@@ -8,9 +8,11 @@ Che cosa controllano:
   giri di GitHub in ritardo, giorni di festa con dati vuoti;
 - motore intraday: le tre regole di ingresso, condizione per condizione, e i veti (VWAP, orari, score), ^TNX, ^VIX, settore,
   indice, orizzonti, gap guard, R:R netto, leva, scudo di liquidità, scudo FED e BCE, conti trimestrali, notizie;
-- portafoglio: un segnale per settore, due posizioni, niente doppioni, circuit breaker, Radar, promemoria di chiusura;
+- portafoglio: due segnali per settore, tre posizioni, niente doppioni, circuit breaker, promemoria di chiusura;
+- Quadro del mercato: orari, testo, idee e la loro verifica serale, /occasioni;
+- motore di ogni ora: modello, misure, decisione, stop e uscita a tempo, freno, dati mancanti;
 - messaggi: l'etichetta nella prima riga di ogni messaggio, dollari ed euro, effetto del cambio;
-- comandi Telegram: /stato, /pausa e /riprendi, solo dalla chat giusta e una risposta sola per comando;
+- comandi Telegram: /occasioni, /stato, /pausa e /riprendi, solo dalla chat giusta e una risposta sola per comando;
 - allenamento: esito candela per candela, netto dall'ingresso, MAE e MFE, diagnosi di ogni causa di errore, shadow trades,
   correzioni e occasioni mancate solo dalla seconda ripetizione, controprova, penalità, registro di 90 sedute, report serale;
 - conto di prova da €10.000: acquisti, vendite, intraday, liquidità, niente doppi conteggi;
@@ -23,6 +25,7 @@ import contextlib
 import datetime as dt
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -42,6 +45,7 @@ import numpy as np  # noqa: E402
 
 import cloud_entrypoint as CE  # noqa: E402
 import daily_trainer as DT  # noqa: E402
+import hourly_engine as HE  # noqa: E402
 import investment_engine as IE  # noqa: E402
 import market_discovery as MD  # noqa: E402
 import notifier as NT  # noqa: E402
@@ -62,6 +66,13 @@ def ora(s):
 
 def pesi():
     return json.loads(json.dumps(SE.PESI_BASE))
+
+
+def pochi():
+    """Come pesi(), ma alla controprova dell'allenamento bastano 2 casi: per provare il meccanismo senza scriverne decine."""
+    W = pesi()
+    W["apprendimento"].update(casi_controprova=2, casi_controprova_lungo=2)
+    return W
 
 
 def lineare(a, b, n):
@@ -257,7 +268,7 @@ def test_festivi_con_dati_vuoti():
         assert "borse appena aperte: i primi prezzi di oggi non sono ancora arrivati" in log
         assert [SE.esegui_scansione(ora(f"2026-12-24 16:{m}"), fonte=Vuota(), log=log.append) for m in (10, 15, 20, 25)] == [1] * 4
         assert [m.split("\n")[0] for m in messaggi(log)] == [NT.SERVIZIO] and "3 scansioni di fila" in messaggi(log)[0]
-        assert NT.carica_stato(dt.date(2026, 12, 24))["radar"] == {}      # niente Radar senza dati
+        assert NT.carica_stato(dt.date(2026, 12, 24))["quadri"] == {}     # niente Quadro del mercato senza dati
         assert NT.promemoria_dovuti({"promemoria": {}, "segnali": {"A": {"stato": "attivo", "mercato": "US"}}},
                                     ora("2026-12-24 18:40"), CE.mercati_aperti(ora("2026-12-24 18:40"))) == ["US"]
     finally:
@@ -812,8 +823,23 @@ def avviso(ticker="TEST", gruppo="Technology", **k):
     return dict(caso("FORZA USA"), ticker=ticker, gruppo=gruppo, **k)
 
 
-def test_un_segnale_per_settore_e_due_posizioni():
+def test_due_segnali_per_settore_e_tre_posizioni():
+    """I limiti decisi il 22/12/2026, più larghi di prima: due segnali per settore e tre posizioni aperte insieme."""
+    assert (pesi()["filtri"]["segnali_per_settore"], pesi()["filtri"]["posizioni_max"]) == (2, 3)
     st, W, aperti = NT.stato_vuoto(GIORNO), pesi(), {"US": 1, "EU": 1}
+    NT.registra_invio(st, avviso("A"), "")
+    assert NT.decidi_invio(st, avviso("B"), W, aperti)[0]
+    NT.registra_invio(st, avviso("B"), "")
+    assert NT.decidi_invio(st, avviso("C"), W, aperti) == (False, "limite per settore: oggi ci sono già A e B (Technology)")
+    assert NT.decidi_invio(st, avviso("C", "Energy"), W, aperti)[0]
+    NT.registra_invio(st, avviso("C", "Energy"), "")
+    assert NT.decidi_invio(st, avviso("D", "Healthcare"), W, aperti) == (False, "limite di posizioni: già aperte A, B e C")
+
+
+def test_limiti_di_portafoglio():
+    """Lo stesso meccanismo con i limiti al minimo: un segnale per settore e due posizioni."""
+    st, W, aperti = NT.stato_vuoto(GIORNO), pesi(), {"US": 1, "EU": 1}
+    W["filtri"].update(segnali_per_settore=1, posizioni_max=2)
     NT.registra_invio(st, avviso("A"), "")
     assert NT.decidi_invio(st, avviso("B"), W, aperti) == (False, "limite per settore: oggi c'è già A (Technology)")
     st["segnali"]["A"].update(stato="chiuso", esito="STOP")               # anche se la prima è già chiusa: una al giorno
@@ -938,19 +964,21 @@ def test_circuit_breaker():
         assert "SETUP SCADUTO: alle 16:00 il prezzo di ingresso non era ancora arrivato" in messaggi(log)[0] and "SCADE" in messaggi(log)[0]
 
 
-def test_radar_e_promemoria():
+def test_quadro_e_promemoria():
     st = NT.stato_vuoto(GIORNO)
     quando = lambda s: ora(f"2026-11-18 {s}")          # noqa: E731
-    assert [NT.radar_dovuto(st, quando(s)) for s in ("10:25", "10:30", "11:25", "11:30", "16:10", "16:15", "17:20")] == [
-        None, "10:30", "10:30", None, None, "16:15", None]
-    NT.segna_radar(st, "10:30", quando("10:30"))
-    assert NT.radar_dovuto(st, quando("10:35")) is None and NT.radar_dovuto(st, quando("16:15")) == "16:15"
-    fuori = [caso("FORZA USA", volume=1240.0), caso("CROLLO EUROPA", beta=0.9)]
-    t = NT.testo_radar(fuori, quando("16:15"), pesi(), FX)
-    assert t.startswith(NT.INTRADAY + " -> NESSUN SEGNALE") and "SOLO DA OSSERVARE: non sono ingressi" in t
-    assert "1. TEST · Prova SpA: LONG" in t and "2. TEST.DE" in t and "manca: volume relativo 1,24 (serve almeno 1,25)" in t
+    assert [NT.quadro_dovuto(st, quando(s)) for s in ("10:25", "10:30", "11:25", "11:30", "13:29", "13:30", "14:30", "16:10", "16:15", "17:15", "19:00", "19:59", "20:00")] == [
+        None, "10:30", "10:30", None, None, "13:30", None, None, "16:15", None, "19:00", "19:00", None]
+    NT.segna_quadro(st, "10:30", quando("10:30"))
+    assert NT.quadro_dovuto(st, quando("10:35")) is None and NT.quadro_dovuto(st, quando("16:15")) == "16:15"
     NT.registra_invio(st, avviso("A"), "")
-    assert NT.radar_dovuto(st, quando("16:15")) is None                   # c'è già un segnale: niente Radar
+    assert NT.quadro_dovuto(st, quando("16:15")) == "16:15"               # arriva anche se oggi c'è già un segnale
+    assert NT.quadro_dovuto(dict(st, pausa="dal 18/11/2026 alle 09:20"), quando("16:15")) is None          # in pausa no, ma se lo chiedo sì
+    assert NT.quadro_dovuto(dict(st, pausa="dal 18/11/2026 alle 09:20"), quando("12:00"), chiesto=True) == "chiesto"
+    NT.segna_quadro(st, "chiesto", quando("16:20"))                       # chiesto alle 16:20: quello delle 16:15 non serve più
+    assert st["quadri"] == {"10:30": "10:30", "chiesto": "16:20", "16:15": "16:20"} and [x["fascia"] for x in st["invii"] if x["tipo"] == "quadro"] == ["10:30", "chiesto"]
+    NT.segna_quadro(st, "chiesto", quando("18:00"))
+    assert NT.quadro_dovuto(st, quando("19:00")) == "19:00"
     # promemoria: 17:15 per l'Europa, 21:40 per gli USA, una volta, solo se c'è un segnale aperto
     aperti = lambda s: CE.mercati_aperti(quando(s))          # noqa: E731
     NT.registra_invio(st, dict(avviso("E.DE", "Energy"), mercato="EU", valuta="EUR"), "")
@@ -967,6 +995,56 @@ def test_radar_e_promemoria():
     assert "- A " in t and "sul capitale investito" not in t, t
     st["segnali"]["A"]["stato"] = "chiuso"
     assert NT.promemoria_dovuti(st, quando("21:40"), aperti("21:40")) == []
+
+
+def test_testo_del_quadro():
+    """Il Quadro del mercato riga per riga, con i conti fatti a mano."""
+    o = ora("2026-11-18 16:15")
+    forte, vicino = caso("FORZA USA"), caso("FORZA USA", volume=1240.0)
+    idee = SE.idee([forte])
+    previsti = [dict(nome="S&P 500", atteso=0.0312, oggi=0.35, ora=-0.1, soglia=0.04, manda=True, aperta=None),
+                dict(nome="Nasdaq 100", atteso=-0.0612, oggi=-0.2, ora=0.0, soglia=0.04, manda=True, aperta={"lato": "SHORT", "ora": "16:00"}),
+                dict(nome="Oro", atteso=0.081, oggi=0.5, ora=0.2, soglia=0.07, manda=False, aperta=None)]
+    t = NT.testo_quadro(o, {"US": 1, "EU": 1}, previsti, idee, [vicino], (24, 41.6667, -0.05), FX, "in pausa dal 18/11/2026 alle 09:20")
+    assert t.split("\n") == [
+        "⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA] -> QUADRO DEL MERCATO", "Ore 16:15 · si può entrare in: Europa e USA",
+        "Sono IDEE DA OSSERVARE, non segnali: quelli arrivano da soli, con scritto SEGNALE. Adesso sono fermi: in pausa dal 18/11/2026 alle 09:20",
+        "INDICI USA E ORO, le prossime 3 ore:",
+        "- S&P 500: LONG debole, nessun segnale. Atteso +0,03% in 3 ore (segnale da 0,04% in su) · dalle 9:00 +0,35%, ultima ora −0,10%",
+        "- Nasdaq 100: SEGNALE SHORT aperto dalle 16:00. Atteso −0,06% in 3 ore (segnale da 0,04% in su) · dalle 9:00 −0,20%, ultima ora 0,00%",
+        "- Oro: LONG, sopra la soglia, ma l'oro lo osservo soltanto: nelle prove è in pareggio. Atteso +0,08% in 3 ore (segnale da 0,07% in su) · dalle 9:00 +0,50%, ultima ora +0,20%",
+        "AZIONI PIÙ FORTI ADESSO (idee LONG):",
+        "1. TEST · Prova SpA: $106,00 (~€100,95), +6,53% da ieri, volume 2,0 volte la media · stop $100,50, a 5,2% da qui, chiudi entro le 21:40",
+        "AZIONI PIÙ DEBOLI ADESSO (idee SHORT): nessuna con volumi sopra la media e dalla parte giusta del VWAP",
+        "I PIÙ VICINI A UN SEGNALE:", "- TEST · Prova SpA: LONG, score " + NT.punti(vicino["score"]) + "/100, manca: volume relativo 1,24 (serve almeno 1,25)",
+        "Attenzione: nelle prove le azioni scelte così, a ogni ora, hanno PERSO in media 0,179% a operazione, spread compreso (40.494 casi in 689 sedute, 40,6% in guadagno). "
+        "Dal vivo, ultimi 60 giorni: 24 idee, 41,7% in guadagno, in media −0,05%. Se vuoi operare comunque: quota piccola, leva al massimo 2x, sempre lo stop",
+        "Non è consulenza finanziaria personalizzata."], t
+    piatto = dict(previsti[0], atteso=-0.0199)
+    assert "- S&P 500: FLAT, nessuna direzione. Atteso −0,02%" in NT.testo_quadro(o, {"US": 1}, [piatto], {"LONG": [], "SHORT": []}, [], None)
+    assert "SHORT, sopra la soglia. Atteso −0,04%" in NT._riga_previsione(dict(previsti[0], atteso=-0.04)) and "SHORT debole" in NT._riga_previsione(dict(previsti[0], atteso=-0.02))
+    vuoto = NT.testo_quadro(o, {"EU": 1}, [], {"LONG": [], "SHORT": []}, [], None)
+    assert "INDICI USA" not in vuoto and "VICINI" not in vuoto and "Dal vivo" not in vuoto and "Adesso sono fermi" not in vuoto
+    # borse chiuse, ultima ora di seduta: quando si riparte
+    chiuso = lambda s: NT.testo_quadro_chiuso(ora(s)).split("\n")[1]          # noqa: E731
+    assert chiuso("2026-11-18 21:30").startswith("Ore 21:30: è l'ultima ora di seduta: adesso si chiude, non si apre. Si riparte giovedì 19/11 alle 09:15: riscrivimi /occasioni")
+    assert chiuso("2026-11-18 03:00").startswith("Ore 03:00: le borse sono chiuse. Si riparte mercoledì 18/11 alle 09:15")
+    assert "Si riparte lunedì 23/11 alle 09:15" in chiuso("2026-11-20 22:10") and "Si riparte lunedì 28/12 alle 09:15" in chiuso("2026-12-24 18:00")
+
+
+def test_idee():
+    """Le idee del Quadro: volume, VWAP, movimento, conti; prima quelle con più volume e l'indice a favore; al massimo tre per lato."""
+    base = caso("FORZA USA")
+    v = lambda t, side=1, rvol=20, indice=10, mov=1.0, **k: dict(base, ticker=t, side=side, lato="LONG" if side > 0 else "SHORT", mancano=[], gravi=0,          # noqa: E731
+                                                                 punti=dict(base["punti"], rvol=rvol, indice=indice), misure=dict(base["misure"], movimento=mov, rvol=2.0, atr_pct=4.0), **k)
+    trovate = SE.idee([v("A", rvol=10), v("B"), v("C", mov=2.0), v("D", rvol=5), v("E", side=-1), v("^NDX")])
+    assert [x["ticker"] for x in trovate["LONG"]] == ["C", "B", "A"] and [x["ticker"] for x in trovate["SHORT"]] == ["E"]
+    assert trovate["LONG"][0]["idea"] == {"stop_pct": 4.0, "stop": 106 * 0.96} and trovate["SHORT"][0]["idea"]["stop"] == 106 * 1.04
+    fuori = [dict(v("V"), vwap=None), dict(v("F"), side=0), dict(v("G"), gravi=1), dict(v("H"), conti=dict(base["conti"], flat=True)),
+             dict(v("I"), misure=dict(v("I")["misure"], rvol=1.24)), v("L", mov=0.24), dict(v("M"), misure=dict(v("M")["misure"], atr_pct=None))]
+    assert SE.idee(fuori) == {"LONG": [], "SHORT": []}
+    assert [x["ticker"] for x in SE.idee([dict(v("N"), gravi=1, mancano=["non ha rotto il massimo"])])["LONG"]] == ["N"]          # manca solo la condizione di una regola
+    assert [x["ticker"] for x in SE.idee([dict(v("I"), misure=dict(v("I")["misure"], rvol=1.25)), v("L", mov=0.25)])["LONG"]] == ["I", "L"]          # ai limiti sì
 
 
 # ---------------------------------------------------------------- messaggi
@@ -989,7 +1067,8 @@ def test_etichetta_in_ogni_messaggio():
     s = dict(st["segnali"]["A"], ingresso=106.0)
     venduta = posizione(ultimo_prezzo=110.0, rend_pct=9.8, rend_eur_pct=9.0, risultato_eur=135.0)
     intraday = [NT.testo_segnale(caso(r), "", FX, W) for r in SE.REGOLE] + [
-        NT.testo_radar([caso("FORZA USA", volume=1240.0)], o, W, FX), NT.testo_promemoria("US", st, o, o, FX), NT.testo_sospensione(["A alle 16:00"], o)] + [
+        NT.testo_quadro(o, {"US": 1}, [], {"LONG": [], "SHORT": []}, [caso("FORZA USA", volume=1240.0)], None, FX), NT.testo_quadro_chiuso(o),
+        NT.testo_promemoria("US", st, o, o, FX), NT.testo_sospensione(["A alle 16:00"], o)] + [
         NT.testo_aggiornamento("A", s, e, o, 105.0, -1.0, 105.5, FX, 0.2) for e in ("STOP TOCCATO", "TARGET RAGGIUNTO", "ANNULLATO", "SCADUTO")]
     conto = PP.riassunto(PP.carica(GIORNO), [venduta], GIORNO)
     lunghi = [NT.testo_compra(posizione(), o, FX, IE.PROVA), NT.testo_vendi(venduta, "TAKE PROFIT", "target raggiunto", o, FX),
@@ -1036,7 +1115,8 @@ PROVA = {"dal": "2006-01-03", "acquisti": 1000, "in_guadagno_pct": 50.5, "netto_
          "ultimi_anni": [("2025 (da marzo)", 10.0, 16.0), ("2026", -6.0, 7.0)], "perdita_massima_pct": -34.2, "senza_filtro_perdita_pct": -65.8}
 CONTO = {"saldo": 10234.5, "rend_pct": 2.34, "iniziale": 10000, "dal": "2026-11-02", "liquidita": 5000.0, "investito": 5234.5, "perdita_massima_pct": -3.21,
          "sp500_eur_pct": 1.5, "settimana_eur": 12.3, "da_ieri_eur": -4.56, "motori": {
-             "intraday": {"chiuse": 20, "in_guadagno": 11, "netto_eur": 150.4}, "lungo termine": {"chiuse": 2, "in_guadagno": 1, "netto_eur": -15.9}}}
+             "intraday": {"chiuse": 20, "in_guadagno": 11, "netto_eur": 150.4}, "ogni ora": {"chiuse": 0, "in_guadagno": 0, "netto_eur": 0},
+             "lungo termine": {"chiuse": 2, "in_guadagno": 1, "netto_eur": -15.9}}}
 
 
 def test_testo_completo_di_un_segnale():
@@ -1129,7 +1209,8 @@ def test_testi_completi_del_lungo_termine():
     assert NT._righe_conto(CONTO, "Ultima settimana +€12") == [
         "Conto di prova: €10.234,50, +2,34% dai €10.000 virtuali del 02/11/2026",
         "Ultima settimana +€12 · liquidità €5.000, investiti €5.234 · perdita massima dal punto più alto −3,2% · S&P 500 in euro nello stesso periodo +1,50%",
-        "- Intraday a leva: 20 operazioni, 11 in guadagno, +€150",
+        "- Azioni intraday a leva: 20 operazioni, 11 in guadagno, +€150",
+        "- Indici a ogni ora, a leva: nessuna operazione chiusa",
         "- Investimenti venduti: 2 operazioni, 1 in guadagno, −€16 · CAMPIONE INSUFFICIENTE (N < 20)"]
     assert NT._righe_conto(dict(CONTO, sp500_eur_pct=None), "x")[1].endswith("punto più alto −3,2%")
     assert [NT.quanti(n, "caso chiuso", "casi chiusi") for n in (0, 1, 2)] == ["0 casi chiusi", "1 caso chiuso", "2 casi chiusi"]
@@ -1139,6 +1220,10 @@ def test_testi_completi_del_lungo_termine():
     assert "attivi, oggi 1 inviato e 1 ancora aperto. Entrano" in NT.testo_stato([], CONTO, {"segnali": {"A": {"stato": "attivo"}}}, CE.MEMORIA_VUOTA, o, None, 5)
     assert "Da ieri sera −€4,56 · liquidità" in t and "attivi, oggi 3 inviati e 2 ancora aperti" in t and "INVESTIMENTI ATTIVI: 1 su 5, rendimenti" in t
     assert "Nuovi acquisti fermi" not in t and "INVESTIMENTI ATTIVI: 0 su 5\n" in NT.testo_stato([], CONTO, st, CE.MEMORIA_VUOTA, o, None, 5)
+    ore_ = {"aperte": {"INDICI USA": {"inviato": True, "nome": "S&P 500", "lato": "LONG", "leva": 3, "ora": "14:00", "esci_ts": int(ora("2026-11-18 17:00").timestamp())},
+                       "ORO": {"inviato": False}}, "chiuse": [{"inviato": True}, {"inviato": False}]}
+    t = NT.testo_stato([v], CONTO, dict(st, ogni_ora=ore_), CE.MEMORIA_VUOTA, o, FX, 5)          # anche gli indici: uno aperto e uno chiuso
+    assert "attivi, oggi 5 inviati e 3 ancora aperti. Entrano nel conto la sera, dopo la verifica\n- S&P 500: LEVA LONG 3x delle 14:00, si chiude alle 17:00\n" in t, t
     # il riepilogo della domenica: portafoglio pieno, nessun titolo, nuove opportunità, pausa
     fine = lambda *a, **k: NT.testo_riepilogo(*a, CONTO, o, FX, dt.date(2026, 11, 23), 5, **k)          # noqa: E731
     assert "NUOVE OPPORTUNITÀ: nessuna, il portafoglio è pieno" in fine([v] * 5, []) and "NUOVE OPPORTUNITÀ: nessun titolo supera tutti i filtri" in fine([v] * 4, [])
@@ -1518,7 +1603,7 @@ def sera_di(r):
 
 def test_correzioni_dalla_seconda_ripetizione():
     """Protezione anti-staratura: un errore isolato si scrive e basta; dal secondo uguale il parametro si muove di un passo."""
-    W = pesi()
+    W = pochi()
     uno = con_diagnosi(perdita("volumi", n=1, rvol="1.3", rvol_dopo=0.5), perdita("breakout", netto=2.0, n=2))
     assert DT.correggi(W, uno, GIORNO) == ([], []) and W["appresi"] == pesi()["appresi"] and uno[0]["causa"] == "volumi" and uno[0]["diagnosi"]
     due = uno + con_diagnosi(perdita("volumi", n=3, rvol="1.4", rvol_dopo=0.5))
@@ -1531,7 +1616,7 @@ def test_correzioni_dalla_seconda_ripetizione():
     for causa, chiave, attesi, extra in (
             ("mercato", "malus_contesto", [5, 10, 15, 15], {"indice_oggi": "0.0", "score": "66"}), ("breakout", "soglia_extra", [5, 10, 15, 15], {"score": "66"}),
             ("stop", "stop_x", [1.1, 1.2, 1.3, 1.3], {"prove_stop": "-1.5 0.8 0.9 1.0", "esito": "STOP"}), ("notizia", "notizie_ore", [18, 24, 24, 24], {})):
-        W, righe = pesi(), []
+        W, righe = pochi(), []
         for giro, atteso in enumerate(attesi):
             nuove = [perdita(causa, n=2 * giro + i, **dict(extra, **({"score": str(66 + 5 * giro)} if "score" in extra else {}))) for i in (0, 1)]
             for r in nuove:
@@ -1541,12 +1626,12 @@ def test_correzioni_dalla_seconda_ripetizione():
             assert W["appresi"][chiave] == atteso, (causa, giro, W["appresi"])
         assert {k: v for k, v in W["appresi"].items() if k != chiave} == {k: v for k, v in pesi()["appresi"].items() if k != chiave}
     # controprova: se la correzione avrebbe tolto più guadagni che perdite, la diagnosi resta ma il parametro no
-    W = pesi()
+    W = pochi()
     righe = con_diagnosi(*[perdita("volumi", n=i, rvol="1.3", rvol_dopo=0.5) for i in (1, 2)], *[perdita("breakout", netto=4.0, n=i, rvol="1.4") for i in (3, 4)])
     fatte, ferme = DT.correggi(W, righe, GIORNO)
     assert fatte == [] and W["appresi"] == pesi()["appresi"] and "nessuna modifica, perché la correzione avrebbe fermato 4 dei casi recenti, +5,00%" in ferme[0]
     # e si torna indietro di un passo dopo 10 operazioni senza che la causa si ripeta
-    W = pesi()
+    W = pochi()
     righe = con_diagnosi(*[perdita("volumi", n=i, rvol="1.3", rvol_dopo=0.5) for i in (1, 2)])
     DT.correggi(W, righe, sera_di(righe[-1]))
     assert W["appresi"]["rvol_min"] == 1.5
@@ -1557,21 +1642,21 @@ def test_correzioni_dalla_seconda_ripetizione():
     assert W["appresi"]["rvol_min"] == 1.25 and "volume relativo minimo 1,50 → 1,25 (in 10 operazioni" in fatte[0]
     # con i valori di base e nessuna ripetizione non c'è niente da cambiare, nemmeno dopo 12 operazioni; al massimo si resta finché la causa si ripete
     varie = con_diagnosi(*[perdita("breakout", netto=1.0, n=i, rvol="2.0") for i in range(1, 12)], perdita("volumi", n=12, rvol="2.0", rvol_dopo=0.5))
-    W = pesi()
+    W = pochi()
     assert DT.correggi(W, varie, GIORNO) == ([], []) and W["storia"] == [] and W["appresi_dal"] == {}
     W["appresi"]["rvol_min"] = 2.0
     ripetuta = varie + con_diagnosi(perdita("volumi", n=13, rvol="2.0", rvol_dopo=0.5))
     assert DT.correggi(W, ripetuta, GIORNO) == ([], []) and W["appresi"]["rvol_min"] == 2.0
     assert DT.correggi(W, varie, GIORNO)[0][0].startswith("volume relativo minimo 2,00 → 1,75 (in 12 operazioni") and W["appresi"]["rvol_min"] == 1.75
     # i casi solo osservati non fanno scattare correzioni
-    W = pesi()
+    W = pochi()
     DT.correggi(W, con_diagnosi(*[perdita("volumi", n=i, rvol="1.3", rvol_dopo=0.5, inviato="no") for i in range(1, 9)]), GIORNO)
     assert W["appresi"] == pesi()["appresi"]
 
 
 def test_controprova():
     """Prima di cambiare un parametro si guarda che cosa avrebbe fatto sui casi recenti: qui i suoi mattoni, uno per uno."""
-    W = pesi()
+    W = pochi()
     A = dict(W["appresi"])
     r = perdita("volumi", rvol="1.5", score="67", indice_oggi="0.5", settore_oggi="0.8")
     assert DT.passa(r, W, A) and DT.passa(r, W, dict(A, rvol_min=1.5)) and not DT.passa(r, W, dict(A, rvol_min=1.51)) and not DT.passa(dict(r, rvol=""), W, A)
@@ -1697,9 +1782,9 @@ def test_report_serale():
     t = DT.report(GIORNO, [r, v], pesi(), ["volume relativo minimo 1,25 → 1,50 (prova)"], ["stop: nessuna modifica (prova)"], PP.riassunto(P, [], GIORNO), "", FX)
     righe = t.split("\n")
     assert righe[0] == NT.SERVIZIO + " -> REPORT SERALE" and righe[1] == "Mercoledì 18/11/2026"
-    assert righe[2] == "RISULTATO NETTO DEL GIORNO: +€27,00 (intraday +€27,00, investimenti venduti €0,00)", righe[2]
+    assert righe[2] == "RISULTATO NETTO DEL GIORNO: +€27,00 (azioni intraday +€27,00, indici a ogni ora €0,00, investimenti venduti €0,00)", righe[2]
     assert righe[3] == "Conto di prova: €10.027,00, +0,27% dai €10.000 virtuali del 18/11/2026 · da ieri sera +€27,00, contando anche gli investimenti ancora aperti"
-    for pezzo in ("⚡ INTRADAY A LEVA: 2 segnali inviati", "🏛️ INVESTIMENTI VENDUTI: nessuno", "PERCHÉ LE PERDITE, PREVISIONE CONTRO REALTÀ\n- T40 −€45: ESAURIMENTO DEI VOLUMI. Previsione: ",
+    for pezzo in ("⚡ AZIONI INTRADAY A LEVA: 2 segnali inviati", "⚡ INDICI A OGNI ORA: 0 segnali inviati\n", "🏛️ INVESTIMENTI VENDUTI: nessuno", "PERCHÉ LE PERDITE, PREVISIONE CONTRO REALTÀ\n- T40 −€45: ESAURIMENTO DEI VOLUMI. Previsione: ",
                   "SHADOW TRADES, I 3 QUASI-SEGNALI SCARTATI PER POCO: oggi nessuno",
                   "PARAMETRI AGGIORNATI PER DOMANI\n- volume relativo minimo 1,25 → 1,50 (prova)\n- stop: nessuna modifica (prova)", "Correzioni in vigore: nessuna, valgono le regole di base",
                   "CAMPIONE INSUFFICIENTE (N < 20)", NT.AVVERTENZA):
@@ -1723,7 +1808,7 @@ def test_report_serale():
     assert "- T40 −1,50%: ESAURIMENTO DEI VOLUMI. Previsione: " in senza
     assert "Casi osservati ma non inviati (3): 3 casi chiusi" in t and "Nei casi solo osservati: inversione del mercato (indice, settore, VIX o tassi) 1, esaurimento dei volumi 2" in t
     vecchi = [perdita("volumi", n=i - 25, ticker=f"V{i}") for i in range(3)]                                # più di 60 giorni fa: fuori dal bilancio
-    assert "Segnali intraday inviati negli ultimi 60 giorni: 2 casi chiusi" in DT.report(GIORNO, [r, v] + vecchi + visti, pesi(), [], [])
+    assert "Segnali sulle azioni inviati negli ultimi 60 giorni: 2 casi chiusi" in DT.report(GIORNO, [r, v] + vecchi + visti, pesi(), [], [])
     azzera_memoria()
     conto = DT.aggiorna_conto([dict(v, ticker="A"), dict(v, ticker="B", inviato="no"), dict(v, ticker="C", origine="simulazione")], GIORNO)
     assert conto["oggi"]["intraday"] == 72.0 and conto["chiuse_oggi"] == 1, conto                           # solo i segnali inviati davvero
@@ -1819,7 +1904,7 @@ def test_shadow_trades():
     assert DT.riga_ombra(2, ombra("O8")).endswith("→ esito da verificare: non ancora verificabile")
     t = DT.report(GIORNO, righe, pesi(), [], [], ombre=scelti)
     assert "SHADOW TRADES, I 3 QUASI-SEGNALI SCARTATI PER POCO\n1) 17:30 F1 LEVA LONG" in t and "Tutti gli scartati degli ultimi 60 giorni: 4 casi chiusi, in guadagno netto 4" in t, t
-    assert "⚡ INTRADAY A LEVA: 1 segnale inviato\n" in t and "Casi osservati ma non inviati (2)" in t
+    assert "⚡ AZIONI INTRADAY A LEVA: 1 segnale inviato\n" in t and "Casi osservati ma non inviati (2)" in t
 
 
 def test_un_titolo_partito_non_e_scartato():
@@ -1838,8 +1923,8 @@ def test_un_titolo_partito_non_e_scartato():
     scelti = DT.scegli_ombre(righe, [ombra("CAT", 90), ombra("O1", 60)], GIORNO)
     assert [(r["ticker"], r["lato"]) for r in scelti] == [("CAT", "SHORT"), ("O1", "LONG")]
     t = DT.report(GIORNO, righe, pesi(), [], [], ombre=scelti)
-    assert "⚡ INTRADAY A LEVA: 1 segnale inviato\n" in t and "Casi osservati ma non inviati (1): 1 caso chiuso, in guadagno netto 0" in t
-    assert "Tutti gli scartati degli ultimi 60 giorni: 2 casi chiusi, in guadagno netto 1" in t and "Segnali intraday inviati negli ultimi 60 giorni: 1 caso chiuso, in guadagno netto 1" in t
+    assert "⚡ AZIONI INTRADAY A LEVA: 1 segnale inviato\n" in t and "Casi osservati ma non inviati (1): 1 caso chiuso, in guadagno netto 0" in t
+    assert "Tutti gli scartati degli ultimi 60 giorni: 2 casi chiusi, in guadagno netto 1" in t and "Segnali sulle azioni inviati negli ultimi 60 giorni: 1 caso chiuso, in guadagno netto 1" in t
     assert "non sono stati inviati: 1\n- 16:35 CAT LEVA SHORT" in DT.riassunto_simulazione(righe, GIORNO, pesi())
     # volume minimo 1,50 imparato: CMI fermata alle 16:30 e partita alle 16:35 non è un'occasione mancata, le altre due sì
     W = pesi()
@@ -1956,7 +2041,13 @@ def test_conto_di_prova():
     assert r["motori"]["intraday"] == {"chiuse": 2, "in_guadagno": 1, "netto_eur": 113.3} and r["motori"]["lungo termine"]["chiuse"] == 1
     altre = [dict(P["operazioni"][0], netto_eur=x) for x in (1.0, 2.0, 3.0, -7.5, 0.0)]
     assert PP.riassunto(dict(P, operazioni=altre), [], GIORNO)["motori"]["intraday"] == {"chiuse": 5, "in_guadagno": 3, "netto_eur": -1.5}
-    assert PP.riassunto(P, [], GIORNO)["oggi"] == {"intraday": 113.3, "lungo termine": 300.0} and PP.riassunto(P, [], GIORNO)["sp500_eur_pct"] is None
+    assert PP.riassunto(P, [], GIORNO)["oggi"] == {"intraday": 113.3, "ogni ora": 0, "lungo termine": 300.0} and PP.riassunto(P, [], GIORNO)["sp500_eur_pct"] is None
+    # lo stesso indice alla stessa ora può arrivare dai due motori: sono due operazioni diverse, contate una volta ciascuna
+    Q, uno = PP.carica(GIORNO), chiusa_intraday("ES=F")
+    due = dict(uno, motore="ogni ora", quota_pct="8")
+    assert PP.chiudi_intraday(Q, [], [uno, due], GIORNO) == 2 and PP.chiudi_intraday(Q, [], [uno, due], GIORNO) == 0
+    assert [(o["motore"], o["investito_eur"]) for o in Q["operazioni"]] == [("intraday", 1500.0), ("ogni ora", 800.0)]
+    assert PP.riassunto(Q, [], GIORNO)["oggi"] == {"intraday": 150.0, "ogni ora": 80.0, "lungo termine": 0}
     PP.salva(P)
     assert PP.carica(dt.date(2026, 12, 1)) == P                            # la data di avvio non cambia più
     azzera_memoria()
@@ -2296,7 +2387,7 @@ def test_split_e_riepilogo():
     t, S = messaggi(log)[0], IE.carica()
     assert t.startswith(NT.LUNGO + " -> RIEPILOGO SETTIMANALE\nDomenica 22/11/2026\nConto di prova: €10.161,99") or "Conto di prova: €10.1" in t, t
     for pezzo in ("INVESTIMENTI ATTIVI: 1 su 5", "1. AZIONE · Azione Inc.: +10,80% in euro (+€162)", "NUOVE OPPORTUNITÀ con le ultime chiusure, SOLO DA OSSERVARE",
-                  "al controllo serale di lunedì 23/11", "- AAA · Società AAA", "Intraday a leva: nessuna operazione chiusa"):
+                  "al controllo serale di lunedì 23/11", "- AAA · Società AAA", "Azioni intraday a leva: nessuna operazione chiusa"):
         assert pezzo in t, (pezzo, t)
     assert S["ultimo_riepilogo"] == "2026-11-22" and [p["ticker"] for p in S["attivi"]] == ["AZIONE"]
     assert CE.azioni_per(ora("2026-11-22 18:20"), CE.gia_fatto(domenica.date()))[0] == []
@@ -2388,6 +2479,19 @@ def venduta(causa="mercato", netto=-5.0, n=0, **k):
     return r
 
 
+def test_quanti_casi_servono_per_correggere():
+    """Una correzione passa solo se cambia abbastanza casi recenti: 25 per le azioni intraday, 8 per gli investimenti. Con meno resta la diagnosi."""
+    assert (pesi()["apprendimento"]["casi_controprova"], pesi()["apprendimento"]["casi_controprova_lungo"]) == (25, 8)
+    for quante, cambia in ((24, False), (25, True)):
+        W = pesi()
+        fatte, ferme = DT.correggi(W, con_diagnosi(*[perdita("volumi", n=i, rvol="1.30", rvol_dopo=0.5) for i in range(quante)]), GIORNO)
+        assert (W["appresi"]["rvol_min"] > 1.25) is cambia and bool(fatte) is cambia and ("ne servono almeno 25 per decidere" in " ".join(ferme)) is not cambia, (quante, fatte, ferme)
+    for quante, cambia in ((7, False), (8, True)):
+        W = pesi()
+        fatte, ferme = DT.correggi(W, con_diagnosi(*[venduta("mercato", n=i) for i in range(quante)]), GIORNO)
+        assert (W["appresi_lungo"]["margine_mercato_pct"] > 0) is cambia and bool(fatte) is cambia and ("ne servono almeno 8 per decidere" in " ".join(ferme)) is not cambia, (quante, fatte, ferme)
+
+
 def test_diagnosi_e_correzioni_degli_investimenti():
     """Anche gli investimenti chiusi in perdita passano dalla diagnosi; si correggono solo il margine del mercato e la forza minima."""
     for causa, pezzo in (("mercato", "^GSPC −2,50%"), ("breakout", "il movimento atteso non è mai partito: a favore al massimo +0,50%"), ("volumi", "volumi scesi a 0,60 volte la media"),
@@ -2395,21 +2499,21 @@ def test_diagnosi_e_correzioni_degli_investimenti():
         r = venduta(causa)
         DT.diagnosi(r)
         assert r["causa"] == causa and pezzo in r["diagnosi"] and "Previsione: tendenza al rialzo, +15,0 punti sull'S&P 500 in 3 mesi, RSI 14 a 60,0, target +15,0%" in r["diagnosi"]
-    W = pesi()
+    W = pochi()
     righe = con_diagnosi(venduta("mercato", n=1))
     assert DT.correggi(W, righe, GIORNO) == ([], []) and W["appresi_lungo"]["margine_mercato_pct"] == 0
     righe += con_diagnosi(venduta("mercato", n=2))
     fatte, _ = DT.correggi(W, righe, GIORNO)
     assert W["appresi_lungo"]["margine_mercato_pct"] == 1 and "investimenti: margine dell'S&P 500 sulla media a 200 sedute 0% → 1%" in fatte[0].replace(" 0 → 1%", " 0% → 1%"), fatte
     assert W["appresi"] == pesi()["appresi"]                               # i parametri intraday non si toccano
-    W = pesi()                                                             # una vendita senza ora vale da mezzanotte, senza errori
+    W = pochi()                                                             # una vendita senza ora vale da mezzanotte, senza errori
     assert DT.correggi(W, con_diagnosi(venduta("mercato", n=1, ora_uscita=""), venduta("mercato", n=2, ora_uscita="")), GIORNO)[0] and W["appresi_lungo"]["margine_mercato_pct"] == 1
-    W = pesi()                                                             # forza: i passi che non cambierebbero niente si saltano
+    W = pochi()                                                             # forza: i passi che non cambierebbero niente si saltano
     righe = con_diagnosi(venduta("breakout", n=1, forza_relativa="25"), venduta("breakout", n=2, forza_relativa="28"))
     DT.correggi(W, righe, GIORNO)
     assert W["appresi_lungo"]["forza_min"] == 30
     for causa in ("volumi", "stop"):                                       # senza un parametro da correggere: solo la diagnosi
-        W = pesi()
+        W = pochi()
         assert DT.correggi(W, con_diagnosi(*[venduta(causa, n=i) for i in range(1, 5)]), GIORNO) == ([], []) and W["appresi_lungo"] == pesi()["appresi_lungo"]
     # la realtà misurata sulle candele giornaliere, dall'acquisto alla vendita
     ieri = dt.date(2026, 11, 17)
@@ -2434,6 +2538,438 @@ def test_diagnosi_e_correzioni_degli_investimenti():
         G = FonteLunga(SERA, {"AZIONE": ("Technology", storia(np.full(300, 100.0), ieri, volume=1000.0)), "XLK": ("", S_)}, indice=B)
         assert DT.diagnostica([r, perdita("volumi", netto=1.0)], ora("2026-11-18 22:30"), F, G, SILENZIO) == [r]
     assert (r["indice_rif"], r["settore_rif"], r["causa"]) == ("^GSPC", "XLK", "mercato") and r["indice_dopo"] == r["settore_dopo"] == -4 and [x[0] for x in F.chieste] == ["AZIONE"]
+
+
+# ---------------------------------------------------------------- motore di ogni ora: S&P 500 e Nasdaq 100
+
+def future(oggi, giorno=GIORNO, sedute=205, passo=300, chiusure=(100.0, 101.0), prima=dt.time(9, 0)):
+    """Barre di un future dalle 9:00 alle 22:00 di Roma: `sedute` giorni feriali piatti, con le `chiusure` una dopo l'altra (l'ultimo giorno ha
+    la prima), poi `giorno` con le chiusure delle barre `oggi`, la prima delle quali apre a 100."""
+    giorni, n = [giorno], 13 * 3600 // passo
+    while len(giorni) <= sedute:
+        q = giorni[-1] - dt.timedelta(days=1)
+        while q.weekday() > 4:
+            q -= dt.timedelta(days=1)
+        giorni.append(q)
+    A = {k: [] for k in "tohlcv"}
+    for i, g in reversed(list(enumerate(giorni))):
+        prec = 100.0 if not i else chiusure[(i - 1) % len(chiusure)]
+        inizio = int(dt.datetime.combine(g, prima, R).timestamp())
+        for k, c in enumerate(oggi if not i else [prec] * n):
+            for q, x in zip("tohlcv", (inizio + passo * k, prec, max(prec, c), min(prec, c), c, 1.0)):
+                A[q].append(x)
+            prec = c
+    return {k: np.array(v, dtype=np.int64 if k == "t" else float) for k, v in A.items()}
+
+
+class FonteOre:
+    """I future di una giornata sintetica, visti all'ora in cui si chiedono e con `ritardo` minuti di ritardo, come su Yahoo."""
+    storico = False
+
+    def __init__(self, oggi, giorno=GIORNO, ritardo=10, simboli=("ES=F", "NQ=F", "GC=F")):
+        self.oggi, self.giorno, self.ritardo, self.simboli, self.chieste = oggi, giorno, ritardo, simboli, []
+        self.b60 = future([100.0], giorno, passo=3600)
+
+    def barre5(self, s, o):
+        self.chieste.append((s, f"{o:%H:%M}"))
+        if s not in self.simboli:
+            raise RuntimeError("nessun dato")
+        fino = o.timestamp() - self.ritardo * 60
+        B = future(self.oggi, self.giorno, sedute=20)
+        k = B["t"] <= fino                                                # l'ultima barra è ancora aperta
+        return {q: v[k] for q, v in B.items()}, {"regularMarketTime": int(fino)}
+
+    def barre60(self, s, o):
+        return self.b60
+
+    def cambio(self, o):
+        return FX
+
+    def contesto(self, simboli, o):
+        return {}
+
+
+def previsto(atteso, prezzo=100.0, sigma=1.0, quando="2026-11-18 14:00", **k):
+    return dict({"atteso": atteso, "sigma": sigma, "prezzo": prezzo, "ts": int(ora(quando).timestamp()) - 600, "oggi": 0.3, "ora": 0.1, "sma50": 2.0}, **k)
+
+
+def test_modello_di_ogni_ora():
+    """hourly_model.json è integro; la previsione segue i rami degli alberi, con i dati mancanti dalla parte scelta nell'allenamento."""
+    M = HE.carica_modello()
+    assert set(M) == {g["modello"] for g in HE.GRUPPI.values()} == {"indici", "oro"} and len(HE.MISURE) == len(set(HE.MISURE)) == 24
+    for m in M.values():
+        assert abs(m["base"]) < 0.1 and 50 <= len(m["alberi"]) <= 200
+        for a in m["alberi"]:
+            assert all(len(n) in (1, 5) for n in a) and all(np.isfinite(n[:4]).all() for n in a)
+            assert all(0 <= n[0] < 24 and i < n[2] < len(a) and i < n[3] < len(a) and n[4] in (0, 1, True, False) for i, n in enumerate(a) if len(n) == 5)
+        for x in ([math.nan] * 24, [0.0] * 24, [5.0] * 24, [-5.0] * 24):  # previsioni sempre piccole: mai oltre mezza volatilità giornaliera
+            assert abs(HE.prevedi(m, x)) < 0.5
+    piccolo = {"base": 0.5, "alberi": [[[0, 1.0, 1, 2, True], [10.0], [20.0]], [[2, -1.0, 1, 2, False], [1.0], [3, 0.0, 3, 4, True], [2.0], [4.0]]]}
+    assert HE.prevedi(piccolo, [1.0, 9, -1.0, 9]) == 0.5 + 10 + 1 and HE.prevedi(piccolo, [1.1, 9, 0.0, 0.0]) == 0.5 + 20 + 2
+    assert HE.prevedi(piccolo, [math.nan, 9, math.nan, 0.1]) == 0.5 + 10 + 4                                              # chi manca va a sinistra o a destra
+    assert HE.prevedi({"base": 0, "alberi": [[[0, float(np.float32(0.1)), 1, 2, True], [1.0], [2.0]]]}, [0.1]) == 1.0          # precisione dell'allenamento: 0,1 in 32 bit
+    vero = HE.MISURE
+    with Sostituisci(HE, MISURE=vero[::-1]):
+        assert "non corrisponde" in errore(HE.carica_modello)
+
+
+def test_misure_di_ogni_ora():
+    """Le 24 misure contro gli stessi conti rifatti con numpy su un giorno a caso; ora legale sfasata, buchi, storia corta."""
+    caso_ = np.random.default_rng(7)
+    oggi = (100 + np.cumsum(caso_.normal(0, 0.05, 96))).tolist()           # fino alle 17:00: New York è aperta da un'ora e mezza
+    chiusure = (100 + caso_.normal(0, 1.5, 211)).tolist()
+    B5, B60 = future(oggi, sedute=20, chiusure=chiusure), future([100.0], passo=3600, sedute=210, chiusure=chiusure)
+    x, sigma, q = HE.misura(B5, B60, GIORNO)
+    v, dc = dict(zip(HE.MISURE, x)), np.array(chiusure[:210][::-1])
+    r = dc[1:] / dc[:-1] - 1
+    s, y, C, O = r[-20:].std(), dc[-1], np.array(oggi), np.array([100.0] + oggi[:-1])
+    H, L = np.maximum(O, C), np.minimum(O, C)
+    attese = {"gap": (100 / y - 1) / s, "ieri": r[-1] / s, "sett": (y / dc[-6] - 1) / s, "sma20": (y / dc[-20:].mean() - 1) / s, "sma50": (y / dc[-50:].mean() - 1) / s,
+              "sma200": (y / dc[-200:].mean() - 1) / s, "sigma": s * 100, "sigma_rel": s / r[-120:].std(), "mossa": (C[-1] / 100 - 1) / s, "mossa_rumore": (C[-1] / 100 - 1) / 1e-5,
+              "ret1h": (C[-1] / C[-13] - 1) / s, "ret2h": (C[-1] / C[-25] - 1) / s, "twap": (C[-1] / ((H + L + C) / 3).mean() - 1) / s,
+              "posizione": (C[-1] - L.min()) / (H.max() - L.min()), "ampiezza": (H.max() - L.min()) / C[-1] / s, "fatto": 480 / 780, "restano": 5.0,
+              "ny_gap": (O[78] / y - 1) / s, "ny_mossa": (C[-1] / O[78] - 1) / s, "ny_rumore": (C[-1] / O[78] - 1) / 1e-5, "ny_twap": (C[-1] / ((H + L + C) / 3)[78:].mean() - 1) / s,
+              "ny_posizione": (C[-1] - L[78:].min()) / (H[78:].max() - L[78:].min()), "ny_minuti": 1.5, "ny_prima": (O[78] / 100 - 1) / s}
+    assert tuple(attese) == HE.MISURE and q == oggi[-1] and abs(sigma - s * 100) < 1e-12
+    for k, atteso in attese.items():
+        assert abs(v[k] - atteso) < 1e-9 * max(1, abs(atteso)), (k, v[k], atteso)
+    mattina = dict(zip(HE.MISURE, HE.misura(future(oggi[:20], sedute=20, chiusure=chiusure), B60, GIORNO)[0]))
+    assert all(math.isnan(mattina[k]) for k in HE.MISURE[17:]) and not any(math.isnan(mattina[k]) for k in HE.MISURE[:17])
+    assert abs(mattina["ret2h"] - (oggi[19] / 100 - 1) / s) < 1e-9          # meno di due ore di barre: dall'apertura
+    # l'apertura di New York nelle settimane di ora legale sfasata
+    assert [HE.apertura_ny(dt.date(2026, *g)) for g in ((11, 18), (10, 28), (3, 18), (7, 1))] == [78, 66, 66, 78]
+    # dati che non bastano: nessuna previsione
+    assert HE.misura(B5, future([100.0], passo=3600, sedute=200), GIORNO) is None and HE.misura(B5, future([100.0], passo=3600, sedute=201), GIORNO)
+    assert HE.misura(future(oggi, sedute=13), B60, GIORNO) is None and HE.misura(future(oggi[:2], sedute=20), B60, GIORNO) is None
+    assert HE.misura(B5, B60, GIORNO + dt.timedelta(days=1)) is None                                                        # nessuna barra di oggi
+    assert HE.misura(B5, future([100.0], passo=3600, sedute=205, chiusure=[100.0]), GIORNO) is None                       # volatilità zero
+    # una seduta passata con poche barre e le barre di un giorno dopo non contano: le misure non cambiano
+    def cambia(B, giorno, quante, passo):
+        """Tiene solo le prime `quante` barre di `giorno`, con le chiusure più alte del 3%."""
+        inizio = int(dt.datetime.combine(giorno, dt.time(9, 0), R).timestamp())
+        quel = (B["t"] >= inizio) & (B["t"] < inizio + 13 * 3600)
+        tolte = quel & (B["t"] >= inizio + passo * quante)
+        return {k: (np.where(quel, v * 1.03, v) if k == "c" else v)[~tolte] for k, v in B.items()}
+    def dopo(B):
+        return {k: np.r_[v, v[-1:] + (86400 if k == "t" else 40.0)] for k, v in B.items()}
+    tolto = dt.date(2026, 11, 10)
+    lunghe = dict(chiusure=chiusure)
+    B5, B60 = future(oggi, sedute=25, **lunghe), future([100.0], passo=3600, sedute=215, **lunghe)
+    for poche, quasi, tutte, m in ((5, 100, 156, lambda n: HE.misura(cambia(B5, tolto, n, 300), B60, GIORNO)),
+                                   (2, 9, 13, lambda n: HE.misura(B5, cambia(B60, tolto, n, 3600), GIORNO))):
+        assert m(poche) == m(quasi) == m(0) != m(tutte)
+    assert HE.misura(dopo(B5), dopo(B60), GIORNO) == HE.misura(B5, B60, GIORNO)
+    assert HE.misura(B5, future([100.0], passo=3600, sedute=205, chiusure=[120.0, 121.0]), GIORNO) is None                # salto del 17% da ieri: contratto cambiato o errore
+    # buchi: la barra che manca vale l'ultimo prezzo; una seduta con meno dell'80% delle barre non conta
+    assert HE.riempi({1: (1, 3, 0, 2), 3: (5, 6, 4, 5)}, 5) == ([1, 1, 2, 5, 5], [1, 3, 2, 6, 5], [1, 0, 2, 4, 5], [1, 2, 2, 5, 5]) and HE.riempi({7: (1, 1, 1, 1)}, 5) is None
+    piena = {k: 0 for k in range(10)}
+    senza = lambda *k: {q: 0 for q in piena if q not in k}          # noqa: E731
+    assert HE.completa(piena, 10, 1) and HE.completa(senza(4, 5), 10, 1) and not HE.completa(senza(4, 5, 6), 10, 1)
+    assert not HE.completa(senza(0), 10, 1) and not HE.completa(senza(9), 10, 1) and HE.completa(senza(0), 10, 2) and HE.completa(senza(9), 10, 2)
+    assert set(HE.giornate(future([100.0] * 3, sedute=6))) == {dt.date(2026, 11, g) for g in (10, 11, 12, 13, 16, 17, 18)}          # niente sabati e domeniche
+    notte = future([100.0] * 3, sedute=1, prima=dt.time(8, 50))
+    assert [sorted(g) for g in HE.giornate(notte).values()][-1] == [0]     # le barre prima delle 9:00 restano fuori
+    B = future([1.0] * 10, sedute=0)
+    assert len(HE.concluse(B, B["t"][4])["t"]) == 4 and len(HE.concluse(B, B["t"][4] + 295)["t"]) == 5
+
+
+def test_decisione_di_ogni_ora():
+    """Quando si decide, quando si esce, che cosa ferma un segnale, quale indice, quanta leva."""
+    quando = lambda s: ora(f"2026-11-18 {s}")          # noqa: E731
+    assert [HE.mezzora(quando(s)) for s in ("09:59", "10:00", "10:29", "10:30", "20:29", "20:30", "20:59", "21:00")] == [
+        None, "10:00", "10:00", "10:30", "20:00", "20:30", "20:30", None]
+    assert [f"{HE.uscita_prevista(quando(s)):%H:%M}" for s in ("10:00", "18:49", "18:50", "18:51", "20:30")] == ["13:00", "21:49", "21:50", "21:50", "21:50"]
+    fed, bce = ora("2027-01-27 18:00"), ora("2027-02-04 12:00")           # decisioni alle 20:00 e alle 14:15
+    assert HE.uscita_prevista(fed).strftime("%H:%M") == "19:30" and HE.uscita_prevista(bce).strftime("%H:%M") == "13:45"
+    W, libero = pesi(), lambda: NT.stato_vuoto(GIORNO)
+    assert HE.impedimenti(quando("14:00"), libero(), W) == "" and HE.impedimenti(quando("20:50"), libero(), W) == "" and "meno di un'ora" in HE.impedimenti(quando("20:51"), libero(), W)
+    assert "New York" in HE.impedimenti(ora("2026-11-26 14:00"), libero(), W) and "New York" in HE.impedimenti(ora("2026-11-27 14:00"), libero(), W)          # Ringraziamento e mezza seduta
+    assert HE.impedimenti(ora("2026-12-24 12:00"), libero(), W) and HE.impedimenti(ora("2026-11-21 12:00"), libero(), W)
+    assert "decisione sui tassi" in HE.impedimenti(ora("2027-01-27 19:30"), libero(), W) and "decisione sui tassi" in HE.impedimenti(ora("2027-01-27 20:30"), libero(), W)
+    assert "meno di un'ora" in HE.impedimenti(ora("2027-01-27 19:00"), libero(), W) and HE.impedimenti(ora("2027-01-27 18:30"), libero(), W) == ""
+    assert HE.impedimenti(quando("14:00"), dict(libero(), pausa="dal 18/11/2026 alle 09:20"), W) == "segnali in pausa"
+    assert "circuit breaker" in HE.impedimenti(quando("14:00"), dict(libero(), sospeso="16:00"), W)
+    st = libero()
+    HE.memoria_del_giorno(st)["chiuse"] += [{"esito": "STOP", "inviato": True}, {"esito": "STOP", "inviato": False}, {"esito": "TEMPO", "inviato": True}]
+    assert HE.impedimenti(quando("14:00"), st, W) == ""                    # uno stop solo osservato non conta
+    st["ogni_ora"]["chiuse"].append({"esito": "STOP", "inviato": True})
+    assert "due stop-loss" in HE.impedimenti(quando("14:00"), st, W)
+    W["ogni_ora"]["spento"] = True
+    assert "freno" in HE.impedimenti(quando("14:00"), libero(), W)
+    # la proposta: il più forte dei due indici, se arriva alla soglia
+    W, o = pesi(), quando("14:00")
+    assert HE.proposta("INDICI USA", {}, o, W) is None and HE.proposta("INDICI USA", {"ES=F": previsto(0.0399), "NQ=F": previsto(-0.03)}, o, W) is None
+    p = HE.proposta("INDICI USA", {"ES=F": previsto(0.04), "NQ=F": previsto(-0.0612, 25000.0, 1.2), "GC=F": previsto(9)}, o, W)
+    assert (p["ticker"], p["nome"], p["lato"], p["classe"], p["leva"], p["quota_pct"]) == ("NQ=F", "Nasdaq 100", "SHORT", "FORTE", 5, 8)
+    assert p["stop"] == 25300.0 and p["stop_pct"] == 1.2 and p["esci_ts"] == quando("17:00").timestamp() and p["scudo"] == ""
+    p = HE.proposta("INDICI USA", {"ES=F": previsto(0.04)}, o, W)
+    assert (p["ticker"], p["lato"], p["classe"], p["leva"], p["stop"]) == ("ES=F", "LONG", "MODERATO", 3, 99.0)
+    p = HE.proposta("INDICI USA", {"ES=F": previsto(0.09, quando="2026-12-22 14:00")}, ora("2026-12-22 14:00"), W)          # fine anno: scudo di liquidità
+    assert p["classe"] == "FORTE" and p["leva"] == 3 and p["scudo"]
+    assert HE.proposta("INDICI USA", {"ES=F": previsto(0.09, sigma=30.0)}, o, W) is None                                    # stop così largo che nessuna leva va bene
+    assert [HE.proposta("INDICI USA", {"ES=F": previsto(0.09, sigma=x)}, o, W)["leva"] for x in (1.98, 1.985, 2.5)] == [5, 4, 3]          # stop più spread: 10% del capitale
+    r = HE.riga_registro(HE.proposta("INDICI USA", {"ES=F": previsto(-0.05)}, o, W), True, "", "dal vivo")
+    assert set(r) == set(SE.COLONNE) and (r["data"], r["ora"], r["motore"], r["inviato"], r["lato"], r["regola"]) == ("2026-11-18", "14:00", "ogni ora", "sì", "SHORT", "OGNI ORA INDICI USA")
+    assert r["uscita_entro"] == quando("17:00").timestamp() and r["valido_fino"] == quando("14:10").timestamp() and r["limite"] == 98.0 and r["valuta"] == "USD"
+
+
+def test_giro_di_ogni_ora():
+    """Dal segnale alla chiusura: un messaggio per decisione, stop-loss, uscita a tempo, registro, oro solo osservato, guasti."""
+    quando = lambda s: ora(f"2026-11-18 {s}")          # noqa: E731
+    piatto, log = [100.0] * 156, []
+    finto = lambda **k: Sostituisci(HE, previsioni=lambda f, o, m, simboli=None, log=print: {s: previsto(a, quando=f"{o:%Y-%m-%d %H:%M}") for s, a in k["prev"].items()})          # noqa: E731
+    giro = lambda s, F: HE.giro(quando(s), fonte=F, log=log.append)          # noqa: E731
+    memoria = lambda: NT.carica_stato(GIORNO)["ogni_ora"]          # noqa: E731
+    titoli = lambda: [m.split("\n")[0].split("-> ")[1] for m in messaggi(log)]          # noqa: E731
+    vivo = Sostituisci(MD, prezzo_vivo=lambda *a: None)
+    azzera_memoria()
+    F = FonteOre(piatto)
+    with vivo, finto(prev={"ES=F": 0.045, "NQ=F": -0.06, "GC=F": 0.08}):
+        assert giro("09:55", F) == 0 and F.chieste == [] and not messaggi(log)                                   # prima delle 10: non chiede niente
+        assert giro("14:00", F) == 0 and titoli() == ["LEVA SHORT"]
+        t = messaggi(log)[0].split("\n")
+        assert t[1:5] == ["SEGNALE DI OGNI ORA · FORTE · leva massima 5x", "Nasdaq 100 · ore 14:00", "ENTRA ORA, valido fino alle 14:10, e CHIUDI ALLE 17:00: te lo ricordo io",
+                          "Adesso: 100,00 punti (future, dato delle 13:50) | Stop-Loss: 101,00 punti (+1,00%). Nessun target: si esce a tempo"], t
+        assert t[5] == "Dimensione: 8% del conto. Con leva 5x, spread compreso, lo stop costa −5,1% del capitale investito (su un conto di €10.000: −€41)", t[5]
+        assert t[6] == ("Perché: il modello prevede −0,06% nelle prossime 3 ore (segnale da 0,04% in su). Nasdaq 100 +0,30% dalle 9:00, +0,10% nell'ultima ora, +2,0% dalla media a 50 sedute")
+        assert "2009-2020 3.296 operazioni, 50,2% in guadagno, in media +0,011%; agosto 2024 - dicembre 2026, mai visti dal modello 278 operazioni, 58,6% in guadagno, in media +0,059%" in t[7]
+        assert t[8] == "È un margine minuscolo: qui vale circa +€1,60 in media su €800 investiti, prima delle commissioni. Con €0,99 a ordine può sparire del tutto"          # 5 × (0,06 − 0,02)% di 800
+        assert t[9] == "Su Scalable: certificato Turbo o Factor SHORT su Nasdaq 100, leva fino a 5x, con un Ordine Limite e lo stop-loss subito" and t[10] == NT.AVVERTENZA
+        m = memoria()
+        assert set(m["aperte"]) == {"INDICI USA", "ORO"} and m["decisioni"] == {"INDICI USA": "14:00", "ORO": "14:00"} and not m["aperte"]["ORO"]["inviato"]
+        r = SE.leggi_registro()
+        assert [(x["ticker"], x["inviato"], x["motore"], x["ora"]) for x in r] == [("NQ=F", "sì", "ogni ora", "14:00"), ("GC=F", "no", "ogni ora", "14:00")]
+        assert "solo osservazione" in r[1]["motivo"] and float(r[0]["atteso_pct"]) == -0.06
+        for ore_ in ("14:05", "14:25", "14:30", "16:30"):                 # stessa mezz'ora, poi le decisioni dopo: una posizione alla volta
+            assert giro(ore_, F) == 0
+        assert titoli() == ["LEVA SHORT"] and len(SE.leggi_registro()) == 2 and memoria()["decisioni"]["ORO"] == "16:30"
+        assert memoria()["aperte"]["INDICI USA"]["ingresso"] == 100.0
+        F.chieste.clear()
+        assert HE.giro(quando("16:35"), fonte=F, log=log.append) == 0 and {s for s, _ in F.chieste} == {"NQ=F", "GC=F"}          # le aperte si seguono a ogni giro
+        assert giro("16:55", F) == 0 and titoli() == ["LEVA SHORT"]
+        assert giro("16:57", F) == 0 and titoli() == ["LEVA SHORT", "CHIUDI ORA"]                               # tre minuti prima delle 17:00
+        t = messaggi(log)[1].split("\n")
+        assert t[1:4] == ["Nasdaq 100 · LEVA SHORT 5x · segnale di ogni ora delle 14:00 (FORTE)", "TEMPO SCADUTO: chiudi adesso, alle 17:00 l'operazione finisce comunque vada",
+                          "Risultato con i dati di 10 minuti fa: 0,00% sull'indice, circa −0,1% sul capitale investito, spread compreso"], t
+        assert memoria()["aperte"] == {} and [(x["ticker"], x["esito"], x["inviato"]) for x in memoria()["chiuse"]] == [("NQ=F", "TEMPO", True), ("GC=F", "TEMPO", False)]
+        assert giro("17:00", F) == 0 and titoli()[-1] == "LEVA SHORT" and len(titoli()) == 3                     # finita una, alla mezz'ora dopo si può ripartire
+    # niente di aperto e mezz'ora già decisa: il giro non chiede dati; il prezzo vero dell'indice si chiede solo dal vivo, con New York aperta
+    chiesti = []
+    adesso = lambda eta: Sostituisci(MD, prezzo_vivo=lambda s, log=None: chiesti.append(s) or {"valore": 25123.456, "ts": ora_del_giro[0].timestamp() - eta, "fonte": "Yahoo"})          # noqa: E731
+    for s, eta, storico, atteso in (("16:00", 599, False, 25123.46), ("16:00", 600, False, None), ("14:00", 0, False, None), ("16:00", 0, True, None)):
+        azzera_memoria()
+        log.clear()
+        chiesti.clear()
+        ora_del_giro = [quando(s)]
+        F = FonteOre(piatto)
+        with adesso(eta), finto(prev={"NQ=F": -0.06}):
+            assert HE.giro(quando(s), storico=storico, fonte=F, log=log.append) == 0
+        assert memoria()["aperte"]["INDICI USA"]["indice"] == atteso and chiesti == (["^NDX"] if s == "16:00" and not storico else []), (s, eta, storico)
+        assert ("25.123,46 punti (indice)" in messaggi(log)[0]) == bool(atteso), messaggi(log)[0]
+    azzera_memoria()
+    with vivo, finto(prev={"NQ=F": 0.01, "GC=F": 0.01}):
+        F = FonteOre(piatto)
+        assert giro("14:00", F) == 0 and memoria()["decisioni"] == {"INDICI USA": "14:00", "ORO": "14:00"} and memoria()["aperte"] == {}
+        with Sostituisci(HE, previsioni=lambda *a, **k: 1 / 0):
+            assert giro("14:05", F) == 0 and F.chieste == [] and giro("14:30", F) == 1
+    # stop-loss: il prezzo sale oltre l'1% contro uno SHORT
+    azzera_memoria()
+    log.clear()
+    su = [100.0] * 66 + [100.5, 101.2] + [101.2] * 88
+    with vivo, finto(prev={"NQ=F": -0.06}):
+        F = FonteOre(su)
+        assert giro("14:00", F) == 0 and giro("14:35", F) == 0 and titoli() == ["LEVA SHORT"]
+        assert giro("14:50", F) == 0 and titoli() == ["LEVA SHORT", "CHIUDI ORA"] and "STOP-LOSS TOCCATO: se non è scattato da solo, chiudi adesso\nRisultato allo stop: −1,00% sull'indice" in messaggi(log)[1]
+        assert memoria()["chiuse"][0]["esito"] == "STOP" and [x["tipo"] for x in NT.carica_stato(GIORNO)["invii"]] == ["ogni ora", "ogni ora, chiusura"]
+    # il messaggio non parte: la decisione si rifà al giro dopo, e una chiusura si ripete finché non arriva
+    azzera_memoria()
+    log.clear()
+    with vivo, finto(prev={"ES=F": 0.05}):
+        F = FonteOre(piatto)
+        with Sostituisci(NT, invia=lambda *a, **k: False):
+            assert giro("14:00", F) == 0 and memoria()["aperte"] == {} and memoria()["decisioni"] == {} and SE.leggi_registro() == []
+        assert giro("14:05", F) == 0 and titoli() == ["LEVA LONG"] and memoria()["aperte"]["INDICI USA"]["ora"] == "14:05"
+        with Sostituisci(NT, invia=lambda *a, **k: False):
+            assert giro("17:05", F) == 0 and memoria()["aperte"]
+        assert giro("17:10", F) == 0 and titoli()[:2] == ["LEVA LONG", "CHIUDI ORA"]
+    # in pausa: si osserva e si registra, senza messaggi; con New York chiusa non si decide
+    azzera_memoria()
+    log.clear()
+    CE.ricorda(paused=True, in_pausa_dal="2026-11-18T09:20")
+    with vivo, finto(prev={"ES=F": 0.05}):
+        assert giro("14:00", F) == 0 and not messaggi(log) and [(x["inviato"], x["motivo"]) for x in SE.leggi_registro()] == [("no", "segnali in pausa")]
+        azzera_memoria()
+        assert HE.giro(ora("2026-11-27 14:00"), fonte=FonteOre(piatto, dt.date(2026, 11, 27)), log=log.append) == 0 and SE.leggi_registro() == [] and not messaggi(log)
+        assert HE.giro(ora("2026-11-21 14:00"), fonte=FonteOre(piatto), log=log.append) == 0 and SE.leggi_registro() == []
+    # guasti: il giro fallisce senza fermare le azioni, e l'avviso parte una volta sola, al terzo di fila
+    azzera_memoria()
+    log.clear()
+
+    def rotta(*a, **k):
+        raise RuntimeError("dati rotti")
+    with vivo, Sostituisci(HE, previsioni=rotta):
+        assert [giro(f"14:{m:02d}", FonteOre(piatto)) for m in (0, 5, 10, 15)] == [1] * 4
+        assert len(messaggi(log)) == 1 and messaggi(log)[0].split("\n")[:3] == [NT.SERVIZIO, "3 previsioni di fila sugli indici non riuscite (ultima alle 14:10).", "Errore: RuntimeError: dati rotti"]
+        assert NT.carica_stato(GIORNO)["errori_consecutivi"] == 0 and memoria()["errori_consecutivi"] == 4          # il contatore delle scansioni è un altro
+    with vivo, finto(prev={"ES=F": 0.01}):
+        assert giro("14:20", FonteOre(piatto)) == 0 and memoria()["errori_consecutivi"] == 0
+    fatte = []
+    with Sostituisci(HE, giro=rotta), Sostituisci(SE, esegui_scansione=lambda *a, **k: fatte.append(1) or 0), Sostituisci(traceback, print_exc=SILENZIO):
+        assert CE.esegui(["scansione"], quando("14:00"), False) == 1 and fatte == [1]
+    azzera_memoria()
+
+
+def test_previsioni_di_ogni_ora():
+    """I dati veri passano dalle misure al modello: barre concluse, ritardo, simboli senza dati; il Quadro riusa le previsioni fresche."""
+    o, log, M = ora("2026-11-18 14:00"), [], {k: {"base": b, "alberi": []} for k, b in (("indici", 0.05), ("oro", -0.1))}
+    F = FonteOre([100.0] * 40 + lineare(100, 100.5, 116), simboli=("ES=F", "GC=F"))
+    P = HE.previsioni(F, o, M, log=log.append)
+    assert set(P) == {"ES=F", "GC=F"} and "ogni ora: dati di NQ=F non disponibili" in log
+    p, sigma = P["ES=F"], np.array([0.01, -1 / 101] * 10).std() * 100
+    assert abs(p["sigma"] - sigma) < 1e-9 and abs(p["atteso"] - 0.05 * sigma) < 1e-9 and abs(P["GC=F"]["atteso"] + 0.1 * sigma) < 1e-9
+    assert p["ts"] == ora("2026-11-18 13:50").timestamp() and p["prezzo"] == lineare(100, 100.5, 116)[17] and abs(p["oggi"] - (p["prezzo"] - 100)) < 1e-9          # 58 barre concluse alle 13:50
+    vere = lineare(100, 100.5, 116)
+    assert abs(p["ora"] - (vere[17] / vere[5] - 1) * 100) < 1e-9 and abs(p["sma50"] - (100 / 100.5 - 1) * 100) < 1e-9          # in %, non in volatilità
+    assert HE.previsioni(FonteOre([100.0] * 156, ritardo=26), o, M, log=log.append) == {} and any("fermi alle 18/11 13:30" in r for r in log)
+    assert HE.previsioni(FonteOre([100.0] * 156, ritardo=25), o, M, log=log.append)
+    F.b60 = future([100.0], passo=3600, sedute=50)
+    assert HE.previsioni(F, o, M, log=log.append) == {} and "ogni ora: storia di ES=F troppo corta per una previsione" in log
+    # il Quadro: le previsioni dell'ultima decisione valgono finché il dato ha meno di 22 minuti
+    st, F = NT.stato_vuoto(GIORNO), FonteOre([100.0] * 156)
+    with Sostituisci(HE, carica_modello=lambda: M):
+        q = HE.quadro(o, st, F, SILENZIO)
+        assert [(x["nome"], x["manda"], x["soglia"], x["aperta"]) for x in q] == [("S&P 500", True, 0.04, None), ("Nasdaq 100", True, 0.04, None), ("Oro", False, 0.07, None)]
+        st["ogni_ora"].update(previsioni={"NQ=F": previsto(0.07)}, aperte={"INDICI USA": {"ticker": "NQ=F", "inviato": True, "ora": "14:00", "lato": "LONG"}})
+        F.chieste.clear()
+        q = HE.quadro(ora("2026-11-18 14:10"), st, F, SILENZIO)
+        assert [x["nome"] for x in q] == ["Nasdaq 100"] and q[0]["atteso"] == 0.07 and q[0]["aperta"]["ora"] == "14:00" and F.chieste == []
+        st["ogni_ora"]["aperte"]["INDICI USA"]["inviato"] = False
+        assert HE.quadro(ora("2026-11-18 14:12"), st, F, SILENZIO)[0]["aperta"] is None and F.chieste == []
+        assert len(HE.quadro(ora("2026-11-18 14:13"), st, F, SILENZIO)) == 3 and F.chieste                     # dato di 23 minuti fa: si rifanno
+        F.chieste.clear()
+        assert HE.quadro(ora("2026-11-26 14:00"), st, F, SILENZIO) == [] == HE.quadro(ora("2026-11-27 14:00"), st, F, SILENZIO) and F.chieste == []
+        F.barre5 = lambda *a: 1 / 0
+        assert HE.quadro(ora("2026-11-18 15:00"), NT.stato_vuoto(GIORNO), F, SILENZIO) == []
+        with Sostituisci(HE, previsioni=lambda *a, **k: 1 / 0):
+            assert HE.quadro(ora("2026-11-18 15:00"), NT.stato_vuoto(GIORNO), F, log.append) == [] and "previsioni non disponibili (ZeroDivisionError" in log[-1]
+
+
+def test_verifica_e_freno_di_ogni_ora():
+    """La sera: esito sulle barre del future, spread dello 0,02%, conto di prova, report; il freno ferma il motore solo con prove dal vivo."""
+    o, W = ora("2026-11-18 22:30"), pesi()
+    fai = lambda atteso=0.05, s="14:00", inviato=True, g="INDICI USA", sym="ES=F": {k: str(v) for k, v in HE.riga_registro(          # noqa: E731
+        HE.proposta(g, {sym: previsto(atteso, quando=f"2026-11-18 {s}")}, ora(f"2026-11-18 {s}"), W), inviato, "" if inviato else "solo osservazione", "dal vivo").items()}
+    sale = [100.0] * 60 + lineare(100, 100.6, 36) + [100.6] * 60           # dalle 14:00 alle 17:00 +0,6%
+    F = FonteOre(sale, ritardo=0)
+    r, breve, oro = fai(), fai(-0.05, "15:30"), fai(0.08, inviato=False, g="ORO", sym="GC=F")
+    righe = [r, breve, oro, dict(fai(), esito="STOP"), dict(fai(), data="2026-09-01", ts="1")]
+    assert DT.verifica_ore(righe, o, W, F, SILENZIO) == 4 and righe[4]["esito"] == "NON VERIFICABILE" and righe[3]["esito"] == "STOP"
+    assert (r["esito"], r["ora_ingresso"], r["ora_uscita"], r["prezzo_ingresso"], r["netto_pct"]) == ("CHIUSURA", "14:00", "17:00", 100.0, 0.58), r
+    assert r["netto_leva_pct"] == 2.9 and r["netto_eur"] == 23.2 and r["data_uscita"] == "2026-11-18"           # 5x, 8% di 10.000: 800 × 2,9%
+    assert breve["esito"] == "CHIUSURA" and breve["ora_uscita"] == "18:30" and abs(breve["netto_pct"] + 0.02 + (100.6 / sale[77] - 1) * 100) < 0.001
+    assert DT.verifica_ore(righe, o, W, F, SILENZIO) == 0 and DT.verifica_ore([fai(s="19:30")], ora("2026-11-18 21:00"), W, F, SILENZIO) == 0          # già fatte, o ancora aperte
+    r2 = fai(s="19:30")
+    assert DT.verifica_ore([r2], o, W, FonteOre(sale[:140], ritardo=0), SILENZIO) == 0 and r2["esito"] == ""                                            # mancano le barre dell'uscita
+    assert DT.verifica_ore([fai(sym="NQ=F")], o, W, FonteOre(sale, simboli=()), SILENZIO) == 0
+    # non entrano nelle regole sulle azioni né nella diagnosi delle perdite
+    assert DT.casi_unici(righe) == [] and DT.diagnostica([breve], o, F, None, SILENZIO) == [] and DT.intraday(righe) == [] and len(DT.delle_ore(righe)) == 5
+    assert DT.bilancio([r, breve])[:2] == (2, 1) and DT.riga_ora(r, FX) == (
+        "- 14:00 S&P 500 LEVA LONG 5x, FORTE, atteso +0,050%: dalle 14:00 alle 17:00, uscita a tempo. Netto +0,58% sull'indice, +2,9% con la leva, +€23,20")
+    assert DT.riga_ora(fai()).endswith("atteso +0,050%: da verificare")
+    P = PP.carica(GIORNO)
+    assert PP.chiudi_intraday(P, [], [x for x in righe if x["inviato"] == "sì" and x.get("netto_leva_pct")], GIORNO) == 2
+    conto = PP.riassunto(P, [], GIORNO)
+    t = DT.report(GIORNO, righe[:3], W, [], [], conto, idee=["2026-11-18", 4, 1, -0.8])
+    assert "⚡ INDICI A OGNI ORA: 2 segnali inviati\n- 14:00 S&P 500 LEVA LONG 5x" in t and conto["oggi"]["ogni ora"] == conto["motori"]["ogni ora"]["netto_eur"] != 0
+    assert "Idee del Quadro del mercato, solo da osservare: 4 verificate, 1 in guadagno, in media −0,20% netto senza leva" in t
+    assert "Segnali di ogni ora inviati negli ultimi 60 giorni: 2 casi chiusi, in guadagno netto 1" in t and "GC=F" not in t and "Oro" not in t
+    assert "motore fermato dal freno" in DT.report(GIORNO, righe[:3], dict(W, ogni_ora={"spento": True}), [], [], conto)
+    s = DT.riassunto_simulazione(righe[:3], GIORNO, W)
+    assert "Segnali di ogni ora: 2 sugli indici, più 1 solo osservati\n" in s and "Oro LEVA LONG" in s and "non inviato perché: solo osservazione" in s and ": 2 casi chiusi" in s
+    # il freno: almeno 20 casi dal vivo degli ultimi 60 giorni con una media sotto −1,5 errori standard
+    caso_ = lambda n, netto, **k: dict(fai(), esito="CHIUSURA", netto_pct=str(netto + (0.1 if n % 2 else -0.1)), **k)          # noqa: E731
+    male = [caso_(n, -0.04) for n in range(20)]                           # errore standard 0,0229: −0,04 è sotto −0,0344
+    for lista, spento in ((male[:19], False), (male, True), ([caso_(n, -0.03) for n in range(20)], False), ([caso_(n, 0.2) for n in range(40)], False),
+                          ([dict(x, origine="simulazione") for x in male], False), ([dict(x, data="2026-09-01") for x in male], False),
+                          ([dict(x, gruppo="ORO") for x in male], False), ([dict(x, inviato="no") for x in male], True)):
+        W = pesi()
+        fatte = DT.freno_ore(W, lista, GIORNO)
+        assert W["ogni_ora"]["spento"] is spento and len(fatte) == len(W["storia"]) == int(spento), (len(lista), W["ogni_ora"])
+    assert fatte == ["segnali di ogni ora sugli indici FERMATI, li osservo soltanto (20 operazioni negli ultimi 60 giorni, in media −0,040% netto senza leva)"]
+    assert "RIATTIVATI" in DT.freno_ore(W, male[:10], GIORNO)[0] and W["ogni_ora"]["spento"] is False and SE.controlla_pesi(W) == W
+    azzera_memoria()
+
+
+def test_verifica_delle_idee():
+    """Le idee del Quadro si verificano la sera come operazioni vere: ingresso subito, stop, uscita all'ora del promemoria."""
+    o, W = ora("2026-11-18 22:30"), pesi()
+    B = {"SU": barre(100.0, lineare(100, 104, 74) + [90.0] * 4), "GIU": barre(100.0, lineare(100, 96, 78)), "EU.DE": barre(100.0, [100.0] * 102, "EU")}
+    F = FontePiatta(None)
+    F.barre5 = lambda s, q: (B[s], {})
+    ts, prezzo = int(ora("2026-11-18 16:15").timestamp()), lambda s: float(B[s]["c"][list(B[s]["t"]).index(ts - 300)])
+    idea = lambda s, lato, **k: {f"{s} {lato}": dict({"ts": ts, "mercato": "US", "prezzo": prezzo(s), "stop": prezzo(s) * (0.97 if lato == "LONG" else 1.03)}, **k)}          # noqa: E731
+    st, mem = dict(NT.stato_vuoto(GIORNO), idee={**idea("SU", "LONG"), **idea("GIU", "LONG"), **idea("GIU", "SHORT"), "MANCA LONG": {"ts": ts, "mercato": "US", "prezzo": 1, "stop": 0.9},
+                                                 **idea("SU", "SHORT", ts=int(ora("2026-11-18 21:35").timestamp()))}), {"idee": [["2026-09-18", 5, 5, 9.0], ["2026-09-19", 3, 1, -1.0], ["2026-11-18", 9, 9, 99.0]]}
+    fine = lambda s: float(B[s]["c"][-78:][73])          # noqa: E731  chiusura della barra delle 21:35: si esce alle 21:40, prima del crollo finale
+    netti = [(fine("SU") / prezzo("SU") - 1) * 100 - 0.2, (fine("GIU") / prezzo("GIU") - 1) * -100 - 0.2]
+    r = DT.verifica_idee(st, mem, o, W, F, SILENZIO)
+    assert r[:3] == ["2026-11-18", 3, 2] and abs(r[3] - (sum(netti) - 3.2)) < 0.002, (r, netti)
+    assert mem["idee"] == [["2026-09-19", 3, 1, -1.0], r]                   # 60 giorni di memoria, una riga al giorno
+    assert DT.verifica_idee(NT.stato_vuoto(GIORNO), mem, o, W, F, SILENZIO) is None and DT.verifica_idee(dict(st, idee=dict(list(st["idee"].items())[3:4])), mem, o, W, F, SILENZIO) is None
+    assert DT.verifica_idee(st, {"idee": []}, ora("2026-11-18 21:50"), W, F, SILENZIO) is None                                      # New York è ancora aperta
+
+
+def test_occasioni():
+    """/occasioni: a borse aperte risponde la scansione dello stesso giro, anche appena dopo un'altra; altrimenti la risposta è immediata."""
+    assert [sorted(CE.mercati_di_ingresso(ora(f"2026-11-18 {s}"))) for s in ("09:14", "09:15", "15:44", "15:45", "16:29", "16:30", "20:59", "21:00")] == [
+        [], ["EU"], ["EU"], ["EU", "US"], ["EU", "US"], ["US"], ["US"], []]
+    assert [NT.comando_di(t) for t in ("/occasioni", "Occasioni", "/occasioni@bot")] == ["occasioni"] * 3
+    log, quando = [], lambda s: ora(f"2026-11-18 {s}")          # noqa: E731
+    F = GiornataFinta()
+    giro = lambda s: NT.ascolta(quando(s), log.append)          # noqa: E731
+    with Chat() as C:
+        C.scrivi(1, "/occasioni", "2026-11-18 03:00")
+        assert giro("03:05") and len(C.risposte) == 1 and "le borse sono chiuse. Si riparte mercoledì 18/11 alle 09:15" in C.risposte[0] and CE.memoria()["quadro_chiesto"] is None
+        CE.scrivi_json(NT.STATO_FILE, dict(NT.stato_vuoto(GIORNO), ultima_scansione="2026-11-18T17:00+01:00", quadri={"16:15": "16:15"}))
+        assert CE.azioni_per(quando("17:01"))[0] == []
+        C.scrivi(2, "/occasioni", "2026-11-18 17:00")
+        assert giro("17:01") and len(C.risposte) == 1 and CE.memoria()["quadro_chiesto"] == "2026-11-18T17:01"          # risponde la scansione
+        assert CE.azioni_per(quando("17:01"))[0] == ["scansione"]
+        assert SE.esegui_scansione(quando("17:01"), storico=True, fonte=F, log=SILENZIO) == 0
+        assert len(C.risposte) == 2 and "-> QUADRO DEL MERCATO\nOre 17:01" in C.risposte[1] and CE.memoria()["quadro_chiesto"] is None
+        assert "chiesto" in NT.carica_stato(GIORNO)["quadri"] and list(NT.carica_stato(GIORNO)["idee"]) == ["TEST LONG"]
+        assert CE.azioni_per(quando("17:02"))[0] == [] and SE.esegui_scansione(quando("17:05"), storico=True, fonte=F, log=SILENZIO) == 0 and len(C.risposte) == 2
+        # chiesto alle 20:59 e letto quando l'ultima ora è già cominciata: la risposta arriva lo stesso
+        C.scrivi(3, "/occasioni", "2026-11-18 20:58")
+        assert giro("20:59") and len(C.risposte) == 2 and SE.esegui_scansione(quando("21:00"), storico=True, fonte=F, log=SILENZIO) == 0
+        assert len(C.risposte) == 3 and "è l'ultima ora di seduta" in C.risposte[2] and CE.memoria()["quadro_chiesto"] is None
+        # Telegram non risponde: il Quadro resta da mandare e si riprova
+        C.scrivi(4, "/occasioni", "2026-11-18 19:00")
+        assert giro("18:00")
+        C.sordo = True
+        with Sostituisci(NT.time, sleep=SILENZIO):
+            assert SE.esegui_scansione(quando("18:00"), storico=True, fonte=F, log=SILENZIO) == 0 and CE.memoria()["quadro_chiesto"]
+        C.sordo = False
+        assert SE.esegui_scansione(quando("18:05"), storico=True, fonte=F, log=SILENZIO) == 0 and CE.memoria()["quadro_chiesto"] is None and len(C.risposte) == 4
+        # una richiesta di ieri non fa partire niente
+        CE.ricorda(quadro_chiesto="2026-11-17T20:59")
+        assert CE.gia_fatto(GIORNO)["quadro"] is False
+    # un titolo già segnalato non è anche un'idea; con almeno 20 idee verificate compare il loro risultato dal vivo
+    azzera_memoria()
+    CE.ricorda(idee=[["2026-11-17", 20, 9, -3.0]])
+    st, fatti = NT.stato_vuoto(GIORNO), []
+    v = caso("FORZA USA")
+    manda = lambda: SE._manda_quadro(F, st, CE.memoria(), [v], "16:15", pesi(), v["ora"], FX, fatti.append)          # noqa: E731
+    with Sostituisci(HE, quadro=lambda *a: []):
+        manda()
+        assert "1. TEST · Prova SpA" in messaggi(fatti)[0] and "Dal vivo, ultimi 60 giorni: 20 idee, 45,0% in guadagno, in media −0,15%" in messaggi(fatti)[0]
+        NT.registra_invio(st, dict(v, limite=1, valido_fino=v["ora"]), "")
+        manda()
+        assert "1. TEST" not in messaggi(fatti)[1] and "I PIÙ VICINI" not in messaggi(fatti)[1].split("Attenzione")[0].replace("I PIÙ VICINI A UN SEGNALE:\n- TEST", "")
+        st["sospeso"] = "17:00"
+        manda()
+        assert "Adesso sono fermi: circuit breaker fino a domani" in messaggi(fatti)[2]
+    azzera_memoria()
 
 
 # ---------------------------------------------------------------- una giornata intera, dalla scansione al report
@@ -2539,9 +3075,9 @@ def test_giornata_simulata():
     assert [(r["ticker"], r["inviato"], r["esito"], r["origine"]) for r in righe] == [("TEST", "sì", "TARGET", "simulazione")]
     assert file() == memoria_vera and dict(os.environ) == ambiente
     assert any(r == "(giri di scansione simulati: 153)" for r in log), [r for r in log if "simulati" in r]
-    t = messaggi(log)[-4:]                                                 # prima c'è solo l'avviso dei giri europei: qui l'universo ha un titolo solo, americano
-    assert [m.split("\n")[0].split("-> ")[1] for m in t] == ["NESSUN SEGNALE", "LEVA LONG", "CHIUDI ORA", "REPORT SERALE"], [m.split("\n")[0] for m in t]
-    assert "Segnali intraday inviati negli ultimi 60 giorni: 2 casi chiusi, in guadagno netto 2" in t[-1] and "LUNGO" not in t[-1], t[-1]          # PRIMA e quello di oggi
+    t = messaggi(log)[-5:]                                                 # prima c'è solo l'avviso dei giri europei: qui l'universo ha un titolo solo, americano
+    assert [m.split("\n")[0].split("-> ")[1] for m in t] == ["QUADRO DEL MERCATO", "LEVA LONG", "CHIUDI ORA", "QUADRO DEL MERCATO", "REPORT SERALE"], [m.split("\n")[0] for m in t]
+    assert "Segnali sulle azioni inviati negli ultimi 60 giorni: 2 casi chiusi, in guadagno netto 2" in t[-1] and "LUNGO" not in t[-1], t[-1]          # PRIMA e quello di oggi
     assert "Segnali che il bot avrebbe inviato: 1 (TARGET 1)" in log[-1] and "TEST LEVA LONG 2x" in log[-1]
     assert CE.simula_giornata(dt.date(2026, 12, 25), log.append) == [] and "borse chiuse" in log[-1]
     # con impara=True i casi simulati entrano nella memoria vera, senza toccare quelli veri dello stesso giorno
@@ -2574,7 +3110,7 @@ def test_giornata_vera_in_perdita():
 
 
 def test_scansione_con_i_filtri():
-    """Settore contrario e notizia negativa: nessun avviso, il motivo resta nel registro. Alle 16:15 parte il Radar."""
+    """Settore contrario e notizia negativa: nessun avviso, il motivo resta nel registro. Alle 16:15 parte il Quadro del mercato."""
     for extra, motivo in ((dict(settore_oggi=-0.8), "settore contrario: SMH (semiconduttori) −0,80% dall'apertura"), (dict(notizie=["Società di prova cuts guidance after weak demand"]), "notizia critica contraria: «Società di prova cuts guidance")):
         azzera_memoria()
         log = []
@@ -2585,7 +3121,7 @@ def test_scansione_con_i_filtri():
     log = []
     assert SE.esegui_scansione(ora("2026-11-18 16:15"), storico=True, fonte=GiornataFinta(), log=log.append) == 0
     t = messaggi(log)
-    assert len(t) == 1 and "RADAR ANTI-SILENZIO · ore 16:15" in t[0] and "1. TEST · Società di prova: LONG" in t[0] and SE.leggi_registro() == []
+    assert len(t) == 1 and "-> QUADRO DEL MERCATO\nOre 16:15 · si può entrare in: Europa e USA\n" in t[0] and "1. TEST · Società di prova: $" in t[0] and SE.leggi_registro() == []
     assert SE.esegui_scansione(ora("2026-11-18 16:20"), storico=True, fonte=GiornataFinta(), log=log.append) == 0 and len(messaggi(log)) == 1
     # borse chiuse o dati ancora vuoti: nessun errore
     assert SE.esegui_scansione(ora("2026-12-25 16:00"), storico=True, fonte=GiornataFinta(), log=log.append) == 0
@@ -2652,7 +3188,7 @@ def test_candidati():
 
 
 def test_ingranaggi_della_scansione():
-    """Dati mancanti, settori nuovi, prezzi di Finnhub, riserve per la borsa e per la chiusura di ieri, VIX nel Radar."""
+    """Dati mancanti, settori nuovi, prezzi di Finnhub, riserve per la borsa e per la chiusura di ieri."""
     azzera_memoria()
     T, W, us = ora("2026-11-18 17:30"), pesi(), {"US": CE.seduta(GIORNO, "US")}
     file_universo = CE.percorso(MD.UNIVERSO_FILE)
@@ -2700,11 +3236,10 @@ def test_ingranaggi_della_scansione():
         out = SE._valuta_tutti(F, U, cand, {"TEST": (B, meta), "^GSPC": (B, {})}, {}, T, live, W, us, None, {}, {}, SILENZIO)
         assert [x["ticker"] for x in out] == ["TEST", "^GSPC"] and chieste == ([["TEST"]] if live else [])
         assert out[0]["borsa"] == (borsa or "NasdaqGS") and out[0]["valuta"] == "USD" and out[0]["prezzo"] == prezzo and abs(out[0]["gap_pct"] - (100 / prec - 1) * 100) < 1e-9
-    # il VIX della scansione decide la soglia scritta nel Radar
     F, log = GiornataFinta(), []
     F.barre["^VIX"] = barre(29.0, [30.0] * 78, ieri=29.0)
     assert SE.esegui_scansione(ora("2026-11-18 16:15"), storico=True, fonte=F, log=log.append) == 0
-    assert "mercati aperti: EU, US" in log[0] and "Oggi nessun segnale ha ancora raggiunto 75 punti" in messaggi(log)[0]
+    assert "mercati aperti: EU, US" in log[0] and "· VIX 30,00 ·" in "\n".join(log)
     # ultima ora: si seguono solo i segnali aperti, e il cambio serve solo se uno è in dollari
     st, chiesto = NT.carica_stato(GIORNO), []
     F.cambio = lambda o: chiesto.append(o) or dict(FX, ts=int(o.timestamp()))
@@ -2744,7 +3279,7 @@ def test_europa_con_i_dati_in_ritardo():
     F, log, quando = GiornataFinta("CROLLO EUROPA", giorno, fine=91.0, ritardo=15), [], lambda s: ora(f"{giorno} {s}")
     assert SE.esegui_scansione(quando("11:15"), fonte=F, log=log.append) == 0
     t, r = messaggi(log), SE.leggi_registro()
-    assert len(t) == 1 and t[0].startswith(NT.INTRADAY + " -> LEVA SHORT") and "delle 11:00" in t[0] and "in ritardo di 15 minuti" in t[0] and "valido fino alle 11:25" in t[0], log
+    assert len(t) == 2 and "-> QUADRO DEL MERCATO\nOre 11:15 · si può entrare in: Europa\n" in t[1] and t[0].startswith(NT.INTRADAY + " -> LEVA SHORT") and "delle 11:00" in t[0] and "in ritardo di 15 minuti" in t[0] and "valido fino alle 11:25" in t[0], log
     assert r[0]["regola"] == "CROLLO EUROPA" and r[0]["ora"] == "11:15" and "$" not in t[0]
     log.clear()
     for s in ("11:20", "11:25", "11:30"):                                  # i dati arrivano alle 11:05, 11:10 e 11:15
@@ -3397,7 +3932,7 @@ class Chat:
 
 
 def test_comandi_telegram():
-    """/stato, /pausa e /riprendi: solo dalla mia chat, una risposta sola per comando, con la memoria in bot_state.json."""
+    """/occasioni, /stato, /pausa e /riprendi: solo dalla mia chat, una risposta sola per comando, con la memoria in bot_state.json."""
     assert [NT.comando_di(t) for t in ("/stato", "stato", " /STATO@il_mio_bot adesso", "/pausa", "Riprendi", "/riprendi", "/start", "/pippo", "ciao", "", None, "la /pausa")] == [
         "stato", "stato", "stato", "pausa", "riprendi", "riprendi", "aiuto", "aiuto", None, None, None, None]
     log, quando = [], lambda s: ora(f"2026-11-18 {s}")          # noqa: E731
@@ -3405,7 +3940,7 @@ def test_comandi_telegram():
     with Chat() as C, Sostituisci(MD, prezzo_vivo=lambda *a: None):
         assert giro("09:00") is False and C.risposte == [] and CE.memoria() == CE.MEMORIA_VUOTA and "offset" not in C.chieste[-1]
         C.scrivi(700, "/start", "2026-11-18 08:59")                      # la prima cosa che si scrive a un bot nuovo
-        assert giro("09:05") is True and len(C.risposte) == 1 and C.risposte[0].startswith(NT.SERVIZIO + " -> COMANDI\nComandi: /stato")
+        assert giro("09:05") is True and len(C.risposte) == 1 and C.risposte[0].startswith(NT.SERVIZIO + " -> COMANDI\nComandi: /occasioni (il mercato di adesso, idee LONG e SHORT), /stato (")
         assert CE.memoria()["ultimo_update_id"] == 700 and CE.memoria()["ultimo_comando"] == quando("08:59").timestamp()
         assert giro("09:10") is False and len(C.risposte) == 1 and C.chieste[-1]["offset"] == "701"          # già letto: nessuna seconda risposta
         # la chat di un altro e i messaggi che non sono comandi: letti e basta
@@ -3416,7 +3951,7 @@ def test_comandi_telegram():
         # la pausa resta finché non arriva /riprendi, anche se il comando si ripete
         C.scrivi(704, "/pausa", "2026-11-18 09:16")
         assert giro("09:20") and CE.memoria()["paused"] is True and CE.memoria()["in_pausa_dal"] == "2026-11-18T09:20"
-        assert C.risposte[1].startswith(NT.INTRADAY + " -> SEGNALI IN PAUSA\nNiente nuovi segnali intraday e niente Radar, dal 18/11/2026 alle 09:20 e finché non scrivi /riprendi")
+        assert C.risposte[1].startswith(NT.INTRADAY + " -> SEGNALI IN PAUSA\nNiente nuovi segnali intraday e niente Quadro del mercato, dal 18/11/2026 alle 09:20 e finché non scrivi /riprendi. /occasioni funziona lo stesso.")
         C.scrivi(705, "pausa", "2026-11-19 10:00")
         assert NT.ascolta(ora("2026-11-19 10:05"), log.append) and CE.memoria()["in_pausa_dal"] == "2026-11-18T09:20" and "dal 18/11/2026 alle 09:20" in C.risposte[2]
         C.scrivi(706, "/riprendi", "2026-11-19 10:06")
@@ -3541,11 +4076,11 @@ def test_rete_assente():
     azzera_memoria()
     righe = []
     with Sostituisci(MD, **{n: guasto for n in ("grafico", "http", "screener_usa", "screener_eurozona", "stato_oggi_vivo")}):
-        for minuti in ("10:30", "10:35", "10:40"):                         # dentro la finestra del Radar europeo
+        for minuti in ("10:30", "10:35", "10:40"):                         # dentro la finestra del primo Quadro del mercato
             assert SE.esegui_scansione(ora(f"2026-12-18 {minuti}"), log=righe.append) == 1
         st = NT.carica_stato(dt.date(2026, 12, 18))
         assert st["errori_consecutivi"] == 3 and sum(t.startswith(NT.SERVIZIO) for t in messaggi(righe)) == len(messaggi(righe)) == 1
-        assert st["radar"] == {} and st["ultima_scansione"] is None
+        assert st["quadri"] == {} and st["ultima_scansione"] is None
         assert CE.esegui(["investimenti"], ora("2026-12-18 18:30"), False) == 1 and IE.carica()["ultimo_controllo"] is None
     azzera_memoria()
 

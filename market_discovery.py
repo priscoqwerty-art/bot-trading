@@ -1317,6 +1317,9 @@ class FonteViva:
     def barre5(self, sym, ora):
         return carica5(sym, ora.timestamp())
 
+    def barre60(self, sym, ora):
+        return grafico(sym, "1y", "60m")[0]
+
     def contesto(self, simboli, ora):
         return contesto_vivo(simboli, self.log)
 
@@ -1341,7 +1344,7 @@ class FonteStorica:
 
     def __init__(self, giorno, log=print):
         self.giorno, self.log = giorno, log
-        self._U, self._oggi5, self._b5 = None, {}, {}
+        self._U, self._oggi5, self._b5, self._b60 = None, {}, {}, {}
         self._fx, self._fx_letto = None, False
 
     def universo(self, ora):
@@ -1406,6 +1409,11 @@ class FonteStorica:
         if sym not in self._b5:
             self._b5[sym] = carica5(sym)
         return self._b5[sym]
+
+    def barre60(self, sym, ora):
+        if sym not in self._b60:
+            self._b60[sym] = grafico(sym, "2y", "60m")[0]
+        return self._b60[sym]
 
     def contesto(self, simboli, ora):
         return {s: r[0] for s, r in in_parallelo(lambda s: self.barre5(s, ora), simboli).items()}

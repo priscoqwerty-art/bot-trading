@@ -1,7 +1,7 @@
 """Punto di ingresso unico del bot di trading su GitHub Actions.
 
 GitHub avvia il workflow ogni 5 minuti dalle 7 alle 22 UTC dal lunedì al venerdì, la domenica pomeriggio e una volta l'ora nel
-fine settimana. Ogni giro comincia dai comandi Telegram (/stato, /pausa, /riprendi: notifier.py). Poi contano l'ora vera di
+fine settimana. Ogni giro comincia dai comandi Telegram (/occasioni, /stato, /pausa, /riprendi: notifier.py). Poi contano l'ora vera di
 Europe/Rome (zoneinfo: ora solare e ora legale comprese) e il calendario delle borse:
 - 09:15-21:55, a borsa aperta: SCANSIONE intraday a ogni giro (signal_engine.py). Due giri arrivati quasi insieme non
   scansionano due volte: servono almeno 3 minuti dall'ultima scansione, scritta in sent_alerts_today.json. Nell'ultima ora
@@ -66,7 +66,8 @@ ROME = ZoneInfo("Europe/Rome")
 NEW_YORK = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEMORIA = "bot_state.json"                  # comandi Telegram già letti, pausa e data dell'ultimo allenamento
-MEMORIA_VUOTA = {"ultimo_update_id": 0, "ultimo_comando": None, "paused": False, "in_pausa_dal": None, "ultimo_allenamento": None}
+MEMORIA_VUOTA = {"ultimo_update_id": 0, "ultimo_comando": None, "paused": False, "in_pausa_dal": None, "quadro_chiesto": None,
+                 "ultimo_allenamento": None, "idee": []}          # idee: [data, quante, in guadagno, somma % netta] degli ultimi 60 giorni
 INVESTIMENTI = "active_investments.json"
 STATO_AVVISI = "sent_alerts_today.json"     # lo stesso file di notifier.STATO_FILE: qui si legge solo l'ora
 SCANSIONE_DA = dt.time(9, 15)
@@ -252,6 +253,17 @@ def mercati_aperti(ora):
     return out
 
 
+def mercati_di_ingresso(ora, iniziali=15, finali=60):
+    """Come mercati_aperti, ma solo le borse in cui adesso si può entrare: dopo i primi `iniziali` minuti di seduta e prima degli
+    ultimi `finali`."""
+    out = {}
+    for m, s in mercati_aperti(ora).items():
+        da, fino = finestra_ingressi(s, iniziali, finali)
+        if da <= ora < fino:
+            out[m] = s
+    return out
+
+
 def giorno_di_borsa(giorno):
     """True se almeno una delle due borse apre quel giorno."""
     return bool(seduta(giorno, "EU") or seduta(giorno, "US"))
@@ -289,7 +301,8 @@ def gia_fatto(giorno):
     inv = leggi_json(INVESTIMENTI)
     inv, oggi = inv if isinstance(inv, dict) else {}, giorno.isoformat()
     return {"scansione": ultima_scansione(giorno), "investimenti": inv.get("ultimo_controllo") == oggi,
-            "settimanale": inv.get("ultimo_riepilogo") == oggi, "allenamento": memoria()["ultimo_allenamento"] == oggi}
+            "settimanale": inv.get("ultimo_riepilogo") == oggi, "allenamento": memoria()["ultimo_allenamento"] == oggi,
+            "quadro": (memoria()["quadro_chiesto"] or "").startswith(oggi)}
 
 
 def azioni_per(ora, fatto=None):
@@ -313,7 +326,7 @@ def azioni_per(ora, fatto=None):
         motivi.append("scansioni dalle 09:15")
     else:
         passati = None if fatto["scansione"] is None else (ora - fatto["scansione"]).total_seconds() / 60
-        if passati is not None and 0 <= passati < max(3, OGNI_MINUTI - 3):     # margine per i giri di GitHub in ritardo
+        if passati is not None and 0 <= passati < max(3, OGNI_MINUTI - 3) and not fatto.get("quadro"):     # margine per i giri in ritardo
             motivi.append(f"ultima scansione {passati:.0f} minuti fa")
         else:
             fare.append("scansione")
@@ -422,12 +435,15 @@ def _blocco():
 
 
 def esegui(azioni, ora, simulata, forza=False):
-    """Fa le azioni una dopo l'altra, nello stesso processo; un errore in una non ferma le altre. Ritorna il codice di
-    uscita: 0 se sono riuscite tutte."""
+    """Fa le azioni una dopo l'altra, nello stesso processo; un errore in una non ferma le altre. La scansione comincia dagli indici
+    (hourly_engine): è un attimo, e le chiusure non aspettano le azioni. Ritorna il codice di uscita: 0 se sono riuscite tutte."""
     uscita = 0
-    for azione in [a for a in AZIONI if a in azioni]:
+    for azione in [p for a in AZIONI if a in azioni for p in (("indici", a) if a == "scansione" else (a,))]:
         try:
-            if azione == "scansione":
+            if azione == "indici":
+                import hourly_engine
+                codice = hourly_engine.giro(ora, storico=simulata)
+            elif azione == "scansione":
                 import signal_engine
                 codice = signal_engine.esegui_scansione(ora, storico=simulata)
             elif azione == "allenamento":
@@ -449,6 +465,7 @@ def simula_giornata(giorno, log=print, fonte=None, impara=False):
     di adesso. Memoria in una cartella temporanea, nessun messaggio inviato. impara:
     alla fine i casi e i pesi allenati passano nella memoria vera del bot. Ritorna le righe del registro di quel giorno."""
     import daily_trainer
+    import hourly_engine
     import market_discovery
     import signal_engine
     if not giorno_di_borsa(giorno):
@@ -470,6 +487,7 @@ def simula_giornata(giorno, log=print, fonte=None, impara=False):
                 fatto = {"scansione": None, "investimenti": True, "settimanale": True, "allenamento": True}
                 if "scansione" in azioni_per(ora, fatto)[0]:
                     scansioni += 1
+                    hourly_engine.giro(ora, storico=True, fonte=fonte, log=log)
                     signal_engine.esegui_scansione(ora, storico=True, fonte=fonte, log=log)
             log(f"(giri di scansione simulati: {scansioni})")
             daily_trainer.allena(dt.datetime.combine(giorno, ALLENAMENTO_DA, ROME), forza=True, storico=True, fonte=fonte, log=log)
@@ -526,6 +544,8 @@ def main(argv=()):
     import notifier
     gia_letti = (os.environ.get("BOT_DECISO") or "").strip()      # il primo passo del workflow ha già risposto ai comandi
     comandi = False if simulata or gia_letti else notifier.ascolta(ora)
+    if comandi and scelta == "auto":                              # /occasioni può chiedere una scansione anche subito dopo l'ultima
+        azioni, motivo = azioni_per(ora)
     if "--decidi" in argv:
         partita = True
         if manuale:

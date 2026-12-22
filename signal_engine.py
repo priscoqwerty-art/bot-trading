@@ -30,7 +30,7 @@ Che cosa succede a ogni scansione, per i 18 candidati di market_discovery.py e p
    o -2, tassi -10 (LONG su tecnologia e titoli di crescita se ^TNX sale oltre l'1,5% in giornata), meno penalità e
    correzioni dell'allenamento. Indice e settore si misurano dall'apertura di oggi. 80-100 SEGNALE FORTE, 65-79 MODERATO,
    sotto 65 FLAT / NON OPERARE. Con ^VIX sopra 25 servono 75 punti. A chi non rispetta la regola resta il 65% dei
-   punti, quindi al massimo 62,4: serve solo a dire quanto è vicino (Radar Anti-Silenzio).
+   punti, quindi al massimo 62,4: serve solo a dire quanto è vicino (Quadro del mercato).
 4. Blocchi: settore contrario, notizia critica contraria nelle ultime 12 ore, conti trimestrali entro un'ora, scudo eventi
    macro (nessun ingresso da 30 minuti prima a 30 minuti dopo le decisioni sui tassi di FED e BCE, DECISIONI_TASSI), dati in
    ritardo di oltre 20 minuti, prezzi di Finnhub e Yahoo distanti più dello 0,5%.
@@ -39,13 +39,16 @@ Che cosa succede a ogni scansione, per i 18 candidati di market_discovery.py e p
 6. Leva: la più alta della fascia (FORTE fino a 5x, MODERATO fino a 3x, con lo scudo di liquidità 3x, con i conti
    trimestrali entro 24 ore 2x) con cui lo stop-loss costa al massimo il 10% del capitale investito; se nemmeno 2x ci sta
    si usa 2x, purché lo stop costi al massimo il 20%; oltre, nessun segnale.
-7. Portafoglio: al massimo un segnale per settore nella stessa seduta e due posizioni aperte insieme; dopo due stop-loss di
-   fila nessun nuovo segnale fino al giorno dopo. Dimensione: 15% del conto per un'azione, 8% per un indice.
+7. Portafoglio: al massimo due segnali per settore nella stessa seduta e tre posizioni aperte insieme (sulle 689 sedute rendono
+   più di uno e due); dopo due stop-loss di fila nessun nuovo segnale fino al giorno dopo. Dimensione: 15% del conto per
+   un'azione, 8% per un indice.
 8. Correzioni dell'allenamento serale ("appresi" in model_weights.json, limiti in APPRESI): volume relativo minimo più alto,
    punti in meno se indice o settore non sono allineati, stop-loss più largo, soglia dello score più alta, notizie lette più
    indietro nel tempo. Mai meno severe delle soglie di base; un caso fermato da una correzione resta osservato nel registro.
 9. Shadow trades: dei casi scartati per poco (fermati da un filtro, o vicini a tutte le condizioni della regola) la sera si
    verifica come sarebbero andati, per capire se i filtri sono stati troppo timidi o provvidenziali.
+Fuori da queste fasce orarie lavora il motore di ogni ora sugli indici americani (hourly_engine.py), e il Quadro del mercato mostra
+a qualsiasi ora le azioni più forti e più deboli: idee da osservare, perché nelle prove perdono circa lo spread (PROVA_IDEE).
 
 Uso:  python3 signal_engine.py      una scansione adesso (con BOT_ORA="AAAA-MM-GG HH:MM" a un'ora passata)
 """
@@ -95,6 +98,9 @@ REGOLE = {
         "prova": {"dal": "2024-04-22", "al": "2026-12-21", "sedute": 689, "casi": 163, "titoli": 71, "giorni": 98,
                   "in_guadagno_pct": 56.4, "netto_medio_pct": 0.498, "ev_r": 0.212}},
 }
+# Le idee del Quadro del mercato (idee(), qui sotto), provate a ogni ora sulle stesse 689 sedute: ingresso all'ora dopo, stop-loss a 1
+# ATR, uscita alla chiusura, netto dello 0,20%. Perdono circa lo spread: per questo non sono mai segnali.
+PROVA_IDEE = {"sedute": 689, "casi": 40494, "in_guadagno_pct": 40.6, "media_pct": -0.179}
 # Nome, scala (di quanto una misura può mancare la soglia prima di valere zero nello score) e formato di ogni misura.
 MISURE = {"rvol": ("volume relativo", 1.25, 2, ""), "movimento": ("movimento dall'apertura", 0.75, 2, " ATR"),
           "gap": ("gap di apertura", 0.5, 2, " ATR"), "atr_pct": ("ATR giornaliero", 3.0, 1, "%"),
@@ -123,19 +129,21 @@ PESI_BASE = {
     "pesi": {"regola": 70, "rvol": 10, "indice": 5, "settore_bonus": 5, "orizzonte": 2, "tassi_malus": 10},
     "filtri": {"gap_max_atr": 1.5, "volume_mercato_min": 0.70, "leva_scudo": 3, "tnx_max_pct": 1.5, "vix_max": 25,
                "soglia_con_vix": 75, "utili_leva2_ore": 24, "utili_flat_ore": 1, "scudo_macro_min": 30,
-               "segnali_per_settore": 1, "posizioni_max": 2, "stop_di_fila_max": 2},
+               "segnali_per_settore": 2, "posizioni_max": 3, "stop_di_fila_max": 2},
     "soglie": {"moderato": 65, "forte": 80},
     "appresi": {k: base for k, base, _, _ in APPRESI.values()},
     "appresi_lungo": {k: base for k, base, _, _ in APPRESI_LUNGO.values()},
     "appresi_dal": {},
     "leve": {"FORTE": 5, "MODERATO": 3},
     "dimensionamento": {"azione_pct": 15, "indice_pct": 8, "conto_esempio_eur": 10000},
-    "parametri": {"spread_pct": 0.20, "rvol_pieno": 2.2, "indice_piatto_pct": 0.10, "limite_entra_atr": 0.10,
+    "parametri": {"spread_pct": 0.20, "spread_indici_pct": 0.02, "rvol_pieno": 2.2, "indice_piatto_pct": 0.10, "limite_entra_atr": 0.10,
                   "validita_entra_min": 10, "validita_attesa_min": 30, "perdita_stop_ideale_pct": 10.0,
                   "perdita_stop_max_pct": 20.0, "ritardo_max_min": 20, "scarto_finnhub_max_pct": 0.5,
                   "minuti_iniziali_esclusi": 15, "minuti_finali_esclusi": 60},
     "apprendimento": {"penalita_max": 35, "perdita_piena_r": 0.30, "peso_prove": 20, "min_prove": 5, "finestra_giorni": 60,
-                      "ripetizioni": 2, "ultime_operazioni": 20, "operazioni_per_tornare": 10},
+                      "ripetizioni": 2, "casi_controprova": 25, "casi_controprova_lungo": 8, "ultime_operazioni": 20,
+                      "operazioni_per_tornare": 10},
+    "ogni_ora": {"spento": False},
     "penalita": {},
     "regole_spente": [],
     "storia": [],
@@ -150,7 +158,7 @@ COLONNE = ["data", "ora", "ts", "origine", "motore", "ticker", "nome", "mercato"
            "score", "inviato", "motivo", "regola", "minuti", "rvol", "movimento", "gap", "atr_pct", "rsi_ieri", "beta",
            "forza_relativa", "posizione", "indice_rif", "indice_oggi", "settore_rif", "settore_oggi", "orizzonti", "vix",
            "tnx_pct", "scudo", "margine_sp200", *("pt_" + k for k in PUNTI), "timing", "prezzo", "limite", "valido_fino",
-           "stop", "stop_x", "target", "rr", "leva", "quota_pct", "vwap", "esito", "ora_ingresso", "prezzo_ingresso",
+           "stop", "stop_x", "target", "rr", "atteso_pct", "uscita_entro", "leva", "quota_pct", "vwap", "esito", "ora_ingresso", "prezzo_ingresso",
            "data_uscita", "ora_uscita", "prezzo_uscita", "rend_pct", "netto_pct", "cambio_ingresso", "cambio_uscita",
            "netto_leva_pct", "netto_eur", "netto_r",
            "mae_pct", "mfe_pct", "indice_dopo", "settore_dopo", "vix_dopo", "tnx_dopo", "rvol_dopo", "prove_stop", "causa",
@@ -962,6 +970,42 @@ def tieni_ombre(stato, valutati, origine):
     stato["ombre"] = dict(sorted(ombre.items(), key=lambda z: -float(z[1]["score"]))[:OMBRE_IN_MEMORIA])
 
 
+def idee(valutati, n=3):
+    """Per il Quadro del mercato: le azioni più forti (LONG) e più deboli (SHORT) di adesso tra i candidati, a qualsiasi ora. Prezzo
+    dalla parte giusta di apertura e VWAP, almeno 0,25 ATR dall'apertura, volume relativo da 1,25 in su, dati freschi e niente conti
+    trimestrali a ridosso; prima quelle con più volume e con l'indice dalla loro parte (il criterio misurato in PROVA_IDEE). Ogni
+    idea porta con sé v["idea"]: lo stop-loss a 1 ATR giornaliero."""
+    out = {"LONG": [], "SHORT": []}
+    for v in sorted(valutati, key=lambda z: (-(z["punti"]["rvol"] + z["punti"]["indice"]), -(z["misure"].get("movimento") or 0))):
+        m = v["misure"]
+        if (v["ticker"].startswith("^") or not v["side"] or v["vwap"] is None or v["gravi"] > bool(v["mancano"]) or v["conti"]["flat"]
+                or (m.get("rvol") or 0) < 1.25 or (m.get("movimento") or 0) < 0.25 or not m.get("atr_pct") or len(out[v["lato"]]) >= n):
+            continue
+        v["idea"] = {"stop_pct": m["atr_pct"], "stop": v["prezzo"] * (1 - v["side"] * m["atr_pct"] / 100)}
+        out[v["lato"]].append(v)
+    return out
+
+
+def _manda_quadro(fonte, stato, memoria, valutati, fascia, W, ora, cambio, log):
+    """Il Quadro del mercato, alle sue ore o su richiesta. Le idee restano nello stato di oggi: la sera daily_trainer.py le verifica."""
+    import hourly_engine as HE
+    trovate = idee([v for v in valutati if v["ticker"] not in stato["segnali"]])
+    vicini = [v for v in sorted(valutati, key=lambda z: -z["score"])          # solo se la fascia oraria della loro regola deve ancora finire
+              if v["regola"] and v["misure"]["minuti"] < REGOLE[v["regola"]]["minuti"][1] and v["gravi"] <= bool(v["mancano"])][:3]
+    n, vinte, somma = (sum(x[k] for x in memoria["idee"]) for k in (1, 2, 3))
+    testo = NT.testo_quadro(ora, CE.mercati_di_ingresso(ora), HE.quadro(ora, stato, fonte, log), trovate, vicini,
+                            (n, vinte / n * 100, somma / n) if n >= 20 else None, cambio,
+                            "circuit breaker fino a domani" if stato["sospeso"] else f"in pausa {stato['pausa']}" if stato["pausa"] else "")
+    if not NT.invia(testo, log=log):
+        return
+    NT.segna_quadro(stato, fascia, ora)
+    if fascia == "chiesto":
+        CE.ricorda(quadro_chiesto=None)
+    for v in trovate["LONG"] + trovate["SHORT"]:
+        stato["idee"].setdefault(f"{v['ticker']} {v['lato']}", {"ts": int(ora.timestamp()), "mercato": v["mercato"],
+                                                               "prezzo": round(v["prezzo"], 5), "stop": round(v["idea"]["stop"], 5)})
+
+
 def _avvisa(fonte, stato, valutati, W, aperti, ora, cambio, origine, log):
     """Manda i segnali, dal più forte, con i limiti di portafoglio e il controllo delle notizie. Ritorna le righe nuove del
     registro: i segnali inviati e, una volta al giorno per titolo e direzione, i casi che rispettavano una regola ma non
@@ -1001,14 +1045,14 @@ def _avvisa(fonte, stato, valutati, W, aperti, ora, cambio, origine, log):
 
 
 def esegui_scansione(ora, storico=False, fonte=None, log=print):
-    """Una scansione completa all'ora `ora`: scoperta, valutazione, avvisi, radar, promemoria, registro. Nell'ultima ora di
-    seduta, quando non si può più entrare, segue solo i segnali già inviati. Ritorna 0 se riuscita."""
+    """Una scansione completa all'ora `ora`: scoperta, valutazione, avvisi, Quadro del mercato, promemoria, registro. Nell'ultima ora
+    di seduta, quando non si può più entrare, segue solo i segnali già inviati. Ritorna 0 se riuscita."""
     t0 = time.time()
     live = not storico
     aperti = CE.mercati_aperti(ora)
     stato, memoria, W = NT.carica_stato(ora.date()), CE.memoria(), carica_pesi()
     stato["pausa"] = NT.dal(memoria["in_pausa_dal"]) if memoria["paused"] else None
-    par = W["parametri"]
+    par, chiesto = W["parametri"], (memoria["quadro_chiesto"] or "").startswith(ora.date().isoformat())
     log(f"== scansione {ora:%d/%m/%Y %H:%M}{' (dati storici)' if storico else ''} · mercati aperti: "
         f"{', '.join(sorted(aperti)) or 'nessuno'} · soglie {'/'.join(NT.num(x, 0) for x in soglie(W))}"
         + (f" · SEGNALI IN PAUSA {stato['pausa']}" if stato["pausa"] else ""))
@@ -1025,17 +1069,17 @@ def esegui_scansione(ora, storico=False, fonte=None, log=print):
             valutati, dati, cambio, ritardo = _cerca(fonte, ora, live, W, stato, aperti, ingressi, seguiti, log)
         else:
             log("ultima ora di seduta: nessun nuovo ingresso, seguo " + (", ".join(seguiti) or "solo il calendario"))
+            if chiesto and NT.invia(NT.testo_quadro_chiuso(ora), log=log):      # /occasioni arrivato all'ultimo minuto utile
+                CE.ricorda(quadro_chiesto=None)
             valutati, dati = [], MD.in_parallelo(lambda s: fonte.barre5(s, ora), seguiti)
             ritardo = {m: MD.ritardo_dati(dati, m, ora) if live else MD.RITARDO_STORICO.get(m, 0) for m in aperti}
             cambio = NT.cambio_del_momento(stato, fonte.cambio, ora, log) if any(MD.mercato_di(s) == "US" for s in seguiti) else None
         monitora(stato, dati, ora, live, log, cambio, ritardo, W)
         nuove = _avvisa(fonte, stato, valutati, W, aperti, ora, cambio, "simulazione" if storico else "dal vivo", log)
         aggiungi_al_registro(nuove)
-        fascia = NT.radar_dovuto(stato, ora)
-        if fascia and valutati:                                   # mai un Radar vuoto: si riprova al giro dopo
-            top = [v for v in sorted(valutati, key=lambda z: -z["score"]) if v["side"]][:3]
-            if top and NT.invia(NT.testo_radar(top, ora, W, cambio, (top[0].get("macro") or {}).get("vix")), log=log):
-                NT.segna_radar(stato, fascia, ora)
+        fascia = NT.quadro_dovuto(stato, ora, chiesto)
+        if fascia and valutati:                                   # senza titoli valutati si riprova al giro dopo
+            _manda_quadro(fonte, stato, memoria, valutati, fascia, W, ora, cambio, log)
         for m in NT.promemoria_dovuti(stato, ora, aperti):
             if NT.invia(NT.testo_promemoria(m, stato, ora, aperti[m][1], cambio, par["spread_pct"]), log=log):
                 NT.segna_promemoria(stato, m, ora)

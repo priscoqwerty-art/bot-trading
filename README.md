@@ -3,7 +3,8 @@
 Il bot gira da solo su GitHub, con il PC spento, e scrive su Telegram. Ha due motori separati:
 
 - ⚡ **Intraday a leva:** ogni 5 minuti scansiona circa 600 titoli e manda segnali LEVA LONG o LEVA SHORT da chiudere in
-  giornata.
+  giornata; ogni mezz'ora, dalle 10:00 alle 20:30, cerca un segnale di 3 ore su S&P 500 e Nasdaq 100. Quattro volte al giorno, e ogni
+  volta che lo chiedi con `/occasioni`, manda il Quadro del mercato: indici, oro, azioni più forti e più deboli del momento.
 - 🏛️ **Investimenti di lungo termine, senza leva:** ogni sera tra le 18:25 e le 18:45 dice quali azioni comprare e, per quelle
   già comprate, quando venderle.
 
@@ -20,7 +21,7 @@ La prima riga dice sempre di che cosa si tratta:
 
 | Prima riga | Che cosa contiene |
 |---|---|
-| `⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]` | `-> LEVA LONG` o `-> LEVA SHORT`: ingresso, stop-loss, target, leva massima e ora entro cui chiudere. `-> CHIUDI ORA`: stop o target toccato, oppure promemoria di fine seduta. `-> ANNULLA L'ORDINE`: ingresso non raggiunto in tempo. `-> NESSUN SEGNALE`: Radar. `-> STOP AI NUOVI SEGNALI`: due stop-loss di fila. `-> SEGNALI IN PAUSA` e `-> SEGNALI ATTIVI`: risposte ai comandi. |
+| `⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]` | `-> LEVA LONG` o `-> LEVA SHORT`: ingresso, stop-loss, target, leva massima e ora entro cui chiudere. `-> CHIUDI ORA`: stop o target toccato, oppure promemoria di fine seduta. `-> ANNULLA L'ORDINE`: ingresso non raggiunto in tempo. `-> QUADRO DEL MERCATO`: idee LONG e SHORT da osservare. `-> STOP AI NUOVI SEGNALI`: due stop-loss di fila. `-> SEGNALI IN PAUSA` e `-> SEGNALI ATTIVI`: risposte ai comandi. |
 | `🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]` | `-> ACQUISTO AZIONE/ETF`: prezzo, stop-loss, target e quota. `-> VENDI ORA`: motivo e risultato in euro. `-> ACQUISTI IN PAUSA`: mercato debole. `-> STATO DEL PORTAFOGLIO`: risposta a /stato. `-> RIEPILOGO SETTIMANALE`: la domenica. |
 | `⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]` | Report serale, risposta a un comando sconosciuto, conferma dell'avvio a mano, avviso se il bot ha un problema. |
 
@@ -28,16 +29,18 @@ La prima riga dice sempre di che cosa si tratta:
   scattano sul prezzo del titolo, non su quello del certificato.
 - **Niente doppioni.** Gli avvisi già mandati stanno in `sent_alerts_today.json`: un titolo si ripete solo se passa da
   MODERATO a FORTE. È una conferma della stessa operazione: valgono i livelli del primo avviso, senza altro capitale.
-- **Radar Anti-Silenzio.** Se alle 10:30 (Europa) o alle 16:15 (USA) non è partito nessun segnale, arrivano i 3 titoli con lo
-  score più alto, solo da osservare.
+- **Quadro del mercato.** Alle 10:30, 13:30, 16:15 e 19:00, anche se sono già partiti dei segnali: direzione prevista di S&P 500,
+  Nasdaq 100 e oro per le 3 ore dopo, le 3 azioni più forti (idee LONG) e le 3 più deboli (idee SHORT) con il loro stop, i titoli più
+  vicini a un segnale. **Sono idee da osservare, non segnali:** nelle prove le azioni scelte così hanno perso (punto 7).
 - **Promemoria di chiusura:** 17:15 per l'Europa, 21:40 per gli USA, solo se c'è un segnale ancora aperto.
 
 ## 2. Comandi da scrivere al bot
 
 | Comando | Che cosa fa |
 |---|---|
+| `/occasioni` | Il Quadro del mercato di adesso, a qualsiasi ora in cui si può entrare (09:15-21:00). Con le borse chiuse dice quando si riparte. |
 | `/stato` | Saldo del conto di prova da €10.000 e investimenti attivi, ai prezzi di adesso. |
-| `/pausa` | Niente nuovi segnali intraday. Quelli già aperti si seguono fino alla chiusura, gli investimenti continuano. |
+| `/pausa` | Niente nuovi segnali intraday e niente Quadro. Quelli già aperti si seguono fino alla chiusura, gli investimenti continuano. |
 | `/riprendi` | I segnali intraday ripartono. |
 
 Il bot legge i comandi all'inizio di ogni giro: risponde di solito entro 5-6 minuti a borse aperte, entro un'ora di notte e nel fine
@@ -85,12 +88,28 @@ volume relativo sopra 1,25; in più guarda S&P 500, Nasdaq 100, DAX ed Euro Stox
 | **CROLLO EUROPA**, LEVA SHORT | 11:00-11:30 | beta ≥ 1; perde almeno 4 punti più del DAX da ieri; vicino al minimo della seduta | 0,5 ATR | R:R netto 1,65 |
 
 Per tutte: volume relativo ≥ 1,25 e prezzo dalla parte giusta dell'apertura e del VWAP. Se non scatta né lo stop né il target si
-chiude a fine seduta. Quindi **i segnali arrivano solo in quelle tre fasce orarie**, circa 2-5 a settimana.
+chiude a fine seduta. Queste tre regole valgono solo nelle loro fasce orarie: nelle ultime 689 sedute avrebbero dato 4,2 segnali a
+settimana, con almeno un segnale nel 43% delle giornate. Le altre ore le copre il motore qui sotto.
 
-- In Europa nessuna regola LONG ha retto alle prove, e sugli indici nessuna supera lo spread: lì il bot osserva soltanto.
+- In Europa nessuna regola LONG ha retto alle prove, e sugli indici nessuna di queste supera lo spread.
 - **Score.** 70 punti per la regola, fino a 10 per i volumi, poi indice, settore, orizzonti a 5 minuti, 15 minuti e 1 ora,
   tassi, correzioni dell'allenamento. Di base da 80 SEGNALE FORTE (leva fino a 5x), da 65 MODERATO (fino a 3x), sotto 65
-  niente. Con il VIX sopra 25 servono 75 punti. L'allenamento iniziale ha già alzato le due soglie a 90 e 75 (punto 6).
+  niente. Con il VIX sopra 25 servono 75 punti.
+
+**Il motore di ogni ora, sugli indici** (`hourly_engine.py`). Dalle 10:00 alle 20:30, ogni mezz'ora, un modello prevede il movimento di
+S&P 500 e Nasdaq 100 nelle 3 ore dopo, attraverso i loro future, che scambiano anche quando New York è chiusa. Se il più forte dei due
+arriva a +0,04% atteso parte un segnale LEVA LONG, a −0,04% LEVA SHORT (FORTE da 0,05%). È un guadagno atteso minuscolo: qui sotto e al
+punto 7 c'è scritto perché.
+
+- **Ingresso** subito, valido 10 minuti. **Stop-loss** a una volatilità giornaliera (circa l'1% dell'indice). **Uscita** dopo 3 ore, al
+  massimo alle 21:50 e mezz'ora prima di una decisione sui tassi: arriva CHIUDI ORA. Una posizione alla volta.
+- **Quanto spesso.** Da 4 a 6 segnali a settimana nelle prove, almeno uno in circa 4 giornate su 10: non a ogni ora di ogni giorno.
+- **Il modello** (`hourly_model.json`): 100 piccoli alberi di regressione, allenati su barre a 5 minuti dal 2005 al 2020. Guarda gap,
+  ultimi giorni, distanza dalle medie, movimento dall'apertura, ultima ora, ora del giorno.
+- **Oro:** lo prevede e lo registra, ma non manda segnali, perché nelle prove è in pareggio. DAX ed Euro Stoxx 50 non hanno dato niente.
+- **Freno.** Se negli ultimi 60 giorni dal vivo, con almeno 20 operazioni, sta perdendo in modo chiaro, si ferma da solo e lo scrive nel
+  report serale. Dopo due stop-loss nella stessa giornata si riparte il giorno dopo.
+- Niente segnali quando New York è chiusa o fa mezza seduta.
 
 **Protezioni**
 
@@ -104,7 +123,7 @@ chiude a fine seduta. Quindi **i segnali arrivano solo in quelle tre fasce orari
 | Gap di apertura | Oltre 1,5 ATR è vietato entrare subito: ordine limite tra VWAP ed EMA9, valido 30 minuti. |
 | Notizie e trimestrali | Una notizia critica contraria nelle ultime 12 ore blocca il segnale. Conti entro 24 ore: leva massima 2x. Entro un'ora: niente segnale. |
 | Liquidità ridotta | Dal 20 dicembre al 3 gennaio, nelle mezze sedute e con volumi sotto il 70% della media: avviso `[ATTENZIONE: LIQUIDITÀ FESTIVA RIDOTTA - VERIFICARE SPREAD SU SCALABLE]` e leva massima 3x. |
-| Concentrazione | Un segnale per settore a seduta, due posizioni aperte insieme. |
+| Concentrazione | Due segnali per settore a seduta, tre posizioni aperte insieme (oltre a quella sugli indici). |
 | Circuit breaker | Due stop-loss di fila: nessun nuovo segnale fino al giorno dopo. |
 | Leva | La più alta con cui lo stop costa al massimo il 10% del capitale investito. Se nemmeno 2x ci sta si usa 2x, purché lo stop costi al massimo il 20%. |
 
@@ -157,7 +176,9 @@ nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stat
 
 1. **Verifica** ogni segnale candela per candela: ingresso, stop, target o chiusura, risultato netto in euro dal prezzo di
    ingresso, massimo movimento contro (MAE) e a favore (MFE).
-2. **Diagnosi di ogni perdita, previsione contro realtà.** La causa è la prima che trova:
+2. **Previsioni di ogni ora e idee.** Confronta con il prezzo vero ogni previsione su S&P 500, Nasdaq 100 e oro, anche quelle senza
+   segnale, e ogni idea del Quadro. Il report dice quante erano giuste.
+3. **Diagnosi di ogni perdita sulle azioni, previsione contro realtà.** La causa è la prima che trova:
 
    | Causa | Quando |
    |---|---|
@@ -168,11 +189,12 @@ nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stat
    | Falso breakout o ingresso tardivo | Nessuna delle altre: il movimento si è girato o non è mai partito. |
    | Cambio | Il titolo ha guadagnato, ma il dollaro ha perso di più. Non corregge nessun parametro. |
 
-3. **Shadow trades.** I 3 candidati migliori scartati per poco si verificano come segnali veri: il report dice se il filtro è
+4. **Shadow trades.** I 3 candidati migliori scartati per poco si verificano come segnali veri: il report dice se il filtro è
    stato provvidenziale o troppo timido. Quelli che non rispettavano una regola si raccontano soltanto.
-4. **Correzione, solo dalla seconda volta.** Un errore isolato si scrive e basta. Se la stessa causa torna almeno 2 volte nelle
-   ultime 20 operazioni, il parametro collegato si muove di un passo, ma solo se nei casi recenti la correzione avrebbe
-   migliorato il risultato. Torna indietro di un passo dopo 10 operazioni senza ripetizioni, oppure dopo almeno 2 occasioni
+5. **Correzione, solo dalla seconda volta e solo con le prove.** Un errore isolato si scrive e basta. Se la stessa causa torna
+   almeno 2 volte nelle ultime 20 operazioni, il parametro collegato si muove di un passo, ma solo se la correzione avrebbe migliorato
+   il risultato su almeno 25 casi del registro (8 per il lungo termine, che fa meno operazioni). Con meno casi correggeva per caso e
+   perdeva segnali buoni (punto 7). Torna indietro di un passo dopo 10 operazioni senza ripetizioni, oppure dopo almeno 2 occasioni
    mancate, se in tutto avrebbero guadagnato. Non scende mai sotto il valore di base.
 
    | Causa | Parametro | Da | Al massimo |
@@ -185,15 +207,17 @@ nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stat
    | Mercato (lungo termine) | margine dell'S&P 500 sulla media | 0% | 3% |
    | Falso breakout (lungo termine) | forza relativa minima | 0 | 40 punti |
 
-5. **Penalità.** Una regola che perde in media negli ultimi 60 giorni perde punti, fino a non mandare più segnali.
-6. **Report** con il risultato netto del giorno in euro, il perché delle perdite, gli shadow trades e i parametri per domani.
+6. **Penalità.** Una regola che perde in media negli ultimi 60 giorni perde punti, fino a non mandare più segnali.
+7. **Report** con il risultato netto del giorno in euro, il perché delle perdite, gli shadow trades, le previsioni di ogni ora e i
+   parametri per domani.
 
 I parametri sono in `model_weights.json`, con la storia di ogni modifica; per azzerare le correzioni basta cancellare la voce
 `appresi`. Il registro tiene le ultime 90 sedute.
 
-**Allenamento iniziale.** Il bot parte con quello che ha imparato dalle 36 sedute dal 2 novembre al 21 dicembre 2026, simulate con
-dati veri: soglie dello score a 75 e 90 invece di 65 e 80, e 5 punti in meno se l'indice o il settore non è allineato. I loro casi,
-segnati `simulazione` nel registro, servono all'allenamento e non entrano né nei risultati del report né nel conto di prova.
+**Allenamento iniziale.** Nel registro ci sono già i casi delle 36 sedute dal 2 novembre al 21 dicembre 2026, simulate con dati veri e
+segnati `simulazione`: servono all'allenamento e non entrano né nei risultati del report né nel conto di prova. Da quei pochi casi il bot
+aveva alzato le soglie a 75 e 90. Il 22 dicembre 2026 sono tornate a 65 e 80: su 689 sedute i segnali tagliati guadagnavano in media lo
+0,272%.
 
 ## 7. Che cosa dicono le prove (leggilo)
 
@@ -206,15 +230,32 @@ aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di s
 | RIMBALZO FALLITO USA | 352 | 53,1% | +0,432% | +0,144R |
 | CROLLO EUROPA | 163 | 56,4% | +0,498% | +0,212R |
 
+- **Tutte insieme, con i limiti di portafoglio del bot** (3 posizioni aperte, 2 segnali per settore): 578 segnali, 4,2 a settimana, 54,0%
+  in guadagno, +0,395% in media (incertezza ±0,253%). Con 2 posizioni e un segnale per settore erano 451, +0,342% in media.
+- **Allargare le regole le peggiora.** I casi aggiunti da condizioni un po' più larghe perdono: FORZA USA −0,203%, RIMBALZO FALLITO
+  −0,065%, CROLLO EUROPA −0,229% in media.
+- **Le azioni più forti e più deboli a qualsiasi ora perdono.** 40.494 casi su 689 sedute, tenuti fino a 3 ore: 40,6% in guadagno, −0,179%
+  in media, cioè circa lo spread. Per questo il Quadro del mercato le chiama idee, non segnali.
 - **Non sono una prova di guadagno futuro.** Con così tante combinazioni qualcuna resta positiva per caso. Quando le migliori
   regole del 2024-2025 sono state provate sul 2026, hanno perso in media circa lo spread: tra −0,03% e −0,28% a operazione.
 - **Le ultime 36 sedute** (2 novembre - 21 dicembre 2026) rifatte con questo codice, €10.000, leva degli avvisi, spread e cambio
-  compresi: +€722 senza allenamento (34 segnali, 31 eseguiti, 48% in guadagno), +€645 con l'allenamento. Ma quelle sedute sono
-  tra i dati usati per scegliere le regole.
-- **Il 21 dicembre 2026** nessun segnale: €0.
-- **L'allenamento serale finora non ha migliorato il risultato.** Su 689 sedute, somma dei rendimenti senza leva: +153,2% con 436
-  segnali senza allenamento, +136,7% con 384 segnali con l'allenamento; la media per segnale è quasi la stessa (+0,351% e +0,356%).
+  compresi: 46 segnali, 6,4 a settimana, 51% in guadagno, +€964. Ma quelle sedute sono tra i dati usati per scegliere le regole.
+- **L'allenamento serale finora non ha migliorato il risultato.** Su 689 sedute, somma dei rendimenti senza leva: +230,4% senza
+  allenamento, +221,2% con le correzioni di adesso, +200,5% con quelle di prima, che si fidavano di 2 casi.
 - **I filtri sui quasi-segnali funzionano.** I 60 shadow trades di quelle 36 sedute avrebbero perso in media lo 0,21% l'uno.
+
+**Motore di ogni ora sugli indici.** Senza leva, al netto di uno spread dello 0,02% (è una mia ipotesi: quello vero dei Turbo guardalo su
+Scalable):
+
+| Periodo | Operazioni | A settimana | In guadagno | Guadagno medio | Incertezza |
+|---|---|---|---|---|---|
+| 2009-2020, anni mai visti dal modello che li prevedeva | 3.296 | 5,9 | 50,2% | +0,011% | ±0,023% |
+| Agosto 2024 - dicembre 2026, mai visti | 278 | 3,6 | 58,6% | +0,059% | ±0,064% |
+
+- **Le commissioni se lo mangiano quasi tutto.** Con l'8% di €10.000 e leva 5x muovi €4.000: +0,059% sono €2,36 a operazione, e due
+  ordini da €0,99 costano €1,98. Questo motore serve a esserci a ogni ora, non a guadagnare di più: se il tuo piano fa pagare gli ordini,
+  i segnali che contano sono quelli delle tre regole sulle azioni.
+- Con il codice vero sulle 35 sedute dal 13 ottobre al 22 dicembre 2026: 45 operazioni, 60,0% in guadagno, +0,130% in media. Pochi casi.
 
 **Lungo termine.** Prova storica con le stesse regole tecniche, 5 posizioni, costi compresi, senza dividendi:
 
@@ -242,6 +283,8 @@ aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di s
 | Quando | Che cosa fa |
 |---|---|
 | Lun-Ven, 09:15-22:00 | Scansione ogni 5 minuti se almeno una borsa è aperta |
+| Lun-Ven, 10:00-20:30 | Ogni mezz'ora, previsione a 3 ore su S&P 500, Nasdaq 100 e oro |
+| Lun-Ven, 10:30, 13:30, 16:15 e 19:00 | Quadro del mercato |
 | Lun-Ven, 18:25-18:45 | Controllo degli investimenti: prima le vendite, poi gli acquisti |
 | Lun-Ven, 22:25-22:45 | Allenamento e report |
 | Domenica, 17:55-18:20 | Riepilogo settimanale |
@@ -261,6 +304,8 @@ chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le 
 
 - **Europa in ritardo.** I prezzi europei di Yahoo arrivano con circa 15 minuti di ritardo: ogni avviso scrive l'ora dei dati.
   Guarda sempre il prezzo su Scalable prima di un ordine.
+- **Future in ritardo.** Il motore di ogni ora guarda i future di S&P 500, Nasdaq 100 e oro, che Yahoo dà con 10 minuti di ritardo: il
+  messaggio scrive l'ora dei dati. Il prezzo di riferimento resta quello su Scalable.
 - **USA.** Prezzo dal vivo di Finnhub per i titoli selezionati, al massimo 55 chiamate al minuto. Se Finnhub non copre un titolo vale
   Yahoo.
 - **Yahoo è gratuito e senza garanzie.** Se non risponde, il giro si salta e si riprova dopo 5 minuti; dopo tre giri falliti di fila
@@ -284,6 +329,7 @@ chiude alle 14:00). Quando l'ora legale di Stati Uniti ed Europa è sfasata, le 
 |---|---|
 | `market_discovery.py` | Universo, prezzi, settori, notizie, cambio. |
 | `signal_engine.py` | Regole intraday, score, protezioni, leva, date di FED e BCE. |
+| `hourly_engine.py`, `hourly_model.json` | Motore di ogni ora su S&P 500, Nasdaq 100 e oro, con il suo modello. |
 | `investment_engine.py` | Investimenti di lungo termine. |
 | `paper_portfolio.py` | Conto di prova. |
 | `daily_trainer.py` | Verifica, diagnosi, shadow trades, correzioni, report. |

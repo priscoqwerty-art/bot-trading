@@ -12,7 +12,10 @@ poi va dalla parte giusta ma tocca prima lo stop-loss, o in cui si entra troppo 
    si aggiunge la realtà misurata sulle candele giornaliere.
 2. SHADOW TRADES: i 3 casi scartati oggi con lo score più alto, fermati da un filtro oppure vicini a tutte le condizioni della
    loro regola, si verificano come se fossero partiti: il filtro è stato troppo timido o provvidenziale?
-3. CONTO DI PROVA: le operazioni chiuse entrano in paper_portfolio.json, un conto virtuale partito da €10.000.
+3. CONTO DI PROVA: le operazioni chiuse entrano in paper_portfolio.json, un conto virtuale partito da €10.000. Prima si verificano
+   anche i segnali di ogni ora sugli indici (hourly_engine.py), sulle barre a 5 minuti dei future, e le idee del Quadro del
+   mercato, che valgono solo come statistica. Il freno: se negli ultimi 60 giorni i segnali di ogni ora, da 20 in su, stanno
+   perdendo in modo netto (FRENO), il bot smette di mandarli e continua a misurarli finché non migliorano.
 4. DIAGNOSI: per ogni perdita, quale ipotesi della previsione è stata smentita (CAUSE), in quest'ordine:
    notizia contraria uscita dopo l'ingresso · stop-loss troppo stretto rispetto al MAE (con uno stop più largo l'operazione
    si sarebbe salvata) · inversione di indice o settore, picco di VIX o tassi · esaurimento dei volumi · falso breakout o
@@ -26,8 +29,9 @@ poi va dalla parte giusta ma tocca prima lo stop-loss, o in cui si entra troppo 
    - un'occasione mancata (un caso fermato solo da un parametro corretto, che ha chiuso in guadagno) lo allarga di un passo
      se si è ripetuta almeno 2 volte. Mai sotto il valore di base: le condizioni delle regole non si allargano da sole,
      perché due casi fortunati non smentiscono una prova su 689 sedute;
-   - controprova: sui casi degli ultimi 60 giorni la modifica deve cambiarne almeno 2 e migliorare il netto, altrimenti la
-     diagnosi si scrive ma il parametro resta com'è;
+   - controprova: sui casi degli ultimi 60 giorni la modifica deve cambiarne almeno 25 (8 per gli investimenti, che sono pochi) e
+     migliorare il netto, altrimenti la diagnosi si scrive ma il parametro resta com'è. Con 2 casi bastava un po' di sfortuna:
+     rifacendo sera per sera le 689 sedute della ricerca quelle correzioni toglievano guadagno, con 25 quasi non ne tolgono;
    - dopo 10 operazioni senza che la causa si ripeta due volte si torna indietro di un passo.
 6. PENALITÀ: una regola di ingresso in perdita perde punti: 35 × (perdita media / 0,30R) × n / (n + 20), da 5 casi in su. Una
    regola rispettata parte da circa 70 punti e per un segnale ne servono 65: bastano pochi punti per zittirla, e i casi
@@ -47,6 +51,7 @@ import sys
 import time
 
 import cloud_entrypoint as CE
+import hourly_engine as HE
 import investment_engine as IE
 import market_discovery as MD
 import notifier as NT
@@ -57,6 +62,7 @@ Z95 = 1.959963984540054
 CHIUSI = ("STOP", "TARGET", "CHIUSURA")
 SEDUTE_REGISTRO = 90              # sedute tenute in predictions_log.csv
 OMBRE = 3                         # shadow trades: quanti casi scartati si verificano ogni sera
+FRENO = 1.5                       # motore di ogni ora: si ferma se la media dei casi recenti è sotto zero di oltre 1,5 errori standard
 # I motivi scritti da signal_engine.valuta quando a fermare un caso è un parametro corretto dall'allenamento.
 FILTRI_APPRESI = ("score sotto la soglia", "volume minimo dell'allenamento")
 CAUSE = {"notizia": "notizia contraria uscita dopo l'ingresso", "stop": "stop-loss troppo stretto rispetto al MAE",
@@ -87,6 +93,11 @@ def _f(x):
 
 def intraday(righe):
     return [r for r in righe if (r.get("motore") or "intraday") == "intraday"]
+
+
+def delle_ore(righe, chiuse=False):
+    """Le operazioni del motore di ogni ora; con chiuse=True solo quelle finite con un risultato."""
+    return [r for r in righe if r.get("motore") == HE.MOTORE and (not chiuse or (r.get("esito") in CHIUSI and netto(r) is not None))]
 
 
 def dal_vivo(r):
@@ -150,7 +161,8 @@ def prove_stop(B, sig, r, W, fine):
 def _esito_in_riga(r, e, W, oggi, B=None, ctx=None):
     """Scrive nella riga del registro l'esito, i suoi numeri netti e la realtà misurata tra l'ingresso e l'uscita. ctx: le barre a
     5 minuti di indici, settori, VIX, Treasury ed EUR/USD."""
-    spread, conto = W["parametri"]["spread_pct"], W["dimensionamento"]["conto_esempio_eur"]
+    spread = W["parametri"]["spread_indici_pct" if r.get("motore") == HE.MOTORE else "spread_pct"]
+    conto = W["dimensionamento"]["conto_esempio_eur"]
     ora_txt = lambda x: dt.datetime.fromtimestamp(x, CE.ROME).strftime("%H:%M") if x else ""          # noqa: E731
     r.update(esito=e["esito"], ora_ingresso=ora_txt(e["ora_ingresso"]), prezzo_ingresso=SE._r(e["prezzo_ingresso"], 5),
              data_uscita=r["data"] if e["ora_uscita"] else "", ora_uscita=ora_txt(e["ora_uscita"]),
@@ -218,6 +230,80 @@ def verifica(righe, ora, W, fonte=None, log=print):
                 r["prove_stop"] = prove_stop(B, sig, r, W, fine)
             fatte += 1
     return fatte
+
+
+def verifica_ore(righe, ora, W, fonte=None, log=print):
+    """Verifica le operazioni del motore di ogni ora già finite, sulle barre a 5 minuti del future. Ritorna quante ne ha verificate."""
+    da_fare, oggi, fatte = {}, ora.date(), 0
+    limite_vecchie = (oggi - dt.timedelta(days=55)).isoformat()
+    for r in delle_ore(righe):
+        if r.get("esito"):
+            continue
+        if r["data"] < limite_vecchie:
+            r.update(esito="NON VERIFICABILE", verificato_il=oggi.isoformat())
+            fatte += 1
+        elif float(r["uscita_entro"]) <= ora.timestamp():
+            da_fare.setdefault(r["ticker"], []).append(r)
+    if not da_fare:
+        return fatte
+    fonte = fonte or MD.FonteViva(log)
+    dati, ctx = MD.in_parallelo(lambda s: fonte.barre5(s, ora), list(da_fare)), fonte.contesto([MD.CAMBIO_EURUSD], ora)
+    for tic, lista in da_fare.items():
+        if tic not in dati:
+            log(f"verifica {tic}: barre a 5 minuti non disponibili, riprovo domani")
+            continue
+        B = dati[tic][0]
+        for r in lista:
+            p = {"ts": int(float(r["ts"])), "esci_ts": int(float(r["uscita_entro"])), "lato": r["lato"], "prezzo": _f(r["prezzo"]), "stop": _f(r["stop"])}
+            if not len(B["t"]) or int(B["t"][-1]) + SE.BAR < p["esci_ts"] - 600:
+                continue                                              # barre dell'uscita non ancora disponibili
+            _esito_in_riga(r, HE.esito(B, p, p["esci_ts"]), W, oggi, None, ctx)
+            fatte += 1
+    return fatte
+
+
+def freno_ore(W, righe, oggi):
+    """Il motore di ogni ora può mandare segnali? Lo decide il netto dei suoi casi dal vivo degli ultimi 60 giorni, mandati o solo
+    osservati durante una pausa. Ritorna le modifiche (testo)."""
+    da = (oggi - dt.timedelta(days=W["apprendimento"]["finestra_giorni"])).isoformat()
+    x = [_f(r["netto_pct"]) for r in delle_ore(righe, chiuse=True) if dal_vivo(r) and r["data"] >= da and HE.GRUPPI.get(r["gruppo"], {}).get("manda")]
+    n, media, prima = len(x), sum(x) / len(x) if x else 0.0, bool((W.get("ogni_ora") or {}).get("spento"))
+    errore = math.sqrt(sum((v - media) ** 2 for v in x) / (n - 1) / n) if n > 1 else 0.0
+    spento = n >= 20 and media < -FRENO * errore
+    W["ogni_ora"] = {"spento": spento, "casi": n, "media_pct": round(media, 4), "aggiornata": oggi.isoformat()}
+    if spento == prima:
+        return []
+    prova = f"{n} operazioni negli ultimi {W['apprendimento']['finestra_giorni']} giorni, in media {NT.pct(media, 3)} netto senza leva"
+    W["storia"].append({"data": oggi.isoformat(), "chiave": "ogni_ora spento", "prima": prima, "dopo": spento, "prova": prova})
+    return [f"segnali di ogni ora sugli indici {'FERMATI, li osservo soltanto' if spento else 'RIATTIVATI'} ({prova})"]
+
+
+def verifica_idee(stato, memoria, ora, W, fonte, log=print):
+    """Le idee del Quadro del mercato di oggi, come se si fosse entrati subito con lo stop-loss indicato e usciti all'orario del
+    promemoria: [data, quante, in guadagno, somma % netta], o None se oggi non ce ne sono. Solo statistica: resta in bot_state.json."""
+    if not stato["idee"]:
+        return None
+    dati = MD.in_parallelo(lambda s: fonte.barre5(s, ora), sorted({k.split()[0] for k in stato["idee"]}), worker=12)
+    netti = []
+    for k, d in stato["idee"].items():
+        tic, lato = k.split()
+        s = CE.seduta(ora.date(), d["mercato"])
+        fine = (s[1] - dt.timedelta(minutes=NT.PROMEMORIA_MIN[d["mercato"]])).timestamp()
+        if tic not in dati or s[1] > ora or d["ts"] > fine - 600:
+            continue
+        B, side = dati[tic][0], 1 if lato == "LONG" else -1
+        tra = B["t"] + SE.BAR <= fine + 5
+        e = SE.esito_operazione({n: v[tra] for n, v in B.items()}, {"lato": lato, "ts": d["ts"], "limite": d["prezzo"] * (1 + side * 0.02),
+                                "valido_fino": d["ts"] + 900, "stop": d["stop"], "target": math.inf if side > 0 else 0.0, "timing": "ENTRA ORA"},
+                                fine + 5, fino_a_chiusura=True, chiusura_ts=fine)
+        if e["rend_pct"] is not None:
+            netti.append(e["rend_pct"] - W["parametri"]["spread_pct"])
+    if not netti:
+        return None
+    riga, da = [ora.date().isoformat(), len(netti), sum(1 for x in netti if x > 0), round(sum(netti), 3)], (ora.date() - dt.timedelta(days=60)).isoformat()
+    memoria["idee"] = [x for x in memoria["idee"] if da <= x[0] != riga[0]] + [riga]
+    log(f"idee del Quadro verificate: {riga[1]}, in guadagno {riga[2]}, somma netta {riga[3]:+.2f}%")
+    return riga
 
 
 def realta_lungo(r, dati):
@@ -412,9 +498,10 @@ def notizie_dopo(r, fonte, ora, log=print):
 
 
 def diagnostica(righe, ora, fonte, fonte_lungo=None, log=print):
-    """La diagnosi di tutte le perdite chiuse che non ce l'hanno ancora. Le notizie si cercano solo per le operazioni inviate."""
-    da_fare = [r for r in righe if (r.get("esito") in CHIUSI or r.get("motore") == "lungo termine") and not r.get("diagnosi")
-               and netto(r) is not None and netto(r) <= 0]
+    """La diagnosi di tutte le perdite chiuse che non ce l'hanno ancora. Le notizie si cercano solo per le operazioni inviate. I segnali
+    di ogni ora restano fuori: vengono da un modello, non da una regola con volumi e breakout da controllare."""
+    da_fare = [r for r in righe if (r.get("esito") in CHIUSI or r.get("motore") == "lungo termine") and r.get("motore") != HE.MOTORE
+               and not r.get("diagnosi") and netto(r) is not None and netto(r) <= 0]
     lunghi = [r for r in da_fare if r.get("motore") == "lungo termine"]
     if lunghi:
         U = MD.carica_universo()
@@ -456,7 +543,8 @@ def passa(r, W, appresi):
 
 def controprova(casi, W, chiave, prima, dopo):
     """Che cosa avrebbe fatto il passaggio di un parametro da `prima` a `dopo` sui casi chiusi degli ultimi giorni: (migliora?,
-    spiegazione); None al posto di sì o no se avrebbe cambiato meno di 2 casi."""
+    spiegazione); None al posto di sì o no se ne avrebbe cambiati troppo pochi per capirlo (casi_controprova)."""
+    minimo = W["apprendimento"]["casi_controprova_lungo" if chiave in W["appresi_lungo"] else "casi_controprova"]
     if chiave == "notizie_ore":
         return True, "sui casi passati non si può misurare"
     if chiave == "stop_x":
@@ -464,17 +552,17 @@ def controprova(casi, W, chiave, prima, dopo):
         i, j = (round((x - base) / passo) for x in (prima, dopo))
         prove = [x for x in ((r.get("prove_stop") or "").split() for r in casi) if len(x) > max(i, j) and x[i] != x[j]]
         diff = sum(float(x[j]) - float(x[i]) for x in prove)
-        return (diff > 0 if len(prove) >= 2 else None), f"avrebbe cambiato {len(prove)} dei casi recenti, {NT.pct(diff)} netto in tutto"
+        return (diff > 0 if len(prove) >= minimo else None), (f"avrebbe cambiato {len(prove)} dei casi recenti, {NT.pct(diff)} netto in tutto"
+                                                              + ("" if len(prove) >= minimo else f": ne servono almeno {minimo}"))
     if chiave in ("forza_min", "margine_mercato_pct"):
         colonna = {"forza_min": "forza_relativa", "margine_mercato_pct": "margine_sp200"}[chiave]
         tolti = [r for r in casi if prima <= (_f(r.get(colonna)) or 0) < dopo]
     else:
         ora_, poi = (dict(W["appresi"], **{chiave: x}) for x in (prima, dopo))
         tolti = [r for r in casi if passa(r, W, ora_) and not passa(r, W, poi)]
-    if len(tolti) < 2:
-        return None, "avrebbe fermato meno di 2 dei casi recenti"
     somma = sum(netto(r) for r in tolti)
-    return somma < 0, f"avrebbe fermato {len(tolti)} dei casi recenti, {NT.pct(somma)} netto in tutto"
+    prova = f"avrebbe fermato {len(tolti)} dei casi recenti, {NT.pct(somma)} netto in tutto"
+    return (None, f"{prova}: ne servono almeno {minimo} per decidere") if len(tolti) < minimo else (somma < 0, prova)
 
 
 def occasioni_mancate(casi, W, chiave, meno, dal):
@@ -573,9 +661,20 @@ def riga_esito(r, cambio=None):
     return base + e
 
 
+def riga_ora(r, cambio=None):
+    """Un'operazione del motore di ogni ora in una riga di testo."""
+    base = f"- {r['ora']} {r['nome']} LEVA {r['lato']} {r['leva']}x, {r['classe']}, atteso {NT.pct(_f(r['atteso_pct']), 3)}: "
+    if r.get("esito") not in CHIUSI:
+        return base + (r.get("esito") or "da verificare")
+    eur = _f(r.get("netto_eur"))
+    return (base + f"dalle {r['ora_ingresso']} alle {r['ora_uscita']}, {'STOP' if r['esito'] == 'STOP' else 'uscita a tempo'}. Netto "
+            f"{NT.pct(_f(r['netto_pct']))} sull'indice, {NT.pct(_f(r['netto_leva_pct']), 1)} con la leva"
+            f"{' e il cambio' if r.get('cambio_uscita') else ''}" + (f", {NT.euro(eur, d=2)}" if eur is not None else ""))
+
+
 def bilancio(righe):
     """(casi chiusi, in guadagno netto, netto medio % senza leva, somma in euro) di un gruppo di righe."""
-    c = casi_unici(righe, ombre=True)
+    c = casi_unici(righe, ombre=True) + delle_ore(righe, chiuse=True)
     netti = [netto(r) for r in c]
     return len(c), sum(1 for x in netti if x > 0), sum(netti) / len(c) if c else None, sum(_f(r.get("netto_eur")) or 0 for r in c)
 
@@ -609,28 +708,37 @@ def riga_ombra(i, r):
             f"{r['motivo'].replace('; ', ', ')} → {prova}: {verdetto(r)}")
 
 
-def report(oggi, righe, W, modifiche, ferme, conto=None, info="", cambio=None, simulata=False, ombre=()):
+def report(oggi, righe, W, modifiche, ferme, conto=None, info="", cambio=None, simulata=False, ombre=(), idee=None):
     """Il report serale: risultato netto del giorno in euro, perché delle perdite (previsione contro realtà), shadow trades,
     parametri aggiornati per domani. Conta solo i casi dal vivo (in una giornata simulata, quelli simulati). conto:
-    paper_portfolio.riassunto(), None nelle simulazioni. cambio: EUR/USD del momento, per gli euro accanto ai dollari."""
+    paper_portfolio.riassunto(), None nelle simulazioni. cambio: EUR/USD del momento, per gli euro accanto ai dollari. idee: il
+    risultato di verifica_idee()."""
     tutti = [r for r in righe if simulata or dal_vivo(r)]
     di_oggi = [r for r in intraday(tutti) if r.get("data") == oggi.isoformat()]
     inviati, osservati = [r for r in di_oggi if r.get("inviato") == "sì"], [r for r in scartati(di_oggi) if r.get("inviato") == "no"]
     venduti = [r for r in tutti if r.get("motore") == "lungo termine" and r.get("data_uscita") == oggi.isoformat()]
+    ore = [r for r in delle_ore(tutti) if r.get("data") == oggi.isoformat() and r.get("inviato") == "sì"]
     out = [f"{NT.SERVIZIO} -> REPORT SERALE", f"{CE.GIORNI[oggi.weekday()].capitalize()} {oggi:%d/%m/%Y}"]
     if conto:
         o = conto["oggi"]
         out.append(f"RISULTATO NETTO DEL GIORNO: {NT.euro(sum(o.values()), d=2)}"
-                   + (f" (intraday {NT.euro(o['intraday'], d=2)}, investimenti venduti {NT.euro(o['lungo termine'], d=2)})"
+                   + (f" (azioni intraday {NT.euro(o['intraday'], d=2)}, indici a ogni ora {NT.euro(o['ogni ora'], d=2)}, investimenti venduti "
+                      f"{NT.euro(o['lungo termine'], d=2)})"
                       if conto["chiuse_oggi"] else ", nessuna operazione chiusa"))
         out.append(NT.riga_conto(conto) + f" · da ieri sera {NT.euro(conto['da_ieri_eur'], d=2)}, contando anche gli investimenti ancora aperti")
     else:
         out.append(f"RISULTATO NETTO DEL GIORNO (simulato, conto di €{NT.num(W['dimensionamento']['conto_esempio_eur'], 0)}): "
-                   + NT.euro(bilancio(inviati)[3], d=2))
-    out.append(f"⚡ INTRADAY A LEVA: {NT.quanti(len(inviati), 'segnale inviato', 'segnali inviati')}")
+                   + NT.euro(bilancio(inviati + ore)[3], d=2))
+    out.append(f"⚡ AZIONI INTRADAY A LEVA: {NT.quanti(len(inviati), 'segnale inviato', 'segnali inviati')}")
     out += [riga_esito(r, cambio) for r in inviati]
     if osservati:
         out.append(_riga_bilancio(f"Casi osservati ma non inviati ({len(osservati)})", osservati))
+    out.append(f"⚡ INDICI A OGNI ORA: {NT.quanti(len(ore), 'segnale inviato', 'segnali inviati')}"
+               + (", motore fermato dal freno: lo osservo soltanto" if (W.get("ogni_ora") or {}).get("spento") else ""))
+    out += [riga_ora(r, cambio) for r in ore]
+    if idee:
+        out.append(f"Idee del Quadro del mercato, solo da osservare: {NT.quanti(idee[1], 'verificata', 'verificate')}, {idee[2]} in guadagno, in media "
+                   f"{NT.pct(idee[3] / idee[1])} netto senza leva")
     soldi = lambda r: None if _f(r.get("netto_eur")) is None else NT.euro(_f(r["netto_eur"]))          # noqa: E731
     out.append("🏛️ INVESTIMENTI VENDUTI: " + (", ".join(f"{r['ticker']} {r['esito']} {NT.pct(_f(r['netto_leva_pct']) or _f(r['netto_pct']))}"
                                                         + (f" ({soldi(r)})" if soldi(r) else "") for r in venduti) if venduti else "nessuno"))
@@ -652,8 +760,9 @@ def report(oggi, righe, W, modifiche, ferme, conto=None, info="", cambio=None, s
     out += ["- " + m for m in modifiche]
     out += ["- " + m for m in ferme]
     out.append("Correzioni in vigore: " + correzioni_in_vigore(W))
-    out.append(_riga_bilancio(f"Segnali intraday inviati negli ultimi {giorni} giorni",
-                              [r for r in intraday(tutti) if r.get("data", "") >= da and r.get("inviato") == "sì"]))
+    recenti = [r for r in tutti if r.get("data", "") >= da and r.get("inviato") == "sì"]
+    out.append(_riga_bilancio(f"Segnali sulle azioni inviati negli ultimi {giorni} giorni", intraday(recenti)))
+    out.append(_riga_bilancio(f"Segnali di ogni ora inviati negli ultimi {giorni} giorni", delle_ore(recenti)))
     finti = 0 if simulata else sum(1 for r in casi_unici(righe, lambda r: not dal_vivo(r) and r["data"] >= da))
     if finti:
         out.append(f"(In memoria ci sono anche {finti} casi simulati prima dell'avvio: servono all'allenamento, non contano qui sopra.)")
@@ -672,7 +781,11 @@ def riassunto_simulazione(righe, giorno, W, cambio=None):
     out = [f"\n=== RISULTATO DELLA SIMULAZIONE DEL {giorno:%d/%m/%Y} ===",
            f"Segnali che il bot avrebbe inviato: {len(inviati)}" + (" (" + ", ".join(f"{k} {n}" for k, n in esiti.items() if n) + ")" if inviati else "")]
     out += [riga_esito(r, cambio) for r in inviati]
-    out.append(_riga_bilancio(f"Totale su un conto di €{NT.num(conto, 0)}", inviati))
+    ore = [r for r in delle_ore(righe) if r["data"] == giorno.isoformat()]
+    if ore:
+        out.append(f"Segnali di ogni ora: {sum(1 for r in ore if r['inviato'] == 'sì')} sugli indici, più {sum(1 for r in ore if r['inviato'] == 'no')} solo osservati")
+        out += [riga_ora(r, cambio) + ("" if r["inviato"] == "sì" else f" · non inviato perché: {r['motivo']}") for r in ore]
+    out.append(_riga_bilancio(f"Totale su un conto di €{NT.num(conto, 0)}", inviati + [r for r in ore if r["inviato"] == "sì"]))
     if osservati:
         out.append(f"Casi che rispettavano una regola ma non sono stati inviati: {len(osservati)}")
         out += [riga_esito(r, cambio) + f" · non inviato perché: {r['motivo']}" for r in osservati]
@@ -684,7 +797,8 @@ def riassunto_simulazione(righe, giorno, W, cambio=None):
 def aggiorna_conto(righe, giorno):
     """Le operazioni intraday chiuse entrano nel conto di prova, con il saldo di stasera. Ritorna i numeri per il report."""
     attivi, P = IE.carica()["attivi"], PP.carica(giorno)
-    PP.chiudi_intraday(P, attivi, casi_unici(righe, lambda r: r.get("inviato") == "sì" and dal_vivo(r)), giorno)
+    chiuse = [r for r in casi_unici(righe) + delle_ore(righe, chiuse=True) if r.get("inviato") == "sì" and dal_vivo(r)]
+    PP.chiudi_intraday(P, attivi, sorted(chiuse, key=lambda r: (r["data"], r["ora_ingresso"])), giorno)
     PP.segna_saldo(P, attivi, giorno)
     PP.salva(P)
     return PP.riassunto(P, attivi, giorno)
@@ -710,7 +824,7 @@ def prepara_domani(ora, log=print):
 
 def impara(righe, W, giorno):
     """Penalità e correzioni di stasera in W: (modifiche, cause ripetute ma non corrette)."""
-    modifiche = penalita(W, righe, giorno)
+    modifiche = penalita(W, righe, giorno) + freno_ore(W, righe, giorno)
     fatte, ferme = correggi(W, righe, giorno)
     return fatte + modifiche, ferme
 
@@ -728,7 +842,9 @@ def allena(ora, forza=False, storico=False, fonte=None, fonte_lungo=None, log=pr
     fonte = fonte or (MD.FonteStorica(giorno, log) if storico else MD.FonteViva(log))
     W, righe, stato = SE.carica_pesi(), sfoltisci(SE.leggi_registro(), giorno), NT.carica_stato(giorno)
     ombre = scegli_ombre(righe, list(stato["ombre"].values()), giorno)
-    log(f"casi verificati: {verifica(righe, ora, W, fonte, log)}")
+    log(f"casi verificati: {verifica(righe, ora, W, fonte, log)}, di ogni ora: {verifica_ore(righe, ora, W, fonte, log)}")
+    memoria = CE.memoria()
+    trovate = verifica_idee(stato, memoria, ora, W, fonte, log)
     log(f"perdite con la diagnosi: {len(diagnostica(righe, ora, fonte, fonte_lungo, log))}")
     conto = None if storico else aggiorna_conto(righe, giorno)
     SE.scrivi_registro(righe)
@@ -739,9 +855,9 @@ def allena(ora, forza=False, storico=False, fonte=None, fonte_lungo=None, log=pr
     info, cambio = "" if storico else prepara_domani(ora, log), None
     if any(r.get("data") == giorno.isoformat() and r.get("inviato") == "sì" and valuta_di(r) == "USD" for r in intraday(righe)):
         cambio = NT.cambio_del_momento(stato, fonte.cambio, ora, log)
-    if not NT.invia(report(giorno, righe, W, modifiche, ferme, conto, info, cambio, simulata=storico, ombre=ombre), log=log):
+    if not NT.invia(report(giorno, righe, W, modifiche, ferme, conto, info, cambio, simulata=storico, ombre=ombre, idee=trovate), log=log):
         log("report serale non inviato: i risultati restano nel registro")
-    CE.ricorda(ultimo_allenamento=giorno.isoformat())
+    CE.ricorda(ultimo_allenamento=giorno.isoformat(), idee=memoria["idee"])
     log(f"(allenamento completato in {time.time() - t0:.1f} s)")
     return 0
 

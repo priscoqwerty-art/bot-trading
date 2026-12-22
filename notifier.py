@@ -2,24 +2,26 @@
 
 Ogni messaggio comincia con un'etichetta che dice a quale operatività appartiene; `invia` rifiuta i testi senza etichetta e
 la ripete in ogni parte dei messaggi lunghi:
-  ⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]            segnali, aggiornamenti, Radar, promemoria di chiusura
+  ⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]            segnali, aggiornamenti, Quadro del mercato, promemoria di chiusura
   🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]      ACQUISTO AZIONE/ETF, VENDI ORA, acquisti in pausa, riepilogo
   ⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]     report serale, conferma dell'avvio a mano, avvisi di errore
 
-Comandi dalla chat (`ascolta`, all'inizio di ogni giro): /stato risponde con il conto di prova e gli investimenti attivi, /pausa
-ferma i nuovi segnali intraday finché non arriva /riprendi. Valgono solo i messaggi della chat TELEGRAM_CHAT_ID; l'ultimo
-letto e la pausa restano in bot_state.json, così nessun comando riceve due risposte.
+Comandi dalla chat (`ascolta`, all'inizio di ogni giro): /occasioni chiede il Quadro del mercato di adesso, a qualsiasi ora di
+borsa aperta; /stato risponde con il conto di prova e gli investimenti attivi; /pausa ferma i nuovi segnali intraday finché non
+arriva /riprendi. Valgono solo i messaggi della chat TELEGRAM_CHAT_ID; l'ultimo letto, la pausa e la richiesta del Quadro restano
+in bot_state.json, così nessun comando riceve due risposte.
 
 sent_alerts_today.json (salvato nel repository a ogni giro):
 - si azzera a ogni nuovo giorno di Europe/Rome;
 - niente doppioni: un solo segnale per titolo e direzione nella stessa giornata. Il passaggio da MODERATO a FORTE arriva come
   conferma della stessa operazione, con i livelli di prima; nella direzione opposta serve che la prima posizione sia chiusa;
-- limiti di portafoglio: un solo segnale per settore nella stessa seduta e due posizioni aperte insieme (i setup scaduti o
-  annullati liberano il posto);
+- limiti di portafoglio: due segnali per settore nella stessa seduta e tre posizioni aperte insieme (i setup scaduti o
+  annullati liberano il posto). Le operazioni sugli indici del motore di ogni ora si contano a parte: una alla volta;
 - tiene i segnali inviati, per seguirli (stop toccato, target raggiunto, setup annullato o scaduto: un solo messaggio
   ciascuno), e gli stop-loss di fila: al secondo il circuit breaker sospende i nuovi segnali fino al giorno dopo;
-- Radar Anti-Silenzio: alle 10:30 e alle 16:15, se oggi non è ancora partito nessun segnale, un solo messaggio con i 3
-  titoli dallo score più alto di tutto il mercato, solo da osservare;
+- Quadro del mercato: alle 10:30, 13:30, 16:15 e 19:00, e ogni volta che lo chiedi con /occasioni: la direzione prevista per S&P
+  500, Nasdaq 100 e oro nelle prossime 3 ore, le 3 azioni più forti (LONG) e le 3 più deboli (SHORT) di adesso e i titoli più
+  vicini a un segnale. Sono idee da osservare, non segnali, e la sera il bot verifica com'è andata;
 - promemoria di chiusura: alle 17:15 per i segnali europei e alle 21:40 per gli americani (15 e 20 minuti prima della
   chiusura, anche nelle mezze sedute), solo se ce n'è almeno uno ancora aperto;
 - tiene i quasi-segnali di oggi, da verificare la sera (shadow trades), e gli avvisi COMPRA e VENDI ORA già mandati;
@@ -61,7 +63,7 @@ INTRADAY = "⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]"
 LUNGO = "🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]"
 SERVIZIO = "⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]"
 ETICHETTE = (INTRADAY, LUNGO, SERVIZIO)
-RADAR = (dt.time(10, 30), dt.time(16, 15))       # Radar Anti-Silenzio: da quest'ora, entro un'ora
+QUADRO = (dt.time(10, 30), dt.time(13, 30), dt.time(16, 15), dt.time(19, 0))       # Quadro del mercato: da quest'ora, entro un'ora
 PROMEMORIA_MIN = {"EU": 15, "US": 20}            # minuti prima della chiusura: 17:15 e 21:40
 APERTI = ("in attesa", "attivo")                 # stati di un segnale ancora da seguire
 PASSAGGIO = "passaggio da MODERATO a FORTE"      # la conferma di un segnale già inviato: stessa operazione, livelli di prima
@@ -70,8 +72,9 @@ AVVERTENZA = "Non è consulenza finanziaria personalizzata."
 AVVISO_LIQUIDITA = "[ATTENZIONE: LIQUIDITÀ FESTIVA RIDOTTA - VERIFICARE SPREAD SU SCALABLE]"
 ERRORI_PER_AVVISO = 3
 CAMBIO_RISERVA_ORE = 96           # se il cambio non si scarica vale l'ultimo salvato, al massimo di 4 giorni fa
-AIUTO = ("Comandi: /stato (conto di prova e investimenti attivi), /pausa (niente nuovi segnali intraday) e /riprendi. Rispondo al "
-         "primo giro utile, di solito entro 5-15 minuti a borse aperte ed entro un'ora nel fine settimana")
+AIUTO = ("Comandi: /occasioni (il mercato di adesso, idee LONG e SHORT), /stato (conto di prova e investimenti attivi), /pausa (niente "
+         "nuovi segnali intraday) e /riprendi. Rispondo al primo giro utile, di solito entro 5-15 minuti a borse aperte ed entro un'ora "
+         "nel fine settimana")
 
 
 # ---------------------------------------------------------------- numeri all'italiana
@@ -284,7 +287,7 @@ def invia(testo, log=print):
     return ok
 
 
-# ---------------------------------------------------------------- comandi dalla chat: /stato, /pausa, /riprendi
+# ---------------------------------------------------------------- comandi dalla chat: /occasioni, /stato, /pausa, /riprendi
 
 def _messaggi_nuovi(m, adesso):
     """I messaggi mandati al bot dopo l'ultimo letto, dal più vecchio (getUpdates di Telegram, che li conserva per 24 ore). m:
@@ -302,11 +305,11 @@ def _messaggi_nuovi(m, adesso):
 
 
 def comando_di(testo):
-    """Il comando scritto in un messaggio, con o senza la barra: "stato", "pausa", "riprendi"; "aiuto" per ogni altro comando con
-    la barra; None se non è un comando."""
+    """Il comando scritto in un messaggio, con o senza la barra: "occasioni", "stato", "pausa", "riprendi"; "aiuto" per ogni altro
+    comando con la barra; None se non è un comando."""
     prima = ((testo or "").split() or [""])[0]
     parola = prima.lstrip("/").partition("@")[0].lower()
-    return parola if parola in ("stato", "pausa", "riprendi") else "aiuto" if prima.startswith("/") else None
+    return parola if parola in ("occasioni", "stato", "pausa", "riprendi") else "aiuto" if prima.startswith("/") else None
 
 
 def ascolta(ora, log=print):
@@ -330,11 +333,14 @@ def ascolta(ora, log=print):
         m.update(paused=True, in_pausa_dal=f"{ora:%Y-%m-%dT%H:%M}")
     elif ordini == ["riprendi"]:
         m.update(paused=False, in_pausa_dal=None)
-    CE.ricorda(paused=m["paused"], in_pausa_dal=m["in_pausa_dal"])
+    chiuso = "occasioni" in comandi and not CE.mercati_di_ingresso(ora)           # a borse aperte risponde la scansione di questo giro
+    CE.ricorda(paused=m["paused"], in_pausa_dal=m["in_pausa_dal"],
+               quadro_chiesto=f"{ora:%Y-%m-%dT%H:%M}" if "occasioni" in comandi and not chiuso else m["quadro_chiesto"])
     try:
         testi = [testo_pausa_intraday(m["in_pausa_dal"]) if c == "pausa" else testo_ripresa(era_in_pausa, ora) if c == "riprendi"
-                 else _risposta_stato(ora, m, log) if c == "stato" else f"{SERVIZIO} -> COMANDI\n{AIUTO}."
-                 for c in dict.fromkeys(ordini + [c for c in comandi if c in ("stato", "aiuto")])]
+                 else _risposta_stato(ora, m, log) if c == "stato" else testo_quadro_chiuso(ora) if c == "occasioni"
+                 else f"{SERVIZIO} -> COMANDI\n{AIUTO}."
+                 for c in dict.fromkeys(ordini + [c for c in comandi if c in ("stato", "aiuto") or c == "occasioni" and chiuso])]
         ok = all([invia(t, log=log) for t in testi])
     except Exception as e:
         log(f"Telegram: risposta ai comandi non riuscita ({type(e).__name__}: {str(e)[:100]})")
@@ -359,8 +365,9 @@ def _risposta_stato(ora, m, log):
 # ---------------------------------------------------------------- memoria del giorno
 
 def stato_vuoto(giorno):
-    return {"data": giorno.isoformat(), "segnali": {}, "osservati": {}, "ombre": {}, "radar": {}, "promemoria": {}, "stop_di_fila": [],
-            "sospeso": None, "pausa": None, "invii": [], "errori_consecutivi": 0, "avviso_errori": None, "ultima_scansione": None}
+    return {"data": giorno.isoformat(), "segnali": {}, "osservati": {}, "ombre": {}, "ogni_ora": {}, "quadri": {}, "idee": {},
+            "promemoria": {}, "stop_di_fila": [], "sospeso": None, "pausa": None, "invii": [], "errori_consecutivi": 0,
+            "avviso_errori": None, "ultima_scansione": None}
 
 
 def carica_stato(giorno):
@@ -409,9 +416,14 @@ def chiudi_fine_seduta(stato, aperti):
             s.update(stato="chiuso", esito="FINE SEDUTA")
 
 
+def insieme(nomi):
+    """"A", "A e B", "A, B e C"."""
+    return " e ".join(x for x in (", ".join(nomi[:-1]), nomi[-1]) if x)
+
+
 def decidi_invio(stato, v, W, aperti):
-    """(invia?, motivo). Un solo segnale per titolo e direzione, salvo la conferma PASSAGGIO, circuit breaker, un segnale per
-    settore e al massimo due posizioni aperte insieme."""
+    """(invia?, motivo). Un solo segnale per titolo e direzione, salvo la conferma PASSAGGIO, circuit breaker, al massimo due
+    segnali per settore e tre posizioni aperte insieme (i limiti in «filtri»)."""
     f = W["filtri"]
     prima = stato["segnali"].get(v["ticker"])
     aperta = bool(prima) and prima.get("stato") in APERTI
@@ -428,10 +440,11 @@ def decidi_invio(stato, v, W, aperti):
     stesso = [t for t, s in altri.items() if s.get("gruppo") == v.get("gruppo")
               and (s.get("stato") in APERTI or s.get("esito") in ("STOP", "TARGET", "FINE SEDUTA"))]
     if len(stesso) >= f["segnali_per_settore"]:
-        return False, f"limite per settore: oggi c'è già {', '.join(stesso)} ({v.get('gruppo')})"
+        ci = "ci sono" if len(stesso) > 1 else "c'è"
+        return False, f"limite per settore: oggi {ci} già {insieme(stesso)} ({v.get('gruppo')})"
     aperte = [t for t in posizioni_aperte(stato, aperti) if t != v["ticker"]]
     if len(aperte) >= f["posizioni_max"]:
-        return False, f"limite di posizioni: già aperte {' e '.join(aperte)}"
+        return False, f"limite di posizioni: già aperte {insieme(aperte)}"
     if not prima:
         return True, "nuovo titolo"
     if prima["lato"] != v["lato"]:
@@ -457,21 +470,26 @@ def segna_conferma(stato, v):
     stato["invii"].append({"ora": f"{v['ora']:%H:%M}", "tipo": "conferma", "ticker": v["ticker"], "classe": v["classe"], "lato": v["lato"]})
 
 
-def radar_dovuto(stato, ora):
-    """La fascia del Radar Anti-Silenzio da mandare adesso ("10:30" o "16:15"), o None: serve che oggi non sia ancora
-    partito nessun segnale e che i segnali non siano in pausa."""
-    if stato["segnali"] or stato.get("pausa"):
+def quadro_dovuto(stato, ora, chiesto=None):
+    """Il Quadro del mercato da mandare adesso: "chiesto" se l'utente ha scritto /occasioni, altrimenti la fascia ("10:30", "13:30",
+    "16:15" o "19:00") non ancora mandata, se i segnali non sono in pausa; None se non serve."""
+    if chiesto:
+        return "chiesto"
+    if stato.get("pausa"):
         return None
-    for da in RADAR:
+    for da in QUADRO:
         fino = (dt.datetime.combine(ora.date(), da) + dt.timedelta(hours=1)).time()
-        if da <= ora.time() < fino and f"{da:%H:%M}" not in stato["radar"]:
+        if da <= ora.time() < fino and f"{da:%H:%M}" not in stato["quadri"]:
             return f"{da:%H:%M}"
     return None
 
 
-def segna_radar(stato, fascia, ora):
-    stato["radar"][fascia] = f"{ora:%H:%M}"
-    stato["invii"].append({"ora": f"{ora:%H:%M}", "tipo": "radar", "fascia": fascia})
+def segna_quadro(stato, fascia, ora):
+    """Il Quadro è partito: vale anche per la fascia di adesso, così chi lo ha appena chiesto non lo riceve due volte."""
+    stato["quadri"][fascia] = f"{ora:%H:%M}"
+    if fascia == "chiesto" and (altra := quadro_dovuto(stato, ora)):
+        stato["quadri"][altra] = f"{ora:%H:%M}"
+    stato["invii"].append({"ora": f"{ora:%H:%M}", "tipo": "quadro", "fascia": fascia})
 
 
 def promemoria_dovuti(stato, ora, aperti):
@@ -487,13 +505,15 @@ def segna_promemoria(stato, mercato, ora):
     stato["invii"].append({"ora": f"{ora:%H:%M}", "tipo": "promemoria", "mercato": mercato})
 
 
-def errore_scansione(stato, errore, ora, log=print):
-    """Conta le scansioni fallite di fila; alla terza manda un solo avviso al giorno."""
-    stato["errori_consecutivi"] = int(stato.get("errori_consecutivi") or 0) + 1
-    if stato["errori_consecutivi"] >= ERRORI_PER_AVVISO and stato.get("avviso_errori") != stato["data"]:
-        invia(f"{SERVIZIO}\n{stato['errori_consecutivi']} scansioni di fila non riuscite (ultima alle {ora:%H:%M}).\n"
+def errore_scansione(stato, errore, ora, log=print, conto=None, cosa="scansioni di fila non riuscite"):
+    """Conta le scansioni fallite di fila; alla terza manda un solo avviso al giorno. conto: il dizionario con il contatore, se non è
+    quello delle scansioni (il motore di ogni ora ha il suo: un guasto lì non si confonde con le scansioni riuscite)."""
+    c = stato if conto is None else conto
+    c["errori_consecutivi"] = int(c.get("errori_consecutivi") or 0) + 1
+    if c["errori_consecutivi"] >= ERRORI_PER_AVVISO and c.get("avviso_errori") != stato["data"]:
+        invia(f"{SERVIZIO}\n{c['errori_consecutivi']} {cosa} (ultima alle {ora:%H:%M}).\n"
               f"Errore: {str(errore)[:300]}\nIl bot riprova da solo al prossimo giro.", log=log)
-        stato["avviso_errori"] = stato["data"]
+        c["avviso_errori"] = stato["data"]
 
 
 def scansione_riuscita(stato):
@@ -616,20 +636,105 @@ def testo_conferma(v, prima, cambio=None):
     return "\n".join(righe + [f"Perché: regola {v['regola']} · {_misure(v)}", nota_livelli(val, cambio, ind), AVVERTENZA])
 
 
-def testo_radar(top, ora, W, cambio=None, vix=None):
-    """Radar Anti-Silenzio: i 3 titoli con lo score più alto di tutto il mercato, solo da osservare."""
+def _riga_previsione(p):
+    """La direzione prevista per un indice o per l'oro nelle prossime 3 ore. p: hourly_engine.quadro()."""
+    verso = "LONG" if p["atteso"] > 0 else "SHORT"
+    if p["aperta"]:
+        cosa = f"SEGNALE {p['aperta']['lato']} aperto dalle {p['aperta']['ora']}"
+    elif abs(p["atteso"]) >= p["soglia"]:
+        cosa = f"{verso}, sopra la soglia" + ("" if p["manda"] else ", ma l'oro lo osservo soltanto: nelle prove è in pareggio")
+    elif abs(p["atteso"]) >= p["soglia"] / 2:
+        cosa = f"{verso} debole, nessun segnale"
+    else:
+        cosa = "FLAT, nessuna direzione"
+    return (f"- {p['nome']}: {cosa}. Atteso {pct(p['atteso'])} in 3 ore (segnale da {num(p['soglia'], 2)}% in su) · dalle 9:00 "
+            f"{pct(p['oggi'])}, ultima ora {pct(p['ora'])}")
+
+
+def _riga_idea(i, v, cambio):
+    """Un'azione forte o debole di adesso, con il suo stop."""
+    d = v["idea"]
+    return (f"{i}. {v['ticker']} · {v['nome']}: {importo(v['prezzo'], v['valuta'], cambio)}, {pct(v.get('var_pct'))} da ieri, volume "
+            f"{num(v['rvol'], 1)} volte la media · stop {importo(d['stop'], v['valuta'])}, a {num(d['stop_pct'], 1)}% da qui, chiudi entro le "
+            f"{v['fine_seduta'] - dt.timedelta(minutes=PROMEMORIA_MIN[v['mercato']]):%H:%M}")
+
+
+def testo_quadro(ora, aperti, indici, idee, vicini, bilancio, cambio=None, fermi=""):
+    """Il Quadro del mercato: indici, oro, le azioni più forti e più deboli, i titoli più vicini a un segnale. aperti: le borse in cui
+    si può entrare; indici: hourly_engine.quadro(); idee: {"LONG": [...], "SHORT": [...]} (signal_engine.idee); vicini: i titoli
+    con lo score più alto; bilancio: (numero, % in guadagno, media %) delle idee già verificate, None se sono troppo poche; fermi:
+    perché oggi non partono nuovi segnali, se è così."""
     import signal_engine as SE
-    righe = [f"{INTRADAY} -> NESSUN SEGNALE",
-             f"RADAR ANTI-SILENZIO · ore {ora:%H:%M}",
-             f"Oggi nessun segnale ha ancora raggiunto {num(SE.soglie(W, vix)[0], 0)} punti. I 3 titoli con lo score più alto di "
-             "tutto il mercato, SOLO DA OSSERVARE: non sono ingressi."]
-    for i, v in enumerate(top, 1):
-        ind = v["ticker"].startswith("^")
-        righe.append(f"{i}. {v['ticker']} · {v['nome']}: {v['lato']}, score {punti(v['score'])}/100 · "
-                     f"{importo(v['prezzo'], v['valuta'], cambio, ind)}, {pct(v.get('var_pct'))} da ieri · volume relativo "
-                     f"{num(v.get('rvol'))} · manca: {'; '.join(v['veto'] + v['blocchi']) or 'niente'}")
-    righe.append(AVVERTENZA)
+    righe = [f"{INTRADAY} -> QUADRO DEL MERCATO",
+             f"Ore {ora:%H:%M} · si può entrare in: {insieme([NOMI_MERCATO[m] for m in sorted(aperti)])}",
+             "Sono IDEE DA OSSERVARE, non segnali: quelli arrivano da soli, con scritto SEGNALE" + (f". Adesso sono fermi: {fermi}" if fermi else "")]
+    if indici:
+        righe += ["INDICI USA E ORO, le prossime 3 ore:", *map(_riga_previsione, indici)]
+    for lato, titolo in (("LONG", "AZIONI PIÙ FORTI ADESSO (idee LONG)"), ("SHORT", "AZIONI PIÙ DEBOLI ADESSO (idee SHORT)")):
+        righe.append(titolo + (":" if idee[lato] else ": nessuna con volumi sopra la media e dalla parte giusta del VWAP"))
+        righe += [_riga_idea(i, v, cambio) for i, v in enumerate(idee[lato], 1)]
+    if vicini:
+        righe.append("I PIÙ VICINI A UN SEGNALE:")
+        righe += [f"- {v['ticker']} · {v['nome']}: {v['lato']}, score {punti(v['score'])}/100, manca: {'; '.join(v['veto'] + v['blocchi']) or 'niente'}"
+                  for v in vicini]
+    p = SE.PROVA_IDEE
+    righe.append(f"Attenzione: nelle prove le azioni scelte così, a ogni ora, hanno PERSO in media {num(-p['media_pct'], 3)}% a operazione, spread "
+                 f"compreso ({num(p['casi'], 0)} casi in {p['sedute']} sedute, {num(p['in_guadagno_pct'], 1)}% in guadagno)"
+                 + (f". Dal vivo, ultimi 60 giorni: {bilancio[0]} idee, {num(bilancio[1], 1)}% in guadagno, in media {pct(bilancio[2])}" if bilancio else "")
+                 + ". Se vuoi operare comunque: quota piccola, leva al massimo 2x, sempre lo stop")
+    return "\n".join(righe + [AVVERTENZA])
+
+
+def testo_quadro_chiuso(ora):
+    """Risposta a /occasioni quando non si può entrare da nessuna parte."""
+    q, aperti = ora, CE.mercati_aperti(ora)
+    while not CE.mercati_di_ingresso(q):
+        q += dt.timedelta(minutes=5)
+    perche = "è l'ultima ora di seduta: adesso si chiude, non si apre" if aperti else "le borse sono chiuse"
+    return "\n".join([f"{INTRADAY} -> QUADRO DEL MERCATO",
+                      f"Ore {ora:%H:%M}: {perche}. Si riparte {CE.GIORNI[q.weekday()]} {q:%d/%m} alle {q:%H:%M}: riscrivimi /occasioni da "
+                      "quell'ora e ti mando indici, oro e azioni più forti e più deboli del momento.", AVVERTENZA])
+
+
+def testo_ora(p, g, ora, W):
+    """Un segnale del motore di ogni ora (hourly_engine.py). p: l'operazione; g: il suo gruppo, con le prove."""
+    conto, spread = W["dimensionamento"]["conto_esempio_eur"], W["parametri"]["spread_indici_pct"]
+    side, esci, investito = 1 if p["lato"] == "LONG" else -1, dt.datetime.fromtimestamp(p["esci_ts"], CE.ROME), conto * p["quota_pct"] / 100
+    entro, dati = ora + dt.timedelta(minutes=10), dt.datetime.fromtimestamp(p["prezzo_ts"], CE.ROME)
+    prezzo_ora, fonte = (p["indice"], "indice") if p.get("indice") else (p["prezzo"], f"future, dato delle {dati:%H:%M}")
+    perdita, atteso = p["leva"] * (p["stop_pct"] + spread), investito * p["leva"] * (abs(p["atteso"]) - spread) / 100
+    righe = [f"{INTRADAY} -> LEVA {p['lato']}", *([AVVISO_LIQUIDITA] if p["scudo"] else []),
+             f"SEGNALE DI OGNI ORA · {p['classe']} · leva massima {p['leva']}x",
+             f"{p['nome']} · ore {ora:%H:%M}",
+             f"ENTRA ORA, valido fino alle {entro:%H:%M}, e CHIUDI ALLE {esci:%H:%M}: te lo ricordo io",
+             f"Adesso: {num(prezzo_ora)} punti ({fonte}) | Stop-Loss: {num(prezzo_ora * (1 - side * p['stop_pct'] / 100))} punti "
+             f"({pct(-side * p['stop_pct'])}). Nessun target: si esce a tempo",
+             f"Dimensione: {num(p['quota_pct'], 0)}% del conto. Con leva {p['leva']}x, spread compreso, lo stop costa {pct(-perdita, 1)} del capitale "
+             f"investito (su un conto di €{num(conto, 0)}: {euro(-investito * perdita / 100)})",
+             f"Perché: il modello prevede {pct(p['atteso'])} nelle prossime {round((p['esci_ts'] - p['ts']) / 3600)} ore (segnale da {num(g['soglia'], 2)}% in su). "
+             f"{p['nome']} {pct(p['oggi'])} dalle 9:00, {pct(p['ultima_ora'])} nell'ultima ora, {pct(p['sma50'], 1)} dalla media a 50 sedute",
+             "Prova storica, spread compreso e senza leva: " + "; ".join(
+                 f"{nome} {num(n, 0)} operazioni, {num(vinte, 1)}% in guadagno, in media {pct(media, 3)}" for nome, n, _, vinte, media in g["prova"]),
+             f"È un margine minuscolo: qui vale circa {euro(atteso, d=2)} in media su €{num(investito, 0)} investiti, prima delle commissioni. "
+             "Con €0,99 a ordine può sparire del tutto",
+             f"Su Scalable: certificato Turbo o Factor {p['lato']} su {p['nome']}, leva fino a {p['leva']}x, con un Ordine Limite e lo stop-loss subito"
+             + (f". Mai oltre {W['filtri']['leva_scudo']}x finché la liquidità è ridotta: {p['scudo']}" if p["scudo"] else ""),
+             AVVERTENZA]
     return "\n".join(righe)
+
+
+def testo_ora_chiudi(p, tipo, ora, cambio, W):
+    """CHIUDI ORA per un'operazione del motore di ogni ora: tipo "STOP" o "TEMPO"."""
+    side = 1 if p["lato"] == "LONG" else -1
+    fine = p["stop"] if tipo == "STOP" else p.get("ultimo")
+    righe = [f"{INTRADAY} -> CHIUDI ORA", f"{p['nome']} · LEVA {p['lato']} {p['leva']}x · segnale di ogni ora delle {p['ora']} ({p['classe']})",
+             "STOP-LOSS TOCCATO: se non è scattato da solo, chiudi adesso" if tipo == "STOP" else
+             f"TEMPO SCADUTO: chiudi adesso, alle {dt.datetime.fromtimestamp(p['esci_ts'], CE.ROME):%H:%M} l'operazione finisce comunque vada"]
+    if p.get("ingresso") and fine:
+        r = side * (fine / p["ingresso"] - 1) * 100
+        righe.append(f"Risultato {'allo stop' if tipo == 'STOP' else 'con i dati di 10 minuti fa'}: {pct(r)} sull'indice, "
+                     + _netto_adesso(r, p, cambio, W["parametri"]["spread_indici_pct"]))
+    return "\n".join(righe + ["Chiudi con un Ordine Limite vicino al prezzo di adesso.", AVVERTENZA])
 
 
 def testo_aggiornamento(ticker, s, evento, ora_evento, livello, rend_pct=None, vwap=None, cambio=None, spread=0.0):
@@ -683,7 +788,8 @@ def dal(iso):
 def testo_pausa_intraday(da):
     """Risposta a /pausa. da: da quando i segnali sono in pausa."""
     return "\n".join([f"{INTRADAY} -> SEGNALI IN PAUSA",
-                      f"Niente nuovi segnali intraday e niente Radar, {dal(da)} e finché non scrivi /riprendi.",
+                      f"Niente nuovi segnali intraday e niente Quadro del mercato, {dal(da)} e finché non scrivi /riprendi. /occasioni funziona "
+                      "lo stesso.",
                       "Continuo a seguire i segnali già aperti (stop, target, promemoria di chiusura), gli investimenti di lungo termine, "
                       "il conto di prova e i report.", AVVERTENZA])
 
@@ -803,7 +909,7 @@ def _righe_conto(c, periodo):
     righe = [riga_conto(c), f"{periodo} · liquidità {euro(c['liquidita'], False)}, investiti {euro(c['investito'], False)} · "
              f"perdita massima dal punto più alto {pct(c['perdita_massima_pct'], 1)}"
              + (f" · S&P 500 in euro nello stesso periodo {pct(c['sp500_eur_pct'])}" if c["sp500_eur_pct"] is not None else "")]
-    for motore, nome in (("intraday", "Intraday a leva"), ("lungo termine", "Investimenti venduti")):
+    for motore, nome in (("intraday", "Azioni intraday a leva"), ("ogni ora", "Indici a ogni ora, a leva"), ("lungo termine", "Investimenti venduti")):
         x = c["motori"][motore]
         righe.append(f"- {nome}: " + (f"{quanti(x['chiuse'], 'operazione', 'operazioni')}, {x['in_guadagno']} in guadagno, {euro(x['netto_eur'])}"
                                       + (" · CAMPIONE INSUFFICIENTE (N < 20)" if x["chiuse"] < 20 else "") if x["chiuse"] else "nessuna operazione chiusa"))
@@ -818,14 +924,18 @@ def _righe_attivi(attivi, posti, cambio):
 def testo_stato(attivi, conto, stato, m, ora, cambio, posti, acquisti_fermi_dal=None):
     """Risposta a /stato: conto di prova, investimenti attivi e stato dei segnali intraday. conto: paper_portfolio.riassunto();
     stato: gli avvisi di oggi; m: CE.memoria(); acquisti_fermi_dal: da quando l'S&P 500 sotto la media ferma gli acquisti."""
-    aperti = sum(1 for s in stato["segnali"].values() if s.get("stato") in APERTI)
+    ore = stato.get("ogni_ora") or {}
+    indici = [p for p in (ore.get("aperte") or {}).values() if p.get("inviato")]
+    aperti = sum(1 for s in stato["segnali"].values() if s.get("stato") in APERTI) + len(indici)
+    inviati = len(stato["segnali"]) + len(indici) + sum(1 for p in ore.get("chiuse") or [] if p.get("inviato"))
     return "\n".join([
         f"{LUNGO} -> STATO DEL PORTAFOGLIO", f"{CE.GIORNI[ora.weekday()].capitalize()} {ora:%d/%m/%Y} ore {ora:%H:%M}",
         *_righe_conto(conto, f"Da ieri sera {euro(conto['da_ieri_eur'], d=2)}"), *_righe_attivi(attivi, posti, cambio),
         *([f"Nuovi acquisti fermi dal {dt.date.fromisoformat(acquisti_fermi_dal):%d/%m/%Y}: l'S&P 500 è sotto la sua media a 200 sedute"]
           if acquisti_fermi_dal else []),
         "SEGNALI INTRADAY: " + (f"in pausa {dal(m['in_pausa_dal'])}, scrivi /riprendi per riattivarli" if m["paused"] else
-                                f"attivi, oggi {quanti(len(stato['segnali']), 'inviato', 'inviati')} e {quanti(aperti, 'ancora aperto', 'ancora aperti')}. Entrano nel conto la sera, dopo la verifica"),
+                                f"attivi, oggi {quanti(inviati, 'inviato', 'inviati')} e {quanti(aperti, 'ancora aperto', 'ancora aperti')}. Entrano nel conto la sera, dopo la verifica"),
+        *(f"- {p['nome']}: LEVA {p['lato']} {p['leva']}x delle {p['ora']}, si chiude alle {dt.datetime.fromtimestamp(p['esci_ts'], CE.ROME):%H:%M}" for p in indici),
         *([f"Euro al cambio EUR/USD {num(float(cambio['valore']), 4)}"] if cambio else []), AVVERTENZA])
 
 

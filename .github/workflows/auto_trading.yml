@@ -10,7 +10,7 @@ on:
     - cron: '*/5 7-22 * * 1-5'
     # Domenica: riepilogo alle 18:00 di Roma (le 17 UTC d'inverno, le 16 d'estate), al primo giro nella finestra 17:55-18:20
     - cron: '*/10 15-17 * * 0'
-    # Fine settimana, un giro l'ora: solo i comandi /stato, /pausa e /riprendi (Telegram li conserva per 24 ore)
+    # Fine settimana, un giro l'ora: solo i comandi /occasioni, /stato, /pausa e /riprendi (Telegram li conserva per 24 ore)
     - cron: '25 7-20 * * 6,0'
   workflow_dispatch:
     inputs:
