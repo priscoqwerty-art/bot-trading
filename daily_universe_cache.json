@@ -10517,20 +10517,6 @@
     "adv5": 1438732,
     "prec_del": "2026-12-22"
    },
-   "BBAR": {
-    "val20": 6682356,
-    "atr14": 0.52378,
-    "rsi14": 59.68,
-    "beta": 0.863,
-    "prec": 10.47,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Banco BBVA Argentina S.A.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 657679,
-    "prec_del": "2026-12-22"
-   },
    "MBX": {
     "val20": 100831754,
     "atr14": 6.05183,
@@ -10629,20 +10615,6 @@
     "adv5": 249365,
     "prec_del": "2026-12-22"
    },
-   "LSCC": {
-    "val20": 742940372,
-    "atr14": 11.38677,
-    "rsi14": 80.14,
-    "beta": 2.815,
-    "prec": 187.38,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Lattice Semiconductor Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 4273787,
-    "prec_del": "2026-12-22"
-   },
    "LASR": {
     "val20": 26448578,
     "atr14": 2.7357,
@@ -10711,20 +10683,6 @@
     "nome": "Bentley Systems, Incorporated",
     "ctrl": "2026-12-23:sera",
     "adv5": 2263582,
-    "prec_del": "2026-12-22"
-   },
-   "GCT": {
-    "val20": 40156003,
-    "atr14": 3.76383,
-    "rsi14": 54.29,
-    "beta": 1.128,
-    "prec": 69.19,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "GigaCloud Technology Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 452325,
     "prec_del": "2026-12-22"
    },
    "RHI": {
@@ -10810,9 +10768,79 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 14731305,
     "prec_del": "2026-12-22"
+   },
+   "KD": {
+    "val20": 47781500,
+    "atr14": 0.83315,
+    "rsi14": 62.33,
+    "beta": 1.07,
+    "prec": 17.39,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Kyndryl Holdings, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 2273392,
+    "prec_del": "2026-12-22"
+   },
+   "COCO": {
+    "val20": 78999622,
+    "atr14": 3.94615,
+    "rsi14": 42.06,
+    "beta": 0.4,
+    "prec": 54.67,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "The Vita Coco Company, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1142314,
+    "prec_del": "2026-12-22"
+   },
+   "KNF": {
+    "val20": 33512232,
+    "atr14": 2.41884,
+    "rsi14": 46.69,
+    "beta": 1.128,
+    "prec": 51.11,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Knife River Corporation",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 428100,
+    "prec_del": "2026-12-22"
+   },
+   "KEP": {
+    "val20": 11624861,
+    "atr14": 0.36196,
+    "rsi14": 49.53,
+    "beta": 0.868,
+    "prec": 9.83,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Korea Electric Power Corporation",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 981177,
+    "prec_del": "2026-12-22"
+   },
+   "MDGL": {
+    "val20": 160761820,
+    "atr14": 19.39374,
+    "rsi14": 55.39,
+    "beta": 0.419,
+    "prec": 440.41,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Madrigal Pharmaceuticals, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 289616,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T19:52+01:00"
+  "aggiornate": "2026-12-23T19:56+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
