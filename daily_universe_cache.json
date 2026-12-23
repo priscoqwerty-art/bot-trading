@@ -1,7 +1,7 @@
 {
  "versione": 1,
  "componenti": {
-  "data": "2026-12-22",
+  "data": "2026-12-23",
   "indici": {
    "sp500": [
     "AAPL",
@@ -712,13 +712,13 @@
     "SAN.MC",
     "BMW.DE",
     "BNP.PA",
-    "SGO.PA",
     "BN.PA",
     "DBK.DE",
     "DB1.DE",
     "DHL.DE",
     "DTE.DE",
     "ENEL.MI",
+    "ENGI.PA",
     "ENI.MI",
     "EL.PA",
     "RACE.MI",
@@ -732,10 +732,12 @@
     "MC.PA",
     "MBG.DE",
     "MUV2.DE",
+    "NOKIA.HE",
     "NDA-FI.HE",
     "PRX.AS",
     "RHM.DE",
     "SAF.PA",
+    "SGO.PA",
     "SAN.PA",
     "SAP.DE",
     "SU.PA",
@@ -743,17 +745,15 @@
     "ENR.DE",
     "TTE.PA",
     "DG.PA",
-    "UCG.MI",
-    "NOKIA.HE",
-    "ENGI.PA"
+    "UCG.MI"
    ]
   },
   "fonti": {
-   "sp500": "yfiua (2026-12-22)",
-   "nasdaq100": "yfiua (2026-12-22)",
-   "dax": "yfiua (2026-12-22)",
-   "ftsemib": "yfiua (2026-12-22)",
-   "eurostoxx50": "ricostruito dai comunicati STOXX di settembre 2026 (2026-12-22)"
+   "sp500": "yfiua (2026-12-23)",
+   "nasdaq100": "yfiua (2026-12-23)",
+   "dax": "yfiua (2026-12-23)",
+   "ftsemib": "yfiua (2026-12-23)",
+   "eurostoxx50": "Wikipedia (2026-12-23)"
   },
   "nomi": {
    "AAPL": "Apple Inc.",
@@ -8992,7 +8992,7 @@
     "valuta": "EUR",
     "borsa": "Milan",
     "nome": "Recordati Industria Chimica e Farmaceutica S.p.A.",
-    "ctrl": "2026-12-22:sera",
+    "ctrl": "2026-12-23:giorno",
     "adv5": null
    },
    "SPM.MI": {
@@ -9140,7 +9140,7 @@
    },
    "^GDAXI": {
     "val20": 1558001957666,
-    "atr14": 353.63423,
+    "atr14": 353.6334,
     "rsi14": 53.81,
     "beta": 0.944,
     "prec": 25786.9707,
@@ -9148,21 +9148,22 @@
     "valuta": "EUR",
     "borsa": "XETRA",
     "nome": "DAX P",
-    "ctrl": "2026-12-22:giorno",
+    "ctrl": "2026-12-23:giorno",
     "adv5": null
    },
    "^STOXX50E": {
     "val20": 138801162624,
-    "atr14": 83.30217,
-    "rsi14": 52.47,
+    "atr14": 83.30182,
+    "rsi14": 52.48,
     "beta": 0.922,
-    "prec": 6160.25977,
+    "prec": 6173.03,
     "data_prec": "2026-12-21",
-    "valuta": "",
+    "valuta": "EUR",
     "borsa": "Zurich",
     "nome": "EURO STOXX 50 I",
-    "ctrl": "2026-12-22:giorno",
-    "adv5": null
+    "ctrl": "2026-12-23:giorno",
+    "adv5": null,
+    "prec_del": "2026-12-22"
    },
    "ADYEN.AS": {
     "val20": 99947594,
@@ -9542,7 +9543,7 @@
     "adv5": 1414093
    }
   },
-  "aggiornate": "2026-12-22T22:25+01:00"
+  "aggiornate": "2026-12-23T09:15+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
@@ -10383,7 +10384,7 @@
   "REC.MI": ""
  },
  "conti": {
-  "data": "2026-12-22",
+  "data": "2026-12-23",
   "eventi": {}
  }
 }
