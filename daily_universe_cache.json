@@ -9590,20 +9590,6 @@
     "adv5": 4392082,
     "prec_del": "2026-12-22"
    },
-   "ASX": {
-    "val20": 333361257,
-    "atr14": 2.22599,
-    "rsi14": 49.66,
-    "beta": 3.752,
-    "prec": 31.47,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "ASE Technology Holding Co., Ltd.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 7815258,
-    "prec_del": "2026-12-22"
-   },
    "ANT": {
     "val20": 23334712498,
     "atr14": 12.25698,
@@ -9631,20 +9617,6 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 23768
    },
-   "IONQ": {
-    "val20": 969154865,
-    "atr14": 2.90412,
-    "rsi14": 62.89,
-    "beta": 3.114,
-    "prec": 32.71,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "IonQ, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 27809864,
-    "prec_del": "2026-12-22"
-   },
    "IREN": {
     "val20": 1089100963,
     "atr14": 1.74625,
@@ -9657,20 +9629,6 @@
     "nome": "IREN Limited",
     "ctrl": "2026-12-23:giorno",
     "adv5": 70034423,
-    "prec_del": "2026-12-22"
-   },
-   "PENG": {
-    "val20": 86142508,
-    "atr14": 3.69344,
-    "rsi14": 49.29,
-    "beta": 4.129,
-    "prec": 39.28,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Penguin Solutions, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1491477,
     "prec_del": "2026-12-22"
    },
    "LKNCY": {
@@ -9700,20 +9658,6 @@
     "adv5": 1159954,
     "prec_del": "2026-12-22"
    },
-   "MTSI": {
-    "val20": 337089197,
-    "atr14": 18.23894,
-    "rsi14": 59.66,
-    "beta": 3.375,
-    "prec": 255.82,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MACOM Technology Solutions Holdings, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 921947,
-    "prec_del": "2026-12-22"
-   },
    "SMDS": {
     "ctrl": "2026-12-23:giorno"
    },
@@ -9731,20 +9675,6 @@
     "adv5": 1847772,
     "prec_del": "2026-12-22"
    },
-   "ZETA": {
-    "val20": 148922602,
-    "atr14": 2.13734,
-    "rsi14": 63.9,
-    "beta": 2.03,
-    "prec": 38.07,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Zeta Global Holdings Corp.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 3097928,
-    "prec_del": "2026-12-22"
-   },
    "LBRT": {
     "val20": 56637117,
     "atr14": 0.90722,
@@ -9757,20 +9687,6 @@
     "nome": "Liberty Energy Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 3515977,
-    "prec_del": "2026-12-22"
-   },
-   "IQMX": {
-    "val20": 16788703,
-    "atr14": 1.16068,
-    "rsi14": 73.83,
-    "beta": 2.034,
-    "prec": 14.33,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "IQM Quantum Computers Oyj",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1181107,
     "prec_del": "2026-12-22"
    },
    "CLF": {
@@ -9786,9 +9702,65 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 16388481,
     "prec_del": "2026-12-22"
+   },
+   "XE": {
+    "val20": 82419306,
+    "atr14": 0.90198,
+    "rsi14": 58.91,
+    "beta": 2.8,
+    "prec": 9.84,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "X-Energy, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 7500492,
+    "prec_del": "2026-12-22"
+   },
+   "SGHC": {
+    "val20": 26581391,
+    "atr14": 0.39836,
+    "rsi14": 52.13,
+    "beta": 0.364,
+    "prec": 11.295,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Super Group (SGHC) Limited",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1942647,
+    "prec_del": "2026-12-22"
+   },
+   "TECK": {
+    "val20": 167162310,
+    "atr14": 2.14305,
+    "rsi14": 37.77,
+    "beta": 1.816,
+    "prec": 47.24,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Teck Resources Limited",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 2740006,
+    "prec_del": "2026-12-22"
+   },
+   "POWI": {
+    "val20": 33472316,
+    "atr14": 2.51272,
+    "rsi14": 56.56,
+    "beta": 2.646,
+    "prec": 43.225,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Power Integrations, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 555859,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T15:39+01:00"
+  "aggiornate": "2026-12-23T15:45+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
