@@ -3,7 +3,44 @@
  "segnali": {},
  "osservati": {},
  "ombre": {},
- "ogni_ora": {},
+ "ogni_ora": {
+  "decisioni": {
+   "INDICI USA": "10:00",
+   "ORO": "10:00"
+  },
+  "previsioni": {
+   "ES=F": {
+    "atteso": 0.0083,
+    "sigma": 1.6263,
+    "prezzo": 7391.0,
+    "ts": 1798015800,
+    "oggi": -0.0237,
+    "ora": -0.0237,
+    "sma50": -1.0007
+   },
+   "NQ=F": {
+    "atteso": 0.0121,
+    "sigma": 2.3794,
+    "prezzo": 27821.5,
+    "ts": 1798015800,
+    "oggi": -0.1436,
+    "ora": -0.1436,
+    "sma50": -0.4615
+   },
+   "GC=F": {
+    "atteso": -0.0053,
+    "sigma": 1.7481,
+    "prezzo": 3622.0,
+    "ts": 1798015800,
+    "oggi": -0.0745,
+    "ora": -0.0745,
+    "sma50": -6.8918
+   }
+  },
+  "aperte": {},
+  "chiuse": [],
+  "errori_consecutivi": 0
+ },
  "quadri": {},
  "idee": {},
  "promemoria": {},
@@ -24,7 +61,7 @@
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-23T09:57+01:00",
+ "ultima_scansione": "2026-12-23T10:02+01:00",
  "cambio": {
   "valore": 1.070778489112854,
   "ts": 1797969374,
