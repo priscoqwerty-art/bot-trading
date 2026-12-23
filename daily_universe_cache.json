@@ -10475,20 +10475,6 @@
     "adv5": 151849,
     "prec_del": "2026-12-22"
    },
-   "AMPL": {
-    "val20": 40606564,
-    "atr14": 0.97278,
-    "rsi14": 60.16,
-    "beta": 1.159,
-    "prec": 19.405,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Amplitude, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1766673,
-    "prec_del": "2026-12-22"
-   },
    "WULF": {
     "val20": 528106913,
     "atr14": 1.19,
@@ -10531,20 +10517,6 @@
     "adv5": 1451362,
     "prec_del": "2026-12-22"
    },
-   "TWST": {
-    "val20": 264643118,
-    "atr14": 10.997,
-    "rsi14": 63.41,
-    "beta": 2.752,
-    "prec": 126.08,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Twist Bioscience Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1530963,
-    "prec_del": "2026-12-22"
-   },
    "KD": {
     "val20": 47781500,
     "atr14": 0.83315,
@@ -10559,20 +10531,6 @@
     "adv5": 2282851,
     "prec_del": "2026-12-22"
    },
-   "SONO": {
-    "val20": 37089264,
-    "atr14": 0.9442,
-    "rsi14": 67.71,
-    "beta": 1.032,
-    "prec": 20.57,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Sonos, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1397576,
-    "prec_del": "2026-12-22"
-   },
    "NLY": {
     "val20": 296858196,
     "atr14": 0.45835,
@@ -10585,48 +10543,6 @@
     "nome": "Annaly Capital Management, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 10332234,
-    "prec_del": "2026-12-22"
-   },
-   "DAVE": {
-    "val20": 59885119,
-    "atr14": 15.81933,
-    "rsi14": 42.3,
-    "beta": 2.042,
-    "prec": 229.91,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Dave Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 195681,
-    "prec_del": "2026-12-22"
-   },
-   "LASR": {
-    "val20": 26448578,
-    "atr14": 2.7357,
-    "rsi14": 63.73,
-    "beta": 2.863,
-    "prec": 44.1,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "nLIGHT, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 472455,
-    "prec_del": "2026-12-22"
-   },
-   "TEO": {
-    "val20": 3972018,
-    "atr14": 0.46795,
-    "rsi14": 66.73,
-    "beta": 0.671,
-    "prec": 11.94,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Telecom Argentina S.A.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 314307,
     "prec_del": "2026-12-22"
    },
    "GRND": {
@@ -10684,9 +10600,65 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 18520007,
     "prec_del": "2026-12-22"
+   },
+   "CECO": {
+    "val20": 51307994,
+    "atr14": 4.53222,
+    "rsi14": 66.23,
+    "beta": 2.822,
+    "prec": 66.33,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "TXSE",
+    "nome": "CECO Environmental Corp.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 745712,
+    "prec_del": "2026-12-22"
+   },
+   "SMMT": {
+    "val20": 262916617,
+    "atr14": 1.84003,
+    "rsi14": 55.63,
+    "beta": 2.187,
+    "prec": 22.8,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Summit Therapeutics Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 10590833,
+    "prec_del": "2026-12-22"
+   },
+   "GPK": {
+    "val20": 71340794,
+    "atr14": 0.42124,
+    "rsi14": 41.03,
+    "beta": 0.606,
+    "prec": 9.87,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Graphic Packaging Holding Company",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 3686160,
+    "prec_del": "2026-12-22"
+   },
+   "MKSI": {
+    "val20": 258156436,
+    "atr14": 12.46978,
+    "rsi14": 50.67,
+    "beta": 2.622,
+    "prec": 195.13,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "MKS Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 987429,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T18:49+01:00"
+  "aggiornate": "2026-12-23T18:54+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
@@ -11539,7 +11511,8 @@
   "BB": "Technology|Software—Infrastructure",
   "ZETA": "Technology|Software—Infrastructure",
   "APPF": "Technology|Software—Application",
-  "COCO": "Consumer Defensive|Beverages—Non-Alcoholic"
+  "COCO": "Consumer Defensive|Beverages—Non-Alcoholic",
+  "SEZL": "Financial Services|Credit Services"
  },
  "conti": {
   "data": "2026-12-23",
