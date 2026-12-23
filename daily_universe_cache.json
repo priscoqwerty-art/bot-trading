@@ -10209,20 +10209,6 @@
     "adv5": 13257001,
     "prec_del": "2026-12-22"
    },
-   "AERO": {
-    "val20": 6081659,
-    "atr14": 0.78348,
-    "rsi14": 56.51,
-    "beta": 1.215,
-    "prec": 17.22,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Grupo Aeromexico, S.A.B. de C.V",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 308450,
-    "prec_del": "2026-12-22"
-   },
    "FRSH": {
     "val20": 47255853,
     "atr14": 0.55487,
@@ -10489,20 +10475,6 @@
     "adv5": 45047171,
     "prec_del": "2026-12-22"
    },
-   "FIGR": {
-    "val20": 144588907,
-    "atr14": 1.86272,
-    "rsi14": 50.55,
-    "beta": 2.146,
-    "prec": 24.98,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Figure Technology Solutions, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 4117180,
-    "prec_del": "2026-12-22"
-   },
    "ACAD": {
     "val20": 38625711,
     "atr14": 0.78187,
@@ -10629,20 +10601,6 @@
     "adv5": 10590833,
     "prec_del": "2026-12-22"
    },
-   "GPK": {
-    "val20": 71340794,
-    "atr14": 0.42124,
-    "rsi14": 41.03,
-    "beta": 0.606,
-    "prec": 9.87,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Graphic Packaging Holding Company",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 3686160,
-    "prec_del": "2026-12-22"
-   },
    "MKSI": {
     "val20": 258156436,
     "atr14": 12.46978,
@@ -10656,9 +10614,79 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 987429,
     "prec_del": "2026-12-22"
+   },
+   "SMTC": {
+    "val20": 269088002,
+    "atr14": 9.50316,
+    "rsi14": 57.18,
+    "beta": 3.294,
+    "prec": 117.24,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Semtech Corporation",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1854699,
+    "prec_del": "2026-12-22"
+   },
+   "TLN": {
+    "val20": 367114754,
+    "atr14": 17.53115,
+    "rsi14": 66.65,
+    "beta": 1.688,
+    "prec": 421.49,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Talen Energy Corporation",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 754606,
+    "prec_del": "2026-12-22"
+   },
+   "AMPL": {
+    "val20": 40606564,
+    "atr14": 0.97278,
+    "rsi14": 60.16,
+    "beta": 1.159,
+    "prec": 19.405,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Amplitude, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1766637,
+    "prec_del": "2026-12-22"
+   },
+   "YPF": {
+    "val20": 71772637,
+    "atr14": 1.65924,
+    "rsi14": 56.88,
+    "beta": 0.479,
+    "prec": 38.7,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "YPF Sociedad Anónima",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 2024626,
+    "prec_del": "2026-12-22"
+   },
+   "RHI": {
+    "val20": 66564131,
+    "atr14": 1.59795,
+    "rsi14": 42.43,
+    "beta": 0.262,
+    "prec": 35.07,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Robert Half Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1147843,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T18:54+01:00"
+  "aggiornate": "2026-12-23T18:59+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
