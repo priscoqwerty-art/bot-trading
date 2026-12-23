@@ -9845,20 +9845,6 @@
     "adv5": 3925380,
     "prec_del": "2026-12-22"
    },
-   "MRP": {
-    "val20": 57171748,
-    "atr14": 0.7595,
-    "rsi14": 34.87,
-    "beta": 0.39,
-    "prec": 22.85,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Millrose Properties, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1842286,
-    "prec_del": "2026-12-22"
-   },
    "TLN": {
     "val20": 367114754,
     "atr14": 17.53115,
@@ -10111,20 +10097,6 @@
     "adv5": 1902924,
     "prec_del": "2026-12-22"
    },
-   "SONO": {
-    "val20": 37089264,
-    "atr14": 0.9442,
-    "rsi14": 67.71,
-    "beta": 1.032,
-    "prec": 20.57,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Sonos, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1397576,
-    "prec_del": "2026-12-22"
-   },
    "MDGL": {
     "val20": 160761820,
     "atr14": 19.39374,
@@ -10151,20 +10123,6 @@
     "nome": "Figma, Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 9850940,
-    "prec_del": "2026-12-22"
-   },
-   "STRL": {
-    "val20": 227948778,
-    "atr14": 23.23339,
-    "rsi14": 51.61,
-    "beta": 2.652,
-    "prec": 295.22,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Sterling Infrastructure, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 625650,
     "prec_del": "2026-12-22"
    },
    "YPF": {
@@ -10208,9 +10166,121 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 7815260,
     "prec_del": "2026-12-22"
+   },
+   "WRBY": {
+    "val20": 81180949,
+    "atr14": 1.70495,
+    "rsi14": 36.22,
+    "beta": 0.75,
+    "prec": 18.7,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Warby Parker Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 2904521,
+    "prec_del": "2026-12-22"
+   },
+   "APLD": {
+    "val20": 380249636,
+    "atr14": 1.40788,
+    "rsi14": 40.45,
+    "beta": 4.056,
+    "prec": 10.68,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Applied Digital Corporation",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 26046506,
+    "prec_del": "2026-12-22"
+   },
+   "VIST": {
+    "val20": 61275166,
+    "atr14": 2.17385,
+    "rsi14": 41.89,
+    "beta": 0.309,
+    "prec": 52.06,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Vista Energy, S.A.B. de C.V.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1102074,
+    "prec_del": "2026-12-22"
+   },
+   "JSM": {
+    "val20": 489315,
+    "atr14": 0.61271,
+    "rsi14": 15.14,
+    "beta": 0.363,
+    "prec": 11.48,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Navient Corporation SR NT 6% 121543",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 33457,
+    "prec_del": "2026-12-22"
+   },
+   "PVLA": {
+    "val20": 39228564,
+    "atr14": 9.33729,
+    "rsi14": 57.64,
+    "beta": 0.887,
+    "prec": 167.14,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Palvella Therapeutics, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 187742,
+    "prec_del": "2026-12-22"
+   },
+   "BEAM": {
+    "val20": 52504344,
+    "atr14": 1.63543,
+    "rsi14": 51.58,
+    "beta": 1.804,
+    "prec": 26.18,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Beam Therapeutics Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1481198,
+    "prec_del": "2026-12-22"
+   },
+   "SITM": {
+    "val20": 267023880,
+    "atr14": 12.93486,
+    "rsi14": 59.26,
+    "beta": 3.638,
+    "prec": 163.0,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "SiTime Corporation",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 911231,
+    "prec_del": "2026-12-22"
+   },
+   "FRSH": {
+    "val20": 47255853,
+    "atr14": 0.55487,
+    "rsi14": 31.07,
+    "beta": 0.426,
+    "prec": 10.7,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Freshworks Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 2853591,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T16:37+01:00"
+  "aggiornate": "2026-12-23T16:42+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
