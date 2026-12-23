@@ -9621,20 +9621,6 @@
    "SMDS": {
     "ctrl": "2026-12-23:giorno"
    },
-   "LBRT": {
-    "val20": 56637117,
-    "atr14": 0.90722,
-    "rsi14": 49.28,
-    "beta": 2.416,
-    "prec": 12.525,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Liberty Energy Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 3515977,
-    "prec_del": "2026-12-22"
-   },
    "CDNA": {
     "val20": 147909823,
     "atr14": 4.69797,
@@ -10111,20 +10097,6 @@
     "adv5": 8792193,
     "prec_del": "2026-12-22"
    },
-   "ARQT": {
-    "val20": 41764533,
-    "atr14": 1.38627,
-    "rsi14": 66.82,
-    "beta": 1.287,
-    "prec": 33.76,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Arcutis Biotherapeutics, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 941666,
-    "prec_del": "2026-12-22"
-   },
    "ALGM": {
     "val20": 77604661,
     "atr14": 2.19379,
@@ -10153,36 +10125,92 @@
     "adv5": 1397576,
     "prec_del": "2026-12-22"
    },
-   "AGYS": {
-    "val20": 24345730,
-    "atr14": 4.40952,
-    "rsi14": 38.05,
-    "beta": 0.585,
-    "prec": 107.75,
+   "MDGL": {
+    "val20": 160761820,
+    "atr14": 19.39374,
+    "rsi14": 55.39,
+    "beta": 0.419,
+    "prec": 440.41,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Agilysys, Inc.",
+    "nome": "Madrigal Pharmaceuticals, Inc.",
     "ctrl": "2026-12-23:giorno",
-    "adv5": 153358,
+    "adv5": 289616,
     "prec_del": "2026-12-22"
    },
-   "FRSH": {
-    "val20": 47255853,
-    "atr14": 0.55487,
-    "rsi14": 31.07,
-    "beta": 0.426,
-    "prec": 10.7,
+   "FIG": {
+    "val20": 196591224,
+    "atr14": 0.96747,
+    "rsi14": 30.83,
+    "beta": 1.57,
+    "prec": 14.28,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Figma, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 9850940,
+    "prec_del": "2026-12-22"
+   },
+   "STRL": {
+    "val20": 227948778,
+    "atr14": 23.23339,
+    "rsi14": 51.61,
+    "beta": 2.652,
+    "prec": 295.22,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Freshworks Inc.",
+    "nome": "Sterling Infrastructure, Inc.",
     "ctrl": "2026-12-23:giorno",
-    "adv5": 2853591,
+    "adv5": 625650,
+    "prec_del": "2026-12-22"
+   },
+   "YPF": {
+    "val20": 71772637,
+    "atr14": 1.65924,
+    "rsi14": 56.88,
+    "beta": 0.479,
+    "prec": 38.7,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "YPF Sociedad Anónima",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 2028556,
+    "prec_del": "2026-12-22"
+   },
+   "ABCL": {
+    "val20": 26120491,
+    "atr14": 0.67959,
+    "rsi14": 50.56,
+    "beta": 2.034,
+    "prec": 11.25,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "AbCellera Biologics Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1939296,
+    "prec_del": "2026-12-22"
+   },
+   "ASX": {
+    "val20": 333361257,
+    "atr14": 2.22599,
+    "rsi14": 49.66,
+    "beta": 3.752,
+    "prec": 31.48,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "ASE Technology Holding Co., Ltd.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 7815260,
     "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T16:32+01:00"
+  "aggiornate": "2026-12-23T16:37+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
