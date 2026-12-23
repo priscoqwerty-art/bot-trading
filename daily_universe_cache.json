@@ -10349,20 +10349,6 @@
     "adv5": 472463,
     "prec_del": "2026-12-22"
    },
-   "ACAD": {
-    "val20": 38625711,
-    "atr14": 0.78187,
-    "rsi14": 47.88,
-    "beta": 0.045,
-    "prec": 18.0,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Acadia Pharmaceuticals Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1451362,
-    "prec_del": "2026-12-22"
-   },
    "MDGL": {
     "val20": 160761820,
     "atr14": 19.39374,
@@ -10489,20 +10475,6 @@
     "adv5": 1159954,
     "prec_del": "2026-12-22"
    },
-   "FIGR": {
-    "val20": 144588907,
-    "atr14": 1.86272,
-    "rsi14": 50.55,
-    "beta": 2.146,
-    "prec": 24.98,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Figure Technology Solutions, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 4117117,
-    "prec_del": "2026-12-22"
-   },
    "ATEX": {
     "val20": 36551963,
     "atr14": 8.59052,
@@ -10515,20 +10487,6 @@
     "nome": "Anterix Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 276641,
-    "prec_del": "2026-12-22"
-   },
-   "SIMO": {
-    "val20": 129860480,
-    "atr14": 12.01195,
-    "rsi14": 49.93,
-    "beta": 3.292,
-    "prec": 157.17,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Silicon Motion Technology Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 654800,
     "prec_del": "2026-12-22"
    },
    "BSY": {
@@ -10573,20 +10531,6 @@
     "adv5": 220051,
     "prec_del": "2026-12-22"
    },
-   "KD": {
-    "val20": 47781500,
-    "atr14": 0.83315,
-    "rsi14": 62.33,
-    "beta": 1.07,
-    "prec": 17.39,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Kyndryl Holdings, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 2273392,
-    "prec_del": "2026-12-22"
-   },
    "PCOR": {
     "val20": 178891484,
     "atr14": 2.64052,
@@ -10614,9 +10558,37 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 747025,
     "prec_del": "2026-12-22"
+   },
+   "AGYS": {
+    "val20": 24345730,
+    "atr14": 4.40952,
+    "rsi14": 38.05,
+    "beta": 0.585,
+    "prec": 107.75,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Agilysys, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 151849,
+    "prec_del": "2026-12-22"
+   },
+   "AMPL": {
+    "val20": 40606564,
+    "atr14": 0.97278,
+    "rsi14": 60.16,
+    "beta": 1.159,
+    "prec": 19.405,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Amplitude, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1766673,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T18:33+01:00"
+  "aggiornate": "2026-12-23T18:38+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
@@ -11468,7 +11440,8 @@
   "MRP": "Real Estate|REIT—Residential",
   "BB": "Technology|Software—Infrastructure",
   "ZETA": "Technology|Software—Infrastructure",
-  "APPF": "Technology|Software—Application"
+  "APPF": "Technology|Software—Application",
+  "COCO": "Consumer Defensive|Beverages—Non-Alcoholic"
  },
  "conti": {
   "data": "2026-12-23",
