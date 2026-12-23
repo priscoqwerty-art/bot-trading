@@ -1,47 +1,47 @@
 {
- "ultimo_controllo": "2026-12-23T17:45",
+ "ultimo_controllo": "2026-12-23T18:45",
  "ultimo_riepilogo": null,
  "in_pausa_dal": null,
  "cambio": {
-  "valore": 1.0675,
-  "ts": 1798044370,
+  "valore": 1.068,
+  "ts": 1798048151,
   "fonte": "Yahoo",
   "altri": {
    "GBP": {
-    "valore": 0.8371,
-    "ts": 1798044385
+    "valore": 0.8374,
+    "ts": 1798048165
    },
    "CHF": {
-    "valore": 0.9246,
-    "ts": 1798044385
+    "valore": 0.9243,
+    "ts": 1798048165
    },
    "SEK": {
-    "valore": 11.2345,
-    "ts": 1798044384
+    "valore": 11.2191,
+    "ts": 1798048160
    },
    "DKK": {
-    "valore": 7.4746,
-    "ts": 1798044370
+    "valore": 7.4754,
+    "ts": 1798048145
    },
    "NOK": {
-    "valore": 10.6324,
-    "ts": 1798044382
+    "valore": 10.6211,
+    "ts": 1798048165
    },
    "CAD": {
-    "valore": 1.5335,
-    "ts": 1798044385
+    "valore": 1.5329,
+    "ts": 1798048165
    },
    "JPY": {
-    "valore": 172.76,
-    "ts": 1798044385
+    "valore": 172.595,
+    "ts": 1798048165
    },
    "HKD": {
-    "valore": 8.3617,
-    "ts": 1798044384
+    "valore": 8.3654,
+    "ts": 1798048163
    },
    "AUD": {
-    "valore": 1.6427,
-    "ts": 1798044384
+    "valore": 1.642,
+    "ts": 1798048166
    }
   }
  },
@@ -69,14 +69,14 @@
    "stop_eur": 88.3946,
    "target": 110.981,
    "target_eur": 110.981,
-   "massimo": 99.62,
+   "massimo": 100.66,
    "massimo_il": "2026-12-23",
    "quota_pct": 15,
    "importo_eur": 1500.0,
    "margine_sp200": 0.51,
-   "sma50": 87.8386,
+   "sma50": 88.4154,
    "sma200": 79.2102,
-   "rsi": 69.2,
+   "rsi": 69.3,
    "forza": 43.9,
    "conti": {
     "ricavi": 16.165353064178863,
@@ -96,14 +96,14 @@
    "chiusura_rif": 99.3,
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
-   "sedute": 0,
-   "ultimo_prezzo": 100.62,
-   "ultimo_prezzo_eur": 100.62,
-   "ultimo_il": "2026-12-23T17:46",
+   "sedute": 1,
+   "ultimo_prezzo": 100.66,
+   "ultimo_prezzo_eur": 100.66,
+   "ultimo_il": "2026-12-23T18:49",
    "cambio_ultimo": null,
-   "rend_pct": 0.404,
-   "rend_eur_pct": 0.404,
-   "risultato_eur": 4.08
+   "rend_pct": 0.444,
+   "rend_eur_pct": 0.444,
+   "risultato_eur": 4.68
   },
   {
    "ticker": "G24.DE",
@@ -128,14 +128,14 @@
    "stop_eur": 86.401,
    "target": 106.2695,
    "target_eur": 106.2695,
-   "massimo": 91.15,
+   "massimo": 91.3,
    "massimo_il": "2026-12-23",
    "quota_pct": 15,
    "importo_eur": 1500.0,
    "margine_sp200": 0.51,
-   "sma50": 86.054,
+   "sma50": 86.404,
    "sma200": 75.8152,
-   "rsi": 62.9,
+   "rsi": 63.3,
    "forza": 40.4,
    "conti": {
     "ricavi": 14.694529787760002,
@@ -155,14 +155,14 @@
    "chiusura_rif": 90.75,
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
-   "sedute": 0,
-   "ultimo_prezzo": 91.1,
-   "ultimo_prezzo_eur": 91.1,
-   "ultimo_il": "2026-12-23T17:46",
+   "sedute": 1,
+   "ultimo_prezzo": 91.3,
+   "ultimo_prezzo_eur": 91.3,
+   "ultimo_il": "2026-12-23T18:49",
    "cambio_ultimo": null,
-   "rend_pct": -0.255,
-   "rend_eur_pct": -0.255,
-   "risultato_eur": -5.8
+   "rend_pct": -0.035,
+   "rend_eur_pct": -0.035,
+   "risultato_eur": -2.5
   }
  ],
  "zone": {
@@ -176,21 +176,21 @@
   "^STOXX50E": {
    "nome": "Euro Stoxx 50",
    "compra": true,
-   "scarto_pct": 0.51,
+   "scarto_pct": 1.59,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },
   "^FTSE": {
    "nome": "FTSE 100",
    "compra": true,
-   "scarto_pct": 2.1,
+   "scarto_pct": 3.07,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },
   "^SSMI": {
    "nome": "SMI",
    "compra": true,
-   "scarto_pct": 6.71,
+   "scarto_pct": 7.76,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },

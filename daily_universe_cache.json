@@ -10139,20 +10139,6 @@
     "adv5": 2686496,
     "prec_del": "2026-12-22"
    },
-   "WRBY": {
-    "val20": 81180949,
-    "atr14": 1.70495,
-    "rsi14": 36.22,
-    "beta": 0.75,
-    "prec": 18.7,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Warby Parker Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 2904521,
-    "prec_del": "2026-12-22"
-   },
    "BB": {
     "val20": 181613947,
     "atr14": 0.73127,
@@ -10279,20 +10265,6 @@
     "adv5": 1300356,
     "prec_del": "2026-12-22"
    },
-   "SMMT": {
-    "val20": 262916617,
-    "atr14": 1.84003,
-    "rsi14": 55.63,
-    "beta": 2.187,
-    "prec": 22.8,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Summit Therapeutics Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 10590833,
-    "prec_del": "2026-12-22"
-   },
    "ERAS": {
     "val20": 131141460,
     "atr14": 1.16184,
@@ -10319,20 +10291,6 @@
     "nome": "ServiceTitan, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 1402796,
-    "prec_del": "2026-12-22"
-   },
-   "MDGL": {
-    "val20": 160761820,
-    "atr14": 19.39374,
-    "rsi14": 55.39,
-    "beta": 0.419,
-    "prec": 440.41,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Madrigal Pharmaceuticals, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 290148,
     "prec_del": "2026-12-22"
    },
    "WING": {
@@ -10503,20 +10461,6 @@
     "adv5": 1638236,
     "prec_del": "2026-12-22"
    },
-   "CECO": {
-    "val20": 51307994,
-    "atr14": 4.53222,
-    "rsi14": 66.23,
-    "beta": 2.822,
-    "prec": 66.33,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "TXSE",
-    "nome": "CECO Environmental Corp.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 747025,
-    "prec_del": "2026-12-22"
-   },
    "AGYS": {
     "val20": 24345730,
     "atr14": 4.40952,
@@ -10642,9 +10586,107 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 10332234,
     "prec_del": "2026-12-22"
+   },
+   "DAVE": {
+    "val20": 59885119,
+    "atr14": 15.81933,
+    "rsi14": 42.3,
+    "beta": 2.042,
+    "prec": 229.91,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Dave Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 195681,
+    "prec_del": "2026-12-22"
+   },
+   "LASR": {
+    "val20": 26448578,
+    "atr14": 2.7357,
+    "rsi14": 63.73,
+    "beta": 2.863,
+    "prec": 44.1,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "nLIGHT, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 472455,
+    "prec_del": "2026-12-22"
+   },
+   "TEO": {
+    "val20": 3972018,
+    "atr14": 0.46795,
+    "rsi14": 66.73,
+    "beta": 0.671,
+    "prec": 11.94,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Telecom Argentina S.A.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 314307,
+    "prec_del": "2026-12-22"
+   },
+   "GRND": {
+    "val20": 29547233,
+    "atr14": 0.75428,
+    "rsi14": 77.55,
+    "beta": 0.492,
+    "prec": 18.44,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Grindr Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1438732,
+    "prec_del": "2026-12-22"
+   },
+   "CNH": {
+    "val20": 173798300,
+    "atr14": 0.45848,
+    "rsi14": 50.59,
+    "beta": 0.987,
+    "prec": 11.9,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "CNH Industrial N.V.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 12824176,
+    "prec_del": "2026-12-22"
+   },
+   "CPNG": {
+    "val20": 249351596,
+    "atr14": 0.64046,
+    "rsi14": 71.15,
+    "beta": 0.859,
+    "prec": 18.37,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Coupang, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 11998016,
+    "prec_del": "2026-12-22"
+   },
+   "PBR": {
+    "val20": 338499138,
+    "atr14": 0.53775,
+    "rsi14": 44.37,
+    "beta": 0.089,
+    "prec": 16.1595,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Petróleo Brasileiro S.A. - Petrobras",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 18520007,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T18:43+01:00"
+  "aggiornate": "2026-12-23T18:49+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
