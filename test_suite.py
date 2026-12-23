@@ -3632,6 +3632,84 @@ def test_previsioni_di_ogni_ora():
             assert HE.quadro(ora("2026-11-18 15:00"), NT.stato_vuoto(GIORNO), F, log.append) == [] and "previsioni non disponibili (ZeroDivisionError" in log[-1]
 
 
+def test_cambio_di_contratto():
+    """Yahoo passa da un contratto del future a quello dopo nel mezzo della giornata: il salto di prezzo non è un movimento."""
+    assert MD.contratti("ES=F", dt.date(2026, 12, 14)) == ["ESZ26.CME", "ESH27.CME", "ESM27.CME"] and MD.contratti("NQ=F", dt.date(2026, 4, 1), 1) == ["NQM26.CME"]
+    assert MD.contratti("GC=F", dt.date(2026, 12, 31)) == ["GCZ26.CMX", "GCG27.CMX", "GCJ27.CMX"]
+    nuovo, chiesti = future(lineare(100, 100.8, 70) + [100.8] * 30, sedute=3), []
+    n, colonne = len(nuovo["t"]), "ohlcv"
+    copia = lambda B, da=0, a=None: {q: v[da:a].copy() for q, v in B.items()}          # noqa: E731
+    fonti = {"ESH27.CME": nuovo, "ESM27.CME": {q: v * 1.012 if q in "ohlc" else v for q, v in nuovo.items()}}
+    leggi = Sostituisci(MD, grafico=lambda s, periodo, passo, **k: (chiesti.append((s, periodo, passo)), (fonti[s], {}))[1])
+
+    def prima(quante, k=0.99):
+        """Yahoo: il contratto vecchio, più basso dell'1%, fino alla barra `quante`, che apre su quello e chiude sul nuovo."""
+        A = copia(nuovo)
+        for q in "ohlc":
+            A[q][:quante] *= k
+        A["o"][quante] *= k
+        A["l"][quante] *= k
+        return A
+    with leggi:
+        A = prima(n - 40)
+        R = MD.raccorda("ES=F", A, "5m")
+        assert all(np.allclose(R[q], nuovo[q], rtol=1e-12) for q in "tohlcv") and np.allclose(R["f"][:n - 40], 1 / 0.99) and (R["f"][n - 40:] == 1).all()
+        assert sorted(chiesti) == [("ESH27.CME", "1mo", "5m"), ("ESM27.CME", "1mo", "5m"), ("ESZ26.CME", "1mo", "5m")] and A["c"][0] == nuovo["c"][0] * 0.99
+        assert MD.raccorda("AAPL", A, "5m") is A and len(chiesti) == 3 and MD.raccorda("ES=F", nuovo, "5m") is nuovo and MD.raccorda("ES=F", R, "60m") is R
+        assert chiesti[-1][1:] == ("3mo", "60m") and MD.raccorda("ES=F", copia(nuovo, 0, 0), "5m")["t"].size == 0
+        for quante, cambio in ((3, False), (4, True)):                    # poche barre diverse: ultimi scambi letti in un altro istante
+            A = copia(nuovo)
+            A["c"][n - 20 - quante:n - 20] *= 1.004
+            assert ("f" in MD.raccorda("ES=F", A, "5m")) == cambio, quante
+        A = copia(nuovo)
+        A["c"][1:3] *= 1.004                                              # vicino all'inizio devono essere diverse tutte
+        assert MD.raccorda("ES=F", A, "5m") is A
+        for scarto, cambio in ((1.0014, True), (1.0016, False)):          # l'ultimo prezzo può essere di qualche secondo dopo, non di un altro contratto
+            A = prima(n - 40)
+            A["c"][-1] *= scarto
+            assert ("f" in MD.raccorda("ES=F", A, "5m")) == cambio, scarto
+        for manca, cambio in ((2, True), (3, False)):                     # un contratto senza gli ultimi scambi non è quello in uso
+            fonti["ESH27.CME"] = copia(nuovo, 0, n - manca)
+            assert ("f" in MD.raccorda("ES=F", prima(n - 40), "5m")) == cambio, manca
+        k = np.r_[np.arange(n - 50), np.arange(n - 42, n)]                # il contratto nuovo non ha scambi poco prima del cambio
+        fonti["ESH27.CME"] = {q: v[k] for q, v in nuovo.items()}
+        assert np.allclose(MD.raccorda("ES=F", prima(n - 42), "5m")["c"], nuovo["c"], rtol=1e-12)
+        A = prima(2)
+        assert np.allclose(MD.raccorda("ES=F", A, "5m")["c"], nuovo["c"], rtol=1e-12)                          # il cambio nelle prime barre
+        # le due fonti dei dati, dal vivo e storica
+        fonti.update({"ESH27.CME": nuovo, "ES=F": prima(n - 40)})
+        with Sostituisci(MD, carica5=lambda s, *a, **k: (fonti[s], {"fonte": s})):
+            for F, anni in ((MD.FonteViva(SILENZIO), "1y"), (MD.FonteStorica(GIORNO, SILENZIO), "2y")):
+                chiesti.clear()
+                B, meta = F.barre5("ES=F", ora("2026-11-18 18:00"))
+                assert np.allclose(B["c"], nuovo["c"], rtol=1e-12) and meta == {"fonte": "ES=F"} and np.allclose(F.barre60("ES=F", None)["c"], nuovo["c"], rtol=1e-12)
+                assert ("ES=F", anni, "60m") in chiesti
+    f = MD.al_livello_di(R, int(nuovo["t"][n - 41]))
+    assert np.allclose(f["c"][-1], 100.8 * 0.99) and np.allclose(f["c"][:n - 40], nuovo["c"][:n - 40] * 0.99) and (f["v"] == nuovo["v"]).all() and f["f"][0] == 1
+    assert (MD.al_livello_di(R, int(nuovo["t"][n - 40]))["c"] == R["c"]).all() and MD.al_livello_di(nuovo, 0) is nuovo and MD.al_livello_di(R, 0)["c"][-1] == 100.8 * R["f"][-1] / R["f"][0]
+
+    # un'operazione aperta durante il cambio: lo stop-loss non scatta per il salto e il risultato è quello vero
+    class Cambio(FonteOre):
+        def barre5(self, s, o):
+            B, meta = super().barre5(s, o)
+            f = np.where(B["t"] < self.cambio_alle, 1.01, 1.0)
+            return (dict({q: v * 1.01 if q in "ohlc" else v for q, v in B.items()}, f=f) if (f == 1).any() else B), meta
+    scende = [100.0] * 60 + lineare(100, 99.6, 30) + [99.6] * 66
+    for alle in ("13:55", "15:00"):                                       # fra il dato del messaggio e il messaggio, oppure dopo
+        azzera_memoria()
+        log, F = [], Cambio(scende)
+        F.cambio_alle = ora(f"2026-11-18 {alle}").timestamp()
+        with Sostituisci(MD, prezzo_vivo=lambda *a: None), Sostituisci(HE, previsioni=lambda *a, **k: {"ES=F": previsto(-0.06)}):
+            for s in ("14:00", "14:30", "15:15", "16:30", "16:57"):
+                assert HE.giro(ora(f"2026-11-18 {s}"), fonte=F, log=log.append) == 0
+        t = [m.split("\n") for m in messaggi(log)]
+        assert [x[0].split("-> ")[1] for x in t] == ["LEVA SHORT", "CHIUDI ORA"] and t[1][3].startswith("Risultato con i dati di 10 minuti fa: +0,40% sull'indice"), (alle, t[1])
+        F.ritardo, r = 0, SE.leggi_registro()
+        assert DT.verifica_ore(r, ora("2026-11-18 22:30"), pesi(), F, SILENZIO) == 1 and (r[0]["esito"], r[0]["prezzo_ingresso"]) == ("CHIUSURA", 100.0), (alle, r[0])
+        assert r[0]["netto_pct"] == 0.38
+    azzera_memoria()
+
+
 def test_verifica_e_freno_di_ogni_ora():
     """La sera: esito sulle barre del future, spread dello 0,02%, conto di prova, report; il freno ferma il motore solo con prove dal vivo."""
     o, W = ora("2026-11-18 22:30"), pesi()

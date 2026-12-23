@@ -55,6 +55,7 @@ CHIUSURA = dt.time(21, 50)                   # nessuna operazione aperta dopo qu
 DURATA_MIN = 60                              # se prima dell'uscita restano meno minuti di così non si entra
 VALIDITA_MIN = 10
 RITARDO_MAX_MIN = 25                         # dati più vecchi: nessuna decisione
+RITARDO_FUTURE = 600                         # secondi: su Yahoo i prezzi dei future sono di 10 minuti prima
 STOP_SIGMA = 1.0
 MISURE = ("gap", "ieri", "sett", "sma20", "sma50", "sma200", "sigma", "sigma_rel", "mossa", "mossa_rumore", "ret1h", "ret2h",
           "twap", "posizione", "ampiezza", "fatto", "restano", "ny_gap", "ny_mossa", "ny_rumore", "ny_twap", "ny_posizione",
@@ -323,6 +324,7 @@ def _segui(m, fonte, ora, cambio, W, stato, log):
     dati = MD.in_parallelo(lambda s: fonte.barre5(s, ora), sorted({p["ticker"] for p in m["aperte"].values()}))
     for gruppo, p in list(m["aperte"].items()):
         B, meta = dati.get(p["ticker"]) or (None, {})
+        B = MD.al_livello_di(B, p["ts"] - RITARDO_FUTURE) if B is not None else None
         fino = min(adesso, int(meta.get("regularMarketTime") or adesso)) if not fonte.storico else adesso
         e = esito(concluse(B, fino), p, min(fino, p["esci_ts"] - 1)) if B is not None else {"esito": "IN ATTESA", "prezzo_ingresso": None}
         if e["prezzo_ingresso"]:

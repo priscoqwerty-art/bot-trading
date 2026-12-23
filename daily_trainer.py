@@ -257,7 +257,7 @@ def verifica_ore(righe, ora, W, fonte=None, log=print):
             p = {"ts": int(float(r["ts"])), "esci_ts": int(float(r["uscita_entro"])), "lato": r["lato"], "prezzo": _f(r["prezzo"]), "stop": _f(r["stop"])}
             if not len(B["t"]) or int(B["t"][-1]) + SE.BAR < p["esci_ts"] - 600:
                 continue                                              # barre dell'uscita non ancora disponibili
-            _esito_in_riga(r, HE.esito(B, p, p["esci_ts"]), W, oggi, None, ctx)
+            _esito_in_riga(r, HE.esito(MD.al_livello_di(B, p["ts"] - HE.RITARDO_FUTURE), p, p["esci_ts"]), W, oggi, None, ctx)
             fatte += 1
     return fatte
 

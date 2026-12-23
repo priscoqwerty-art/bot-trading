@@ -1301,6 +1301,61 @@ def cambio_eurusd_vivo(log=None):
     return prezzo_vivo(CAMBIO_EURUSD, log, _cambio_valido)
 
 
+# ---------------------------------------------------------------- future: il cambio di contratto
+
+# Radice, mesi in scambio e borsa dei singoli contratti su Yahoo (ES=F -> ESH27.CME)
+CONTRATTI = {"ES=F": ("ES", "HMUZ", "CME"), "NQ=F": ("NQ", "HMUZ", "CME"), "GC=F": ("GC", "GJMQVZ", "CMX")}
+
+
+def contratti(sym, giorno, quanti=3):
+    """I primi contratti di un future che scadono dal mese di `giorno` in poi, con il nome di Yahoo."""
+    radice, mesi, borsa = CONTRATTI[sym]
+    return [f"{radice}{m}{a % 100:02d}.{borsa}" for a in (giorno.year, giorno.year + 1) for n, m in enumerate("FGHJKMNQUVXZ", 1)
+            if m in mesi and (a, n) >= (giorno.year, giorno.month)][:quanti]
+
+
+def raccorda(sym, A, passo):
+    """Le barre di un future misurate tutte sul contratto che Yahoo usa adesso. Yahoo passa da un contratto al successivo nel mezzo
+    della giornata, e quel salto (circa un punto sugli indici, quattro volte l'anno) non è un movimento vero. Il contratto in uso è
+    quello con lo stesso ultimo prezzo: le barre di quello prima si moltiplicano per il rapporto fra i due prezzi, e la barra del
+    cambio, che li contiene tutti e due, si prende dal contratto. "f" è il moltiplicatore di ogni barra; manca se non c'è un cambio."""
+    import numpy as np
+    if sym not in CONTRATTI or not len(A["t"]):
+        return A
+    giorno = dt.datetime.fromtimestamp(int(A["t"][-1]), CE.ROME).date()
+    singoli = in_parallelo(lambda s: grafico(s, "1mo" if passo == "5m" else "3mo", passo)[0], contratti(sym, giorno))
+    trovati = []
+    for s, K in singoli.items():
+        _, i, k = np.intersect1d(A["t"], K["t"], return_indices=True)
+        d = K["c"][k] / A["c"][i] - 1
+        if len(i) > 1 and i[-1] >= len(A["t"]) - 3 and abs(d[-1]) <= 0.0015:
+            trovati.append((-i[-1], abs(d[-1]), s, i, k, d))
+    if not trovati:
+        return A
+    _, _, s, i, k, d = min(trovati, key=lambda x: x[:2])
+    for n in range(len(d) - 2, -1, -1):
+        # prima del cambio sono diverse tutte: una barra diversa da sola è solo un ultimo scambio letto in un altro istante
+        w = d[max(0, n - 4):n + 1]
+        diverse = w[np.abs(w) > 0.0002]
+        if abs(d[n]) > 0.0002 and len(diverse) >= min(4, n + 1):
+            j, f = i[n + 1], np.ones(len(A["t"]))
+            f[:j] = 1 + np.median(diverse)
+            B = {q: v * f if q in "ohlc" else v.copy() for q, v in A.items()}
+            for q in "ohlcv":
+                B[q][j] = singoli[s][q][k[n + 1]]
+            return dict(B, f=f)
+    return A
+
+
+def al_livello_di(B, ts):
+    """Le barre riportate ai prezzi dell'istante `ts`: l'ingresso e lo stop-loss scritti allora valgono anche dopo un cambio di contratto."""
+    import numpy as np
+    if "f" not in B:
+        return B
+    f = B["f"][max(0, int(np.searchsorted(B["t"], ts, side="right")) - 1)]
+    return {q: v / f if q in "ohlcf" else v for q, v in B.items()}
+
+
 # ---------------------------------------------------------------- fonti dei dati: dal vivo e storica
 
 class FonteViva:
@@ -1317,10 +1372,11 @@ class FonteViva:
         return stato_oggi_vivo(simboli, self.log)
 
     def barre5(self, sym, ora):
-        return carica5(sym, ora.timestamp())
+        A, meta = carica5(sym, ora.timestamp())
+        return raccorda(sym, A, "5m"), meta
 
     def barre60(self, sym, ora):
-        return grafico(sym, "1y", "60m")[0]
+        return raccorda(sym, grafico(sym, "1y", "60m")[0], "60m")
 
     def contesto(self, simboli, ora):
         return contesto_vivo(simboli, self.log)
@@ -1409,12 +1465,13 @@ class FonteStorica:
 
     def barre5(self, sym, ora):
         if sym not in self._b5:
-            self._b5[sym] = carica5(sym)
+            A, meta = carica5(sym)
+            self._b5[sym] = raccorda(sym, A, "5m"), meta
         return self._b5[sym]
 
     def barre60(self, sym, ora):
         if sym not in self._b60:
-            self._b60[sym] = grafico(sym, "2y", "60m")[0]
+            self._b60[sym] = raccorda(sym, grafico(sym, "2y", "60m")[0], "60m")
         return self._b60[sym]
 
     def contesto(self, simboli, ora):

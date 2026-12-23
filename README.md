@@ -355,6 +355,10 @@ nessun elenco da aggiornare. Quando l'ora legale di Stati Uniti ed Europa è sfa
   Guarda sempre il prezzo su Scalable prima di un ordine.
 - **Future in ritardo.** Il motore di ogni ora guarda i future di S&P 500, Nasdaq 100 e oro, che Yahoo dà con 10 minuti di ritardo: il
   messaggio scrive l'ora dei dati. Il prezzo di riferimento resta quello su Scalable.
+- **Cambio di contratto dei future.** Quattro volte l'anno per gli indici, circa sei per l'oro, Yahoo passa al contratto successivo nel mezzo
+  della giornata: il prezzo salta di circa un punto senza che il mercato si sia mosso. Il motore confronta le barre con quelle dei singoli
+  contratti e toglie il salto, anche dalle operazioni già aperte e dalla verifica della sera. Nella prova da agosto 2024 quei salti toccavano
+  11 operazioni su 278: senza, ne restano 267, il 58,4% in guadagno, in media +0,064%.
 - **USA.** Prezzo dal vivo di Finnhub per i titoli selezionati, al massimo 55 chiamate al minuto. Se Finnhub non copre un titolo vale
   Yahoo.
 - **Yahoo è gratuito e senza garanzie.** Se non risponde, il giro si salta e si riprova dopo 5 minuti; dopo tre giri falliti di fila
