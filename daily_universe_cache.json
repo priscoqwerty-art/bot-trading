@@ -9929,20 +9929,6 @@
     "adv5": 555859,
     "prec_del": "2026-12-22"
    },
-   "GME": {
-    "val20": 221139882,
-    "atr14": 1.11935,
-    "rsi14": 28.58,
-    "beta": 0.231,
-    "prec": 20.54,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "GameStop Corp.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 7638404,
-    "prec_del": "2026-12-22"
-   },
    "CLF": {
     "val20": 206154908,
     "atr14": 0.70638,
@@ -9997,20 +9983,6 @@
     "nome": "Fervo Energy Company",
     "ctrl": "2026-12-23:sera",
     "adv5": 7292546,
-    "prec_del": "2026-12-22"
-   },
-   "OLLI": {
-    "val20": 172759443,
-    "atr14": 4.14996,
-    "rsi14": 57.23,
-    "beta": 0.53,
-    "prec": 95.99,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Ollie's Bargain Outlet Holdings, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1463447,
     "prec_del": "2026-12-22"
    },
    "MRP": {
@@ -10305,20 +10277,6 @@
     "nome": "CNH Industrial N.V.",
     "ctrl": "2026-12-23:sera",
     "adv5": 12824176,
-    "prec_del": "2026-12-22"
-   },
-   "CPNG": {
-    "val20": 249351596,
-    "atr14": 0.64046,
-    "rsi14": 71.15,
-    "beta": 0.859,
-    "prec": 18.37,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Coupang, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 11998016,
     "prec_del": "2026-12-22"
    },
    "PBR": {
@@ -10839,20 +10797,6 @@
     "adv5": null,
     "prec_del": "2026-12-22"
    },
-   "OSIS": {
-    "val20": 39535956,
-    "atr14": 6.46453,
-    "rsi14": 48.68,
-    "beta": 0.914,
-    "prec": 189.805,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "OSI Systems, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 141835,
-    "prec_del": "2026-12-22"
-   },
    "XP": {
     "val20": 133458367,
     "atr14": 0.78598,
@@ -10951,20 +10895,6 @@
     "adv5": 3686160,
     "prec_del": "2026-12-22"
    },
-   "ALK": {
-    "val20": 105817029,
-    "atr14": 1.76086,
-    "rsi14": 47.57,
-    "beta": 1.515,
-    "prec": 35.72,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Alaska Air Group, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 2300429,
-    "prec_del": "2026-12-22"
-   },
    "KNF": {
     "val20": 33512232,
     "atr14": 2.41884,
@@ -10979,22 +10909,78 @@
     "adv5": 431916,
     "prec_del": "2026-12-22"
    },
-   "HRB": {
-    "val20": 102649276,
-    "atr14": 1.99781,
-    "rsi14": 50.39,
-    "beta": -0.042,
-    "prec": 46.84,
+   "GRDN": {
+    "val20": 53276293,
+    "atr14": 1.95364,
+    "rsi14": 59.66,
+    "beta": 0.539,
+    "prec": 53.07,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NYSE",
-    "nome": "H&R Block, Inc.",
+    "nome": "Guardian Pharmacy Services, Inc.",
     "ctrl": "2026-12-23:sera",
-    "adv5": 1570840,
+    "adv5": 641410,
+    "prec_del": "2026-12-22"
+   },
+   "AGYS": {
+    "val20": 24345730,
+    "atr14": 4.40952,
+    "rsi14": 38.05,
+    "beta": 0.585,
+    "prec": 107.75,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Agilysys, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 153358,
+    "prec_del": "2026-12-22"
+   },
+   "Z": {
+    "val20": 96176482,
+    "atr14": 1.3291,
+    "rsi14": 45.42,
+    "beta": 1.063,
+    "prec": 27.42,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Zillow Group, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 2686496,
+    "prec_del": "2026-12-22"
+   },
+   "EMBJ": {
+    "val20": 81420771,
+    "atr14": 1.76102,
+    "rsi14": 23.29,
+    "beta": 1.619,
+    "prec": 19.75406,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Embraer S.A.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 3492617,
+    "prec_del": "2026-12-22"
+   },
+   "ANF": {
+    "val20": 267618700,
+    "atr14": 8.25512,
+    "rsi14": 56.09,
+    "beta": 0.801,
+    "prec": 181.37,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Abercrombie & Fitch Co.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1138655,
     "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T20:49+01:00"
+  "aggiornate": "2026-12-23T20:55+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
