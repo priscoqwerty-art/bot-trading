@@ -10055,20 +10055,6 @@
     "adv5": 3925380,
     "prec_del": "2026-12-22"
    },
-   "HRB": {
-    "val20": 102649276,
-    "atr14": 1.99781,
-    "rsi14": 50.39,
-    "beta": -0.042,
-    "prec": 46.84,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "H&R Block, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1570840,
-    "prec_del": "2026-12-22"
-   },
    "BB": {
     "val20": 181613947,
     "atr14": 0.73127,
@@ -10852,9 +10838,93 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 9378057,
     "prec_del": "2026-12-22"
+   },
+   "AVRX": {
+    "val20": 2277040,
+    "atr14": 3.32656,
+    "rsi14": 59.79,
+    "beta": 2.914,
+    "prec": 25.0,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Avere Therapeutics, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": null,
+    "prec_del": "2026-12-22"
+   },
+   "OSIS": {
+    "val20": 39535956,
+    "atr14": 6.46453,
+    "rsi14": 48.68,
+    "beta": 0.914,
+    "prec": 189.805,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "OSI Systems, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 141835,
+    "prec_del": "2026-12-22"
+   },
+   "XP": {
+    "val20": 133458367,
+    "atr14": 0.78598,
+    "rsi14": 51.61,
+    "beta": 1.375,
+    "prec": 16.15,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "XP Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 6774447,
+    "prec_del": "2026-12-22"
+   },
+   "CHKP": {
+    "val20": 261314156,
+    "atr14": 6.33315,
+    "rsi14": 63.67,
+    "beta": 0.14,
+    "prec": 178.88,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Check Point Software Technologies Ltd.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1226026,
+    "prec_del": "2026-12-22"
+   },
+   "BTU": {
+    "val20": 41708741,
+    "atr14": 0.79863,
+    "rsi14": 48.48,
+    "beta": 1.049,
+    "prec": 16.47,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Peabody Energy Corporation",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1958113,
+    "prec_del": "2026-12-22"
+   },
+   "COCO": {
+    "val20": 78999622,
+    "atr14": 3.94615,
+    "rsi14": 42.06,
+    "beta": 0.4,
+    "prec": 54.67,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "The Vita Coco Company, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1142810,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T20:34+01:00"
+  "aggiornate": "2026-12-23T20:44+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
