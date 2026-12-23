@@ -9691,20 +9691,6 @@
     "adv5": 20351596,
     "prec_del": "2026-12-22"
    },
-   "HSAI": {
-    "val20": 21661929,
-    "atr14": 0.88495,
-    "rsi14": 71.21,
-    "beta": 1.868,
-    "prec": 17.39,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Hesai Group",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1447658,
-    "prec_del": "2026-12-22"
-   },
    "TEM": {
     "val20": 317591441,
     "atr14": 5.03534,
@@ -9801,20 +9787,6 @@
     "nome": "Twist Bioscience Corporation",
     "ctrl": "2026-12-23:giorno",
     "adv5": 1530963,
-    "prec_del": "2026-12-22"
-   },
-   "BIP": {
-    "val20": 183712222,
-    "atr14": 1.49367,
-    "rsi14": 65.93,
-    "beta": 0.178,
-    "prec": 48.61,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Brookfield Infrastructure Partners Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 3925380,
     "prec_del": "2026-12-22"
    },
    "TLN": {
@@ -9943,20 +9915,6 @@
     "adv5": 2795672,
     "prec_del": "2026-12-22"
    },
-   "LASR": {
-    "val20": 26448578,
-    "atr14": 2.7357,
-    "rsi14": 63.73,
-    "beta": 2.863,
-    "prec": 44.1,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "nLIGHT, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 472463,
-    "prec_del": "2026-12-22"
-   },
    "RIVN": {
     "val20": 393532103,
     "atr14": 0.71929,
@@ -9983,34 +9941,6 @@
     "nome": "MKS Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 987429,
-    "prec_del": "2026-12-22"
-   },
-   "SMTC": {
-    "val20": 269088002,
-    "atr14": 9.50316,
-    "rsi14": 57.18,
-    "beta": 3.294,
-    "prec": 117.24,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Semtech Corporation",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1854699,
-    "prec_del": "2026-12-22"
-   },
-   "WIX": {
-    "val20": 48787476,
-    "atr14": 3.61323,
-    "rsi14": 37.0,
-    "beta": 0.856,
-    "prec": 60.54,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Wix.com Ltd.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 582481,
     "prec_del": "2026-12-22"
    },
    "AAOI": {
@@ -10041,20 +9971,6 @@
     "adv5": 289616,
     "prec_del": "2026-12-22"
    },
-   "FIG": {
-    "val20": 196591224,
-    "atr14": 0.96747,
-    "rsi14": 30.83,
-    "beta": 1.57,
-    "prec": 14.28,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Figma, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 9850940,
-    "prec_del": "2026-12-22"
-   },
    "YPF": {
     "val20": 71772637,
     "atr14": 1.65924,
@@ -10081,20 +9997,6 @@
     "nome": "AbCellera Biologics Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 1939296,
-    "prec_del": "2026-12-22"
-   },
-   "WRBY": {
-    "val20": 81180949,
-    "atr14": 1.70495,
-    "rsi14": 36.22,
-    "beta": 0.75,
-    "prec": 18.7,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Warby Parker Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 2904521,
     "prec_del": "2026-12-22"
    },
    "APLD": {
@@ -10139,20 +10041,6 @@
     "adv5": 187742,
     "prec_del": "2026-12-22"
    },
-   "BEAM": {
-    "val20": 52504344,
-    "atr14": 1.63543,
-    "rsi14": 51.58,
-    "beta": 1.804,
-    "prec": 26.18,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Beam Therapeutics Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1481198,
-    "prec_del": "2026-12-22"
-   },
    "LBRT": {
     "val20": 56637117,
     "atr14": 0.90722,
@@ -10165,20 +10053,6 @@
     "nome": "Liberty Energy Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 3507090,
-    "prec_del": "2026-12-22"
-   },
-   "POWI": {
-    "val20": 33472316,
-    "atr14": 2.51272,
-    "rsi14": 56.56,
-    "beta": 2.646,
-    "prec": 43.225,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Power Integrations, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 555859,
     "prec_del": "2026-12-22"
    },
    "PPTA": {
@@ -10207,20 +10081,6 @@
     "nome": "Xencor, Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 825908,
-    "prec_del": "2026-12-22"
-   },
-   "MRP": {
-    "val20": 57171748,
-    "atr14": 0.7595,
-    "rsi14": 34.87,
-    "beta": 0.39,
-    "prec": 22.85,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Millrose Properties, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1842286,
     "prec_del": "2026-12-22"
    },
    "MBX": {
@@ -10278,9 +10138,149 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 1539800,
     "prec_del": "2026-12-22"
+   },
+   "RDWR": {
+    "val20": 27828896,
+    "atr14": 2.40911,
+    "rsi14": 74.01,
+    "beta": 1.567,
+    "prec": 46.79,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Radware Ltd.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 473283,
+    "prec_del": "2026-12-22"
+   },
+   "DPC": {
+    "val20": 48954068,
+    "atr14": 2.51942,
+    "rsi14": 59.4,
+    "beta": 1.698,
+    "prec": 35.78,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "DPC Holdings PLC",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1330105,
+    "prec_del": "2026-12-22"
+   },
+   "COAG": {
+    "val20": 20916565,
+    "atr14": 3.01276,
+    "rsi14": 70.11,
+    "beta": 0.367,
+    "prec": 48.55,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Hemab Therapeutics Holdings, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 308580,
+    "prec_del": "2026-12-22"
+   },
+   "VERA": {
+    "val20": 47255488,
+    "atr14": 1.77448,
+    "rsi14": 45.92,
+    "beta": 1.162,
+    "prec": 28.3,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Vera Therapeutics, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1177500,
+    "prec_del": "2026-12-22"
+   },
+   "SIMO": {
+    "val20": 129860480,
+    "atr14": 12.01195,
+    "rsi14": 49.93,
+    "beta": 3.292,
+    "prec": 157.17,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Silicon Motion Technology Corporation",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 654976,
+    "prec_del": "2026-12-22"
+   },
+   "ALGM": {
+    "val20": 77604661,
+    "atr14": 2.19379,
+    "rsi14": 61.06,
+    "beta": 2.945,
+    "prec": 33.43,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Allegro MicroSystems, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1902924,
+    "prec_del": "2026-12-22"
+   },
+   "CECO": {
+    "val20": 51307994,
+    "atr14": 4.53222,
+    "rsi14": 66.23,
+    "beta": 2.822,
+    "prec": 66.33,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "TXSE",
+    "nome": "CECO Environmental Corp.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 745712,
+    "prec_del": "2026-12-22"
+   },
+   "JMKE": {
+    "val20": 48471595,
+    "atr14": 0.90242,
+    "rsi14": 44.79,
+    "beta": 0.923,
+    "prec": 18.07,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Jersey Mike's Subs Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 2200663,
+    "prec_del": "2026-12-22"
+   },
+   "BBWI": {
+    "val20": 127441655,
+    "atr14": 0.87883,
+    "rsi14": 26.02,
+    "beta": 0.938,
+    "prec": 13.74,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Bath & Body Works, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 6191898,
+    "prec_del": "2026-12-22"
+   },
+   "ASX": {
+    "val20": 333361257,
+    "atr14": 2.22599,
+    "rsi14": 49.66,
+    "beta": 3.752,
+    "prec": 31.48,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "ASE Technology Holding Co., Ltd.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 7815258,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T16:47+01:00"
+  "aggiornate": "2026-12-23T16:53+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
