@@ -18,8 +18,8 @@
   "utili_leva2_ore": 24,
   "utili_flat_ore": 1,
   "scudo_macro_min": 30,
-  "segnali_per_settore": 1,
-  "posizioni_max": 2,
+  "segnali_per_settore": 2,
+  "posizioni_max": 3,
   "stop_di_fila_max": 2
  },
  "soglie": {
@@ -28,9 +28,9 @@
  },
  "appresi": {
   "rvol_min": 1.25,
-  "malus_contesto": 5.0,
+  "malus_contesto": 0,
   "stop_x": 1.0,
-  "soglia_extra": 10.0,
+  "soglia_extra": 0,
   "notizie_ore": 12
  },
  "appresi_lungo": {
@@ -39,8 +39,8 @@
  },
  "appresi_dal": {
   "appresi.rvol_min": 1795129140,
-  "appresi.malus_contesto": 1795474740,
-  "appresi.soglia_extra": 1796079540
+  "appresi.malus_contesto": 1798006117,
+  "appresi.soglia_extra": 1798006117
  },
  "leve": {
   "FORTE": 5,
@@ -169,6 +169,34 @@
    "prima": 5.0,
    "dopo": 10.0,
    "prova": "falso breakout o ingresso tardivo, 2 volte nelle ultime 2 operazioni; avrebbe fermato 11 dei casi recenti, −0,05% netto in tutto"
+  },
+  {
+   "data": "2026-12-23",
+   "chiave": "soglia_extra",
+   "prima": 10.0,
+   "dopo": 0,
+   "prova": "a mano, si torna alle soglie 65 e 80: in 689 sedute i 104 casi fermati da questa correzione hanno reso in media +0,272% netto. Ora per stringere servono almeno 25 casi"
+  },
+  {
+   "data": "2026-12-23",
+   "chiave": "malus_contesto",
+   "prima": 5.0,
+   "dopo": 0,
+   "prova": "a mano, insieme alle soglie: si basava su 2 casi, ora ne servono almeno 25"
+  },
+  {
+   "data": "2026-12-23",
+   "chiave": "posizioni_max",
+   "prima": 2,
+   "dopo": 3,
+   "prova": "a mano: in 689 sedute, con tre posizioni e due segnali per settore, 578 segnali invece di 451 e in media +0,395% netto invece di +0,342%"
+  },
+  {
+   "data": "2026-12-23",
+   "chiave": "segnali_per_settore",
+   "prima": 1,
+   "dopo": 2,
+   "prova": "a mano, insieme a posizioni_max"
   }
  ]
 }
