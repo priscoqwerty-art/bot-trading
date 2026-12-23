@@ -178,7 +178,7 @@ def _esito_in_riga(r, e, W, oggi, B=None, ctx=None):
             r.update(cambio_ingresso=SE._r(prima["valore"], 5), cambio_uscita=SE._r(dopo["valore"], 5))
     if leva:
         in_euro = NT.netto_in_euro(e["rend_pct"] - spread, leva, _f(r.get("cambio_ingresso")), _f(r.get("cambio_uscita")))
-        r.update(netto_leva_pct=SE._r(in_euro, 3), netto_eur=SE._r(NT.quota_euro(conto, quota, in_euro), 2))
+        r.update(netto_leva_pct=SE._r(in_euro, 3), netto_eur=SE._r(NT.quota_euro(conto, quota, in_euro) - NT.commissioni(W), 2))
     r["netto_r"] = SE._r(netto(r) / (abs(_f(r["stop"]) / ingresso - 1) * 100 + spread), 3)
     r.update({k: SE._r(variazione_tra(ctx.get(sym), da, a), 3) for k, sym in (
         ("indice_dopo", r.get("indice_rif")), ("settore_dopo", r.get("settore_rif")), ("vix_dopo", MD.VIX), ("tnx_dopo", MD.TNX))},
@@ -721,15 +721,16 @@ def report(oggi, righe, W, modifiche, ferme, conto=None, info="", cambio=None, s
     venduti = [r for r in tutti if r.get("motore") == "lungo termine" and r.get("data_uscita") == oggi.isoformat()]
     ore = [r for r in delle_ore(tutti) if r.get("data") == oggi.isoformat() and r.get("inviato") == "sì"]
     out = [f"{NT.SERVIZIO} -> REPORT SERALE", f"{CE.GIORNI[oggi.weekday()].capitalize()} {oggi:%d/%m/%Y}"]
+    netto_di = "RISULTATO NETTO DEL GIORNO" + (", commissioni comprese" if NT.commissioni(W) else "")
     if conto:
         o = conto["oggi"]
-        out.append(f"RISULTATO NETTO DEL GIORNO: {NT.euro(sum(o.values()), d=2)}"
+        out.append(f"{netto_di}: {NT.euro(sum(o.values()), d=2)}"
                    + (f" (azioni intraday {NT.euro(o['intraday'], d=2)}, indici a ogni ora {NT.euro(o['ogni ora'], d=2)}, investimenti venduti "
                       f"{NT.euro(o['lungo termine'], d=2)})"
                       if conto["chiuse_oggi"] else ", nessuna operazione chiusa"))
         out.append(NT.riga_conto(conto) + f" · da ieri sera {NT.euro(conto['da_ieri_eur'], d=2)}, contando anche gli investimenti ancora aperti")
     else:
-        out.append(f"RISULTATO NETTO DEL GIORNO (simulato, conto di €{NT.num(W['dimensionamento']['conto_esempio_eur'], 0)}): "
+        out.append(f"{netto_di} (simulato, conto di €{NT.num(W['dimensionamento']['conto_esempio_eur'], 0)}): "
                    + NT.euro(bilancio(inviati + ore)[3], d=2))
     out.append(f"⚡ AZIONI INTRADAY A LEVA: {NT.quanti(len(inviati), 'segnale inviato', 'segnali inviati')}")
     out += [riga_esito(r, cambio) for r in inviati]
@@ -796,11 +797,11 @@ def riassunto_simulazione(righe, giorno, W, cambio=None):
 
 # ---------------------------------------------------------------- allenamento completo
 
-def aggiorna_conto(righe, giorno):
+def aggiorna_conto(righe, giorno, W):
     """Le operazioni intraday chiuse entrano nel conto di prova, con il saldo di stasera. Ritorna i numeri per il report."""
     attivi, P = IE.carica()["attivi"], PP.carica(giorno)
     chiuse = [r for r in casi_unici(righe) + delle_ore(righe, chiuse=True) if r.get("inviato") == "sì" and dal_vivo(r)]
-    PP.chiudi_intraday(P, attivi, sorted(chiuse, key=lambda r: (r["data"], r["ora_ingresso"])), giorno)
+    PP.chiudi_intraday(P, attivi, sorted(chiuse, key=lambda r: (r["data"], r["ora_ingresso"])), giorno, NT.commissioni(W))
     PP.segna_saldo(P, attivi, giorno)
     PP.salva(P)
     return PP.riassunto(P, attivi, giorno)
@@ -848,7 +849,7 @@ def allena(ora, forza=False, storico=False, fonte=None, fonte_lungo=None, log=pr
     memoria = CE.memoria()
     trovate = verifica_idee(stato, memoria, ora, W, fonte, log)
     log(f"perdite con la diagnosi: {len(diagnostica(righe, ora, fonte, fonte_lungo, log))}")
-    conto = None if storico else aggiorna_conto(righe, giorno)
+    conto = None if storico else aggiorna_conto(righe, giorno, W)
     SE.scrivi_registro(righe)
     modifiche, ferme = impara(righe, W, giorno)
     CE.scrivi_json(SE.PESI_FILE, W)

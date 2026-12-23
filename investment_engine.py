@@ -605,7 +605,7 @@ def _valorizza(p, prezzo, cambio, ora):
              cambio_ultimo=_arrotonda(NT.tasso(p["valuta"], cambio)) if p["valuta"] != "EUR" else None)
     p["rend_pct"] = _arrotonda((prezzo / p["prezzo_ingresso"] - 1) * 100 - costo, 3)
     p["rend_eur_pct"] = None if eur is None else _arrotonda((eur / p["prezzo_ingresso_eur"] - 1) * 100 - costo, 3)
-    p["risultato_eur"] = None if eur is None else _arrotonda(p["importo_eur"] * p["rend_eur_pct"] / 100, 2)
+    p["risultato_eur"] = None if eur is None else _arrotonda(p["importo_eur"] * p["rend_eur_pct"] / 100 - (p.get("commissioni_eur") or 0), 2)
 
 
 def prezzi_di_adesso(S, ora, log=print):
@@ -742,7 +742,7 @@ def apri(x, cambio, ora, W):
             "ora_ingresso": f"{ora:%H:%M}", "prezzo_ingresso": _arrotonda(prezzo), "prezzo_ingresso_eur": eur(prezzo),
             "cambio_ingresso": _arrotonda(NT.tasso(x["valuta"], cambio)) if x["valuta"] != "EUR" else None,
             "limite": _arrotonda(prezzo * (1 + REGOLE["limite_pct"] / 100)), "costo_pct": costo_pct(x["valuta"], x["isin"]),
-            "stop": _arrotonda(stop), "stop_eur": eur(stop), "target": _arrotonda(target), "target_eur": eur(target),
+            "commissioni_eur": NT.commissioni(W), "stop": _arrotonda(stop), "stop_eur": eur(stop), "target": _arrotonda(target), "target_eur": eur(target),
             "massimo": _arrotonda(prezzo), "massimo_il": ora.date().isoformat(), "quota_pct": W["dimensionamento"]["azione_pct"],
             "importo_eur": 0.0, "margine_sp200": _arrotonda(x["margine"], 2), "sma50": _arrotonda(m["sma50"]),
             "sma200": _arrotonda(m["sma200"]), "rsi": _arrotonda(m["rsi"], 1), "forza": _arrotonda(m["forza"], 1),

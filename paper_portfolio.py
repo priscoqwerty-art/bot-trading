@@ -1,6 +1,7 @@
 """Conto di prova da €10.000 virtuali (rodaggio reale): paper_portfolio.json, salvato nel repository.
 
-Parte dal primo giorno in cui il bot gira e segue tutti gli avvisi mandati, al netto dei costi (di norma lo 0,20% di spread):
+Parte dal primo giorno in cui il bot gira e segue tutti gli avvisi mandati, al netto dei costi: di norma lo 0,20% di spread, più la
+commissione di ogni ordine (commissione_eur in model_weights.json):
 - COMPRA: 15% del saldo (8% per ETF e indici) nel titolo, senza leva, al prezzo dell'avviso; VENDI ORA: incassa il risultato in
   euro, con il cambio e i costi stimati di quel titolo. Lo tiene aggiornato investment_engine.py a ogni controllo;
 - segnali intraday a leva: 15% del saldo (8% per gli indici) con la leva dell'avviso. Entrano la sera, dopo la verifica candela
@@ -9,7 +10,7 @@ Parte dal primo giorno in cui il bot gira e segue tutti gli avvisi mandati, al n
 - segnali di ogni ora sugli indici americani (hourly_engine.py): nello stesso modo, con l'8% e uno spread dello 0,02%, in un conto a
   parte («ogni ora»).
 Saldo = liquidità + valore degli investimenti attivi ai prezzi dell'ultimo controllo. Se la liquidità non basta entra solo
-quella che c'è. Non conta dividendi, tasse, commissioni e costi di finanziamento dei certificati.
+quella che c'è. Non conta dividendi, tasse e costi di finanziamento dei certificati.
 Contenuto del file: attivato_il, capitale_iniziale, liquidita, operazioni (chiuse, una riga ciascuna), andamento ([data,
 saldo] ogni sera) e riferimento (S&P 500 e cambio del primo giorno, per il confronto con chi compra solo l'indice).
 """
@@ -62,15 +63,16 @@ def _chiusa(P, oggi, motore, ticker, lato, leva, investito, netto, dal, al):
 
 def vendi(P, p, ora):
     """Un investimento venduto: importo e risultato tornano nella liquidità. Senza il cambio vale il rendimento del titolo."""
-    netto = p["risultato_eur"] if p.get("risultato_eur") is not None else p["importo_eur"] * p["rend_pct"] / 100
+    netto = p["risultato_eur"] if p.get("risultato_eur") is not None else p["importo_eur"] * p["rend_pct"] / 100 - (p.get("commissioni_eur") or 0)
     P["liquidita"] = round(P["liquidita"] + p["importo_eur"] + netto, 2)
     _chiusa(P, ora.date(), "lungo termine", p["ticker"], "LONG", 1, p["importo_eur"], netto, f"{p['data_ingresso']} {p['ora_ingresso']}",
             f"{ora:%Y-%m-%d %H:%M}")
 
 
-def chiudi_intraday(P, attivi, righe, oggi):
+def chiudi_intraday(P, attivi, righe, oggi, commissioni=0.0):
     """Mette nel conto le operazioni intraday chiuse che non ci sono ancora e scrive nella riga del registro il loro risultato
-    in euro. righe: segnali inviati dal vivo con l'esito, in ordine di tempo. Ritorna quante ne ha aggiunte."""
+    in euro. righe: segnali inviati dal vivo con l'esito, in ordine di tempo; commissioni: i due ordini di ogni operazione.
+    Ritorna quante ne ha aggiunte."""
     fatte = {(o["motore"], o["ticker"], o["dal"]) for o in P["operazioni"]}
     nuove, base = [], saldo(P, attivi)
     for r in righe:
@@ -79,7 +81,7 @@ def chiudi_intraday(P, attivi, righe, oggi):
             continue
         insieme = sum(x for quando, fino, x in nuove if quando <= dal < fino)      # soldi ancora fermi in operazioni aperte
         investito = min(round(base * float(r["quota_pct"]) / 100, 2), max(0.0, round(P["liquidita"] - insieme, 2)))
-        netto = round(investito * float(r["netto_leva_pct"]) / 100, 2)
+        netto = round(investito * float(r["netto_leva_pct"]) / 100 - (commissioni if investito else 0), 2)
         r["netto_eur"] = netto
         P["liquidita"] = round(P["liquidita"] + netto, 2)
         _chiusa(P, oggi, motore, r["ticker"], r["lato"], int(float(r["leva"])), investito, netto, dal, f"{r['data_uscita']} {r['ora_uscita']}")
