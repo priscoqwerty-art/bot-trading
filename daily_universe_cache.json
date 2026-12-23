@@ -9859,20 +9859,6 @@
     "adv5": 29199321,
     "prec_del": "2026-12-22"
    },
-   "MKSI": {
-    "val20": 258156436,
-    "atr14": 12.46978,
-    "rsi14": 50.67,
-    "beta": 2.622,
-    "prec": 195.13,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MKS Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 987429,
-    "prec_del": "2026-12-22"
-   },
    "APLD": {
     "val20": 380249636,
     "atr14": 1.40788,
@@ -10335,20 +10321,6 @@
     "adv5": 1402796,
     "prec_del": "2026-12-22"
    },
-   "LASR": {
-    "val20": 26448578,
-    "atr14": 2.7357,
-    "rsi14": 63.73,
-    "beta": 2.863,
-    "prec": 44.1,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "nLIGHT, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 472463,
-    "prec_del": "2026-12-22"
-   },
    "MDGL": {
     "val20": 160761820,
     "atr14": 19.39374,
@@ -10503,20 +10475,6 @@
     "adv5": 2263582,
     "prec_del": "2026-12-22"
    },
-   "ENPH": {
-    "val20": 99727354,
-    "atr14": 1.34587,
-    "rsi14": 46.31,
-    "beta": 1.937,
-    "prec": 21.49,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Enphase Energy, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 3743045,
-    "prec_del": "2026-12-22"
-   },
    "APPF": {
     "val20": 62248848,
     "atr14": 8.6588,
@@ -10586,9 +10544,107 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 1766673,
     "prec_del": "2026-12-22"
+   },
+   "WULF": {
+    "val20": 528106913,
+    "atr14": 1.19,
+    "rsi14": 46.83,
+    "beta": 3.339,
+    "prec": 9.92,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "TeraWulf Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 45047171,
+    "prec_del": "2026-12-22"
+   },
+   "FIGR": {
+    "val20": 144588907,
+    "atr14": 1.86272,
+    "rsi14": 50.55,
+    "beta": 2.146,
+    "prec": 24.98,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Figure Technology Solutions, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 4117180,
+    "prec_del": "2026-12-22"
+   },
+   "ACAD": {
+    "val20": 38625711,
+    "atr14": 0.78187,
+    "rsi14": 47.88,
+    "beta": 0.045,
+    "prec": 18.0,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Acadia Pharmaceuticals Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1451362,
+    "prec_del": "2026-12-22"
+   },
+   "TWST": {
+    "val20": 264643118,
+    "atr14": 10.997,
+    "rsi14": 63.41,
+    "beta": 2.752,
+    "prec": 126.08,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Twist Bioscience Corporation",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1530963,
+    "prec_del": "2026-12-22"
+   },
+   "KD": {
+    "val20": 47781500,
+    "atr14": 0.83315,
+    "rsi14": 62.33,
+    "beta": 1.07,
+    "prec": 17.39,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Kyndryl Holdings, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 2282851,
+    "prec_del": "2026-12-22"
+   },
+   "SONO": {
+    "val20": 37089264,
+    "atr14": 0.9442,
+    "rsi14": 67.71,
+    "beta": 1.032,
+    "prec": 20.57,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Sonos, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1397576,
+    "prec_del": "2026-12-22"
+   },
+   "NLY": {
+    "val20": 296858196,
+    "atr14": 0.45835,
+    "rsi14": 56.29,
+    "beta": 0.339,
+    "prec": 18.16,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Annaly Capital Management, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 10332234,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T18:38+01:00"
+  "aggiornate": "2026-12-23T18:43+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
