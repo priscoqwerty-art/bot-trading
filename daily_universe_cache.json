@@ -10377,48 +10377,6 @@
     "adv5": 4510539,
     "prec_del": "2026-12-22"
    },
-   "ATEN": {
-    "val20": 82059008,
-    "atr14": 2.25537,
-    "rsi14": 78.91,
-    "beta": 1.402,
-    "prec": 45.31,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "A10 Networks, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1599484,
-    "prec_del": "2026-12-22"
-   },
-   "NXT": {
-    "val20": 182850982,
-    "atr14": 4.56538,
-    "rsi14": 50.55,
-    "beta": 2.195,
-    "prec": 75.56,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Nextpower Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1826978,
-    "prec_del": "2026-12-22"
-   },
-   "ENPH": {
-    "val20": 99727354,
-    "atr14": 1.34587,
-    "rsi14": 46.31,
-    "beta": 1.937,
-    "prec": 21.49,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Enphase Energy, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 3743806,
-    "prec_del": "2026-12-22"
-   },
    "PBLS": {
     "val20": 58563765,
     "atr14": 2.45316,
@@ -10502,9 +10460,65 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 13257001,
     "prec_del": "2026-12-22"
+   },
+   "AERO": {
+    "val20": 6081659,
+    "atr14": 0.78348,
+    "rsi14": 56.51,
+    "beta": 1.215,
+    "prec": 17.22,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Grupo Aeromexico, S.A.B. de C.V",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 308450,
+    "prec_del": "2026-12-22"
+   },
+   "KSS": {
+    "val20": 123910140,
+    "atr14": 1.42433,
+    "rsi14": 43.26,
+    "beta": 1.037,
+    "prec": 21.94,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Kohl's Corporation",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 3736699,
+    "prec_del": "2026-12-22"
+   },
+   "PTGX": {
+    "val20": 108856313,
+    "atr14": 6.30239,
+    "rsi14": 55.99,
+    "beta": 0.899,
+    "prec": 147.65,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Protagonist Therapeutics, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 446870,
+    "prec_del": "2026-12-22"
+   },
+   "NAMS": {
+    "val20": 33564621,
+    "atr14": 1.33778,
+    "rsi14": 55.2,
+    "beta": 1.595,
+    "prec": 23.57,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "NewAmsterdam Pharma Company N.V.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1160774,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T17:35+01:00"
+  "aggiornate": "2026-12-23T17:40+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
@@ -11353,7 +11367,8 @@
   "CDNA": "Healthcare|Diagnostics & Research",
   "TLN": "Utilities|Utilities—Independent Power Producers",
   "FTAI": "Industrials|Aerospace & Defense",
-  "MRP": "Real Estate|REIT—Residential"
+  "MRP": "Real Estate|REIT—Residential",
+  "BB": "Technology|Software—Infrastructure"
  },
  "conti": {
   "data": "2026-12-23",
