@@ -9859,20 +9859,6 @@
     "adv5": 921938,
     "prec_del": "2026-12-22"
    },
-   "TTAN": {
-    "val20": 136001707,
-    "atr14": 4.44294,
-    "rsi14": 41.9,
-    "beta": 0.329,
-    "prec": 68.55,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "ServiceTitan, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1402796,
-    "prec_del": "2026-12-22"
-   },
    "AAL": {
     "val20": 725202122,
     "atr14": 0.5335,
@@ -10011,34 +9997,6 @@
     "nome": "Radware Ltd.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 473283,
-    "prec_del": "2026-12-22"
-   },
-   "DPC": {
-    "val20": 48954068,
-    "atr14": 2.51942,
-    "rsi14": 59.4,
-    "beta": 1.698,
-    "prec": 35.78,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "DPC Holdings PLC",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1330105,
-    "prec_del": "2026-12-22"
-   },
-   "COAG": {
-    "val20": 20916565,
-    "atr14": 3.01276,
-    "rsi14": 70.11,
-    "beta": 0.367,
-    "prec": 48.55,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Hemab Therapeutics Holdings, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 308580,
     "prec_del": "2026-12-22"
    },
    "VERA": {
@@ -10377,34 +10335,6 @@
     "adv5": 4510539,
     "prec_del": "2026-12-22"
    },
-   "PBLS": {
-    "val20": 58563765,
-    "atr14": 2.45316,
-    "rsi14": 63.25,
-    "beta": 1.29,
-    "prec": 38.59,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Parabilis Medicines, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1335896,
-    "prec_del": "2026-12-22"
-   },
-   "MAIR": {
-    "val20": 75166326,
-    "atr14": 1.16124,
-    "rsi14": 66.77,
-    "beta": 1.329,
-    "prec": 27.51,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Madison Air Solutions Corporation",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 2055591,
-    "prec_del": "2026-12-22"
-   },
    "PPLI": {
     "val20": 44999607,
     "atr14": 1.57652,
@@ -10475,20 +10405,6 @@
     "adv5": 308450,
     "prec_del": "2026-12-22"
    },
-   "KSS": {
-    "val20": 123910140,
-    "atr14": 1.42433,
-    "rsi14": 43.26,
-    "beta": 1.037,
-    "prec": 21.94,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Kohl's Corporation",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 3736699,
-    "prec_del": "2026-12-22"
-   },
    "MAAS": {
     "val20": 1660942,
     "atr14": 1.87229,
@@ -10515,20 +10431,6 @@
     "nome": "Peabody Energy Corporation",
     "ctrl": "2026-12-23:giorno",
     "adv5": 1958113,
-    "prec_del": "2026-12-22"
-   },
-   "LYCA": {
-    "val20": 27938137,
-    "atr14": 3.78238,
-    "rsi14": 65.08,
-    "beta": -0.071,
-    "prec": 44.91,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Lycia Therapeutics, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 369800,
     "prec_del": "2026-12-22"
    },
    "FRSH": {
@@ -10558,9 +10460,65 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 32250126,
     "prec_del": "2026-12-22"
+   },
+   "KBR": {
+    "val20": 89933101,
+    "atr14": 1.19287,
+    "rsi14": 48.45,
+    "beta": 0.425,
+    "prec": 37.88,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "KBR, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1300356,
+    "prec_del": "2026-12-22"
+   },
+   "SMMT": {
+    "val20": 262916617,
+    "atr14": 1.84003,
+    "rsi14": 55.63,
+    "beta": 2.187,
+    "prec": 22.8,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Summit Therapeutics Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 10590833,
+    "prec_del": "2026-12-22"
+   },
+   "SIMO": {
+    "val20": 129860480,
+    "atr14": 12.01195,
+    "rsi14": 49.93,
+    "beta": 3.292,
+    "prec": 157.17,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Silicon Motion Technology Corporation",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 654976,
+    "prec_del": "2026-12-22"
+   },
+   "INTA": {
+    "val20": 26016278,
+    "atr14": 2.13326,
+    "rsi14": 40.0,
+    "beta": 0.185,
+    "prec": 41.29,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Intapp, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 475475,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T17:44+01:00"
+  "aggiornate": "2026-12-23T17:51+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
@@ -11410,7 +11368,8 @@
   "TLN": "Utilities|Utilities—Independent Power Producers",
   "FTAI": "Industrials|Aerospace & Defense",
   "MRP": "Real Estate|REIT—Residential",
-  "BB": "Technology|Software—Infrastructure"
+  "BB": "Technology|Software—Infrastructure",
+  "ZETA": "Technology|Software—Infrastructure"
  },
  "conti": {
   "data": "2026-12-23",
