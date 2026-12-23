@@ -5,44 +5,65 @@
  "ombre": {},
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "10:00",
-   "ORO": "10:00"
+   "INDICI USA": "10:30",
+   "ORO": "10:30"
   },
   "previsioni": {
    "ES=F": {
-    "atteso": 0.0083,
-    "sigma": 1.6263,
-    "prezzo": 7391.0,
-    "ts": 1798015800,
-    "oggi": -0.0237,
-    "ora": -0.0237,
-    "sma50": -1.0007
+    "atteso": 0.0055,
+    "sigma": 1.6531,
+    "prezzo": 7395.5,
+    "ts": 1798017600,
+    "oggi": 0.0473,
+    "ora": 0.1557,
+    "sma50": -1.7692
    },
    "NQ=F": {
-    "atteso": 0.0121,
-    "sigma": 2.3794,
-    "prezzo": 27821.5,
-    "ts": 1798015800,
-    "oggi": -0.1436,
-    "ora": -0.1436,
-    "sma50": -0.4615
+    "atteso": 0.014,
+    "sigma": 2.4068,
+    "prezzo": 27841.25,
+    "ts": 1798017600,
+    "oggi": -0.0727,
+    "ora": 0.1214,
+    "sma50": -1.3612
    },
    "GC=F": {
-    "atteso": -0.0053,
-    "sigma": 1.7481,
-    "prezzo": 3622.0,
-    "ts": 1798015800,
-    "oggi": -0.0745,
-    "ora": -0.0745,
-    "sma50": -6.8918
+    "atteso": -0.004,
+    "sigma": 1.7263,
+    "prezzo": 3618.8999,
+    "ts": 1798017600,
+    "oggi": -0.16,
+    "ora": -0.0801,
+    "sma50": -7.3827
    }
   },
   "aperte": {},
   "chiuse": [],
   "errori_consecutivi": 0
  },
- "quadri": {},
- "idee": {},
+ "quadri": {
+  "10:30": "10:33"
+ },
+ "idee": {
+  "UNI.MI LONG": {
+   "ts": 1798018432,
+   "mercato": "EU",
+   "prezzo": 28.96,
+   "stop": 28.30926
+  },
+  "SHL.DE LONG": {
+   "ts": 1798018432,
+   "mercato": "EU",
+   "prezzo": 45.97,
+   "stop": 45.22
+  },
+  "ALV.DE LONG": {
+   "ts": 1798018432,
+   "mercato": "EU",
+   "prezzo": 481.20001,
+   "stop": 473.6704
+  }
+ },
  "promemoria": {},
  "stop_di_fila": [],
  "sospeso": null,
@@ -57,11 +78,16 @@
    "ora": "09:46",
    "tipo": "COMPRA",
    "ticker": "G24.DE"
+  },
+  {
+   "ora": "10:33",
+   "tipo": "quadro",
+   "fascia": "10:30"
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-23T10:28+01:00",
+ "ultima_scansione": "2026-12-23T10:33+01:00",
  "cambio": {
   "valore": 1.070778489112854,
   "ts": 1797969374,
