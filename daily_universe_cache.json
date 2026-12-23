@@ -9143,13 +9143,14 @@
     "atr14": 353.6334,
     "rsi14": 53.81,
     "beta": 0.944,
-    "prec": 25786.9707,
+    "prec": 25939.93,
     "data_prec": "2026-12-21",
     "valuta": "EUR",
     "borsa": "XETRA",
     "nome": "DAX P",
     "ctrl": "2026-12-23:giorno",
-    "adv5": null
+    "adv5": null,
+    "prec_del": "2026-12-22"
    },
    "^STOXX50E": {
     "val20": 138801162624,
