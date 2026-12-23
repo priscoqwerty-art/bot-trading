@@ -9559,20 +9559,6 @@
     "adv5": 695950,
     "prec_del": "2026-12-22"
    },
-   "AXTI": {
-    "val20": 297724221,
-    "atr14": 4.33142,
-    "rsi14": 52.93,
-    "beta": 4.99,
-    "prec": 34.58,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "AXT, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 6720623,
-    "prec_del": "2026-12-22"
-   },
    "MP": {
     "val20": 254187644,
     "atr14": 2.53181,
@@ -9632,20 +9618,6 @@
     "adv5": 155767992,
     "prec_del": "2026-12-22"
    },
-   "DMRA": {
-    "val20": 24193464,
-    "atr14": 2.099,
-    "rsi14": 72.86,
-    "beta": 0.637,
-    "prec": 33.07,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Damora Therapeutics, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 679876,
-    "prec_del": "2026-12-22"
-   },
    "CIM-PA": {
     "val20": 403950,
     "atr14": 0.39366,
@@ -9658,20 +9630,6 @@
     "nome": "Chimera Investment Corporation",
     "ctrl": "2026-12-23:giorno",
     "adv5": 23768
-   },
-   "NAMS": {
-    "val20": 33564621,
-    "atr14": 1.33778,
-    "rsi14": 55.2,
-    "beta": 1.595,
-    "prec": 23.57,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "NewAmsterdam Pharma Company N.V.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1160774,
-    "prec_del": "2026-12-22"
    },
    "IONQ": {
     "val20": 969154865,
@@ -9701,20 +9659,6 @@
     "adv5": 70034423,
     "prec_del": "2026-12-22"
    },
-   "CHDN": {
-    "val20": 90371263,
-    "atr14": 2.66236,
-    "rsi14": 50.47,
-    "beta": 0.204,
-    "prec": 92.57,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Churchill Downs Incorporated",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 613401,
-    "prec_del": "2026-12-22"
-   },
    "PENG": {
     "val20": 86142508,
     "atr14": 3.69344,
@@ -9742,22 +9686,109 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 343676
    },
-   "BMNR": {
-    "val20": 516330520,
-    "atr14": 1.0647,
-    "rsi14": 43.13,
-    "beta": 3.069,
-    "prec": 12.735,
+   "PPTA": {
+    "val20": 23393132,
+    "atr14": 1.02424,
+    "rsi14": 42.86,
+    "beta": 1.945,
+    "prec": 16.28,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Perpetua Resources Corp.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1159954,
+    "prec_del": "2026-12-22"
+   },
+   "MTSI": {
+    "val20": 337089197,
+    "atr14": 18.23894,
+    "rsi14": 59.66,
+    "beta": 3.375,
+    "prec": 255.82,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "MACOM Technology Solutions Holdings, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 921947,
+    "prec_del": "2026-12-22"
+   },
+   "SMDS": {
+    "ctrl": "2026-12-23:giorno"
+   },
+   "MRP": {
+    "val20": 57171748,
+    "atr14": 0.7595,
+    "rsi14": 34.87,
+    "beta": 0.39,
+    "prec": 22.85,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NYSE",
-    "nome": "Bitmine Immersion Technologies, Inc.",
+    "nome": "Millrose Properties, Inc.",
     "ctrl": "2026-12-23:giorno",
-    "adv5": 34976174,
+    "adv5": 1847772,
+    "prec_del": "2026-12-22"
+   },
+   "ZETA": {
+    "val20": 148922602,
+    "atr14": 2.13734,
+    "rsi14": 63.9,
+    "beta": 2.03,
+    "prec": 38.07,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Zeta Global Holdings Corp.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 3097928,
+    "prec_del": "2026-12-22"
+   },
+   "LBRT": {
+    "val20": 56637117,
+    "atr14": 0.90722,
+    "rsi14": 49.28,
+    "beta": 2.416,
+    "prec": 12.525,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Liberty Energy Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 3515977,
+    "prec_del": "2026-12-22"
+   },
+   "IQMX": {
+    "val20": 16788703,
+    "atr14": 1.16068,
+    "rsi14": 73.83,
+    "beta": 2.034,
+    "prec": 14.33,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "IQM Quantum Computers Oyj",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1181107,
+    "prec_del": "2026-12-22"
+   },
+   "CLF": {
+    "val20": 206154908,
+    "atr14": 0.70638,
+    "rsi14": 58.08,
+    "beta": 1.522,
+    "prec": 12.925,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Cleveland-Cliffs Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 16388481,
     "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T15:34+01:00"
+  "aggiornate": "2026-12-23T15:39+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
