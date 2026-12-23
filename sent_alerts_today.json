@@ -117,10 +117,10 @@
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-23T17:03+01:00",
+ "ultima_scansione": "2026-12-23T17:09+01:00",
  "cambio": {
-  "valore": 1.067121982574463,
-  "ts": 1798041821,
+  "valore": 1.0672358274459839,
+  "ts": 1798042150,
   "fonte": "Yahoo"
  }
 }
