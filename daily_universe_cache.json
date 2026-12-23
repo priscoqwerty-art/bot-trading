@@ -9887,20 +9887,6 @@
     "adv5": 51435208,
     "prec_del": "2026-12-22"
    },
-   "VCYT": {
-    "val20": 63743321,
-    "atr14": 1.85339,
-    "rsi14": 63.67,
-    "beta": 2.473,
-    "prec": 35.6,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Veracyte, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1539800,
-    "prec_del": "2026-12-22"
-   },
    "VERA": {
     "val20": 47255488,
     "atr14": 1.77448,
@@ -10657,20 +10643,6 @@
     "adv5": 306730,
     "prec_del": "2026-12-22"
    },
-   "TEM": {
-    "val20": 317591441,
-    "atr14": 5.03534,
-    "rsi14": 61.81,
-    "beta": 2.568,
-    "prec": 68.27,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Tempus AI, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 4347333,
-    "prec_del": "2026-12-22"
-   },
    "BSY": {
     "val20": 111111229,
     "atr14": 1.29558,
@@ -10725,20 +10697,6 @@
     "nome": "Conagra Brands, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 12918988,
-    "prec_del": "2026-12-22"
-   },
-   "ALMR": {
-    "val20": 26217903,
-    "atr14": 2.4042,
-    "rsi14": 61.21,
-    "beta": 1.552,
-    "prec": 34.98,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Alamar Biosciences, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 530915,
     "prec_del": "2026-12-22"
    },
    "RELY": {
@@ -10838,9 +10796,65 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 289616,
     "prec_del": "2026-12-22"
+   },
+   "KOD": {
+    "val20": 151467956,
+    "atr14": 8.43042,
+    "rsi14": 52.74,
+    "beta": 0.162,
+    "prec": 110.21,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Kodiak Sciences Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1049332,
+    "prec_del": "2026-12-22"
+   },
+   "RVMD": {
+    "val20": 425301283,
+    "atr14": 7.24459,
+    "rsi14": 45.34,
+    "beta": 0.88,
+    "prec": 175.41,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Revolution Medicines, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1910334,
+    "prec_del": "2026-12-22"
+   },
+   "CAI": {
+    "val20": 72490683,
+    "atr14": 1.3373,
+    "rsi14": 37.59,
+    "beta": 1.969,
+    "prec": 16.95,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Caris Life Sciences, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 2899560,
+    "prec_del": "2026-12-22"
+   },
+   "DMRA": {
+    "val20": 24193464,
+    "atr14": 2.099,
+    "rsi14": 72.86,
+    "beta": 0.637,
+    "prec": 33.07,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Damora Therapeutics, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 679876,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T19:56+01:00"
+  "aggiornate": "2026-12-23T20:02+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
