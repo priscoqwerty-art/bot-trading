@@ -1,47 +1,47 @@
 {
- "ultimo_controllo": "2026-12-23T19:45",
+ "ultimo_controllo": "2026-12-23T20:45",
  "ultimo_riepilogo": null,
  "in_pausa_dal": null,
  "cambio": {
-  "valore": 1.0676,
-  "ts": 1798051627,
+  "valore": 1.0675,
+  "ts": 1798055348,
   "fonte": "Yahoo",
   "altri": {
    "GBP": {
-    "valore": 0.8371,
-    "ts": 1798051637
+    "valore": 0.8372,
+    "ts": 1798055409
    },
    "CHF": {
     "valore": 0.9241,
-    "ts": 1798051637
+    "ts": 1798055409
    },
    "SEK": {
-    "valore": 11.2196,
-    "ts": 1798051635
+    "valore": 11.2206,
+    "ts": 1798055409
    },
    "DKK": {
-    "valore": 7.4755,
-    "ts": 1798051625
+    "valore": 7.4751,
+    "ts": 1798055408
    },
    "NOK": {
-    "valore": 10.6213,
-    "ts": 1798051637
+    "valore": 10.6202,
+    "ts": 1798055409
    },
    "CAD": {
-    "valore": 1.5323,
-    "ts": 1798051637
+    "valore": 1.533,
+    "ts": 1798055407
    },
    "JPY": {
-    "valore": 172.68,
-    "ts": 1798051638
+    "valore": 172.715,
+    "ts": 1798055407
    },
    "HKD": {
-    "valore": 8.362,
-    "ts": 1798051637
+    "valore": 8.3613,
+    "ts": 1798055408
    },
    "AUD": {
     "valore": 1.6417,
-    "ts": 1798051638
+    "ts": 1798055409
    }
   }
  },
@@ -99,7 +99,7 @@
    "sedute": 1,
    "ultimo_prezzo": 100.66,
    "ultimo_prezzo_eur": 100.66,
-   "ultimo_il": "2026-12-23T19:47",
+   "ultimo_il": "2026-12-23T20:49",
    "cambio_ultimo": null,
    "rend_pct": 0.444,
    "rend_eur_pct": 0.444,
@@ -158,7 +158,7 @@
    "sedute": 1,
    "ultimo_prezzo": 91.3,
    "ultimo_prezzo_eur": 91.3,
-   "ultimo_il": "2026-12-23T19:47",
+   "ultimo_il": "2026-12-23T20:49",
    "cambio_ultimo": null,
    "rend_pct": -0.035,
    "rend_eur_pct": -0.035,
