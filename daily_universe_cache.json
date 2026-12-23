@@ -7560,7 +7560,7 @@
     "adv5": 2520001
    },
    "TECH": {
-    "ctrl": "2026-12-23:giorno"
+    "ctrl": "2026-12-23:sera"
    },
    "GL": {
     "val20": 107488105,
@@ -7654,7 +7654,7 @@
     "adv5": 2926399
    },
    "AES": {
-    "ctrl": "2026-12-23:giorno"
+    "ctrl": "2026-12-23:sera"
    },
    "UHS": {
     "val20": 126948086,
@@ -9122,7 +9122,7 @@
     "valuta": "USD",
     "borsa": "Nasdaq GIDS",
     "nome": "NASDAQ-100",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1132379573,
     "prec_del": "2026-12-22"
    },
@@ -9136,7 +9136,7 @@
     "valuta": "USD",
     "borsa": "SNP",
     "nome": "S&P 500",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 2435655976,
     "prec_del": "2026-12-22"
    },
@@ -9550,12 +9550,12 @@
     "atr14": 1.45948,
     "rsi14": 47.4,
     "beta": 2.381,
-    "prec": 21.48,
+    "prec": 21.52,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Seabridge Gold Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 695950,
     "prec_del": "2026-12-22"
    },
@@ -9564,17 +9564,17 @@
     "atr14": 2.53181,
     "rsi14": 48.0,
     "beta": 1.913,
-    "prec": 40.85,
+    "prec": 40.83,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "MP Materials Corp.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 7529919,
     "prec_del": "2026-12-22"
    },
    "IRDM": {
-    "ctrl": "2026-12-23:giorno"
+    "ctrl": "2026-12-23:sera"
    },
    "ANT": {
     "val20": 23334712498,
@@ -9586,7 +9586,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Anthropic, PBC",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 155767992,
     "prec_del": "2026-12-22"
    },
@@ -9600,12 +9600,12 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "IREN Limited",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 70034423,
     "prec_del": "2026-12-22"
    },
    "SMDS": {
-    "ctrl": "2026-12-23:giorno"
+    "ctrl": "2026-12-23:sera"
    },
    "CDNA": {
     "val20": 147909823,
@@ -9617,7 +9617,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "CareDx, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1169685,
     "prec_del": "2026-12-22"
    },
@@ -9631,7 +9631,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Bitmine Immersion Technologies, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 34976174,
     "prec_del": "2026-12-22"
    },
@@ -9645,7 +9645,7 @@
     "valuta": "USD",
     "borsa": "NasdaqCM",
     "nome": "NeoGenomics, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1482364,
     "prec_del": "2026-12-22"
    },
@@ -9659,7 +9659,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Zeta Global Holdings Corp.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 3091222,
     "prec_del": "2026-12-22"
    },
@@ -9673,8 +9673,8 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "IonQ, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 27843123,
+    "ctrl": "2026-12-23:sera",
+    "adv5": 27809864,
     "prec_del": "2026-12-22"
    },
    "RGTI": {
@@ -9687,8 +9687,8 @@
     "valuta": "USD",
     "borsa": "NasdaqCM",
     "nome": "Rigetti Computing, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 20351596,
+    "ctrl": "2026-12-23:sera",
+    "adv5": 20351198,
     "prec_del": "2026-12-22"
    },
    "TEM": {
@@ -9701,7 +9701,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Tempus AI, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 4347333,
     "prec_del": "2026-12-22"
    },
@@ -9715,7 +9715,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "DXC Technology Company",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1700820,
     "prec_del": "2026-12-22"
    },
@@ -9729,7 +9729,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Braveheart Bio, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 514221,
     "prec_del": "2026-12-22"
    },
@@ -9743,7 +9743,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "ABIVAX Société Anonyme",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1252802,
     "prec_del": "2026-12-22"
    },
@@ -9757,7 +9757,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "AST SpaceMobile, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 14599835,
     "prec_del": "2026-12-22"
    },
@@ -9771,7 +9771,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Black Stone Minerals, L.P.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 509686,
     "prec_del": "2026-12-22"
    },
@@ -9785,7 +9785,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Twist Bioscience Corporation",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1530963,
     "prec_del": "2026-12-22"
    },
@@ -9799,7 +9799,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "BillionToOne, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 692192,
     "prec_del": "2026-12-22"
    },
@@ -9813,7 +9813,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "The Trade Desk, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 11912885,
     "prec_del": "2026-12-22"
    },
@@ -9827,7 +9827,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "SoFi Technologies, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 50195538,
     "prec_del": "2026-12-22"
    },
@@ -9841,7 +9841,7 @@
     "valuta": "USD",
     "borsa": "NasdaqCM",
     "nome": "Sezzle Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 412490,
     "prec_del": "2026-12-22"
    },
@@ -9855,7 +9855,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "MACOM Technology Solutions Holdings, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 921938,
     "prec_del": "2026-12-22"
    },
@@ -9869,7 +9869,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "American Airlines Group Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 54188448,
     "prec_del": "2026-12-22"
    },
@@ -9883,7 +9883,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Rivian Automotive, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 29199321,
     "prec_del": "2026-12-22"
    },
@@ -9897,22 +9897,8 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "MKS Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 987429,
-    "prec_del": "2026-12-22"
-   },
-   "ABCL": {
-    "val20": 26120491,
-    "atr14": 0.67959,
-    "rsi14": 50.56,
-    "beta": 2.034,
-    "prec": 11.25,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "AbCellera Biologics Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1939296,
     "prec_del": "2026-12-22"
    },
    "APLD": {
@@ -9925,7 +9911,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Applied Digital Corporation",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 26046506,
     "prec_del": "2026-12-22"
    },
@@ -9939,7 +9925,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Liberty Energy Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 3507090,
     "prec_del": "2026-12-22"
    },
@@ -9953,7 +9939,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Nu Holdings Ltd.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 51435208,
     "prec_del": "2026-12-22"
    },
@@ -9967,7 +9953,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Veracyte, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1539800,
     "prec_del": "2026-12-22"
    },
@@ -9981,7 +9967,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Radware Ltd.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 473283,
     "prec_del": "2026-12-22"
    },
@@ -9995,7 +9981,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Vera Therapeutics, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1177500,
     "prec_del": "2026-12-22"
    },
@@ -10009,8 +9995,8 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Agility Robotics, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 4392077,
+    "ctrl": "2026-12-23:sera",
+    "adv5": 4392082,
     "prec_del": "2026-12-22"
    },
    "POWI": {
@@ -10023,8 +10009,8 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Power Integrations, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 555613,
+    "ctrl": "2026-12-23:sera",
+    "adv5": 555859,
     "prec_del": "2026-12-22"
    },
    "HSAI": {
@@ -10037,8 +10023,8 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Hesai Group",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1447658,
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1447522,
     "prec_del": "2026-12-22"
    },
    "SONO": {
@@ -10051,8 +10037,8 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Sonos, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1397581,
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1397576,
     "prec_del": "2026-12-22"
    },
    "GME": {
@@ -10065,7 +10051,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "GameStop Corp.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 7638404,
     "prec_del": "2026-12-22"
    },
@@ -10079,7 +10065,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Cleveland-Cliffs Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 16393056,
     "prec_del": "2026-12-22"
    },
@@ -10093,7 +10079,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "FTAI Aviation Ltd.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1097164,
     "prec_del": "2026-12-22"
    },
@@ -10107,7 +10093,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "IQM Quantum Computers Oyj",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1181213,
     "prec_del": "2026-12-22"
    },
@@ -10121,7 +10107,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Fervo Energy Company",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 7292546,
     "prec_del": "2026-12-22"
    },
@@ -10135,7 +10121,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Ollie's Bargain Outlet Holdings, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1463447,
     "prec_del": "2026-12-22"
    },
@@ -10149,7 +10135,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Millrose Properties, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1842286,
     "prec_del": "2026-12-22"
    },
@@ -10163,7 +10149,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Wix.com Ltd.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 582481,
     "prec_del": "2026-12-22"
    },
@@ -10177,7 +10163,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Brookfield Infrastructure Partners Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 3925380,
     "prec_del": "2026-12-22"
    },
@@ -10191,7 +10177,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "H&R Block, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1570840,
     "prec_del": "2026-12-22"
    },
@@ -10205,22 +10191,8 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Zillow Group, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 706550,
-    "prec_del": "2026-12-22"
-   },
-   "PPTA": {
-    "val20": 23393132,
-    "atr14": 1.02424,
-    "rsi14": 42.86,
-    "beta": 1.945,
-    "prec": 16.28,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Perpetua Resources Corp.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1159918,
     "prec_del": "2026-12-22"
    },
    "MOH": {
@@ -10233,7 +10205,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Molina Healthcare, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 478135,
     "prec_del": "2026-12-22"
    },
@@ -10247,7 +10219,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Zillow Group, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 2686496,
     "prec_del": "2026-12-22"
    },
@@ -10261,7 +10233,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Warby Parker Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 2904521,
     "prec_del": "2026-12-22"
    },
@@ -10275,22 +10247,8 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "BlackBerry Limited",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 15182271,
-    "prec_del": "2026-12-22"
-   },
-   "FIGR": {
-    "val20": 144588907,
-    "atr14": 1.86272,
-    "rsi14": 50.55,
-    "beta": 2.146,
-    "prec": 24.98,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Figure Technology Solutions, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 4117180,
     "prec_del": "2026-12-22"
    },
    "BKD": {
@@ -10303,7 +10261,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Brookdale Senior Living Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 4510539,
     "prec_del": "2026-12-22"
    },
@@ -10317,7 +10275,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "People Incorporated",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 829729,
     "prec_del": "2026-12-22"
    },
@@ -10331,7 +10289,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Rocket Companies, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 37034955,
     "prec_del": "2026-12-22"
    },
@@ -10345,7 +10303,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Hecla Mining Company",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 38575200,
     "prec_del": "2026-12-22"
    },
@@ -10359,7 +10317,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "First Majestic Silver Corp.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 13257001,
     "prec_del": "2026-12-22"
    },
@@ -10373,7 +10331,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Grupo Aeromexico, S.A.B. de C.V",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 308450,
     "prec_del": "2026-12-22"
    },
@@ -10387,7 +10345,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Maase Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 96319,
     "prec_del": "2026-12-22"
    },
@@ -10401,7 +10359,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Freshworks Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 2853591,
     "prec_del": "2026-12-22"
    },
@@ -10415,7 +10373,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "Coeur Mining, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 32250126,
     "prec_del": "2026-12-22"
    },
@@ -10429,7 +10387,7 @@
     "valuta": "USD",
     "borsa": "NYSE",
     "nome": "KBR, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1300356,
     "prec_del": "2026-12-22"
    },
@@ -10443,7 +10401,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Summit Therapeutics Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 10590833,
     "prec_del": "2026-12-22"
    },
@@ -10457,7 +10415,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Erasca, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 5400749,
     "prec_del": "2026-12-22"
    },
@@ -10471,7 +10429,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "ServiceTitan, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1402796,
     "prec_del": "2026-12-22"
    },
@@ -10485,7 +10443,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGM",
     "nome": "Avere Therapeutics, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": null,
     "prec_del": "2026-12-22"
    },
@@ -10499,7 +10457,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "nLIGHT, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 472463,
     "prec_del": "2026-12-22"
    },
@@ -10513,7 +10471,7 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Ouster, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1822636,
     "prec_del": "2026-12-22"
    },
@@ -10527,22 +10485,8 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Agilysys, Inc.",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 153358,
-    "prec_del": "2026-12-22"
-   },
-   "CECO": {
-    "val20": 51307994,
-    "atr14": 4.53222,
-    "rsi14": 66.23,
-    "beta": 2.822,
-    "prec": 66.33,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "TXSE",
-    "nome": "CECO Environmental Corp.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 745712,
     "prec_del": "2026-12-22"
    },
    "SMTC": {
@@ -10555,26 +10499,110 @@
     "valuta": "USD",
     "borsa": "NasdaqGS",
     "nome": "Semtech Corporation",
-    "ctrl": "2026-12-23:giorno",
+    "ctrl": "2026-12-23:sera",
     "adv5": 1854699,
     "prec_del": "2026-12-22"
    },
-   "ALGM": {
-    "val20": 77604661,
-    "atr14": 2.19379,
-    "rsi14": 61.06,
-    "beta": 2.945,
-    "prec": 33.43,
+   "ACAD": {
+    "val20": 38625711,
+    "atr14": 0.78187,
+    "rsi14": 47.88,
+    "beta": 0.045,
+    "prec": 18.0,
     "data_prec": "2026-12-21",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Allegro MicroSystems, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1902924,
+    "nome": "Acadia Pharmaceuticals Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1451362,
+    "prec_del": "2026-12-22"
+   },
+   "MDGL": {
+    "val20": 160761820,
+    "atr14": 19.39374,
+    "rsi14": 55.39,
+    "beta": 0.419,
+    "prec": 440.41,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Madrigal Pharmaceuticals, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 290148,
+    "prec_del": "2026-12-22"
+   },
+   "WING": {
+    "val20": 136230701,
+    "atr14": 8.72256,
+    "rsi14": 51.31,
+    "beta": 0.462,
+    "prec": 150.68,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Wingstop Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 690366,
+    "prec_del": "2026-12-22"
+   },
+   "INTA": {
+    "val20": 26016278,
+    "atr14": 2.13326,
+    "rsi14": 40.0,
+    "beta": 0.185,
+    "prec": 41.29,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Intapp, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 475475,
+    "prec_del": "2026-12-22"
+   },
+   "MBX": {
+    "val20": 100831754,
+    "atr14": 6.05183,
+    "rsi14": 52.29,
+    "beta": 0.758,
+    "prec": 71.16,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "MBX Biosciences, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1187433,
+    "prec_del": "2026-12-22"
+   },
+   "YPF": {
+    "val20": 71772637,
+    "atr14": 1.65924,
+    "rsi14": 56.88,
+    "beta": 0.479,
+    "prec": 38.7,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "YPF Sociedad Anónima",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 2024626,
+    "prec_del": "2026-12-22"
+   },
+   "QXO": {
+    "val20": 200921329,
+    "atr14": 0.70018,
+    "rsi14": 44.87,
+    "beta": 2.257,
+    "prec": 10.53,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "QXO, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 14784871,
     "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T17:56+01:00"
+  "aggiornate": "2026-12-23T18:01+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
