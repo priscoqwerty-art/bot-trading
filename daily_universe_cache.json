@@ -10643,20 +10643,6 @@
     "adv5": 4273787,
     "prec_del": "2026-12-22"
    },
-   "BSP": {
-    "val20": 207577425,
-    "atr14": 2.94397,
-    "rsi14": 48.5,
-    "beta": 0.896,
-    "prec": 41.54,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Bending Spoons S.p.A.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 4187023,
-    "prec_del": "2026-12-22"
-   },
    "LASR": {
     "val20": 26448578,
     "atr14": 2.7357,
@@ -10699,34 +10685,6 @@
     "adv5": 306730,
     "prec_del": "2026-12-22"
    },
-   "KNF": {
-    "val20": 33512232,
-    "atr14": 2.41884,
-    "rsi14": 46.69,
-    "beta": 1.128,
-    "prec": 51.11,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Knife River Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 428100,
-    "prec_del": "2026-12-22"
-   },
-   "KEP": {
-    "val20": 11624861,
-    "atr14": 0.36196,
-    "rsi14": 49.53,
-    "beta": 0.868,
-    "prec": 9.83,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Korea Electric Power Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 981177,
-    "prec_del": "2026-12-22"
-   },
    "TEM": {
     "val20": 317591441,
     "atr14": 5.03534,
@@ -10739,48 +10697,6 @@
     "nome": "Tempus AI, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 4347333,
-    "prec_del": "2026-12-22"
-   },
-   "COCO": {
-    "val20": 78999622,
-    "atr14": 3.94615,
-    "rsi14": 42.06,
-    "beta": 0.4,
-    "prec": 54.67,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "The Vita Coco Company, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1142810,
-    "prec_del": "2026-12-22"
-   },
-   "THO": {
-    "val20": 77246000,
-    "atr14": 3.15347,
-    "rsi14": 40.25,
-    "beta": 0.669,
-    "prec": 64.87,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "THOR Industries, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 953689,
-    "prec_del": "2026-12-22"
-   },
-   "UFPT": {
-    "val20": 27548444,
-    "atr14": 13.06931,
-    "rsi14": 60.21,
-    "beta": 1.358,
-    "prec": 325.87,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "UFP Technologies, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 68537,
     "prec_del": "2026-12-22"
    },
    "BSY": {
@@ -10825,20 +10741,6 @@
     "adv5": 1146984,
     "prec_del": "2026-12-22"
    },
-   "MDGL": {
-    "val20": 160761820,
-    "atr14": 19.39374,
-    "rsi14": 55.39,
-    "beta": 0.419,
-    "prec": 440.41,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Madrigal Pharmaceuticals, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 289616,
-    "prec_del": "2026-12-22"
-   },
    "AB": {
     "val20": 16421036,
     "atr14": 0.82619,
@@ -10851,20 +10753,6 @@
     "nome": "AllianceBernstein Holding L.P.",
     "ctrl": "2026-12-23:sera",
     "adv5": 529856,
-    "prec_del": "2026-12-22"
-   },
-   "CORZ": {
-    "val20": 181791161,
-    "atr14": 1.02475,
-    "rsi14": 46.13,
-    "beta": 3.027,
-    "prec": 10.92,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Core Scientific, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 13030201,
     "prec_del": "2026-12-22"
    },
    "CAG": {
@@ -10880,9 +10768,51 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 12918988,
     "prec_del": "2026-12-22"
+   },
+   "ALMR": {
+    "val20": 26217903,
+    "atr14": 2.4042,
+    "rsi14": 61.21,
+    "beta": 1.552,
+    "prec": 34.98,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Alamar Biosciences, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 530915,
+    "prec_del": "2026-12-22"
+   },
+   "RELY": {
+    "val20": 97961427,
+    "atr14": 1.1872,
+    "rsi14": 68.56,
+    "beta": 1.853,
+    "prec": 26.47,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Remitly Global, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 2915666,
+    "prec_del": "2026-12-22"
+   },
+   "RIOT": {
+    "val20": 307437081,
+    "atr14": 1.46223,
+    "rsi14": 50.46,
+    "beta": 2.542,
+    "prec": 17.24,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Riot Platforms, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 14731305,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T19:47+01:00"
+  "aggiornate": "2026-12-23T19:52+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
