@@ -336,12 +336,13 @@ def chiusura_dalle_barre(sym, t):
     return next((float(c) for g, c in zip(reversed(date), A["c"][::-1]) if g == giorno), None)
 
 
-def completa(dati, precedenti=chiusure_precedenti, barre=chiusura_dalle_barre, log=print):
+def completa(dati, precedenti=chiusure_precedenti, barre=chiusura_dalle_barre, log=print, adesso=None):
     """La mattina Yahoo lascia vuota la candela di ieri di quasi tutti i titoli. Se da allora il titolo non ha scambiato, la chiusura è
     l'ultimo prezzo; altrimenti è la chiusura precedente (chiusure_precedenti). Per alcuni indici però quella è vecchia di giorni: se
-    coincide con una delle ultime 5 chiusure, o se manca, vale l'ultimo scambio di quel giorno (chiusura_dalle_barre)."""
+    coincide con una delle ultime 5 chiusure, o se manca, vale l'ultimo scambio di quel giorno (chiusura_dalle_barre). Lo stesso se
+    anche l'ultimo prezzo è più vecchio della candela vuota: la mattina succede all'S&P 500."""
     import numpy as np
-    buchi, trovate = [], {}
+    buchi, trovate, adesso = [], {}, adesso or time.time()
     for s, (A, meta) in dati.items():
         ts, vuote = int(meta.get("regularMarketTime") or 0), (meta.get("vuote") or [])[-3:]
         if not vuote:
@@ -349,7 +350,7 @@ def completa(dati, precedenti=chiusure_precedenti, barre=chiusura_dalle_barre, l
         date = MD.date_di({"t": A["t"][-5:]}, meta)
         *giorni, di_adesso = MD.date_di({"t": np.array([t for t, _ in vuote] + [ts])}, meta)
         prima = max((g for g in date + giorni if g < di_adesso), default=None)
-        buchi += [(s, t, v, g == di_adesso, g == prima) for (t, v), g in zip(vuote, giorni) if g not in date and g <= di_adesso]
+        buchi += [(s, t, v, g == di_adesso, g == prima) for (t, v), g in zip(vuote, giorni) if g not in date and (g <= di_adesso or t < adesso)]
     chiedere = sorted({s for s, _, _, _, ieri in buchi if ieri})
     chieste = precedenti(chiedere) if chiedere else {}
     for s, t, _, ultima, ieri in buchi:
@@ -381,7 +382,8 @@ def quadro(A, meta, sym, ora):
     """Le chiusure giornaliere concluse all'ora `ora` e il prezzo di adesso: {"date" (ordinali), "c", "v", "prezzo", "ts", "viva"}; viva:
     il prezzo è di una seduta che non è ancora tra le chiusure. None se lo storico non basta (200 sedute) o se il prezzo non è
     credibile. La candela di oggi conta come conclusa solo a borsa chiusa da almeno 20 minuti (i dati arrivano con 15 minuti di
-    ritardo). Una chiusura fuori dal minimo e dal massimo del giorno è un errore di Yahoo: si riporta dentro."""
+    ritardo). Una chiusura fuori dal minimo e dal massimo del giorno è un errore di Yahoo: si riporta dentro. Un prezzo più vecchio
+    dell'ultima chiusura non vale: resta la chiusura, con "ts" a None, e il titolo non si scambia finché non arriva un prezzo nuovo."""
     import numpy as np
     b = borsa_di(sym)
     if b is None or not len(A["t"]):
@@ -395,12 +397,12 @@ def quadro(A, meta, sym, ora):
     if len(c) < 201:
         return None
     ts, prezzo = int(meta.get("regularMarketTime") or 0), float(meta.get("regularMarketPrice") or 0)
-    if not ts or ts > ora.timestamp() + 3600 or prezzo <= 0:      # ora simulata nel passato: vale l'ultima chiusura
+    giorno = dt.datetime.fromtimestamp(ts, _fuso(b)).date().toordinal()
+    if not ts or ts > ora.timestamp() + 3600 or prezzo <= 0 or giorno < date[-1]:      # ora simulata nel passato o prezzo vecchio: vale l'ultima chiusura
         prezzo, ts = float(c[-1]), None
     if not 0.65 < prezzo / c[-1] < 1.55:
         return None
-    viva = bool(ts) and dt.datetime.fromtimestamp(ts, _fuso(b)).date().toordinal() > date[-1]
-    return {"date": date, "c": c, "v": v, "prezzo": prezzo, "ts": ts, "viva": viva}
+    return {"date": date, "c": c, "v": v, "prezzo": prezzo, "ts": ts, "viva": bool(ts) and giorno > date[-1]}
 
 
 def misure(q, rif):

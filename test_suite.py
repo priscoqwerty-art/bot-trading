@@ -2405,6 +2405,11 @@ def test_quadro_e_misure():
         A, meta = storia(c, ieri, prezzo=c[-1] * 1.02, alle=SERA)
         q = IE.quadro(A, dict(meta, **{k: v}), "X", SERA)
         assert q["prezzo"] == c[-1] and q["ts"] is None and not q["viva"], k
+    # l'ultima chiusura è di martedì ma il prezzo è fermo a lunedì sera: vale la chiusura, e con quel prezzo non si compra né si vende
+    q = IE.quadro(*storia(c, ieri, prezzo=c[-1] * 1.02, alle=ora("2026-11-16 22:00")), "X", SERA)
+    assert q["prezzo"] == c[-1] and q["ts"] is None and not q["viva"] and not IE.si_scambia("X", q["ts"], SERA)
+    q = IE.quadro(*storia(c, ieri, prezzo=c[-1] * 1.02, alle=ora("2026-11-17 22:00")), "X", SERA)          # di martedì sera: è buono, ma non è di oggi
+    assert q["prezzo"] == c[-1] * 1.02 and q["ts"] == ora("2026-11-17 22:00").timestamp() and not q["viva"] and not IE.si_scambia("X", q["ts"], SERA)
     assert IE.in_euro(10.0, "EUR", None) == 10 and IE.in_euro(10.5, "USD", FX) == 10 and IE.in_euro(10.0, "USD", None) is None and IE.in_euro(10.0, "GBP", FX) is None
     assert IE.in_euro(360.0, "JPY", dict(FX, altri={"JPY": {"valore": 180.0, "ts": 0}})) == 2
 
@@ -2417,10 +2422,10 @@ def test_candele_mancanti():
     base = lambda fino, vuote, quando, prezzo=None: (lambda A, m: (A, dict(m, vuote=vuote)))(*storia(c, fino, "EU", prezzo=prezzo, alle=ora(quando)))          # noqa: E731
     log, chieste, cercate = [], [], []
 
-    def prova(serie, precedenti=None, barre=None):
+    def prova(serie, precedenti=None, barre=None, adesso="2026-11-18 09:45"):
         """La storia completata di un titolo solo, con le risposte di Yahoo che dico io."""
         log.clear(), chieste.clear(), cercate.clear()
-        dati = IE.completa({"X.DE": serie}, lambda k: chieste.append(k) or precedenti or {}, lambda s, x: cercate.append((s, x)) or barre, log.append)
+        dati = IE.completa({"X.DE": serie}, lambda k: chieste.append(k) or precedenti or {}, lambda s, x: cercate.append((s, x)) or barre, log.append, ora(adesso).timestamp())
         return dati["X.DE"][0]
     # prima dell'apertura l'ultimo scambio è di ieri: la chiusura di ieri è l'ultimo prezzo
     A = prova(base(lun, [(t(mar), 700.0)], "2026-11-17 17:35", c[-1] * 1.01))
@@ -2434,6 +2439,10 @@ def test_candele_mancanti():
         A = prova(base(lun, [(t(mar), 700.0)], "2026-11-18 09:30", c[-1] * 1.05), {"X.DE": vecchia}, c[-1] * 1.03)
         assert A["c"][-1] == c[-1] * 1.03 and cercate == [("X.DE", t(mar))], vecchia
     assert prova(base(lun, [(t(mar), 700.0)], "2026-11-18 09:30"), {"X.DE": c[-6]})["c"][-1] == c[-6] and not cercate          # una di 6 sedute fa può essere un caso
+    # il prezzo è ancora quello di lunedì (l'S&P 500 del 23 dicembre 2026): martedì si prende dalle barre, senza chiedere la chiusura precedente
+    A = prova(base(lun, [(t(mar), 0)], "2026-11-16 17:35", c[-1]), {"X.DE": c[-1] * 1.05}, c[-1] * 1.004)
+    assert A["c"][-1] == c[-1] * 1.004 and A["t"][-1] == t(mar) and cercate == [("X.DE", t(mar))] and not chieste
+    assert len(prova(base(lun, [(t(mar), 0)], "2026-11-16 17:35", c[-1]))["c"]) == 230 and cercate          # niente barre: resta mancante
     # nessuna risposta, o un prezzo assurdo: la candela resta mancante
     for precedente, barre in ((None, None), (c[-1] * 3, None), (c[-1] * 0.3, None)):
         assert len(prova(base(lun, [(t(mar), 700.0)], "2026-11-18 09:30", c[-1]), {"X.DE": precedente}, barre)["c"]) == 230
@@ -2446,7 +2455,7 @@ def test_candele_mancanti():
     buco = {k: np.delete(v, -2) for k, v in oggi[0].items()}
     A = prova((buco, dict(oggi[1], vuote=[(t(mar), 5.0)])), {"X.DE": c[-2] * 1.001})
     assert list(A["c"]) == [*c[:-2], c[-2] * 1.001, c[-1]] and list(np.diff(A["t"]) > 0) == [True] * 229
-    assert len(prova(base(mar, [(t(mar) + 60, 5.0)], "2026-11-18 09:30"))["c"]) == len(prova(base(mar, [(t(mer), 5.0)], "2026-11-17 17:35"))["c"]) == 230 and log == []
+    assert len(prova(base(mar, [(t(mar) + 60, 5.0)], "2026-11-18 09:30"))["c"]) == len(prova(base(mar, [(t(mer), 5.0)], "2026-11-17 17:35"), adesso="2026-11-18 08:55")["c"]) == 230 and log == []
     for m in ({"vuote": []}, {"vuote": [(t(mar), 1.0)], "regularMarketTime": 0}):          # niente da completare o ora sconosciuta
         assert len(prova((lambda A, x: (A, dict(x, **m)))(*storia(c, lun, "EU")))["c"]) == 230
     # le due richieste a Yahoo
