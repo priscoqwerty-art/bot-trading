@@ -10377,20 +10377,6 @@
     "adv5": 754606,
     "prec_del": "2026-12-22"
    },
-   "YPF": {
-    "val20": 71772637,
-    "atr14": 1.65924,
-    "rsi14": 56.88,
-    "beta": 0.479,
-    "prec": 38.7,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "YPF Sociedad Anónima",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 2024626,
-    "prec_del": "2026-12-22"
-   },
    "FIG": {
     "val20": 196591224,
     "atr14": 0.96747,
@@ -10445,20 +10431,6 @@
     "nome": "Grindr Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 1438732,
-    "prec_del": "2026-12-22"
-   },
-   "SMTC": {
-    "val20": 269088002,
-    "atr14": 9.50316,
-    "rsi14": 57.18,
-    "beta": 3.294,
-    "prec": 117.24,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Semtech Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1854744,
     "prec_del": "2026-12-22"
    },
    "MWH": {
@@ -10627,20 +10599,6 @@
     "nome": "Kyndryl Holdings, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 2273392,
-    "prec_del": "2026-12-22"
-   },
-   "COCO": {
-    "val20": 78999622,
-    "atr14": 3.94615,
-    "rsi14": 42.06,
-    "beta": 0.4,
-    "prec": 54.67,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "The Vita Coco Company, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1142314,
     "prec_del": "2026-12-22"
    },
    "KEP": {
