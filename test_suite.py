@@ -4,8 +4,8 @@
     python3 test_suite.py                 le stesse prove senza pytest
 
 Che cosa controllano:
-- calendario e orari: festivi, mezze sedute, ora legale sfasata, finestre delle 18:25, delle 22:25 e della domenica alle 18:00,
-  giri di GitHub in ritardo, giorni di festa con dati vuoti;
+- calendario e orari: festivi, mezze sedute, ora legale sfasata, controlli di ogni ora, finestre delle 22:25 e della domenica alle
+  18:00, giri di GitHub in ritardo, giorni di festa con dati vuoti;
 - motore intraday: le tre regole di ingresso, condizione per condizione, e i veti (VWAP, orari, score), ^TNX, ^VIX, settore,
   indice, orizzonti, gap guard, R:R netto, leva, scudo di liquidità, scudo FED e BCE, conti trimestrali, notizie;
 - portafoglio: due segnali per settore, tre posizioni, niente doppioni, circuit breaker, promemoria di chiusura;
@@ -16,7 +16,8 @@ Che cosa controllano:
 - allenamento: esito candela per candela, netto dall'ingresso, MAE e MFE, diagnosi di ogni causa di errore, shadow trades,
   correzioni e occasioni mancate solo dalla seconda ripetizione, controprova, penalità, registro di 90 sedute, report serale;
 - conto di prova da €10.000: acquisti, vendite, intraday, liquidità, niente doppi conteggi;
-- investimenti di lungo termine: ogni condizione di acquisto e di vendita, limiti, pausa del mercato, split, riepilogo;
+- investimenti di lungo termine: borse del mondo e loro orari, tendenza e balzi, ogni condizione di acquisto e di vendita, limiti,
+  attese a borsa chiusa, valute, candele mancanti di Yahoo, zone, split, riepilogo, prova storica;
 - dati simulati di Yahoo, Finnhub e Telegram, rete assente, chiavi, contenuto dei workflow;
 - staffetta: orari delle attese, una sola in corso, timer mancante, GitHub che non risponde, bot disattivato.
 """
@@ -184,25 +185,25 @@ def test_calendario():
     assert any("30/12 mercoledì: ultima seduta dell'anno" in r for r in righe) and "  27/11 venerdì: giorno dopo il Thanksgiving" in righe
 
 
-NIENTE = {"scansione": None, "investimenti": False, "settimanale": False, "allenamento": False}
-TUTTO = {"scansione": None, "investimenti": True, "settimanale": True, "allenamento": True}
+NIENTE = {"scansione": None, "investimenti": None, "settimanale": False, "allenamento": False}
+TUTTO = {"scansione": None, "investimenti": "9999", "settimanale": True, "allenamento": True}
 
 
 def test_orari():
     """Che cosa si fa a ogni ora: giorno normale, vigilia e fine anno, fine settimana."""
-    casi = {"2026-12-18 09:10": [], "2026-12-18 09:15": ["scansione"], "2026-12-18 12:00": ["scansione"],
-            "2026-12-18 18:24": ["scansione"], "2026-12-18 18:25": ["scansione", "investimenti"], "2026-12-18 18:45": ["scansione", "investimenti"],
+    casi = {"2026-12-18 09:10": [], "2026-12-18 09:15": ["scansione"], "2026-12-18 09:44": ["scansione"],
+            "2026-12-18 09:45": ["scansione", "investimenti"], "2026-12-18 12:00": ["scansione", "investimenti"],
             "2026-12-18 21:55": ["scansione", "investimenti"], "2026-12-18 22:05": ["investimenti"], "2026-12-18 22:24": ["investimenti"],
             "2026-12-18 22:25": ["allenamento"], "2026-12-18 23:50": ["allenamento"], "2026-12-19 18:30": [],
             "2026-12-20 17:54": [], "2026-12-20 17:55": ["settimanale"], "2026-12-20 18:20": ["settimanale"], "2026-12-20 21:40": ["settimanale"],
             "2026-12-20 22:30": [], "2026-12-24 10:00": [], "2026-12-24 16:00": [],          # Scalable chiusa: niente segnali, anche con New York aperta
-            "2026-12-24 18:30": [], "2026-12-24 22:30": [], "2027-03-29 16:00": [], "2027-03-29 18:30": [], "2026-12-30 13:55": ["scansione"],
+            "2026-12-24 18:30": [], "2026-12-24 22:30": [], "2027-03-29 16:00": [], "2027-03-29 18:30": [], "2026-12-30 13:55": ["scansione", "investimenti"],
             "2026-12-30 14:00": [], "2026-12-30 16:00": [], "2026-12-30 18:30": [], "2026-12-30 22:30": ["allenamento"], "2026-12-25 10:00": [], "2026-12-25 16:00": [], "2026-12-25 18:30": [],
             "2026-12-25 22:30": [], "2026-12-26 16:00": [], "2026-12-27 18:00": ["settimanale"], "2026-12-31 10:00": [],
             "2026-12-31 16:00": [], "2026-12-31 18:30": [], "2027-01-01 16:00": [],
-            "2027-01-01 18:30": [], "2027-01-03 18:20": ["settimanale"], "2027-01-04 10:00": ["scansione"],
-            "2026-12-20 22:00": [], "2026-11-26 10:00": ["scansione"], "2026-11-26 18:00": [], "2026-11-26 18:40": ["investimenti"],
-            "2027-03-16 14:35": ["scansione"], "2027-03-16 20:55": ["scansione", "investimenti"], "2027-03-16 21:05": ["investimenti"]}
+            "2027-01-01 18:30": [], "2027-01-03 18:20": ["settimanale"], "2027-01-04 09:30": ["scansione"],
+            "2026-12-20 22:00": [], "2026-11-26 10:00": ["scansione", "investimenti"], "2026-11-26 18:00": ["investimenti"],
+            "2027-03-16 14:35": ["scansione", "investimenti"], "2027-03-16 20:55": ["scansione", "investimenti"], "2027-03-16 21:05": ["investimenti"]}
     for s, atteso in casi.items():
         assert CE.azioni_per(ora(s), NIENTE)[0] == atteso, (s, CE.azioni_per(ora(s), NIENTE))
     assert CE.azioni_per(ora("2026-12-24 16:00"), NIENTE)[1] == "Scalable Capital chiusa (vigilia di Natale): oggi non si può operare"
@@ -215,20 +216,36 @@ def test_orari():
         assert CE.azioni_per(ora("2026-12-18 12:00") + dt.timedelta(minutes=minuti), dict(TUTTO, scansione=ora("2026-12-18 12:00")))[0] == atteso
 
 
+def test_controllo_dovuto():
+    """Un controllo degli investimenti ogni ora, dalle 9:45 alle 21:45: quello già riuscito non si ripete, uno mancato si recupera."""
+    dovuto = lambda s, ultimo=None: CE.controllo_dovuto(ora(s), ultimo)          # noqa: E731
+    casi = {"2026-12-23 09:44": None, "2026-12-23 09:45": "09:45", "2026-12-23 10:44": "09:45", "2026-12-23 10:45": "10:45", "2026-12-23 21:50": "21:45",
+            "2026-12-23 22:24": "21:45", "2026-12-23 22:25": None, "2026-12-24 12:00": None, "2026-12-26 12:00": None, "2026-12-30 13:50": "13:45", "2026-12-30 14:00": None}
+    for s, atteso in casi.items():
+        assert dovuto(s) == (atteso and f"{s[:10]}T{atteso}"), s
+    assert dovuto("2026-12-23 10:50", "2026-12-23T10:45") is None and dovuto("2026-12-23 10:50", "2026-12-23T09:45") == "2026-12-23T10:45"
+    assert dovuto("2026-12-23 09:50", "2026-12-22T21:45") == dovuto("2026-12-23 09:50", "2026-12-22") == "2026-12-23T09:45"          # anche con la vecchia data
+    fatti, ultimo = [], None
+    for o in CE.orari_giri(GIORNO):
+        q = CE.controllo_dovuto(o, ultimo)
+        fatti, ultimo = fatti + ([q[-5:]] if q else []), q or ultimo
+    assert fatti == [f"{h:02d}:45" for h in range(9, 22)]
+
+
 def test_giri_di_github_in_ritardo():
-    """Con i giri puntuali o in ritardo: scansioni ogni 5 minuti e, una volta sola e nella loro finestra, controllo degli
-    investimenti, allenamento e riepilogo della domenica. Se GitHub salta la finestra si recupera la stessa sera."""
+    """Con i giri puntuali o in ritardo: scansioni ogni 5 minuti, investimenti una volta l'ora e, una volta sola e nella loro finestra,
+    allenamento e riepilogo della domenica. Se GitHub salta la finestra si recupera la stessa sera."""
     for ritardo in (0, 4, 7, 11, 25):
         fatto, fatte = dict(NIENTE), {a: [] for a in CE.AZIONI}
         for o in CE.orari_giri(GIORNO):
             o += dt.timedelta(minutes=ritardo)
             for a in CE.azioni_per(o, fatto)[0]:
                 fatte[a].append(o)
-                fatto[a] = o if a == "scansione" else True
+                fatto[a] = o if a == "scansione" else CE.controllo_dovuto(o, None) if a == "investimenti" else True
         s = fatte["scansione"]
         assert max((b - a).total_seconds() for a, b in zip(s, s[1:])) == 300 and f"{s[-1]:%H:%M}" >= "21:50", ritardo
-        assert len(fatte["investimenti"]) == len(fatte["allenamento"]) == 1 and not fatte["settimanale"], ritardo
-        assert "18:25" <= f"{fatte['investimenti'][0]:%H:%M}" <= "18:45" and "22:25" <= f"{fatte['allenamento'][0]:%H:%M}" <= "22:45", ritardo
+        assert len(fatte["investimenti"]) == 13 and len(fatte["allenamento"]) == 1 and not fatte["settimanale"], ritardo
+        assert all(45 <= o.minute < 50 for o in fatte["investimenti"]) and "22:25" <= f"{fatte['allenamento'][0]:%H:%M}" <= "22:45", ritardo
     # la domenica con i giri del cron */10 15-17 UTC: un riepilogo solo, d'estate e d'inverno
     for g in (dt.date(2026, 12, 20), dt.date(2026, 7, 19)):
         for ritardo in (0, 7, 13, 35, 50):
@@ -262,7 +279,7 @@ def test_festivi_con_dati_vuoti():
             assert log[-1] == "nessuna borsa aperta: niente da scansionare" and not messaggi(log), (s, log)
         for s in ("2026-12-25 18:30", "2027-01-01 18:30"):
             log = []
-            assert IE.controllo_serale(ora(s), fonte=object(), log=log.append) == 0 and not messaggi(log)
+            assert IE.controllo(ora(s), fonte=object(), log=log.append) == 0 and not messaggi(log) and "Scalable Capital è chiusa" in log[0]
             assert DT.allena(ora(s.replace("18:30", "22:30")), log=log.append) == 0 and not messaggi(log)
         # borsa appena aperta senza prezzi: non è un errore; più tardi il giro fallisce senza fermare il bot, e l'avviso di errore
         # parte una volta sola, al terzo giro di fila
@@ -296,7 +313,7 @@ def test_decisione_e_conferma():
             os.environ.pop(k, None)
     fx = {"valore": 1.0669, "ts": int(ora("2026-12-24 15:55").timestamp()), "fonte": "Yahoo"}
     t = CE.testo_conferma(ora("2026-12-24 16:00"), ["scansione"], "prova", "auto", (MD.prova_finnhub(), NT.riga_cambio(fx)))
-    assert t.startswith(NT.SERVIZIO + "\n") and NT.INTRADAY + ":" in t and NT.LUNGO + ":" in t
+    assert t.startswith(NT.SERVIZIO + "\n") and NT.INTRADAY + ":" in t and NT.LUNGO + ": COMPRA e VENDI ORA, controllo ogni ora dalle 09:45 alle 21:45" in t
     assert "Cambio EUR/USD: 1,0669 (Yahoo, 24/12 15:55). Esempio di prezzo negli avvisi: $140,50 (~€131,69)." in t
     assert "Europa (Xetra): chiusa oggi (vigilia di Natale)" in t and "USA (New York): aperta, seduta 15:30-19:00" in t
     assert "Scalable Capital: chiusa oggi, quindi nessun segnale" in t
@@ -308,7 +325,7 @@ def test_decisione_e_conferma():
 
 def test_primo_passo_del_workflow():
     """`cloud_entrypoint.py --decidi` in un processo a parte, come su GitHub: scrive azione, ora e salva in GITHUB_OUTPUT."""
-    casi = (("2026-12-18 16:35", "azione=scansione\nora=2026121816\nsalva=1\n"), ("2026-12-18 18:35", "azione=scansione+investimenti\nora=2026121818\nsalva=1\n"),
+    casi = (("2026-12-18 09:35", "azione=scansione\nora=2026121809\nsalva=1\n"), ("2026-12-18 18:35", "azione=scansione+investimenti\nora=2026121818\nsalva=1\n"),
             ("2026-12-18 22:35", "azione=allenamento\nora=2026121822\nsalva=1\n"), ("2026-12-20 18:00", "azione=settimanale\nora=2026122018\nsalva=1\n"),
             ("2026-12-19 16:35", "azione=\nora=2026121916\nsalva=\n"))
     avviati = []
@@ -365,7 +382,7 @@ def test_un_errore_non_ferma_le_altre_azioni():
 
     def rotta(*a, **k):
         raise RuntimeError("prova")
-    with Sostituisci(SE, esegui_scansione=rotta), Sostituisci(IE, controllo_serale=lambda o: fatte.append("investimenti") or 0), \
+    with Sostituisci(SE, esegui_scansione=rotta), Sostituisci(IE, controllo=lambda o: fatte.append("investimenti") or 0), \
             Sostituisci(traceback, print_exc=SILENZIO):
         assert CE.esegui(["investimenti", "scansione"], ora("2026-12-18 18:30"), False) == 1 and fatte == ["investimenti"]
 
@@ -1066,13 +1083,26 @@ def test_idee():
 
 def posizione(**k):
     """Una posizione di lungo termine come la salva il motore."""
-    return dict({"ticker": "AZIONE", "nome": "Azione Inc.", "mercato": "US", "borsa": "NYSE", "valuta": "USD", "settore": "Technology",
+    return dict({"ticker": "AZIONE", "tipo": "tendenza", "nome": "Azione Inc.", "isin": "US0000000001", "paese": "Stati Uniti", "mercato": "US", "borsa": "NYSE",
+                 "valuta": "USD", "scala": 1, "settore": "Technology", "costo_pct": 0.20, "balzo": None, "uscita": None,
                  "data_ingresso": "2026-11-02", "ora_ingresso": "18:30", "prezzo_ingresso": 100.0, "prezzo_ingresso_eur": 95.2381,
                  "cambio_ingresso": 1.05, "limite": 101.0, "stop": 92.0, "stop_eur": 87.619, "target": 115.0, "target_eur": 109.5238,
                  "massimo": 100.0, "massimo_il": "2026-11-02", "quota_pct": 15, "importo_eur": 1500.0, "sma50": 92.0, "sma200": 80.0,
                  "rsi": 60.0, "forza": 12.0, "conti": {"ricavi": 10.0, "utili": 20.0, "utile": 1e9, "periodo": "2026-09-30", "tipo": "trimestre"},
                  "target_analisti": 125.0, "analisti": {"target": 125.0, "numero": 30, "fonte": "Yahoo"}, "chiusura_rif": 99.0,
                  "data_rif": "2026-10-30"}, **k)
+
+
+def posizione_balzo(**k):
+    """Un balzo comprato a Tokyo il giorno dopo: niente stop né target."""
+    return posizione(**{**dict(ticker="9999.T", tipo="balzo", nome="Balzo KK", isin="JP0000000009", paese="Giappone", mercato="Giappone", borsa="Tokyo", valuta="JPY",
+                               settore="Industrials", costo_pct=0.60, prezzo_ingresso=3600.0, prezzo_ingresso_eur=20.0, cambio_ingresso=180.0, limite=3636.0, stop=None,
+                               stop_eur=None, target=None, target_eur=None, massimo=3600.0, conti=None, analisti=None, target_analisti=None, uscita="2026-12-01",
+                               balzo={"giorno": "2026-10-30", "pct": 14.26, "sigma": 7.24, "volume": 6.1}), **k})
+
+
+ZONE = {k: {"nome": n, "compra": s >= 0, "scarto_pct": s, "margine_pct": 0, "dal": "2026-11-10"} for k, n, s in (
+    ("^GSPC", "S&P 500", -0.91), ("^STOXX50E", "Euro Stoxx 50", 0.51), ("^FTSE", "FTSE 100", 2.1), ("^HSI", "Hang Seng", -9.9))}
 
 
 def test_etichetta_in_ogni_messaggio():
@@ -1087,15 +1117,18 @@ def test_etichetta_in_ogni_messaggio():
         NT.testo_aggiornamento("A", s, e, o, 105.0, -1.0, 105.5, FX, 0.2) for e in ("STOP TOCCATO", "TARGET RAGGIUNTO", "ANNULLATO", "SCADUTO")]
     conto = PP.riassunto(PP.carica(GIORNO), [venduta], GIORNO)
     lunghi = [NT.testo_compra(posizione(), o, FX, IE.PROVA), NT.testo_vendi(venduta, "TAKE PROFIT", "target raggiunto", o, FX),
-              NT.testo_riepilogo([venduta], [posizione()], conto, o, FX, GIORNO, 5), NT.testo_pausa([posizione()], 7349.0, 7382.0, 0, o, FX, IE.PROVA)]
+              NT.testo_riepilogo([venduta], [posizione()], conto, o, FX, GIORNO, 5, ZONE), NT.testo_pausa(ZONE, o, IE.PROVA),
+              NT.testo_compra(posizione_balzo(), o, FX, IE.PROVA), NT.testo_stato([venduta], conto, st, CE.MEMORIA_VUOTA, o, FX, 5, ZONE)]
     servizio = [DT.report(GIORNO, [], W, [], [], conto), CE.testo_conferma(o, [], "prova", "auto")]
     assert all(t.split("\n")[0].startswith("⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]") for t in intraday)
     assert all(t.split("\n")[0].startswith("🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]") for t in lunghi)
     assert [t.split("\n")[0].split("-> ")[1] for t in intraday[:3]] == ["LEVA LONG", "LEVA SHORT", "LEVA SHORT"]
-    assert [t.split("\n")[0].split("-> ")[1] for t in lunghi] == ["ACQUISTO AZIONE/ETF", "VENDI ORA", "RIEPILOGO SETTIMANALE", "ACQUISTI IN PAUSA"]
+    assert [t.split("\n")[0].split("-> ")[1] for t in lunghi] == [
+        "ACQUISTO AZIONE", "VENDI ORA", "RIEPILOGO SETTIMANALE", "ACQUISTI IN TENDENZA IN PAUSA", "ACQUISTO AZIONE", "STATO DEL PORTAFOGLIO"]
     assert all(t.split("\n")[0].startswith("⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]") for t in servizio)
     assert all("CHIUDI IN GIORNATA" in t for t in intraday[:3]) and all(NT.AVVERTENZA in t for t in intraday + lunghi + servizio[:1])
-    assert "\nCOMPRA: AZIONE" in lunghi[0] and "Orizzonte: settimane o mesi" in lunghi[0] and "VIETATI certificati ed ETP a leva" in lunghi[0]
+    assert "\nCOMPRA (TENDENZA): AZIONE" in lunghi[0] and "\nCOMPRA (BALZO): 9999.T" in lunghi[4] and all("VIETATI certificati ed ETP a leva" in lunghi[i] for i in (0, 4))
+    assert all(len(t) < NT.LIMITE for t in lunghi)
     assert all("Ordine Limite" in t for t in intraday[:3] + lunghi[:2]) and all("$" in t and "€" in t for t in intraday[:2] + lunghi[:3])
     for t in ("ciao", "", None, "SEGNALE FORTE"):
         try:
@@ -1126,8 +1159,10 @@ def test_testo_segnale():
     assert NT.num(12345.678) == "12.345,68" and NT.pct(-0.004) == "0,00%" and NT.euro(-212.4) == "−€212" and NT.euro(0.3) == "€0"
 
 
-PROVA = {"dal": "2006-01-03", "acquisti": 1000, "in_guadagno_pct": 50.5, "netto_medio_pct": 1.5, "sedute_medie": 16.2, "peggiore_pct": -40.0,
-         "ultimi_anni": [("2025 (da marzo)", 10.0, 16.0), ("2026", -6.0, 7.0)], "perdita_massima_pct": -34.2, "senza_filtro_perdita_pct": -65.8}
+PROVA = {"dal": "2006-01-03", "rendimento_annuo_pct": 12.5, "indice_annuo_pct": 9.4, "perdita_massima_pct": -34.2, "senza_filtro_perdita_pct": -65.8,
+         "anni": [[2023, 1.0, 2.0], [2024, 5.0, 6.0], [2025, 10.0, 16.0], [2026, -6.0, 7.0]],
+         "tendenza": {"acquisti": 1000, "in_guadagno_pct": 50.5, "netto_medio_pct": 1.5, "sedute_medie": 16.2, "peggiore_pct": -40.0},
+         "balzo": {"acquisti": 500, "in_guadagno_pct": 57.0, "netto_medio_pct": 2.1, "sedute_medie": 20.0, "peggiore_pct": -44.0}}
 CONTO = {"saldo": 10234.5, "rend_pct": 2.34, "iniziale": 10000, "dal": "2026-11-02", "liquidita": 5000.0, "investito": 5234.5, "perdita_massima_pct": -3.21,
          "sp500_eur_pct": 1.5, "settimana_eur": 12.3, "da_ieri_eur": -4.56, "motori": {
              "intraday": {"chiuse": 20, "in_guadagno": 11, "netto_eur": 150.4}, "ogni ora": {"chiuse": 0, "in_guadagno": 0, "netto_eur": 0},
@@ -1183,43 +1218,66 @@ def test_testi_completi_del_lungo_termine():
     """ACQUISTO, VENDI ORA, investimenti attivi, conto di prova, stato e riepilogo: ogni cifra calcolata a mano."""
     o = ora("2026-11-18 18:30")
     assert NT.testo_compra(posizione(), o, FX, PROVA, 20000).split("\n") == [
-        "🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)] -> ACQUISTO AZIONE/ETF",
-        "COMPRA: AZIONE · Azione Inc. (NYSE, USD) · Technology · 18/11/2026 ore 18:30",
+        "🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)] -> ACQUISTO AZIONE",
+        "COMPRA (TENDENZA): AZIONE · Azione Inc. (NYSE, Stati Uniti, USD) · Technology · 18/11/2026 ore 18:30",
         "Prezzo di Acquisto: $100,00 (~€95,24), con un Ordine Limite non oltre $101,00 (~€96,19)",
+        "Su Scalable cercala con l'ISIN US0000000001. Se non c'è, o se tra prezzo di acquisto e di vendita passa più dello 0,60%, salta questo acquisto",
         "Stop-Loss strutturale: $92,00 (~€87,62) (−8,0%), la SMA 50 di oggi",
         "Target stimato a 1-3 mesi: $115,00 (~€109,52) (+15,0%)",
         "Quota: 15% del conto. Su un conto di €20.000 sono €3.000: circa −€240 allo stop e +€450 al target",
-        "Orizzonte: settimane o mesi. Compra direttamente il titolo su Scalable: VIETATI certificati ed ETP a leva",
+        "Compra direttamente il titolo su Scalable: VIETATI certificati ed ETP a leva",
         "Perché: prezzo sopra la SMA 50 ($92,00) e la SMA 200 ($80,00), +12,0 punti sull'S&P 500 in 3 mesi, RSI 14 a 60,0; ricavi +10,0% e utili +20,0% "
         "sull'anno prima (trimestre chiuso il 30/09/2026); target medio di 30 analisti $125,00 (+25,0%, Yahoo)",
-        "Quando vendere: il bot lo controlla ogni sera tra le 18:25 e le 18:45 e ti scrive VENDI ORA. Fino ad allora si tiene",
-        "Prova storica del metodo dal 2006, con i titoli che oggi sono negli indici (quindi ottimista): 1.000 acquisti, in guadagno il 50,5%, in media "
-        "+1,50% netto in 16 sedute, il peggiore −40,0%. Rifatto sera per sera, in euro, contro l'S&P 500: 2025 (da marzo) +10,0% contro +16,0%, "
-        "2026 −6,0% contro +7,0%. Può perdere",
+        "Quando vendere: il bot la controlla ogni ora, dalle 9:45 alle 21:45, e ti scrive VENDI ORA. Fino ad allora si tiene",
+        "Prova storica dal 2006 con i titoli che oggi sono grandi (quindi ottimista): 1.000 acquisti di questo tipo, in guadagno il 50,5%, in media "
+        "+1,50% netto in 16 sedute, il peggiore −40,0%. Può perdere",
+        "Tutto il portafoglio, in euro: +12,5% l'anno contro +9,4% dell'S&P 500, con una perdita massima del −34,2%. Ultimi anni, bot contro S&P 500: "
+        "2024 +5,0% contro +6,0%, 2025 +10,0% contro +16,0%, 2026 −6,0% contro +7,0%",
+        "Costi già contati: 0,20% tra acquisto e vendita (spread stimato e tassa sull'acquisto, dove c'è)",
         "I livelli scattano sul prezzo del titolo sottostante in dollari; gli euro sono indicativi, al cambio EUR/USD 1,0500 (Yahoo, 18/11 12:00).",
         "Non è consulenza finanziaria personalizzata."]
-    e = NT.testo_compra(posizione(ticker="E.DE", mercato="EU", valuta="EUR", borsa="XETRA", analisti={"target": 110.0, "numero": None, "fonte": "Yahoo"}),
-                        o, FX, PROVA).split("\n")
-    assert e[2] == ("Prezzo di Acquisto: €100,00, con un Ordine Limite non oltre €101,00 (la borsa di questo titolo è già chiusa: lascia l'ordine valido "
-                    "anche domani)") and e[10] == "Livelli sul prezzo dell'azione in euro." and "target medio degli analisti €110,00 (+10,0%, Yahoo)" in e[7]
+    yen = dict(FX, altri={"JPY": {"valore": 180.0, "ts": FX["ts"]}})
+    assert NT.testo_compra(posizione_balzo(), o, yen, PROVA).split("\n")[1:10] == [
+        "COMPRA (BALZO): 9999.T · Balzo KK (Tokyo, Giappone, JPY) · Industrials · 18/11/2026 ore 18:30",
+        "Prezzo di Acquisto: 3.600,00 JPY (~€20,00), con un Ordine Limite non oltre 3.636,00 JPY (~€20,20)",
+        "Su Scalable cercala con l'ISIN JP0000000009. Se non c'è, o se tra prezzo di acquisto e di vendita passa più dello 0,60%, salta questo acquisto",
+        "Nessuno stop-loss e nessun target: si vende dopo 20 sedute, intorno al 01/12/2026. Nella prova storica uno stop stretto ha peggiorato il "
+        "risultato: metti solo soldi che puoi lasciare fermi un mese",
+        "Quota: 15% del conto. Su un conto di €10.000 sono €1.500: nel caso peggiore della prova storica circa −€660",
+        "Compra direttamente il titolo su Scalable: VIETATI certificati ed ETP a leva",
+        "Perché: +14,3% nella seduta del 30/10/2026, 7,2 volte la sua oscillazione tipica, con 6,1 volte i volumi normali. Dopo un balzo così, in media un "
+        "titolo continua a salire un po' più degli altri per qualche settimana",
+        "Prima di comprare guarda la notizia: se è un'offerta di acquisto (OPA) il prezzo è già fermo vicino all'offerta, salta",
+        "Quando vendere: il bot la controlla ogni ora, dalle 9:45 alle 21:45, e ti scrive VENDI ORA. Fino ad allora si tiene"]
+    t = NT.testo_compra(posizione_balzo(isin="", uscita=None), o, yen, PROVA)
+    assert "Su Scalable cercala per nome. Se" in t and "si vende dopo 20 sedute. Nella" in t and "500 acquisti di questo tipo, in guadagno il 57,0%" in t
+    assert "al cambio EUR/JPY 180,0000 (Yahoo, 18/11 12:00)." in t and "Costi già contati: 0,60%" in t
+    assert "3.600,00 JPY, con" in NT.testo_compra(posizione_balzo(), o, FX, PROVA) and "in JPY; controvalore in euro non disponibile (cambio EUR/JPY non scaricato)." in NT.nota_livelli("JPY", FX)
+    e = NT.testo_compra(posizione(ticker="E.DE", mercato="EU", valuta="EUR", borsa="XETRA", paese="Germania", analisti={"target": 110.0, "numero": None, "fonte": "Yahoo"}),
+                        o, FX, PROVA)
+    assert "Prezzo di Acquisto: €100,00, con un Ordine Limite non oltre €101,00\n" in e and "\nLivelli sul prezzo dell'azione in euro.\n" in e
+    assert "target medio degli analisti €110,00 (+10,0%, Yahoo)" in e and "(XETRA, Germania, EUR)" in e
     # vendita: in euro con il cambio dell'acquisto; senza cambio, nella valuta del titolo
     v = posizione(ultimo_prezzo=110.0, massimo=112.0, rend_pct=9.8, rend_eur_pct=9.0, risultato_eur=135.0)
     assert NT.testo_vendi(v, "TAKE PROFIT", "target raggiunto", o, FX).split("\n") == [
         "🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)] -> VENDI ORA",
-        "VENDI: AZIONE · Azione Inc. (NYSE, USD) · 18/11/2026 ore 18:30", "TAKE PROFIT: target raggiunto",
+        "VENDI: AZIONE · Azione Inc. (NYSE, Stati Uniti, USD) · 18/11/2026 ore 18:30", "TAKE PROFIT: target raggiunto",
         "Prezzo adesso: $110,00 (~€104,76) · comprata il 02/11/2026 a $100,00 (~€95,24) · massimo raggiunto $112,00",
-        "Risultato: +9,00% in euro, cambio e spread compresi: nel conto di prova +€135 su €1.500 investiti",
+        "Risultato: +9,00% in euro, cambio e costi compresi: nel conto di prova +€135 su €1.500 investiti",
         "Vendi tutta la posizione su Scalable con un Ordine Limite vicino al prezzo di adesso. Il titolo esce dagli investimenti attivi",
         "Non è consulenza finanziaria personalizzata."]
     t = NT.testo_vendi(dict(v, valuta="EUR", rend_eur_pct=None), "TRAILING STOP", "x", o, FX)
-    assert "comprata il 02/11/2026 a €100,00 · massimo" in t and "Risultato: +9,80% in EUR, spread compreso (cambio non disponibile)" in t
+    assert "comprata il 02/11/2026 a €100,00 · massimo" in t and "Risultato: +9,80% in EUR, costi compresi (cambio non disponibile)" in t
     assert "a $100,00 · massimo" in NT.testo_vendi(dict(v, prezzo_ingresso_eur=None), "TRAILING STOP", "x", o, FX)
-    # un investimento attivo: il livello di vendita è il più alto tra stop iniziale, SMA 50 e stop dinamico
+    # un investimento attivo: il livello di vendita è il più alto tra stop iniziale, SMA 50 e stop dinamico; un balzo ha solo la data
     riga = lambda **k: NT._riga_attivo(1, dict(v, **k), FX)          # noqa: E731
-    assert riga() == ("1. AZIONE · Azione Inc.: +9,00% in euro (+€135). Comprata il 02/11/2026 a $100,00, ora $110,00 (~€104,76). Si vende sotto $92,00 "
+    assert riga() == ("1. AZIONE · Azione Inc.: +9,00% in euro (+€135). Comprata il 02/11/2026 a $100,00, ora $110,00 (~€104,76). Si vende se chiude sotto $92,00 "
                       "(SMA 50 o stop iniziale) o al target $115,00")
     assert "sotto $107,52 (stop dinamico)" in riga(stop_dinamico=107.52) and "sotto $95,00 (SMA 50 o stop iniziale)" in riga(sma50=95.0, stop_dinamico=94.0)
     assert riga(ultimo_prezzo=None) == "1. AZIONE · Azione Inc.: comprata il 02/11/2026 a $100,00, prezzo di adesso non disponibile"
+    b = posizione_balzo(ultimo_prezzo=3780.0, rend_eur_pct=4.4, risultato_eur=66.0)
+    assert NT._riga_attivo(2, b, yen) == ("2. 9999.T · Balzo KK: +4,40% in euro (+€66). Comprata il 02/11/2026 a 3.600,00 JPY, ora 3.780,00 JPY (~€21,00). Balzo: si vende dopo 20 "
+                                          "sedute, intorno al 01/12/2026")
     # il conto di prova
     assert NT._righe_conto(CONTO, "Ultima settimana +€12") == [
         "Conto di prova: €10.234,50, +2,34% dai €10.000 virtuali del 02/11/2026",
@@ -1229,23 +1287,37 @@ def test_testi_completi_del_lungo_termine():
         "- Investimenti venduti: 2 operazioni, 1 in guadagno, −€16 · CAMPIONE INSUFFICIENTE (N < 20)"]
     assert NT._righe_conto(dict(CONTO, sp500_eur_pct=None), "x")[1].endswith("punto più alto −3,2%")
     assert [NT.quanti(n, "caso chiuso", "casi chiusi") for n in (0, 1, 2)] == ["0 casi chiusi", "1 caso chiuso", "2 casi chiusi"]
-    # /stato: quanti segnali di oggi sono ancora aperti
+    # dove si compra e dove no
+    assert NT._righe_zone(ZONE) == [
+        "DOVE COMPRA IN TENDENZA (indice sopra la sua media a 200 sedute): FTSE 100 +2,10%, Euro Stoxx 50 +0,51%",
+        "DOVE È FERMO (indice sotto): S&P 500 −0,91% dal 10/11, Hang Seng −9,90% dal 10/11", "I balzi si comprano in tutte le zone"]
+    giu = {k: dict(z, compra=False, margine_pct=3) for k, z in ZONE.items()}
+    assert NT._righe_zone(giu)[0] == "DOVE COMPRA IN TENDENZA (indice sopra la sua media a 200 sedute più il 3% chiesto dall'allenamento): in nessuna zona, per ora"
+    assert len(NT._righe_zone({"^FTSE": ZONE["^FTSE"]})) == 2 and NT._righe_zone({}) == NT._righe_zone(None) == []
+    t = NT.testo_pausa(giu, o, PROVA)
+    assert "18/11/2026 ore 18:30: tutti gli indici sono sotto la loro media a 200 sedute" in t and "sarebbe stata −65,8% invece di −34,2%" in t and "FTSE 100 +2,10% dal 10/11" in t
+    # /stato: quanti segnali di oggi sono ancora aperti, zone e titoli in attesa
     st = {"segnali": {"A": {"stato": "attivo"}, "B": {"stato": "in attesa"}, "C": {"stato": "chiuso"}}}
     t = NT.testo_stato([v], CONTO, st, CE.MEMORIA_VUOTA, o, FX, 5)
     assert "attivi, oggi 1 inviato e 1 ancora aperto. Entrano" in NT.testo_stato([], CONTO, {"segnali": {"A": {"stato": "attivo"}}}, CE.MEMORIA_VUOTA, o, None, 5)
-    assert "Da ieri sera −€4,56 · liquidità" in t and "attivi, oggi 3 inviati e 2 ancora aperti" in t and "INVESTIMENTI ATTIVI: 1 su 5, rendimenti" in t
-    assert "Nuovi acquisti fermi" not in t and "INVESTIMENTI ATTIVI: 0 su 5\n" in NT.testo_stato([], CONTO, st, CE.MEMORIA_VUOTA, o, None, 5)
+    assert "Da ieri sera −€4,56 · liquidità" in t and "attivi, oggi 3 inviati e 2 ancora aperti" in t and "INVESTIMENTI ATTIVI: 1 su 5, rendimenti con cambio e costi compresi" in t
+    assert "DOVE" not in t and "IN ATTESA" not in t and "INVESTIMENTI ATTIVI: 0 su 5\n" in NT.testo_stato([], CONTO, st, CE.MEMORIA_VUOTA, o, None, 5)
+    attesa = [{"ticker": "NVDA", "nome": "NVIDIA", "paese": "Stati Uniti", "tipo": "balzo", "dalle": "2026-11-19T16:45"}, {"ticker": "X.L", "nome": "X", "paese": "Regno Unito", "tipo": "tendenza", "dalle": None}]
+    t = NT.testo_stato([], CONTO, st, CE.MEMORIA_VUOTA, o, {"altri": {}}, 5, ZONE, attesa)
+    assert "\nSCELTI, IN ATTESA CHE APRA LA LORO BORSA (non comprare prima del messaggio COMPRA): NVDA · NVIDIA (Stati Uniti) dalle 16:45 del 19/11; X.L · X (Regno Unito)\nDOVE COMPRA" in t
+    assert "Euro al cambio" not in t
     ore_ = {"aperte": {"INDICI USA": {"inviato": True, "nome": "S&P 500", "lato": "LONG", "leva": 3, "ora": "14:00", "esci_ts": int(ora("2026-11-18 17:00").timestamp())},
                        "ORO": {"inviato": False}}, "chiuse": [{"inviato": True}, {"inviato": False}]}
     t = NT.testo_stato([v], CONTO, dict(st, ogni_ora=ore_), CE.MEMORIA_VUOTA, o, FX, 5)          # anche gli indici: uno aperto e uno chiuso
     assert "attivi, oggi 5 inviati e 3 ancora aperti. Entrano nel conto la sera, dopo la verifica\n- S&P 500: LEVA LONG 3x delle 14:00, si chiude alle 17:00\n" in t, t
-    # il riepilogo della domenica: portafoglio pieno, nessun titolo, nuove opportunità, pausa
+    # il riepilogo della domenica: portafoglio pieno, nessun titolo, nuove opportunità, zone
     fine = lambda *a, **k: NT.testo_riepilogo(*a, CONTO, o, FX, dt.date(2026, 11, 23), 5, **k)          # noqa: E731
     assert "NUOVE OPPORTUNITÀ: nessuna, il portafoglio è pieno" in fine([v] * 5, []) and "NUOVE OPPORTUNITÀ: nessun titolo supera tutti i filtri" in fine([v] * 4, [])
-    assert "parte al controllo serale di lunedì 23/11\n- AZIONE · Azione Inc. (Technology): $100,00 (~€95,24), target $115,00, stop $92,00; +12,0 punti sull'S&P 500" in fine([], [posizione()])
-    t = fine([], [posizione()], pausa=(7349.16, 7604.0, 3))
-    assert "ACQUISTI IN PAUSA: l'ultima chiusura dell'S&P 500 (7.349,16) è sotto la sua media a 200 sedute più il 3% chiesto dall'allenamento (7.604,00)" in t
-    assert "il messaggio COMPRA parte solo quando la pausa finisce" in t
+    t = fine([], [posizione(), posizione_balzo()], zone=ZONE, senza=["Z.DE"])
+    assert ("SOLO DA OSSERVARE: se le condizioni valgono ancora, il messaggio COMPRA parte lunedì 23/11, al primo controllo con la loro borsa aperta\n"
+            "- AZIONE · Azione Inc. (Stati Uniti, Technology): $100,00 (~€95,24), target $115,00, stop $92,00; +12,0 punti sull'S&P 500 in 3 mesi") in t, t
+    assert "\n- 9999.T · Balzo KK (Giappone, Industrials): 3.600,00 JPY; BALZO, +14,3% nella seduta del 30/10/2026, 7,2 volte la sua oscillazione tipica" in t
+    assert "\nDOVE COMPRA IN TENDENZA" in t and "Esclusi perché il target degli analisti non è disponibile: Z.DE" in t and "Euro al cambio EUR/USD 1,0500" in t
 
 
 def test_testi_di_chiusura():
@@ -2070,40 +2142,69 @@ def test_conto_di_prova():
 
 # ---------------------------------------------------------------- investimenti di lungo termine
 
+VALUTA_DI = {"US": "USD", "EU": "EUR", "L": "GBP", "SW": "CHF", "TO": "CAD", "T": "JPY", "HK": "HKD", "AX": "AUD", "ST": "SEK", "CO": "DKK", "OL": "NOK"}
+UN_EURO = {"GBP": 0.85, "CHF": 0.95, "SEK": 11.0, "DKK": 7.46, "NOK": 11.5, "CAD": 1.5, "JPY": 180.0, "HKD": 8.2, "AUD": 1.6}
+SERA = ora("2026-11-18 16:45")                # il primo controllo con Wall Street e l'Europa aperte insieme
+MATTINA = ora("2026-11-18 09:45")
+CALENDARI = {}
+
+
 def onda(su=1.3, giu=-0.9, n=300, da=50.0, fine=()):
     """Chiusure che alternano un giorno in rialzo e uno in calo (in %), poi le variazioni di `fine`."""
     passi = [su if i % 2 == 0 else giu for i in range(n - len(fine))] + list(fine)
     return da * np.cumprod(1 + np.array(passi) / 100)
 
 
-def storia(c, fino, mercato="US", prezzo=None, alle=None, nome="Prova", volume=1e6):
-    """Candele giornaliere (tutte uguali alla chiusura) fino alla seduta `fino` compresa, e i dati di testa con il prezzo di adesso."""
-    giorni = [fino]
-    while len(giorni) < len(c):
-        giorni.append(CE.seduta_precedente(giorni[-1], mercato))
+def giorno_prima(sym, giorno):
+    """L'ultima seduta conclusa prima di `giorno` sulla borsa del titolo."""
+    giorno -= dt.timedelta(days=1)
+    while not IE.seduta_di(sym, giorno):
+        giorno -= dt.timedelta(days=1)
+    return giorno
+
+
+def storia(c, fino, sym="US", prezzo=None, alle=None, nome="Prova", volume=1e6, valuta=None):
+    """Candele giornaliere (tutte uguali alla chiusura) fino alla seduta `fino` compresa, e i dati di testa con il prezzo di adesso.
+    sym: un simbolo, che dà borsa e valuta, oppure "US" o "EU"."""
+    sym = {"US": "X", "EU": "X.DE"}.get(sym, sym)
+    b, chiave = IE.borsa_di(sym), (IE.borsa_di(sym).calendario, fino, len(c))
+    if chiave not in CALENDARI:
+        giorni = [fino]
+        while len(giorni) < len(c):
+            giorni.append(giorno_prima(sym, giorni[-1]))
+        CALENDARI[chiave] = [int(IE.seduta_di(sym, g)[0].timestamp()) for g in giorni[::-1]]
     A = {k: np.array(c, float) for k in "ohlc"}
-    A.update(t=np.array([int(CE.seduta(g, mercato)[0].timestamp()) for g in giorni[::-1]], np.int64), v=np.full(len(c), volume))
-    return A, {"exchangeTimezoneName": "America/New_York" if mercato == "US" else "Europe/Berlin", "currency": "USD" if mercato == "US" else "EUR",
-               "regularMarketPrice": float(c[-1] if prezzo is None else prezzo), "regularMarketTime": int((alle or ora(f"{fino} 21:00")).timestamp()),
-               "longName": nome, "fullExchangeName": "Borsa di prova"}
+    A.update(t=np.array(CALENDARI[chiave], np.int64), v=np.full(len(c), volume) if np.isscalar(volume) else np.array(volume, float))
+    fuso = {"US": "America/New_York", "EU": "Europe/Berlin"}.get(b.calendario, b.calendario)
+    valuta = valuta or VALUTA_DI.get(b.calendario) or VALUTA_DI[sym.rpartition(".")[2] if "." in sym else next(k for k, x in IE.BORSE.items() if x is b)]
+    return A, {"exchangeTimezoneName": fuso, "currency": valuta, "regularMarketPrice": float(c[-1] if prezzo is None else prezzo),
+               "regularMarketTime": int((alle or ora(f"{fino} 21:00")).timestamp()), "longName": nome, "fullExchangeName": "Borsa di prova"}
 
 
 BUONI = {"ricavi": 10.0, "utili": 20.0, "utile": 1e9, "periodo": "2026-09-30", "tipo": "trimestre"}
 
 
 class FonteLunga:
-    """Una sera di dati giornalieri sintetici: titoli {simbolo: (settore, storia)}; gli americani si fermano alla seduta prima."""
+    """I dati giornalieri sintetici di un controllo: titoli {simbolo: (settore, storia)}. Quelli con il punto nel simbolo, tranne i tedeschi,
+    vengono dall'elenco mondiale. zone: le storie degli indici diverse dal solito (tutti sopra la media a 200 sedute)."""
 
-    def __init__(self, sera, titoli, indice=None, conti=None, target=None, cambio=FX):
-        self.sera, self.fx, self.mancanti = sera, cambio, []
+    def __init__(self, sera, titoli, indice=None, conti=None, target=None, cambio=FX, zone=None, cambi=None):
+        self.sera, self.fx, self.altri, self.finita = sera, cambio, UN_EURO if cambi is None else cambi, 0
         self.settori_, self.dati = {s: x[0] for s, x in titoli.items()}, {s: x[1] for s, x in titoli.items()}
-        self.dati["^GSPC"] = indice or storia(onda(0.5, -0.4, da=4000), CE.seduta_precedente(sera.date(), "US"), alle=sera)
+        su = onda(0.5, -0.4, da=4000)
+        self.dati.update({z: storia(su, giorno_prima(z, sera.date()), z, alle=sera) for z in IE.ZONE if z not in (zone or {})}, **(zone or {}))
+        if indice:
+            self.dati["^GSPC"] = indice
         self.conti, self.target = conti or {}, target or {}
 
     def universo(self, o):
-        nomi = [s for s in self.settori_]
+        nomi = [s for s in self.settori_ if "." not in s or s.endswith(".DE")]
         return {"componenti": {"indici": {"sp500": [s for s in nomi if "." not in s], "dax": [s for s in nomi if "." in s]}},
-                "settori": {s: x + "|Prova" for s, x in self.settori_.items()}}
+                "settori": {s: self.settori_[s] + "|Prova" for s in nomi}}
+
+    def mondo(self):
+        return {"titoli": {s: [f"Mondo {s}", x + "|Prova", "FR0000000000" if s.endswith(".PA") else f"XX{s}"] for s, x in self.settori_.items()
+                           if "." in s and not s.endswith(".DE")}, "isin": {"AAA": "US000000AAA0"}}
 
     def giornaliere(self, simboli):
         return {s: self.dati[s] for s in simboli if s in self.dati}
@@ -2118,22 +2219,93 @@ class FonteLunga:
     def settori(self, U, simboli):
         pass
 
+    def fine(self):
+        self.finita += 1
+
     def cambio(self, o):
         return self.fx
 
+    def cambi(self, valute):
+        return {v: {"valore": x, "ts": int(self.sera.timestamp())} for v, x in self.altri.items() if v in valute}
+
 
 def paniere(sera, **scelte):
-    """Titoli in tendenza, dal più forte al più debole."""
-    ieri, oggi, out = CE.seduta_precedente(sera.date(), "US"), sera.date(), {}
+    """Titoli in tendenza, dal più forte al più debole; quello tedesco ha già la candela di oggi, a metà seduta."""
+    out = {}
     for i, (s, settore) in enumerate((("AAA", "Technology"), ("BBB", "Technology"), ("CCC", "Technology"), ("DDD", "Energy"),
                                       ("EEE.DE", "Industrials"), ("FFF", "Healthcare"), ("GGG", "Utilities"))):
-        m = MD.mercato_di(s)
-        fino = ieri if m == "US" else oggi if CE.seduta(oggi, "EU") else CE.seduta_precedente(oggi, "EU")
-        out[s] = (settore, storia(scelte.get(s, onda(1.40 - 0.02 * i)), fino, m, alle=sera, nome=f"Società {s}"))
+        oggi = sera.date() if "." in s and IE.seduta_di(s, sera.date()) else giorno_prima(s, sera.date())
+        out[s] = (settore, storia(scelte.get(s, onda(1.40 - 0.02 * i)), oggi, s, alle=sera, nome=f"Società {s}"))
     return out
 
 
-SERA = ora("2026-11-18 18:30")
+def saltato(sera, sym="JJJ", pct=9.0, volte=6.0, settore="Healthcare", alle=None, fino=None, calma=(0.3, -0.2), **k):
+    """Un titolo tranquillo con un balzo nell'ultima seduta conclusa: (settore, storia)."""
+    fino, v = fino or giorno_prima(sym, sera.date()), np.full(300, 1e6)
+    v[-1] = volte * 1e6
+    return settore, storia(onda(*calma, fine=[pct]), fino, sym, alle=alle or sera, volume=v, nome=f"Balzo {sym}", **k)
+
+
+def esamina(F, o=SERA, **k):
+    """(balzi, tendenza) dell'esame tecnico sui dati di una FonteLunga: solo i simboli."""
+    indici = {z: (q["date"], q["c"]) for z in IE.ZONE if z in F.dati and (q := IE.quadro(*F.dati[z], z, o))}
+    return tuple([x["ticker"] for x in elenco] for elenco in IE.candidati(F.universo(o), F.mondo(), F.dati, indici, o, **k))
+
+
+def isin_valido(x):
+    """Due lettere, nove caratteri e la cifra di controllo giusta."""
+    cifre = "".join(str(int(c, 36)) for c in x)
+    somma = sum(sum(divmod(int(c) * (1 + i % 2), 10)) for i, c in enumerate(reversed(cifre)))
+    return bool(re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", x)) and somma % 10 == 0
+
+
+def test_borse_del_mondo():
+    """Ogni titolo ha la sua borsa e i suoi orari: si compra e si vende solo a un prezzo di oggi."""
+    assert [IE.borsa_di(s).paese for s in ("AAPL", "BRK-B", "SAP.DE", "7203.T", "0700.HK", "BHP.AX", "SHEL.L", "NESN.SW", "RY.TO", "^HSI", "^GSPC")] == [
+        "Stati Uniti", "Stati Uniti", "Germania", "Giappone", "Cina e Hong Kong", "Australia", "Regno Unito", "Svizzera", "Canada", "Cina e Hong Kong", "Stati Uniti"]
+    assert IE.borsa_di("PETR4.SA") is None and IE.borsa_di("^VIX") is None and {b.indice for b in IE.BORSE.values()} == set(IE.ZONE)
+    orari = lambda s, g="2026-11-18": [f"{x.astimezone(R):%H:%M}" for x in IE.seduta_di(s, dt.date.fromisoformat(g))]          # noqa: E731  di Roma
+    assert [orari(s) for s in ("AAPL", "SAP.DE", "SHEL.L", "NESN.SW", "VOLV-B.ST", "NOVO-B.CO", "EQNR.OL", "RY.TO", "7203.T", "0700.HK", "BHP.AX")] == [
+        ["15:30", "22:00"], ["09:00", "17:30"], ["09:00", "17:30"], ["09:00", "17:30"], ["09:00", "17:30"], ["09:00", "17:00"], ["09:00", "16:30"], ["15:30", "22:00"],
+        ["01:00", "07:30"], ["02:30", "09:10"], ["00:00", "06:12"]]
+    assert orari("7203.T", "2026-07-15") == ["02:00", "08:30"] and orari("AAPL", "2026-03-16") == ["14:30", "21:00"]          # ora legale, anche sfasata
+    assert IE.seduta_di("7203.T", dt.date(2026, 11, 21)) is None and IE.seduta_di("AAPL", dt.date(2026, 11, 26)) is None is not IE.seduta_di("RY.TO", dt.date(2026, 11, 26))
+    # si può operare? Dai 45 minuti dopo l'apertura alla chiusura; l'Asia al prezzo di chiusura, per 4 ore; l'ultimo scambio deve essere di oggi
+    casi = {"AAPL": (("09:45", False), ("16:14", False), ("16:15", True), ("21:59", True), ("22:00", False)), "SAP.DE": (("09:44", False), ("09:45", True), ("17:29", True), ("17:30", False)),
+            "SHEL.L": (("09:44", False), ("09:45", True), ("17:45", False)), "RY.TO": (("15:45", False), ("16:45", True)), "7203.T": (("09:45", True), ("11:30", True), ("11:31", False)),
+            "0700.HK": (("09:09", True), ("09:45", True), ("13:10", True), ("13:11", False)), "BHP.AX": (("09:45", True), ("10:12", True), ("10:45", False))}
+    for s, prove in casi.items():
+        for hhmm, atteso in prove:
+            o = ora(f"2026-11-18 {hhmm}")
+            fatto = min(o, IE.seduta_di(s, dt.date(2026, 11, 18))[1]).timestamp()
+            assert IE.si_scambia(s, fatto, o) is atteso and not IE.si_scambia(s, fatto - 86400, o) and not IE.si_scambia(s, None, o), (s, hhmm)
+    # il prossimo controllo utile: salta le ore di borsa chiusa, il fine settimana e i giorni in cui Scalable è chiusa
+    for s, o, atteso in (("AAPL", "2026-11-18 09:45", "18 16:45"), ("AAPL", "2026-11-18 16:40", "18 16:45"), ("AAPL", "2026-11-18 16:45", "18 17:45"), ("AAPL", "2026-11-18 21:45", "19 16:45"),
+                         ("AAPL", "2026-11-20 21:50", "23 16:45"), ("7203.T", "2026-11-18 11:45", "19 09:45"), ("SAP.DE", "2026-11-18 09:30", "18 09:45"), ("AAPL", "2026-12-23 21:45", "28 16:45"),
+                         ("SAP.DE", "2026-12-29 17:45", "30 09:45"), ("AAPL", "2026-12-30 09:45", "04 16:45"), ("BHP.AX", "2026-07-15 10:45", "15 11:45")):
+        assert f"{IE.prossimo_controllo(s, ora(o)):%d %H:%M}" == atteso, (s, o, IE.prossimo_controllo(s, ora(o)))
+    with Sostituisci(IE, si_scambia=lambda *a: False):
+        assert IE.prossimo_controllo("AAPL", SERA) is None
+    assert [IE.fra_sedute(s, GIORNO, 20) for s in ("AAPL", "SAP.DE", "7203.T")] == ["2026-12-17", "2026-12-16", "2026-12-16"] and IE.fra_sedute("AAPL", GIORNO, 1) == "2026-11-19"
+
+
+def test_elenco_mondiale():
+    """world_universe.json è integro: borse conosciute, nomi e settori, ISIN con la cifra di controllo giusta; i costi stimati seguono l'ISIN."""
+    M = IE.carica_mondo()
+    assert 350 <= len(M["titoli"]) <= 450 and all(len(x) == 3 and x[0].strip() for x in M["titoli"].values()) and all(IE.borsa_di(s) and "." in s for s in M["titoli"])
+    settori = {x[1].partition("|")[0] for x in M["titoli"].values()} - {""}
+    assert settori <= {x[0] for x in MD.SETTORI["US"]} and sum(1 for x in M["titoli"].values() if not x[1] or not x[2]) <= 3, settori
+    codici = [x[2] for x in M["titoli"].values() if x[2]]
+    assert all(isin_valido(x) for x in codici + list(M["isin"].values())) and len(codici) == len(set(codici)) and len(M["isin"]) > 500
+    assert isin_valido("US0378331005") and not isin_valido("US0378331006") and not isin_valido("US037833100")
+    per_zona = [IE.borsa_di(s).indice for s in M["titoli"]]
+    assert set(per_zona) == set(IE.ZONE) - {"^GSPC"} and min(per_zona.count(z) for z in set(per_zona)) >= 15
+    assert (IE.isin_di(M, "AAPL"), IE.isin_di(M, "7203.T"), IE.isin_di(M, "NIENTE")) == ("US0378331005", "JP3633400001", "")
+    assert [IE.costo_pct(v, i) for v, i in (("USD", "US0378331005"), ("EUR", "DE0007164600"), ("EUR", "FR0000121014"), ("EUR", "IT0003132476"), ("EUR", "ES0113900J37"),
+                                            ("JPY", "JP3633400001"), ("GBP", ""), ("USD", None))] == [0.2, 0.2, 0.6, 0.4, 0.4, 0.6, 0.6, 0.2]
+    U = {"componenti": {"indici": {"sp500": ["AAPL", "MSFT"], "nasdaq100": ["AAPL"], "dax": ["SAP.DE"], "eurostoxx50": ["SAP.DE", "MC.PA"], "stoxx600": ["ALTRO.DE"]}}}
+    tutti = IE.titoli_del_mondo(U, {"titoli": {"7203.T": [], "IGNOTO.SA": []}})
+    assert tutti == ["AAPL", "MSFT", "SAP.DE", "MC.PA", "7203.T"] and IE.titoli_del_mondo({}, {"titoli": {}}) == []
 
 
 def test_condizioni_di_acquisto():
@@ -2155,176 +2327,480 @@ def test_condizioni_di_acquisto():
     assert IE.target_stimato(100, 0.02) == 100 * (1 + 0.02 * 63 ** 0.5) and IE.target_stimato(100, 0.001) == 108 and IE.target_stimato(100, 0.02, 112.0) == 112
 
 
+def test_misure_dei_balzi():
+    """Di quante oscillazioni tipiche un titolo è salito più della sua zona, e con quante volte i volumi: gli stessi conti rifatti a mano."""
+    c, d, v = onda(0.5, -0.4, fine=[4.0]), np.arange(300), 1000.0 + np.arange(300)
+    v[-1] = 8000.0
+    media = (d, np.r_[np.zeros(299), 0.01])                                # la zona è salita dell'1% nell'ultima seduta
+    sigma, volume = IE.misure_balzo(d, c, v, media)
+    r = c[1:] / c[:-1] - 1
+    assert abs(sigma[-1] - 0.03 / r[-61:-1].std()) < 1e-6 and abs(volume[-1] - 8000 / v[-21:-1].mean()) < 1e-9          # la seduta del balzo non conta nella normalità
+    assert (sigma[:60] == 0).all() and (volume[:20] == 0).all() and len(sigma) == len(volume) == 300
+    v[-11:-1] = 0                                                          # volumi mancanti: la media è solo su quelli veri
+    assert abs(IE.misure_balzo(d, c, v, media)[1][-1] - 8000 / v[-21:-11].mean()) < 1e-9
+    fermo = IE.misure_balzo(d, np.r_[np.full(299, 50.0), 60.0], np.zeros(300), media)
+    assert (fermo[0] == 0).all() and (fermo[1] == 0).all()                 # nessuna oscillazione o nessun volume: niente balzo, niente errori
+    assert IE.balzo(5.0, 4.0) and not IE.balzo(4.99, 9.0) and not IE.balzo(9.0, 3.99)
+    assert np.allclose(IE.rendimenti(np.array([100.0, 110, 300, 100, 99])), [0, 0.1, 0, 0, -0.01]) and list(IE.rendimenti(np.array([100.0, 39.0]))) == [0, 0]
+    # la media della zona: ogni giorno conta solo chi ha scambiato
+    date, m = IE.media_della_zona([(np.array([1, 2, 3]), np.array([100.0, 110, 121])), (np.array([1, 3, 4]), np.array([50.0, 49, 49]))])
+    assert list(date) == [2, 3, 4] and np.allclose(m, [0.1, (0.1 - 0.02) / 2, 0]) and [list(x) for x in IE.media_della_zona([])] == [[0], [0]]
+    s1, _ = IE.misure_balzo(np.array(d) + 1, c, v, (np.array([5]), np.array([0.5])))          # date fuori da quelle della media: vale la più vicina
+    assert abs(s1[-1] - (0.04 - 0.5) / r[-61:-1].std()) < 1e-6
+
+
 def test_quadro_e_misure():
     """Quale candela conta come conclusa e quale prezzo è quello di adesso: sbagliarlo falserebbe acquisti e vendite."""
     oggi, ieri = dt.date(2026, 11, 18), dt.date(2026, 11, 17)
     c = onda(n=300)
     alle = lambda s: ora(f"2026-11-18 {s}")          # noqa: E731
     A, meta = storia(c, oggi, "EU", prezzo=c[-1] * 1.01, alle=alle("17:00"))
-    q = IE.quadro(A, meta, "EU", alle("17:15"))                            # borsa aperta: la candela di oggi non è conclusa
-    assert q["date"][-1] == ieri.toordinal() and q["c"][-1] == c[-2] and q["prezzo"] == c[-1] * 1.01 and q["aperta"]
-    assert IE.quadro(A, meta, "EU", alle("17:45"))["date"][-1] == ieri.toordinal()          # chiusa da 15 minuti: i dati sono ancora in ritardo
-    q = IE.quadro(A, meta, "EU", alle("17:50"))
-    assert q["date"][-1] == oggi.toordinal() and not q["aperta"]
+    q = IE.quadro(A, meta, "X.DE", alle("17:15"))                          # borsa aperta: la candela di oggi non è conclusa
+    assert q["date"][-1] == ieri.toordinal() and q["c"][-1] == c[-2] and q["prezzo"] == c[-1] * 1.01 and q["viva"] and q["ts"] == alle("17:00").timestamp()
+    assert IE.quadro(A, meta, "X.DE", alle("17:45"))["date"][-1] == ieri.toordinal()          # chiusa da 15 minuti: i dati sono ancora in ritardo
+    q = IE.quadro(A, meta, "X.DE", alle("17:50"))
+    assert q["date"][-1] == oggi.toordinal() and not q["viva"] and len(q["v"]) == len(q["c"]) == len(q["date"])
     rif = (np.array([g.toordinal() for g in MD.date_di(A, meta)]), onda(0.5, -0.4))
     ultima, adesso = IE.misure(q, rif)
     assert ultima == adesso and abs(ultima["rsi"] - MD.rsi14(c)) < 1e-9
-    q = IE.quadro(A, meta, "EU", alle("17:15"))
+    q = IE.quadro(A, meta, "X.DE", alle("17:15"))
     ultima, adesso = IE.misure(q, rif)
     assert abs(adesso["rsi"] - MD.rsi14(np.r_[c[:-1], q["prezzo"]])) < 1e-9 and adesso["c"] == q["prezzo"] and ultima["c"] == c[-2] and abs(ultima["rsi"] - MD.rsi14(c[:-1])) < 1e-9
     j = lambda g: rif[1][rif[0] == g][0]          # noqa: E731
     atteso = (q["prezzo"] / c[-64] - j(oggi.toordinal()) / j(int(rif[0][-64]))) * 100
     assert abs(adesso["forza"] - atteso) < 1e-9
-    # storico corto, prezzo assurdo, dati di testa mancanti o del futuro
-    assert IE.quadro(*storia(onda(n=200), ieri), "US", SERA) is None and IE.quadro(*storia(onda(n=202), ieri), "US", SERA) is not None
-    assert IE.quadro(*storia(c, ieri, prezzo=c[-1] * 1.6), "US", SERA) is None and IE.quadro(*storia(c, ieri, prezzo=c[-1] * 0.6), "US", SERA) is None
+    # ogni borsa ha il suo giorno: alle 9:45 di Roma Tokyo e Hong Kong hanno già chiuso, New York non ha ancora aperto
+    for s, ultima, viva in (("7203.T", oggi, False), ("0700.HK", oggi, False), ("AAPL", ieri, False), ("SHEL.L", ieri, True)):
+        q = IE.quadro(*storia(c, giorno_prima("AAPL", oggi) if s == "AAPL" else oggi, s, alle=min(alle("09:45"), IE.seduta_di(s, oggi if s != "AAPL" else ieri)[1])), s, alle("09:45"))
+        assert q["date"][-1] == ultima.toordinal() and q["viva"] == viva, s
+    assert IE.quadro(*storia(c, oggi, "0700.HK", alle=alle("09:10")), "0700.HK", alle("09:29"))["viva"]          # Hong Kong ha chiuso da 19 minuti
+    # la domenica vale il venerdì; una chiusura fuori dal minimo o dal massimo del giorno torna dentro; le date doppie si tolgono
+    q = IE.quadro(*storia(c, dt.date(2026, 11, 20), alle=ora("2026-11-20 22:00")), "X", ora("2026-11-22 18:00"))
+    assert q["date"][-1] == dt.date(2026, 11, 20).toordinal() and not q["viva"]
+    A, meta = storia(c, ieri, prezzo=c[-1], alle=SERA)
+    A["c"][-1], A["c"][-2] = c[-1] * 1.3, c[-2] * 0.8
+    q = IE.quadro(A, meta, "X", SERA)
+    assert q["c"][-1] == c[-1] and q["c"][-2] == c[-2]
+    doppia = {k: np.r_[v, v[-1]] for k, v in storia(c, ieri)[0].items()}
+    assert len(IE.quadro(doppia, meta, "X", SERA)["c"]) == 300
+    # storico corto, prezzo assurdo, dati di testa mancanti o del futuro, borsa sconosciuta
+    assert IE.quadro(*storia(onda(n=200), ieri), "X", SERA) is None and IE.quadro(*storia(onda(n=201), ieri), "X", SERA) is not None
+    assert IE.quadro(*storia(c, ieri, prezzo=c[-1] * 1.6), "X", SERA) is None and IE.quadro(*storia(c, ieri, prezzo=c[-1] * 0.6), "X", SERA) is None
+    assert IE.quadro(*storia(c, ieri), "X.SA", SERA) is None and IE.quadro({"t": np.array([])}, {}, "X", SERA) is None
     for k, v in (("regularMarketTime", 0), ("regularMarketTime", int(SERA.timestamp()) + 7200), ("regularMarketPrice", 0)):
         A, meta = storia(c, ieri, prezzo=c[-1] * 1.02, alle=SERA)
-        assert IE.quadro(A, dict(meta, **{k: v}), "US", SERA)["prezzo"] == c[-1], k
+        q = IE.quadro(A, dict(meta, **{k: v}), "X", SERA)
+        assert q["prezzo"] == c[-1] and q["ts"] is None and not q["viva"], k
     assert IE.in_euro(10.0, "EUR", None) == 10 and IE.in_euro(10.5, "USD", FX) == 10 and IE.in_euro(10.0, "USD", None) is None and IE.in_euro(10.0, "GBP", FX) is None
+    assert IE.in_euro(360.0, "JPY", dict(FX, altri={"JPY": {"valore": 180.0, "ts": 0}})) == 2
+
+
+def test_candele_mancanti():
+    """La mattina Yahoo lascia vuota la candela di ieri: si completa con l'ultimo prezzo o con la chiusura precedente, mai con un valore vecchio."""
+    lun, mar, mer = (dt.date(2026, 11, g) for g in (16, 17, 18))
+    t = lambda g, s="X.DE": int(IE.seduta_di(s, g)[0].timestamp())          # noqa: E731
+    c = onda(0.7, -0.5, n=230)
+    base = lambda fino, vuote, quando, prezzo=None: (lambda A, m: (A, dict(m, vuote=vuote)))(*storia(c, fino, "EU", prezzo=prezzo, alle=ora(quando)))          # noqa: E731
+    log, chieste, cercate = [], [], []
+
+    def prova(serie, precedenti=None, barre=None):
+        """La storia completata di un titolo solo, con le risposte di Yahoo che dico io."""
+        log.clear(), chieste.clear(), cercate.clear()
+        dati = IE.completa({"X.DE": serie}, lambda k: chieste.append(k) or precedenti or {}, lambda s, x: cercate.append((s, x)) or barre, log.append)
+        return dati["X.DE"][0]
+    # prima dell'apertura l'ultimo scambio è di ieri: la chiusura di ieri è l'ultimo prezzo
+    A = prova(base(lun, [(t(mar), 700.0)], "2026-11-17 17:35", c[-1] * 1.01))
+    assert [A[k][-1] for k in "ohlcv"] == [c[-1] * 1.01] * 4 + [700.0] and A["t"][-1] == t(mar) and A["t"].dtype == np.int64 and len(A["c"]) == 231 and not chieste and not cercate
+    assert log == ["candele mancanti su Yahoo: 1, chiusura recuperata per 1"]
+    # a borsa aperta: la chiusura precedente
+    A = prova(base(lun, [(t(mar), 700.0)], "2026-11-18 09:30", c[-1] * 1.05), {"X.DE": c[-1] * 1.02})
+    assert A["c"][-1] == c[-1] * 1.02 and chieste == [["X.DE"]] and not cercate and list(A["c"][:-1]) == list(c)
+    # la chiusura precedente è vecchia (uguale a una delle ultime 5) o manca: l'ultimo scambio di quel giorno
+    for vecchia in (c[-1], c[-5], c[-3] * (1 + 5e-6), None, 0):
+        A = prova(base(lun, [(t(mar), 700.0)], "2026-11-18 09:30", c[-1] * 1.05), {"X.DE": vecchia}, c[-1] * 1.03)
+        assert A["c"][-1] == c[-1] * 1.03 and cercate == [("X.DE", t(mar))], vecchia
+    assert prova(base(lun, [(t(mar), 700.0)], "2026-11-18 09:30"), {"X.DE": c[-6]})["c"][-1] == c[-6] and not cercate          # una di 6 sedute fa può essere un caso
+    # nessuna risposta, o un prezzo assurdo: la candela resta mancante
+    for precedente, barre in ((None, None), (c[-1] * 3, None), (c[-1] * 0.3, None)):
+        assert len(prova(base(lun, [(t(mar), 700.0)], "2026-11-18 09:30", c[-1]), {"X.DE": precedente}, barre)["c"]) == 230
+    assert log == ["candele mancanti su Yahoo: 1, chiusura recuperata per 0"]
+    # due giorni mancanti: quello prima dell'ultimo scambio dalla chiusura precedente, l'altro dalle barre; e l'ordine resta giusto
+    A = prova(base(dt.date(2026, 11, 13), [(t(lun), 1.0), (t(mar), 2.0)], "2026-11-18 09:30"), {"X.DE": c[-1] * 1.02}, c[-1] * 0.99)
+    assert list(A["c"][-2:]) == [c[-1] * 0.99, c[-1] * 1.02] and list(A["t"][-2:]) == [t(lun), t(mar)] and list(A["v"][-2:]) == [1.0, 2.0] and cercate == [("X.DE", t(lun))]
+    # la candela di oggi già piena resta l'ultima; un giorno che c'è già, o di domani, non è una candela mancante
+    oggi = storia(c, mer, "EU", alle=ora("2026-11-18 10:00"))
+    buco = {k: np.delete(v, -2) for k, v in oggi[0].items()}
+    A = prova((buco, dict(oggi[1], vuote=[(t(mar), 5.0)])), {"X.DE": c[-2] * 1.001})
+    assert list(A["c"]) == [*c[:-2], c[-2] * 1.001, c[-1]] and list(np.diff(A["t"]) > 0) == [True] * 229
+    assert len(prova(base(mar, [(t(mar) + 60, 5.0)], "2026-11-18 09:30"))["c"]) == len(prova(base(mar, [(t(mer), 5.0)], "2026-11-17 17:35"))["c"]) == 230 and log == []
+    for m in ({"vuote": []}, {"vuote": [(t(mar), 1.0)], "regularMarketTime": 0}):          # niente da completare o ora sconosciuta
+        assert len(prova((lambda A, x: (A, dict(x, **m)))(*storia(c, lun, "EU")))["c"]) == 230
+    # le due richieste a Yahoo
+    url = []
+    risposta = {"spark": {"result": [{"symbol": "^HSI", "response": [{"meta": {"chartPreviousClose": 24000.5}}]}, {"symbol": "A", "response": [{"meta": {}}]}]}}
+    with Sostituisci(MD, http=lambda u, **k: url.append(u) or json.dumps(risposta).encode()):
+        assert IE.chiusure_precedenti(["^HSI", "A"] + [f"T{i}" for i in range(19)]) == {"^HSI": 24000.5, "A": None}
+    assert len(url) == 2 and sorted(u.count("%2C") + 1 for u in url) == [1, 20] and any("symbols=%5EHSI%2CA%2CT0" in u and u.endswith("&range=1d&interval=1d") for u in url), url
+    a, b = (int(ora(s).timestamp()) for s in ("2026-11-17 17:25", "2026-11-18 09:05"))
+    with Sostituisci(MD, grafico=lambda *x: ({"t": np.array([a - 300, a, b]), "c": np.array([10.0, 11.0, 12.0])}, {"exchangeTimezoneName": "Europe/Berlin"})):
+        assert [IE.chiusura_dalle_barre("X.DE", t(g)) for g in (lun, mar, mer)] == [None, 11.0, 12.0]
+    # nel grafico giornaliero le candele senza prezzi vanno a parte, con il loro volume
+    q = {"open": [1.0, 2.0, None], "high": [1.0, 2.0, None], "low": [1.0, 2.0, None], "close": [1.0, None, None], "volume": [9, 8, None]}
+    with Sostituisci(MD, http=lambda *a, **k: json.dumps({"chart": {"result": [{"timestamp": [10, 20, 30], "indicators": {"quote": [q]}, "meta": {}}]}}).encode()):
+        A, m = MD.grafico("X", "2y", "1d")
+        assert list(A["t"]) == [10] and m["vuote"] == [(20, 8), (30, 0)] and "vuote" not in MD.grafico("X", "1d", "5m")[1]
+
+
+def test_dati_di_adesso():
+    """La fonte vera: Londra passa da pence a sterline; conti e target si chiedono una volta al giorno; le altre valute hanno il loro cambio."""
+    A, m = storia(onda(n=230), dt.date(2026, 11, 17), "SHEL.L", prezzo=3000.0, valuta="GBp")
+    B, n = IE.in_sterline(A, m)
+    assert n["currency"] == "GBP" and n["scala"] == 100 and n["regularMarketPrice"] == 30 and m["currency"] == "GBp" and all(np.allclose(B[k], A[k] / 100) for k in "ohlc")
+    assert (B["v"] == A["v"]).all() and (B["t"] == A["t"]).all() and IE.in_sterline(A, dict(m, currency="GBP"))[0] is A and IE.in_sterline(A, dict(m, currency="ZAc"))[1]["scala"] == 1
+    azzera_memoria()
+    chieste, F = [], IE.Fonte(SILENZIO)
+    with Sostituisci(IE, crescita=lambda s: chieste.append(s) or (None if s == "VUOTO" else dict(BUONI)), analisti=lambda s: chieste.append(f"{s}?") or (None if s == "VUOTO" else {"target": 9.0})), \
+            Sostituisci(MD, aggiorna_componenti=lambda U, g, log: chieste.append("indici") or U.update(componenti={"data": g.isoformat()})), \
+            Sostituisci(MD, aggiorna_settori=lambda U, simboli, log: U.setdefault("settori", {}).update({s: "Energy|Oil" for s in simboli})):
+        F.universo(SERA)
+        assert set(F.crescita(["A", "VUOTO"])) == {"A"} and F.analisti("A") == {"target": 9.0} and F.analisti("VUOTO") is None
+        F.fine()
+        F = IE.Fonte(SILENZIO)                                             # un'ora dopo, in un altro processo: si chiede solo quello che mancava
+        F.universo(SERA + dt.timedelta(hours=1))
+        U = {"settori": {"B": "Technology|x"}}
+        F.settori(U, ["A"])
+        assert set(F.crescita(["A", "VUOTO", "B"])) == {"A", "B"} and F.analisti("A") == {"target": 9.0} and F.analisti("VUOTO") is None and U["settori"] == {"A": "Energy|Oil", "B": "Technology|x"}
+        assert sorted(chieste) == ["A", "A?", "B", "VUOTO", "VUOTO", "VUOTO?", "VUOTO?", "indici"], chieste
+        F.fine()
+        F = IE.Fonte(SILENZIO)                                             # il giorno dopo si ricomincia
+        F.universo(SERA + dt.timedelta(days=1))
+        assert set(F.crescita(["A"])) == {"A"} and chieste[-2:] == ["indici", "A"]
+    assert set(IE.Fonte(SILENZIO).mondo()) >= {"titoli", "isin"}
+    with Sostituisci(MD, grafico=lambda s, *a: storia(onda(n=230), dt.date(2026, 11, 17), "SHEL.L", prezzo=3000.0, valuta="GBp") if s == "SHEL.L" else 1 / 0):
+        d = IE.Fonte(SILENZIO).giornaliere(["SHEL.L", "ROTTO"])
+        assert list(d) == ["SHEL.L"] and d["SHEL.L"][1]["regularMarketPrice"] == 30
+    with Sostituisci(MD, prezzo_vivo=lambda s: {"valore": 180.0, "ts": 5, "fonte": "Yahoo"} if s == "EURJPY=X" else 1 / 0):
+        assert IE.Fonte(SILENZIO).cambi(("JPY", "GBP")) == {"JPY": {"valore": 180.0, "ts": 5}}
+    # i cambi salvati: se la fonte non risponde vale l'ultimo, ma non oltre 4 giorni
+    adesso = int(SERA.timestamp())
+    S = {"cambio": dict(FX, ts=adesso - 3600, altri={"JPY": {"valore": 179.0, "ts": adesso - 86400}, "GBP": {"valore": 0.8, "ts": adesso - 5 * 86400}, "CHF": {"valore": 1.0, "ts": adesso - 60}})}
+    x = IE.aggiorna_cambi(S, lambda o: None, {"CHF": {"valore": 0.95, "ts": adesso}}, SERA, SILENZIO)
+    assert x is S["cambio"] and x["valore"] == 1.05 and x["altri"] == {"JPY": {"valore": 179.0, "ts": adesso - 86400}, "CHF": {"valore": 0.95, "ts": adesso}}
+    assert IE.aggiorna_cambi({}, lambda o: None, {}, SERA, SILENZIO) == {"altri": {}}
+    azzera_memoria()
 
 
 def test_regole_di_vendita():
-    """Take profit, stop dinamico e stop strutturale: ognuno con la sua soglia esatta, e nient'altro."""
+    """Take profit, stop dinamico e stop strutturale: ognuno con la sua soglia esatta, e nient'altro. Gli stop guardano le chiusure."""
     p = {"ingresso": 100.0, "stop": 92.0, "target": 120.0, "massimo": 100.0}
     vendi = lambda prezzo=105.0, chiusura=105.0, sma=95.0, rsi=60.0, **k: IE.motivo_vendita(dict(p, **k), prezzo, chiusura, sma, rsi)      # noqa: E731
     assert vendi() is None and vendi(rsi=78.0) is None
     assert vendi(prezzo=120.0) == vendi(prezzo=125.0) == ("TAKE PROFIT", "target raggiunto") and vendi(prezzo=119.99) is None
     assert vendi(rsi=78.1) == ("TAKE PROFIT", "ipercomprato estremo: RSI 14 a 78,1, sopra 78")
     assert IE.stop_dinamico(100, 107.99) is None and abs(IE.stop_dinamico(100, 108.0) - 103.68) < 1e-9
-    assert vendi(massimo=107.9, prezzo=103.0) is None                      # mai arrivato a +8%: lo stop dinamico non c'è
-    assert vendi(massimo=112.0, prezzo=107.53) is None and vendi(massimo=112.0, prezzo=107.52)[0] == "TRAILING STOP"
-    assert "sceso del 4,5% dal massimo" in vendi(massimo=112.0, prezzo=107.0)[1]
+    assert vendi(massimo=107.9, chiusura=103.0) is None                    # mai arrivato a +8%: lo stop dinamico non c'è
+    assert vendi(massimo=112.0, chiusura=107.53) is None and vendi(massimo=112.0, chiusura=107.52)[0] == "TRAILING STOP"
+    assert vendi(massimo=112.0, chiusura=107.0)[1] == "protezione del guadagno: ultima chiusura del 4,5% sotto il massimo raggiunto"
+    assert vendi(massimo=112.0, prezzo=90.0, chiusura=108.0) is None       # crollato in giornata, ma la chiusura no: si aspetta
     assert vendi(chiusura=94.9) == ("STOP-LOSS STRUTTURALE", "ultima chiusura giornaliera sotto la SMA 50") and vendi(chiusura=95.0) is None
     assert vendi(chiusura=91.9, sma=80.0) == ("STOP-LOSS STRUTTURALE", "ultima chiusura giornaliera sotto lo stop iniziale")
-    assert vendi(prezzo=90.0) is None                                      # sotto lo stop in giornata, ma la chiusura no: si aspetta
+    assert vendi(prezzo=90.0) is None
 
 
-def test_controllo_serale_acquisti():
-    """Il controllo delle 18:30: compra i più forti che passano tutto, li salva, rispetta i limiti e non ripete niente."""
+def test_selezione():
+    """L'esame tecnico su tutte le borse e la scelta finale: ordine, zone, limiti per motivo, settore e paese, società doppie, target mancanti."""
+    prima = giorno_prima("AAA", SERA.date())
+    F = FonteLunga(SERA, dict(paniere(SERA), JJJ=saltato(SERA), KKK=saltato(SERA, "KKK", 12.0), **{"1111.T": ("Energy", storia(onda(1.6), GIORNO, "1111.T", alle=ora("2026-11-18 07:30")))}))
+    assert esamina(F) == (["KKK", "JJJ"], ["1111.T", "AAA", "BBB", "CCC", "DDD", "EEE.DE", "FFF", "GGG"])
+    # balzi: soglie esatte, e solo nell'ultima seduta conclusa della zona
+    for k, atteso in ((dict(volte=4.0), True), (dict(volte=3.99), False), (dict(pct=0.6), True), (dict(pct=0.5), False), (dict(pct=-9.0), False)):          # la zona scende dello 0,7%
+        assert ("JJJ" in esamina(FonteLunga(SERA, dict(paniere(SERA), JJJ=saltato(SERA, **k))))[0]) is atteso, k
+    assert esamina(FonteLunga(SERA, dict(paniere(SERA), JJJ=saltato(SERA, fino=giorno_prima("JJJ", prima)))))[0] == []          # l'altro ieri: tardi
+    assert esamina(F, ora("2026-11-19 16:45"))[0] == ["KKK", "JJJ"] and esamina(F, ora("2026-11-30 16:45")) == ([], [])          # storie ferme da più di 5 giorni: fuori
+    # la zona sotto la media ferma la tendenza, non i balzi
+    giu = storia(onda(0.5, -0.4, da=4000, fine=[-9.0]), prima, alle=SERA)
+    assert esamina(FonteLunga(SERA, F_TITOLI := {s: (F.settori_[s], F.dati[s]) for s in F.settori_}, indice=giu)) == (["KKK", "JJJ"], ["1111.T", "EEE.DE"])
+    assert esamina(FonteLunga(SERA, F_TITOLI, zone={"^N225": storia(onda(0.5, -0.4, da=4000, fine=[-9.0]), GIORNO, "^N225")}))[1][0] == "AAA"
+    sp = F.dati["^GSPC"][0]["c"]
+    sopra = (sp[-1] / sp[-200:].mean() - 1) * 100
+    assert esamina(F, margine_pct=sopra + 0.01)[1] == [] and "AAA" in esamina(F, margine_pct=sopra - 0.01)[1]
+    del (G := FonteLunga(SERA, F_TITOLI)).dati["^STOXX50E"]                # senza l'indice della zona niente acquisti in tendenza lì
+    assert "EEE.DE" not in esamina(G)[1] and "AAA" in esamina(G)[1]
+    # la forza minima chiesta dall'allenamento; ieri a posto e adesso sotto la SMA 50: fuori; una valuta sconosciuta: fuori
+    assert esamina(F, forza_min=18)[1] == ["1111.T"]
+    cede = FonteLunga(SERA, dict(paniere(SERA), AAA=("Technology", storia(onda(1.40), prima, prezzo=onda(1.40)[-1] * 0.93, alle=SERA))))
+    assert "AAA" not in esamina(cede)[1] and "BBB" in esamina(cede)[1]
+    F.dati["BBB"][1]["currency"], F.dati["CCC"][1]["currency"] = "BRL", None
+    assert esamina(F)[1] == ["1111.T", "AAA", "DDD", "EEE.DE", "FFF", "GGG"]
+    # il nome: da Yahoo, poi dall'elenco mondiale o da quello degli indici
+    for s, chiavi in (("AAA", ("longName",)), ("DDD", ("longName", "shortName")), ("1111.T", ("longName", "shortName"))):
+        F.dati[s][1].update(shortName=f"Breve {s}")
+        for k in chiavi:
+            del F.dati[s][1][k]
+    indici = {z: (q["date"], q["c"]) for z in IE.ZONE if (q := IE.quadro(*F.dati[z], z, SERA))}
+    U = dict(F.universo(SERA), nomi={"DDD": "Dagli Indici"})
+    with Sostituisci(MD, nome_di=lambda U, s: U["nomi"][s]):
+        assert {x["ticker"]: x["nome"] for x in IE.candidati(U, F.mondo(), F.dati, indici, SERA)[1][:3]} == {"1111.T": "Mondo 1111.T", "AAA": "Breve AAA", "DDD": "Dagli Indici"}
+    # la scelta: prima i balzi; al massimo 3 per motivo, 2 per settore, uno per paese fuori dagli Stati Uniti
+    q = {"prezzo": 100.0}
+    alto = lambda i, **k: dict(dict(ticker=f"T{i}", nome=f"Nome {i}", isin=f"I{i}", paese="Stati Uniti", tipo="tendenza", scala=1, q=q, m={"vol": 0.02}), **k)          # noqa: E731
+    G = FonteLunga(SERA, {})
+    G.settori_ = {f"T{i}": f"Settore {i}" for i in range(12)}
+    G.dati = {f"T{i}": (None, {"regularMarketPrice": 100.0}) for i in range(12)}
+    U = G.universo(SERA)
+    scelti = lambda salti=(), tendenza=(), attivi=(), venduti=(), quanti=5, U=U: [x["ticker"] for x in IE.scegli(G, U, list(salti), list(tendenza), list(attivi), list(venduti), quanti, SILENZIO)[0]]  # noqa: E731
+    tanti, salti = [alto(i) for i in range(6)], [alto(i, tipo="balzo") for i in range(6, 11)]
+    assert scelti(salti, tanti) == ["T6", "T7", "T8", "T0", "T1", "T2"][:5] and scelti(salti, tanti, quanti=2) == ["T6", "T7"] and scelti([], tanti, quanti=1) == ["T0"]
+    gia = lambda tipo, n, **k: [dict({"ticker": f"A{i}", "nome": f"Attivo {i}", "isin": "", "settore": f"S{i}", "paese": "Stati Uniti", "tipo": tipo}, **k) for i in range(n)]          # noqa: E731
+    assert scelti(salti, tanti, gia("balzo", 2)) == ["T6", "T0", "T1", "T2"] and scelti(salti, tanti, gia("tendenza", 3)) == ["T6", "T7", "T8"] == scelti(salti, tanti, gia(None, 3))
+    assert scelti([], tanti, gia("tendenza", 2, settore="Settore 0")) == ["T1"] and scelti([], tanti, gia("balzo", 2, settore="Settore 0")) == ["T0", "T1", "T2"]
+    stesso = dict(U, settori={f"T{i}": "Energy|x" for i in range(12)})
+    assert scelti([], tanti, U=stesso) == ["T0", "T1"] and scelti(salti, U=stesso) == ["T6", "T7", "T8"]
+    fuori = [alto(0, paese="Giappone"), alto(1, paese="Giappone"), alto(2, paese="Francia"), alto(3)]
+    assert scelti([], fuori) == ["T0", "T2", "T3"] and scelti([], fuori, gia("tendenza", 1, paese="Francia")) == ["T0", "T3"]
+    # mai la stessa società due volte: per simbolo, nome o ISIN, tra gli attivi, tra i venduti di oggi e tra i due motivi di acquisto
+    for k, atteso in (({"ticker": "T0"}, ["T1"]), ({"nome": "NOME 0"}, ["T1"]), ({"isin": "I0"}, ["T1"]), ({"nome": "Nome"}, ["T0"]), ({"isin": ""}, ["T0"])):
+        assert scelti([], tanti, gia("balzo", 1, **k), quanti=1) == scelti([], tanti, venduti=gia("balzo", 1, **k), quanti=1) == atteso, k
+        assert scelti([alto(i, tipo="balzo") for i in (0, 1)], [], gia("tendenza", 1, **k), quanti=1) == atteso, k
+    assert scelti([alto(0, tipo="balzo")], tanti, quanti=2) == ["T0", "T1"] and scelti([], [alto(0), alto(1, nome="Nome 0"), alto(2, isin="I0"), alto(3)]) == ["T0", "T3"]
+    # conti in crescita e target degli analisti: dopo 8 titoli di fila senza target la fonte è ferma e ci si ferma
+    tutti = [alto(i) for i in range(12)]
+    G.target = {f"T{i}": None for i in range(12)}
+    assert IE.scegli(G, U, [], tutti, [], [], 5, SILENZIO) == ([], [f"T{i}" for i in range(8)])
+    G.target = {f"T{i}": None for i in range(7)}
+    presi, senza = IE.scegli(G, U, [], tutti, [], [], 5, SILENZIO)
+    assert [x["ticker"] for x in presi] == ["T7", "T8", "T9"] and senza == [f"T{i}" for i in range(7)]
+    G.target = {"T0": 1.0799, "T1": 1.0801, "T2": 3.01, "T3": 0.29}
+    assert scelti([], tanti[:4]) == ["T1"]
+    assert IE.scegli(G, U, [], tanti[1:2], [], [], 1, SILENZIO)[0][0]["target"] == 100 * 1.0801          # mai oltre il target degli analisti
+    G.target, G.conti = {}, {"T0": dict(BUONI, ricavi=0.0), "T1": dict(BUONI, utili=-0.1), "T2": dict(BUONI, utile=-1.0), "T3": None}
+    assert scelti([], tanti) == ["T4", "T5"]
+    G.conti = {}
+    for t, atteso in ((3000.0, 30.0), (30.0, 30.0)):                       # Londra: il target degli analisti in pence o già in sterline
+        with Sostituisci(G, analisti=lambda s: {"target": t, "numero": 1, "fonte": "prova"}):
+            assert IE.scegli(G, U, [], [alto(0, scala=100, q={"prezzo": 25.0})], [], [], 1, SILENZIO)[0][0]["analisti"]["target"] == atteso
+    with Sostituisci(G, crescita=lambda k: 1 / 0):                         # senza un posto libero, o senza titoli, i conti non si chiedono
+        assert scelti([], tanti, gia("tendenza", 3)) == scelti([], []) == [] and scelti(salti, tanti, quanti=2) == ["T6", "T7"]
+    with Sostituisci(IE, REGOLE=dict(IE.REGOLE, candidati_max=2, analisti_max=1)):
+        G.target = {"T0": 1.05}
+        assert scelti([], tanti) == []
+
+
+def test_controllo_acquisti():
+    """Il controllo di ogni ora: compra i più forti che passano tutto, li salva, rispetta i limiti e non ripete niente."""
     azzera_memoria()
-    log, prima = [], CE.seduta_precedente(SERA.date(), "US")
+    log, prima = [], giorno_prima("AAA", SERA.date())
     senza_utili, debole = dict(BUONI, utile=-1.0, utili=5.0), dict(BUONI, ricavi=-0.1)
     F = FonteLunga(SERA, dict(paniere(SERA), ROSSO=("Energy", storia(onda(1.5), prima, alle=SERA)), CALO=("Energy", storia(onda(1.48), prima, alle=SERA)),
                               TRISTE=("Energy", storia(onda(1.46), prima, alle=SERA)), IGNOTO=("Energy", storia(onda(1.44), prima, alle=SERA)),
                               GIU=("Energy", storia(onda(0.9, -1.0), prima, alle=SERA)), CORTO=("Energy", storia(onda(1.6, n=150), prima, alle=SERA))),
                    conti={"ROSSO": senza_utili, "CALO": debole}, target={"TRISTE": 1.05, "IGNOTO": None})
-    assert IE.controllo_serale(SERA, F, log.append) == 0
+    assert IE.controllo(SERA, F, log.append) == 0 and F.finita == 1
     S, P, testi = IE.carica(), PP.carica(), messaggi(log)
-    assert [p["ticker"] for p in S["attivi"]] == ["AAA", "BBB"] and len(testi) == 2 and all(t.startswith(NT.LUNGO + " -> ACQUISTO AZIONE/ETF\nCOMPRA: ") for t in testi)
+    assert "titoli controllati: 13; balzi dell'ultima seduta: nessuno; in tendenza: 11" in log and float(re.search(r"controllo completato in ([\d.]+) s", log[-1]).group(1)) < 60
+    assert [p["ticker"] for p in S["attivi"]] == ["AAA", "BBB"] and len(testi) == 2 and all(t.startswith(NT.LUNGO + " -> ACQUISTO AZIONE\nCOMPRA (TENDENZA): ") for t in testi)
     p, c = S["attivi"][0], F.dati["AAA"][0]["c"]
     assert p["data_ingresso"] == "2026-11-18" and p["prezzo_ingresso"] == round(c[-1], 4) == p["massimo"] and p["prezzo_ingresso_eur"] == round(c[-1] / 1.05, 4)
     assert p["stop"] == round(np.r_[c, c[-1]][-50:].mean(), 4) and p["target"] > p["prezzo_ingresso"] * 1.08 and p["limite"] == round(c[-1] * 1.01, 4) and p["quota_pct"] == 15
     sp = F.dati["^GSPC"][0]["c"]
-    assert p["cambio_ingresso"] == 1.05 and p["margine_sp200"] == round((sp[-1] / sp[-200:].mean() - 1) * 100, 2) \
-        and abs(p["target_analisti"] / p["prezzo_ingresso"] - 1.4) < 1e-5
+    assert p["cambio_ingresso"] == 1.05 and p["margine_sp200"] == round((sp[-1] / sp[-200:].mean() - 1) * 100, 2) and abs(p["target_analisti"] / p["prezzo_ingresso"] - 1.4) < 1e-5
+    assert (p["tipo"], p["isin"], p["paese"], p["costo_pct"], p["scala"], p["balzo"], p["uscita"], p["data_rif"]) == ("tendenza", "US000000AAA0", "Stati Uniti", 0.2, 1, None, None, "2026-11-17")
+    assert "adesso" not in p and p["chiusura_rif"] == round(c[-1], 4) and p["stop_eur"] == round(p["stop"] / 1.05, 4)
     assert p["importo_eur"] == 1500 and P["liquidita"] == 7000 and P["attivato_il"] == "2026-11-18" and P["riferimento"]["cambio"] == 1.05
-    assert S["ultimo_controllo"] == "2026-11-18" and any("target degli analisti non disponibile, quindi niente acquisto: IGNOTO" in r for r in log)
-    for pezzo in ("COMPRA: AAA · Società AAA (Borsa di prova, USD) · Technology", "Prezzo di Acquisto: $", "(~€", "Ordine Limite non oltre $",
+    assert S["ultimo_controllo"] == "2026-11-18T16:45" and S["in_attesa"] == [] and any("target degli analisti non disponibile, quindi niente acquisto: IGNOTO" in r for r in log)
+    assert set(S["zone"]) == set(IE.ZONE) and all(z["compra"] and z["dal"] == "2026-11-18" and z["margine_pct"] == 0 for z in S["zone"].values())
+    assert S["zone"]["^GSPC"]["scarto_pct"] == p["margine_sp200"] and S["cambio"]["altri"]["JPY"]["valore"] == 180
+    for pezzo in ("COMPRA (TENDENZA): AAA · Società AAA (Borsa di prova, Stati Uniti, USD) · Technology", "Prezzo di Acquisto: $", "(~€", "Ordine Limite non oltre $", "ISIN US000000AAA0",
                   "Stop-Loss strutturale: $", "la SMA 50 di oggi", "Target stimato a 1-3 mesi: $", "Quota: 15% del conto. Su un conto di €10.000 sono €1.500",
-                  "ricavi +10,0% e utili +20,0% sull'anno prima (trimestre chiuso il 30/09/2026)", "target medio di 20 analisti", "in guadagno il 53,0%"):
+                  "ricavi +10,0% e utili +20,0% sull'anno prima (trimestre chiuso il 30/09/2026)", "target medio di 20 analisti",
+                  f"in guadagno il {NT.num(IE.PROVA['tendenza']['in_guadagno_pct'], 1)}%"):
         assert pezzo in testi[0], (pezzo, testi[0])
-    x = dict(ticker="X", nome="Johnson Controls", q={"prezzo": 100.0}, m={"vol": 0.02})
-    for attivo, atteso in (({"ticker": "JNJ", "nome": "Johnson & Johnson"}, 1), ({"ticker": "JCI.DE", "nome": "Johnson Controls"}, 0), ({"ticker": "X", "nome": "Altro nome"}, 0)):
-        with Sostituisci(F, dati={"X": (None, {"regularMarketPrice": 100.0})}):
-            assert len(IE.scegli(F, F.universo(SERA), [x], [dict(attivo, settore="Healthcare")], [], 2, SILENZIO)[0]) == atteso, attivo
-            assert len(IE.scegli(F, F.universo(SERA), [x], [], [dict(attivo, settore="Healthcare")], 2, SILENZIO)[0]) == atteso, attivo
-    # al massimo 2 per settore, contando quelli già in portafoglio; dopo 8 titoli di fila senza target la fonte è ferma e ci si ferma
-    G = FonteLunga(SERA, {})
-    G.settori_, G.dati = {f"T{i}": "Energy" for i in range(12)}, {f"T{i}": (None, {"regularMarketPrice": 100.0}) for i in range(12)}
-    tanti = [dict(ticker=f"T{i}", nome=f"Nome {i}", q={"prezzo": 100.0}, m={"vol": 0.02}) for i in range(12)]
-    for attivi, atteso in ((0, 2), (1, 1), (2, 0)):
-        presi, _ = IE.scegli(G, G.universo(SERA), tanti, [{"ticker": f"A{i}", "nome": f"Attivo {i}", "settore": "Energy"} for i in range(attivi)], [], 2, SILENZIO)
-        assert len(presi) == atteso, attivi
-    G.target = {f"T{i}": None for i in range(12)}
-    assert IE.scegli(G, G.universo(SERA), tanti, [], [], 2, SILENZIO) == ([], [f"T{i}" for i in range(8)])
-    G.target = {f"T{i}": None for i in range(7)}
-    assert [x["ticker"] for x in IE.scegli(G, G.universo(SERA), tanti, [], [], 2, SILENZIO)[0]] == ["T7", "T8"]
-    rif = (np.array([g.toordinal() for g in MD.date_di(*F.dati["^GSPC"])]), sp)
-    assert all(MD.mercato_di(x["ticker"]) == "US" for x in IE.candidati(F.universo(SERA), F.dati, rif, ["US"], SERA))
-    cede = dict(F.dati, AAA=storia(onda(1.40), prima, prezzo=onda(1.40)[-1] * 0.93, alle=SERA))     # ieri a posto, adesso sotto la SMA 50
-    assert "AAA" not in [x["ticker"] for x in IE.candidati(F.universo(SERA), cede, rif, ["US"], SERA)]
-    # la sera dopo: terzo tecnologico fuori per il limite di settore; poi quello europeo, in euro
-    attesi = {"2026-11-19 18:30": ["AAA", "BBB", "DDD", "EEE.DE"], "2026-11-20 18:30": ["AAA", "BBB", "DDD", "EEE.DE", "FFF"],
-              "2026-11-23 18:30": ["AAA", "BBB", "DDD", "EEE.DE", "FFF"]}
-    for quando, titoli in attesi.items():
+    # la stessa ora non si ripete; al controllo dopo il limite di 2 acquisti al giorno ferma la ricerca, anche se uno è già stato venduto
+    assert CE.controllo_dovuto(SERA, S["ultimo_controllo"]) is None and CE.azioni_per(SERA, CE.gia_fatto(SERA.date()))[0] == ["scansione"]
+    o, log = ora("2026-11-18 17:45"), []
+    assert IE.controllo(o, FonteLunga(o, paniere(SERA)), log.append) == 0 and messaggi(log) == [] and any("2 investimenti attivi su 5, comprati oggi 2: nessun nuovo acquisto" in r for r in log)
+    S, P = IE.carica(), PP.carica()
+    S["venduti"], S["attivi"] = [{"ticker": "BBB", "nome": "Società BBB", "isin": "", "settore": "Technology", "data_ingresso": "2026-11-18", "il": "2026-11-18"}], S["attivi"][:1]
+    IE.salva(S)
+    PP.salva(dict(P, liquidita=8500.0))
+    o, log = ora("2026-11-18 18:45"), []
+    assert IE.controllo(o, FonteLunga(o, paniere(o)), log.append) == 0 and [p["ticker"] for p in IE.carica()["attivi"]] == ["AAA"] and any("comprati oggi 2" in r for r in log)
+    # il giorno dopo ne entra uno solo: il terzo, poi la tendenza è al completo; e il venduto di ieri si può ricomprare
+    o, log = ora("2026-11-19 16:45"), []
+    assert IE.controllo(o, FonteLunga(o, paniere(o)), log.append) == 0
+    assert [p["ticker"] for p in IE.carica()["attivi"]] == ["AAA", "BBB", "DDD"] and IE.carica()["venduti"] == []
+    for quando, titoli in (("2026-11-20 16:45", ["AAA", "BBB", "DDD", "JJJ", "KKK"]), ("2026-11-23 16:45", ["AAA", "BBB", "DDD", "JJJ", "KKK"])):          # due posti restano per i balzi
         o, log = ora(quando), []
-        assert IE.controllo_serale(o, FonteLunga(o, paniere(o)), log.append) == 0
+        assert IE.controllo(o, FonteLunga(o, dict(paniere(o), **{s: saltato(o, s) for s in ("JJJ", "KKK", "LLL")})), log.append) == 0
         assert [p["ticker"] for p in IE.carica()["attivi"]] == titoli, quando
-        if quando.startswith("2026-11-19"):
-            t = next(x for x in messaggi(log) if "EEE.DE" in x)
-            assert "Prezzo di Acquisto: €" in t and "$" not in t and "la borsa di questo titolo è già chiusa" in t
-    assert any("5 investimenti attivi su 5: nessun nuovo acquisto" in r for r in log)
-    liquidi = PP.carica()["liquidita"]
-    assert 2400 < liquidi < 2600                                           # 5 × 15%: un quarto del conto resta per l'intraday
-    # giorno di festa: niente; con le sole borse USA aperte (Santo Stefano di lunedì in Europa) l'europeo non si tocca
+    assert any("5 investimenti attivi su 5, comprati oggi 0: nessun nuovo acquisto" in r for r in log)
+    assert 2300 < PP.carica()["liquidita"] < 2700                          # 5 × 15%: un quarto del conto resta per l'intraday
+    # Scalable chiusa: niente; Yahoo dà meno di metà dei titoli: si riprova al giro dopo
+    for quando in ("2026-12-25 16:45", "2026-12-24 16:45", "2026-12-30 14:00", "2026-11-18 07:29", "2026-11-18 23:00"):
+        log = []
+        assert IE.controllo(ora(quando), object(), log.append) == 0 and log == ["investimenti di lungo termine: Scalable Capital è chiusa, nessun controllo"], quando
+    azzera_memoria()
+    F = FonteLunga(SERA, paniere(SERA))
+    for s in ("AAA", "BBB", "CCC", "DDD"):
+        del F.dati[s]
+    assert errore(IE.controllo, SERA, F, SILENZIO) == "storie giornaliere disponibili solo per 3 titoli su 7" and IE.carica()["ultimo_controllo"] is None
+    del F.dati["^GSPC"]
+    assert errore(IE.controllo, SERA, F, SILENZIO) == "storico dell'S&P 500 non disponibile"
+    azzera_memoria()
+
+
+def test_balzi():
+    """Un balzo si compra il giorno dopo, prima dei titoli in tendenza e senza stop né target; si vende dopo 20 sedute, qualunque cosa succeda prima."""
+    azzera_memoria()
+    log, F = [], FonteLunga(SERA, dict(paniere(SERA), JJJ=saltato(SERA)))
+    assert IE.controllo(SERA, F, log.append) == 0
+    S, t = IE.carica(), messaggi(log)
+    p, c = S["attivi"][0], F.dati["JJJ"][0]["c"]
+    assert [x["ticker"] for x in S["attivi"]] == ["JJJ", "AAA"] and t[0].startswith(NT.LUNGO + " -> ACQUISTO AZIONE\nCOMPRA (BALZO): JJJ · Balzo JJJ (Borsa di prova, Stati Uniti, USD) · Healthcare")
+    assert (p["tipo"], p["stop"], p["stop_eur"], p["target"], p["target_analisti"], p["uscita"], p["quota_pct"], p["importo_eur"]) == ("balzo", None, None, None, None, "2026-12-17", 15, 1500)
+    assert p["balzo"]["giorno"] == "2026-11-17" and p["balzo"]["pct"] == 9.0 and p["balzo"]["volume"] == 6.0 and 25 < p["balzo"]["sigma"] < 40 and p["prezzo_ingresso"] == round(c[-1], 4)
+    assert "+9,0% nella seduta del 17/11/2026" in t[0] and any("balzi dell'ultima seduta: JJJ; in tendenza: 7" in r for r in log)
+    # crolla subito e resta sotto la SMA 50, oppure vola del 40% con l'RSI alle stelle: si tiene fino alla ventesima seduta
+    giorni = [GIORNO]
+    while len(giorni) < 22:
+        giorni.append(next(g for i in range(1, 9) if IE.seduta_di("JJJ", g := giorni[-1] + dt.timedelta(days=i))))
+    assert giorni[20].isoformat() == p["uscita"]
+    for mossa in (-20.0, 40.0):
+        for dopo in (1, 19, 20):                                           # quante sedute dopo quella dell'acquisto
+            azzera_memoria()
+            CE.scrivi_json(CE.INVESTIMENTI, {"attivi": [dict(p)]})
+            PP.salva(dict(PP.carica(GIORNO), liquidita=8500.0))
+            o, log = ora(f"{giorni[dopo]} 16:45"), []
+            serie = storia(np.r_[c, c[-1] * (1 + mossa / 100) * np.ones(dopo)][-300:], giorni[dopo - 1], "JJJ", alle=o)
+            assert IE.controllo(o, FonteLunga(o, {"JJJ": ("Healthcare", serie)}), log.append) == 0
+            S, vende = IE.carica(), [t for t in messaggi(log) if "VENDI ORA" in t]
+            assert (len(vende), len(S["attivi"])) == ((1, 0) if dopo == 20 else (0, 1)), (mossa, dopo, log)
+            if dopo < 20:
+                assert S["attivi"][0]["sedute"] == dopo and S["attivi"][0]["stop_dinamico"] is None and any("JJJ: " in r and "si tiene" in r for r in log)
+        assert "FINE DELLE 20 SEDUTE: la regola dei balzi tiene il titolo 20 sedute e poi vende, in guadagno o in perdita" in vende[0]
+        r = SE.leggi_registro()[0]
+        assert (r["regola"], r["stop"], r["target"], r["esito"], r["motore"]) == ("BALZO", "", "", "FINE DELLE 20 SEDUTE", "lungo termine") and abs(float(r["netto_pct"]) - (mossa - 0.2)) < 0.01
+        assert [x["ticker"] for x in S["venduti"]] == ["JJJ"] and S["venduti"][0]["il"] == "2026-12-17"
+    # comprato a Tokyo alla chiusura del giorno del balzo: le 20 sedute si contano da quella dopo
+    q = {"date": np.array([GIORNO.toordinal() + i for i in range(-3, 6)]), "c": np.arange(9.0)}
+    assert IE.chiusure_dopo({"data_rif": "2026-11-18"}, q) == [4.0, 5.0, 6.0, 7.0, 8.0]
+    azzera_memoria()
+
+
+def test_attese_e_altre_valute():
+    """A borsa chiusa un titolo scelto aspetta, con il posto occupato; in Asia si compra la mattina al prezzo di chiusura, nella valuta giusta."""
+    azzera_memoria()
+    prima, ieri = giorno_prima("AAA", GIORNO), ora("2026-11-17 22:00")
+    titoli = {s: (x[0], storia(x[1][0]["c"], prima, s, alle=ieri, nome=f"Società {s}")) for s, x in paniere(MATTINA).items() if "." not in s}
     log = []
-    assert IE.controllo_serale(ora("2026-12-25 18:30"), F, log.append) == 0 and "borse di oggi: nessuna" in log[0]
+    assert IE.controllo(MATTINA, FonteLunga(MATTINA, titoli), log.append) == 0
+    S = IE.carica()
+    assert S["attivi"] == [] and messaggi(log) == [] and S["ultimo_controllo"] == "2026-11-18T09:45" and PP.carica()["liquidita"] == 10000
+    assert S["in_attesa"] == [{"ticker": s, "nome": f"Società {s}", "paese": "Stati Uniti", "tipo": "tendenza", "dalle": "2026-11-18T16:45"} for s in ("AAA", "BBB")]
+    assert any("AAA: scelto, ma la sua borsa è chiusa; si ricontrolla 18/11 alle 16:45" in r for r in log)
+    assert "IN ATTESA CHE APRA LA LORO BORSA (non comprare prima del messaggio COMPRA): AAA · Società AAA (Stati Uniti) dalle 16:45 del 18/11" in NT.testo_stato(
+        [], CONTO, NT.stato_vuoto(GIORNO), CE.MEMORIA_VUOTA, MATTINA, S["cambio"], 5, S["zone"], S["in_attesa"])
+    # Tokyo ha chiuso alle 7:30: due titoli forti, uno per paese; il secondo posto resta per New York
+    giappone = {s: ("Energy" if s[0] == "1" else "Utilities", storia(onda(x, da=3000), GIORNO, s, alle=ora("2026-11-18 07:30"), nome=f"Giapponese {s}")) for s, x in (("1111.T", 1.6), ("2222.T", 1.55))}
+    F, log = FonteLunga(MATTINA, dict(titoli, **giappone)), []
+    assert IE.controllo(MATTINA, F, log.append) == 0
+    S, t = IE.carica(), messaggi(log)
+    p, c = S["attivi"][0], giappone["1111.T"][1][0]["c"]
+    assert len(t) == len(S["attivi"]) == 1 and [x["ticker"] for x in S["in_attesa"]] == ["AAA"] and "COMPRA (TENDENZA): 1111.T · Giapponese 1111.T (Borsa di prova, Giappone, JPY) · Energy" in t[0]
+    assert (p["valuta"], p["cambio_ingresso"], p["costo_pct"], p["mercato"], p["isin"], p["data_rif"]) == ("JPY", 180.0, 0.6, "Giappone", "XX1111.T", "2026-11-18")
+    assert p["prezzo_ingresso_eur"] == round(c[-1] / 180, 4) and f"{NT.num(c[-1], 2)} JPY (~{NT.euro(c[-1] / 180, False, 2)})" in t[0] and "Costi già contati: 0,60%" in t[0]
+    # al controllo dopo: il rendimento comprende il cambio dello yen; se lo yen non c'è vale l'ultimo salvato
+    for cambi, tasso in (({"JPY": 90.0}, 90.0), ({}, 180.0)):
+        azzera_memoria()
+        CE.scrivi_json(CE.INVESTIMENTI, {"attivi": [dict(p)], "cambio": dict(FX, altri={"JPY": {"valore": 180.0, "ts": int(MATTINA.timestamp())}})})
+        o = ora("2026-11-18 10:45")
+        assert IE.controllo(o, FonteLunga(o, giappone, cambi=cambi), SILENZIO) == 0
+        x = IE.carica()["attivi"][0]
+        assert x["cambio_ultimo"] == tasso and abs(x["rend_eur_pct"] - ((180 / tasso - 1) * 100 - 0.6)) < 0.01 and abs(x["rend_pct"] + 0.6) < 0.01
+    # senza il cambio della sua valuta un titolo non si compra; con le borse degli Stati Uniti sotto la media il resto del mondo va avanti
+    azzera_memoria()
+    log = []
+    assert IE.controllo(MATTINA, FonteLunga(MATTINA, giappone, cambi={}), log.append) == 0 and IE.carica()["attivi"] == [] and messaggi(log) == []
+    giu = storia(onda(0.5, -0.4, da=4000, fine=[-9.0]), prima, alle=ieri)
+    assert IE.controllo(MATTINA, FonteLunga(MATTINA, dict(titoli, **giappone), indice=giu), log.append) == 0
+    S = IE.carica()
+    assert [x["ticker"] for x in S["attivi"]] == ["1111.T"] and S["in_attesa"] == [] and S["in_pausa_dal"] is None and [k for k, z in S["zone"].items() if not z["compra"]] == ["^GSPC"]
+    # una vendita scattata a borsa chiusa aspetta la riapertura; un titolo senza dati resta com'è
+    azzera_memoria()
+    CE.scrivi_json(CE.INVESTIMENTI, {"attivi": [posizione(chiusura_rif=100.0), posizione(ticker="SPARITO")]})
+    c = onda() * 118 / onda()[-1]
+    c[[g.isoformat() for g in MD.date_di(*storia(c, prima))].index("2026-10-30")] = 100.0
+    log = []
+    assert IE.controllo(MATTINA, FonteLunga(MATTINA, {"AZIONE": ("Technology", storia(c, prima, alle=ieri))}), log.append) == 0
+    assert len(IE.carica()["attivi"]) == 2 and messaggi(log) == [] and any("TAKE PROFIT: target raggiunto (aspetto che la borsa riapra)" in r for r in log)
+    assert any(r == "dati giornalieri non disponibili: SPARITO" for r in log) and any("SPARITO: prezzi mancanti o non credibili, resta com'è" in r for r in log)
+    log = []
+    assert IE.controllo(SERA, FonteLunga(SERA, {"AZIONE": ("Technology", storia(c, prima, alle=SERA))}), log.append) == 0
+    assert [x["ticker"] for x in IE.carica()["attivi"]] == ["SPARITO"] and "TAKE PROFIT: target raggiunto\n" in messaggi(log)[0]
     azzera_memoria()
 
 
 def con_posizione(sera, serie, fx=FX, indice=None, **k):
-    """Un controllo serale con una sola posizione attiva; ritorna (codice, log, memoria, conto)."""
+    """Un controllo con una sola posizione attiva; ritorna (codice, log, memoria, conto)."""
     azzera_memoria()
     if "chiusura_rif" not in k:                                            # la chiusura del 30 ottobre, come la salva il motore all'acquisto
         k["chiusura_rif"] = float(serie[0]["c"][[g.isoformat() for g in MD.date_di(*serie)].index("2026-10-30")])
     p, log = posizione(**k), []
     CE.scrivi_json(CE.INVESTIMENTI, {"attivi": [p]})
     PP.salva(dict(PP.carica(dt.date(2026, 11, 2)), liquidita=10000.0 - p["importo_eur"]))
-    rc = IE.controllo_serale(sera, FonteLunga(sera, {"AZIONE": ("Technology", serie)}, indice, cambio=fx), log.append)
+    rc = IE.controllo(sera, FonteLunga(sera, {"AZIONE": ("Technology", serie)}, indice, cambio=fx), log.append)
     return rc, log, IE.carica(), PP.carica()
 
 
-def test_controllo_serale_vendite():
-    """Le tre vendite, con il risultato in euro nel registro e nel conto; il titolo venduto non si ricompra la stessa sera."""
-    ieri, base = CE.seduta_precedente(SERA.date(), "US"), onda()
+def test_controllo_vendite():
+    """Le tre vendite della tendenza, con il risultato in euro nel registro e nel conto; il titolo venduto non si ricompra lo stesso giorno."""
+    ieri, base = giorno_prima("AZIONE", SERA.date()), onda()
     base = base * 110 / base[-1]                                           # ultima chiusura 110, SMA 50 sotto
     sma50 = base[-50:].mean()
     dati = lambda prezzo, c=base: storia(c, ieri, prezzo=prezzo, alle=SERA)          # noqa: E731
-    casi = (("TAKE PROFIT", dati(115.5), {}, "target raggiunto"), ("TRAILING STOP", dati(107.0), {"massimo": 112.0}, "sceso del 4,5% dal massimo"),
+    casi = (("TAKE PROFIT", dati(115.5), {}, "target raggiunto"),
+            ("TRAILING STOP", dati(108.0, np.r_[base[:-1], 107.5]), {"massimo": 112.0}, "ultima chiusura del 4,0% sotto il massimo raggiunto"),
             ("STOP-LOSS STRUTTURALE", dati(91.0, np.r_[base[:-1] * 0.94, 90.0]), {}, "sotto la SMA 50"))
     for tipo, serie, extra, perche in casi:
         rc, log, S, P = con_posizione(SERA, serie, **extra)
         t, prezzo = messaggi(log), serie[1]["regularMarketPrice"]
         assert rc == 0 and S["attivi"] == [] and len(t) == 1 and t[0].startswith(NT.LUNGO + " -> VENDI ORA\nVENDI: AZIONE"), (tipo, log)
         assert f"{tipo}: " in t[0] and perche in t[0] and "(~€" in t[0]
+        assert S["venduti"] == [{"ticker": "AZIONE", "nome": "Azione Inc.", "isin": "US0000000001", "settore": "Technology", "data_ingresso": "2026-11-02", "il": "2026-11-18"}]
         netto = (prezzo / 1.05 / 95.2381 - 1) * 100 - 0.2
         r = SE.leggi_registro()
-        assert len(r) == 1 and r[0]["motore"] == "lungo termine" and r[0]["esito"] == tipo and abs(float(r[0]["netto_eur"]) - 15 * netto) < 0.02
+        assert len(r) == 1 and r[0]["motore"] == "lungo termine" and r[0]["regola"] == "TREND E FORZA" and r[0]["esito"] == tipo and abs(float(r[0]["netto_eur"]) - 15 * netto) < 0.02
         assert abs(P["liquidita"] - (8500 + 1500 + 15 * netto)) < 0.02 and P["operazioni"][0]["motore"] == "lungo termine"
-        dopo = [float(x) for x, g in zip(serie[0]["c"], MD.date_di(*serie)) if g > dt.date(2026, 11, 2)] + [prezzo]
-        massimo = max(dopo + [extra.get("massimo", 100.0)])
+        dopo = [float(x) for x, g in zip(serie[0]["c"], MD.date_di(*serie)) if g > dt.date(2026, 10, 30)] + [prezzo]
         assert float(r[0]["rend_pct"]) == round((prezzo / 100 - 1) * 100, 3) and float(r[0]["netto_pct"]) == round((prezzo / 100 - 1) * 100 - 0.2, 3)
-        assert float(r[0]["mae_pct"]) == round(max(0.0, 100 - min(dopo)), 3) and abs(float(r[0]["mfe_pct"]) - (massimo - 100)) < 1e-3
-        assert (r[0]["data"], r[0]["data_uscita"], r[0]["prezzo_uscita"]) == ("2026-11-02", "2026-11-18", str(prezzo))
+        assert float(r[0]["mae_pct"]) == round(max(0.0, 100 - min(dopo)), 3) and float(r[0]["mfe_pct"]) == round(max(0.0, max(dopo) - 100), 3)
+        assert (r[0]["data"], r[0]["data_uscita"], r[0]["ora_uscita"], r[0]["prezzo_uscita"]) == ("2026-11-02", "2026-11-18", "16:45", str(prezzo))
     # RSI sopra 78 con il prezzo di adesso
     c = onda(1.0, -0.1)
     c = c * 110 / c[-1]
     rc, log, S, _ = con_posizione(SERA, dati(111.0, c), target=500.0, stop=50.0)
     assert S["attivi"] == [] and "TAKE PROFIT: ipercomprato estremo: RSI 14 a " in messaggi(log)[0]
-    # niente da vendere: si tiene, con il massimo e il risultato aggiornati
+    # niente da vendere: si tiene. Il massimo viene dalle chiusure dopo l'acquisto, non dal prezzo di adesso
     rc, log, S, _ = con_posizione(SERA, dati(112.0))
     p = S["attivi"][0]
-    assert rc == 0 and p["massimo"] == 112.0 and p["massimo_il"] == "2026-11-18" and p["ultimo_prezzo"] == 112 and p["stop_dinamico"] == 107.52
+    assert rc == 0 and p["massimo"] == round(base[-2], 4) < 111 and p["massimo_il"] == "2026-11-18" and p["ultimo_prezzo"] == 112 and p["sedute"] == 12
+    assert p["stop_dinamico"] == round(p["massimo"] * 0.96, 4)
     assert abs(p["rend_pct"] - 11.8) < 1e-9 and p["sma50"] == round(sma50, 4) and not any("VENDI ORA" in x for x in messaggi(log))
-    # una chiusura alta di prima dell'acquisto non conta nel massimo; senza dati, o a borsa chiusa, la posizione resta com'è
-    c = base * 0.9
+    assert any("AZIONE: $112,00 (~€106,67), +11,80% in euro · si tiene" in r for r in log)
+    c = base * 0.9                                                         # una chiusura alta di prima dell'acquisto non conta
     c[[g.isoformat() for g in MD.date_di(*dati(100.0))].index("2026-10-20")] = 150.0
     _, _, S, _ = con_posizione(SERA, dati(101.0, c), stop=10.0)
-    assert S["attivi"][0]["massimo"] == 101.0
-    azzera_memoria()
-    CE.scrivi_json(CE.INVESTIMENTI, {"attivi": [posizione(ticker="SPARITO"), posizione(ticker="EUR.DE", mercato="EU", valuta="EUR")]})
-    log = []
-    F = FonteLunga(ora("2026-12-24 18:30"), {"EUR.DE": ("Energy", storia(onda(), dt.date(2026, 12, 23), "EU", prezzo=1000.0))})
-    assert IE.controllo_serale(ora("2026-12-24 18:30"), F, log.append) == 0 and len(IE.carica()["attivi"]) == 2 and messaggi(log) == []
-    assert any("dati giornalieri non disponibili per gli investimenti attivi: SPARITO" in x for x in log)
+    assert S["attivi"][0]["massimo"] == 100.0
     # senza cambio resta il rendimento nella valuta del titolo; un titolo in euro non ha cambio
-    p, e = posizione(), posizione(valuta="EUR", prezzo_ingresso_eur=100.0)
+    p, e = posizione(), posizione(valuta="EUR", prezzo_ingresso_eur=100.0, costo_pct=0.6)
     IE._valorizza(p, 110.0, None, SERA)
     assert (p["rend_pct"], p["rend_eur_pct"], p["risultato_eur"], p["cambio_ultimo"], p["ultimo_prezzo_eur"]) == (9.8, None, None, None, None)
     IE._valorizza(p, 110.0, FX, SERA)
     IE._valorizza(e, 110.0, FX, SERA)
-    assert (p["rend_eur_pct"], p["risultato_eur"], p["cambio_ultimo"]) == (9.8, 147.0, 1.05) and (e["rend_eur_pct"], e["risultato_eur"], e["cambio_ultimo"]) == (9.8, 147.0, None)
+    assert (p["rend_eur_pct"], p["risultato_eur"], p["cambio_ultimo"]) == (9.8, 147.0, 1.05) and (e["rend_eur_pct"], e["risultato_eur"], e["cambio_ultimo"]) == (9.4, 141.0, None)
+    del e["costo_pct"]                                                     # una posizione aperta prima dei costi per titolo
+    IE._valorizza(e, 110.0, FX, SERA)
+    assert e["rend_eur_pct"] == 9.8 and IE._tipo({}) == "tendenza"
     # il guadagno del titolo mangiato dal cambio: +12% in dollari, ma l'euro è salito del 12%
     _, _, S, _ = con_posizione(SERA, dati(112.0), fx={"valore": 1.05 * 1.12, "ts": 0, "fonte": "prova"})
     assert abs(S["attivi"][0]["rend_eur_pct"] + 0.2) < 0.01 and abs(S["attivi"][0]["rend_pct"] - 11.8) < 1e-9
@@ -2333,58 +2809,68 @@ def test_controllo_serale_vendite():
 
 def test_messaggio_non_partito():
     """Se Telegram non risponde non si compra e non si vende niente: al giro dopo si riprova, senza doppioni."""
-    ieri, base = CE.seduta_precedente(SERA.date(), "US"), onda()
+    ieri, base = giorno_prima("AZIONE", SERA.date()), onda()
     serie = storia(base * 110 / base[-1], ieri, prezzo=115.5, alle=SERA)
     with Sostituisci(NT, invia=lambda t, log=None: False):
         rc, log, S, P = con_posizione(SERA, serie)
-        assert rc == 1 and len(S["attivi"]) == 1 and P["liquidita"] == 8500 and SE.leggi_registro() == [] and S["ultimo_controllo"] is None
-    rc = IE.controllo_serale(SERA + dt.timedelta(minutes=5), FonteLunga(SERA, {"AZIONE": ("Technology", serie)}), log.append)
-    assert rc == 0 and IE.carica()["attivi"] == [] and len(SE.leggi_registro()) == 1 and IE.carica()["ultimo_controllo"] == "2026-11-18"
+        assert rc == 1 and len(S["attivi"]) == 1 and P["liquidita"] == 8500 and SE.leggi_registro() == [] and S["ultimo_controllo"] is None and S["venduti"] == []
+    assert "investimenti" in CE.azioni_per(SERA + dt.timedelta(minutes=5), CE.gia_fatto(SERA.date()))[0]
+    rc = IE.controllo(SERA + dt.timedelta(minutes=5), FonteLunga(SERA, {"AZIONE": ("Technology", serie)}), log.append)
+    assert rc == 0 and IE.carica()["attivi"] == [] and len(SE.leggi_registro()) == 1 and IE.carica()["ultimo_controllo"] == "2026-11-18T16:45"
     azzera_memoria()
     with Sostituisci(NT, invia=lambda t, log=None: False):
-        assert IE.controllo_serale(SERA, FonteLunga(SERA, paniere(SERA)), SILENZIO) == 1
+        assert IE.controllo(SERA, FonteLunga(SERA, paniere(SERA)), SILENZIO) == 1
     assert IE.carica()["attivi"] == [] and PP.carica()["liquidita"] == 10000
-    assert IE.controllo_serale(SERA, FonteLunga(SERA, paniere(SERA)), SILENZIO) == 0 and len(IE.carica()["attivi"]) == 2
-    mattina = ora("2026-11-18 11:00")                                      # a mano di mattina: vale come prova, non come controllo della sera
-    azzera_memoria()
-    IE.controllo_serale(mattina, FonteLunga(mattina, {}), SILENZIO)
-    assert IE.carica()["ultimo_controllo"] is None
+    assert IE.controllo(SERA, FonteLunga(SERA, paniere(SERA)), SILENZIO) == 0 and len(IE.carica()["attivi"]) == 2
+    azzera_memoria()                                                       # a mano, fuori dagli orari: vale come prova, non come controllo dell'ora
+    o = ora("2026-11-18 08:30")
+    assert IE.controllo(o, FonteLunga(o, {}), SILENZIO) == 0 and IE.carica()["ultimo_controllo"] is None
     azzera_memoria()
 
 
 def test_pausa_del_mercato():
-    """S&P 500 sotto la media a 200 sedute: un solo messaggio, vendite attive, e gli acquisti ripartono da soli."""
+    """Tutte le zone sotto la media a 200 sedute: un solo messaggio, vendite e balzi attivi, e la tendenza riparte da sola."""
     azzera_memoria()
-    ieri, giu = CE.seduta_precedente(SERA.date(), "US"), onda(0.5, -0.4, da=4000, fine=[-9.0])
+    giu = onda(0.5, -0.4, da=4000, fine=[-9.0])
     assert giu[-1] < giu[-200:].mean()
-    F, log = FonteLunga(SERA, paniere(SERA), storia(giu, ieri, alle=SERA)), []
-    assert IE.controllo_serale(SERA, F, log.append) == 0 and IE.controllo_serale(SERA, F, log.append) == 0
+    zone = {z: storia(giu, giorno_prima(z, GIORNO), z, alle=SERA) for z in IE.ZONE}
+    log = []
+    with Sostituisci(NT, invia=lambda t, log=None: False):                 # non parte: si riprova
+        assert IE.controllo(SERA, FonteLunga(SERA, paniere(SERA), zone=zone), log.append) == 1 and IE.carica()["in_pausa_dal"] is None
+    for hhmm in ("16:45", "17:45"):
+        o = ora(f"2026-11-18 {hhmm}")
+        assert IE.controllo(o, FonteLunga(o, paniere(SERA), zone=zone), log.append) == 0
     t, S = messaggi(log), IE.carica()
-    assert len(t) == 1 and t[0].startswith(NT.LUNGO + " -> ACQUISTI IN PAUSA") and "SOLO DA OSSERVARE:" in t[0] and "- AAA · Società AAA (Technology)" in t[0]
-    assert S["attivi"] == [] and S["in_pausa_dal"] == "2026-11-18" and "−65,8% invece di −34,2%" in t[0]
+    assert len(t) == 1 and t[0].startswith(NT.LUNGO + " -> ACQUISTI IN TENDENZA IN PAUSA") and "invece di −28,7%" in t[0] and "Hang Seng −" in t[0]
+    assert S["attivi"] == [] and S["in_pausa_dal"] == "2026-11-18" and not any(z["compra"] for z in S["zone"].values())
+    log = []                                                               # il giorno dopo: un balzo si compra anche in pausa, e il messaggio non si ripete
+    o = ora("2026-11-19 16:45")
+    assert IE.controllo(o, FonteLunga(o, dict(paniere(o), JJJ=saltato(o)), zone=zone), log.append) == 0
+    assert [m.split("\n")[1][:19] for m in messaggi(log)] == ["COMPRA (BALZO): JJJ"] and IE.carica()["zone"]["^GSPC"]["dal"] == "2026-11-18"
     with Sostituisci(IE, REGOLE=dict(IE.REGOLE, filtro_mercato=False)):       # l'utente può togliere il filtro
         assert IE.mercato((np.arange(len(giu)), giu))[0]
-    assert IE.controllo_serale(SERA, FonteLunga(SERA, paniere(SERA)), log.append) == 0
-    assert [p["ticker"] for p in IE.carica()["attivi"]] == ["AAA", "BBB"] and IE.carica()["in_pausa_dal"] is None
+    o = ora("2026-11-20 16:45")
+    assert IE.controllo(o, FonteLunga(o, paniere(o)), log.append) == 0
+    S = IE.carica()
+    assert [p["ticker"] for p in S["attivi"]] == ["JJJ", "AAA", "BBB"] and S["in_pausa_dal"] is None and S["zone"]["^GSPC"]["dal"] == "2026-11-20"
     # il margine e la forza minima imparati dall'allenamento
     si = onda(0.5, -0.4)
     si, sopra = (np.arange(len(si)), si), (si[-1] / si[-200:].mean() - 1) * 100
     assert IE.mercato(si, sopra - 0.01)[0] and not IE.mercato(si, sopra + 0.01)[0]
-    azzera_memoria()
-    W = pesi()
-    W["appresi_lungo"]["forza_min"] = 40
-    CE.scrivi_json(SE.PESI_FILE, W)
-    F = FonteLunga(SERA, paniere(SERA))
-    forze = [x["m"]["forza"] for x in IE.candidati(F.universo(SERA), F.dati, (np.array([g.toordinal() for g in MD.date_di(*F.dati["^GSPC"])]), F.dati["^GSPC"][0]["c"]),
-                                                   ["US", "EU"], SERA)]
-    assert forze == sorted(forze, reverse=True) and forze[0] < 40
-    assert IE.controllo_serale(SERA, F, SILENZIO) == 0 and IE.carica()["attivi"] == []
+    poco = {z: storia(onda(0.45, -0.4, da=4000), giorno_prima(z, GIORNO), z, alle=SERA) for z in IE.ZONE}          # indici sopra la media di circa il 2%
+    for k, x, quanti in (("forza_min", 0, 2), ("forza_min", 40, 0), ("margine_mercato_pct", 1, 2), ("margine_mercato_pct", 3, 0)):
+        azzera_memoria()
+        W = pesi()
+        W["appresi_lungo"][k] = x
+        CE.scrivi_json(SE.PESI_FILE, W)
+        assert IE.controllo(SERA, FonteLunga(SERA, paniere(SERA), zone=poco), SILENZIO) == 0 and len(IE.carica()["attivi"]) == quanti, (k, x)
+    assert IE.carica()["zone"]["^GSPC"]["margine_pct"] == 3 and IE.carica()["in_pausa_dal"] == "2026-11-18"
     azzera_memoria()
 
 
 def test_split_e_riepilogo():
-    """Uno split non fa scattare lo stop; la domenica arriva il saldo in euro con attivi e nuove opportunità, senza comprare."""
-    ieri, base = CE.seduta_precedente(SERA.date(), "US"), onda()
+    """Uno split non fa scattare lo stop; la domenica arriva il saldo in euro con attivi, zone e nuove opportunità, senza comprare."""
+    ieri, base = giorno_prima("AZIONE", SERA.date()), onda()
     meta = base * 110 / base[-1] / 2                                       # split 2 a 1: tutta la storia dimezzata
     i = len(meta) - 13                                                     # il 30 ottobre, la chiusura di riferimento
     A, m = storia(meta, ieri, prezzo=55.5, alle=SERA)
@@ -2393,28 +2879,38 @@ def test_split_e_riepilogo():
     p = S["attivi"][0]
     assert rc == 0 and abs(p["prezzo_ingresso"] - 50) < 0.001 and abs(p["stop"] - 46) < 0.001 and abs(p["target"] - 57.5) < 0.001 and abs(p["rend_pct"] - 10.8) < 0.01
     assert any("split o raggruppamento" in r for r in log)
+    b = posizione_balzo(chiusura_rif=2.0)                                  # un balzo non ha stop né target da adeguare
+    IE.adegua_split(b, {"date": np.array([dt.date(2026, 10, 30).toordinal()]), "c": np.array([1.0])}, SILENZIO)
+    assert (b["prezzo_ingresso"], b["stop"], b["target"], b["massimo"]) == (1800.0, None, None, 1800.0)
+    IE.adegua_split(b, {"date": np.array([1]), "c": np.array([9.0])}, SILENZIO)          # la chiusura di riferimento è uscita dalla storia
+    assert b["prezzo_ingresso"] == 1800.0
     # domenica
     domenica, log = ora("2026-11-22 18:00"), []
-    venerdi = dt.date(2026, 11, 20)
-    F = FonteLunga(domenica, dict(paniere(domenica), AZIONE=("Healthcare", storia(meta, venerdi, prezzo=55.5, alle=domenica))),
-                   storia(onda(0.5, -0.4, da=4000), venerdi, alle=domenica))
+    chiusura = ora("2026-11-20 22:00")
+    titoli = {s: (x[0], storia(x[1][0]["c"], dt.date(2026, 11, 20), s, alle=chiusura, nome=f"Società {s}")) for s, x in paniere(domenica).items()}
+    F = FonteLunga(domenica, dict(titoli, JJJ=saltato(domenica, alle=chiusura, settore="Energy"), AZIONE=("Healthcare", storia(meta, dt.date(2026, 11, 20), prezzo=55.5, alle=chiusura))))
     assert IE.riepilogo(domenica, F, log.append) == 0
     t, S = messaggi(log)[0], IE.carica()
-    assert t.startswith(NT.LUNGO + " -> RIEPILOGO SETTIMANALE\nDomenica 22/11/2026\nConto di prova: €10.161,99") or "Conto di prova: €10.1" in t, t
+    assert t.startswith(NT.LUNGO + " -> RIEPILOGO SETTIMANALE\nDomenica 22/11/2026\nConto di prova: €10.16"), t
     for pezzo in ("INVESTIMENTI ATTIVI: 1 su 5", "1. AZIONE · Azione Inc.: +10,80% in euro (+€162)", "NUOVE OPPORTUNITÀ con le ultime chiusure, SOLO DA OSSERVARE",
-                  "al controllo serale di lunedì 23/11", "- AAA · Società AAA", "Azioni intraday a leva: nessuna operazione chiusa"):
+                  "parte lunedì 23/11, al primo controllo con la loro borsa aperta", "- JJJ · Balzo JJJ (Stati Uniti, Energy)", "BALZO, +9,0% nella seduta del 20/11/2026",
+                  "- AAA · Società AAA (Stati Uniti, Technology)", "Azioni intraday a leva: nessuna operazione chiusa", "DOVE COMPRA IN TENDENZA"):
         assert pezzo in t, (pezzo, t)
-    assert S["ultimo_riepilogo"] == "2026-11-22" and [p["ticker"] for p in S["attivi"]] == ["AZIONE"]
+    assert S["ultimo_riepilogo"] == "2026-11-22" and [p["ticker"] for p in S["attivi"]] == ["AZIONE"] and S["in_attesa"] == []
     assert CE.azioni_per(ora("2026-11-22 18:20"), CE.gia_fatto(domenica.date()))[0] == []
     # le nuove opportunità sono al massimo 3 e mai più dei posti liberi; un titolo senza dati resta com'era
     for quante, nuove in ((1, 3), (3, 2), (4, 1), (5, 0)):
         azzera_memoria()
-        CE.scrivi_json(CE.INVESTIMENTI, {"attivi": [posizione(ticker=f"SPARITO{i}", settore=f"Settore {i}", ultimo_prezzo=104.0, rend_pct=3.8, rend_eur_pct=3.8, risultato_eur=57.0) for i in range(quante)]})
+        CE.scrivi_json(CE.INVESTIMENTI, {"attivi": [posizione(ticker=f"SPARITO{i}", nome=f"Sparito {i}", isin="", tipo="balzo" if i % 2 else "tendenza", settore=f"Settore {i}", ultimo_prezzo=104.0,
+                                                              rend_pct=3.8, rend_eur_pct=3.8, risultato_eur=57.0) for i in range(quante)]})
         log = []
         assert IE.riepilogo(domenica, F, log.append) == 0
         t = messaggi(log)[0]
-        elenco = [r for r in t.partition("NUOVE OPPORTUNITÀ")[2].split("\n") if r.startswith("- ") and " · Società " in r]
-        assert len(elenco) == nuove and f"{quante}. SPARITO{quante - 1} · Azione Inc.: +3,80% in euro (+€57)" in t, (quante, elenco, t)
+        elenco = [r for r in t.partition("NUOVE OPPORTUNITÀ")[2].split("\n") if r.startswith("- ") and (" · Società " in r or " · Balzo " in r)]
+        assert len(elenco) == nuove and f"{quante}. SPARITO{quante - 1} · Sparito {quante - 1}: +3,80% in euro (+€57)" in t, (quante, elenco, t)
+    with Sostituisci(NT, invia=lambda t, log=None: False):
+        azzera_memoria()
+        assert IE.riepilogo(domenica, F, SILENZIO) == 1 and IE.carica()["ultimo_riepilogo"] is None
     azzera_memoria()
 
 
@@ -2465,19 +2961,214 @@ def test_conti_e_analisti():
 
 
 def test_prova_storica_del_metodo():
-    """La prova storica usa le stesse regole: decide sulla chiusura, compra all'apertura dopo, paga lo spread e le tasse."""
+    """La prova storica usa le stesse regole: decide sulla chiusura, compra all'apertura dopo, paga costi, cambi e tasse."""
     n = 700
-    date = np.array([dt.date(2023, 1, 2).toordinal() + i for i in range(n)])
-    sp = onda(0.5, -0.4, n=n)
-    rif, H = (date, sp, sp), {s: (date, c, c) for s, c in (("SU", onda(1.4, n=n)), ("GIU", onda(0.9, -1.0, n=n)))}
-    da, a = dt.date.fromordinal(int(date[300])), dt.date.fromordinal(int(date[-1]))
-    x = IE.prova_storica(H, rif, {}, da, a)
-    assert x["titoli"] == 2 and x["acquisti"] > 0 and x["in_guadagno_pct"] == 100 and x["uscite"]["TAKE PROFIT"] == x["acquisti"] and x["perdita_massima_pct"] > -3
-    assert IE.prova_storica(H, rif, {}, da, a, tasse=0.26)["rendimento_annuo_pct"] < x["rendimento_annuo_pct"]
-    assert IE.prova_storica(H, rif, {}, da, a, spread_pct=2.0)["netto_medio_pct"] < x["netto_medio_pct"] - 1.7
-    assert IE.prova_storica(H, rif, {}, da, a, forza_min=90)["acquisti"] == 0
-    male = (date, onda(0.4, -0.5, n=n), onda(0.4, -0.5, n=n))              # indice sempre sotto la media: niente acquisti, salvo togliendo il filtro
-    assert IE.prova_storica(H, male, {}, da, a)["acquisti"] == 0 and IE.prova_storica(H, male, {}, da, a, filtro=False)["acquisti"] > 0
+    d = np.array([dt.date(2023, 1, 2).toordinal() + i for i in range(n)])
+    un = lambda c, o=None, **k: dict({"d": d, "c": c, "o": c if o is None else o, "v": np.full(len(c), 1e6), "valuta": "USD", "nome": f"Nome {c[-1]:.5f}",          # noqa: E731
+                                      "settore": "Energy", "costo": 0.2}, **k)
+    sp, cambi = un(onda(0.5, -0.4, n=n)), {"USD": (d, np.ones(n)), "JPY": (d, np.full(n, 180.0))}
+    da, a = dt.date.fromordinal(int(d[300])), dt.date.fromordinal(int(d[-1]))
+    P = lambda titoli, indice=sp, cambi=cambi, **zone: IE.prepara_prova({"^GSPC": indice, **zone, **titoli}, cambi)          # noqa: E731
+    due = {"SU": un(onda(1.4, n=n)), "GIU": un(onda(0.9, -1.0, n=n))}
+    x = IE.prova_storica(P(due), da, a)
+    assert x["titoli"] == 2 and x["insieme"] == x["tendenza"] and x["insieme"]["acquisti"] > 0 and x["insieme"]["in_guadagno_pct"] == 100 and x["balzo"] == {"acquisti": 0}
+    assert x["uscite"] == {"TAKE PROFIT": x["insieme"]["acquisti"]} and x["perdita_massima_pct"] > -3 and (x["dal"], x["al"]) == (da.isoformat(), (a - dt.timedelta(days=1)).isoformat())
+    assert set(x) == set(IE.PROVA) - {"dopo_tasse_annuo_pct", "senza_filtro_perdita_pct"} and set(x["tendenza"]) == set(IE.PROVA["tendenza"])          # gli stessi campi di PROVA
+    assert IE.prova_storica(P(due), da, a, tasse=0.26)["rendimento_annuo_pct"] < x["rendimento_annuo_pct"]
+    caro = {"SU": dict(due["SU"], costo=2.0)}
+    assert abs(IE.prova_storica(P(caro), da, a)["insieme"]["netto_medio_pct"] - x["insieme"]["netto_medio_pct"] + 1.8) < 0.02
+    assert IE.prova_storica(P(due), da, a, forza_min=90)["insieme"]["acquisti"] == 0 == IE.prova_storica(P(due), da, a, tipi=("balzo",))["insieme"]["acquisti"]
+    # l'indice della zona sotto la media: niente tendenza, salvo togliendo il filtro; conta la zona del titolo, non New York
+    male = un(onda(0.4, -0.5, n=n))
+    assert IE.prova_storica(P(due, male), da, a)["insieme"]["acquisti"] == 0 < IE.prova_storica(P(due, male), da, a, filtro=False)["insieme"]["acquisti"]
+    jpy = {"SU.T": un(onda(1.4, n=n), valuta="JPY")}
+    assert IE.prova_storica(P(jpy, male, **{"^N225": sp}), da, a)["insieme"] == IE.prova_storica(P(jpy, sp, **{"^N225": sp}), da, a)["insieme"] != {"acquisti": 0}
+    assert IE.prova_storica(P(jpy, sp, **{"^N225": male}), da, a)["insieme"]["acquisti"] == 0 == IE.prova_storica(P(due), da, a, margine_pct=50)["insieme"]["acquisti"]
+    # un titolo tranquillo con un balzo alla seduta 400: comprato all'apertura della 401, venduto a quella della 421, costi e cambio compresi
+    c = onda(0.3, -0.2, n=n)
+    c[400:] *= 1.09
+    o, v = np.r_[c[0], c[:-1]] * 1.001, np.full(n, 1e6)
+    v[400] = 6e6
+    k = {"J": un(c, o, v=v), **{f"CALMO{i}": un(onda(0.3, -0.2, n=n), nome=f"Calmo {i}") for i in range(9)}}
+    fx = np.linspace(1.0, 1.3, n)
+    x = IE.prova_storica(P(k, cambi={"USD": (d, fx)}), da, a, tipi=("balzo",))
+    netto = ((o[421] / fx[421]) / (o[401] / fx[401]) - 1) * 100 - 0.2
+    assert x["balzo"] == dict(x["insieme"]) and x["balzo"]["acquisti"] == 1 and x["balzo"]["sedute_medie"] == 20 and x["uscite"] == {"FINE DELLE 20 SEDUTE": 1}
+    assert x["balzo"]["netto_medio_pct"] == round(netto, 2) and abs(x["rendimento_annuo_pct"] - round(((1 + 0.15 * netto / 100) ** (252 / 399) - 1) * 100, 1)) <= 0.1
+    v[400] = 3.9e6
+    assert IE.prova_storica(P(k), da, a, tipi=("balzo",))["balzo"] == {"acquisti": 0}
+    # al massimo 2 acquisti al giorno, 3 per motivo, 2 per settore; la stessa società in due quotazioni si compra una volta sola
+    tanti = lambda nome=None, settore=None, paese="": {f"T{i}{paese}": un(onda(1.4 - 0.01 * i, n=n), nome=nome or f"N{i}", settore=settore or f"S{i}") for i in range(6)}          # noqa: E731
+
+    def quante(T, eu=sp):
+        """Quanti titoli compra la prova se non si vende mai."""
+        prese, vero = [], IE.target_stimato
+        with Sostituisci(IE, target_stimato=lambda e, vol, t=None: prese.append(e) or vero(e, vol), motivo_vendita=lambda *a: None):
+            IE.prova_storica(P(T, **{"^STOXX50E": eu}), da, a)
+        return len(prese)
+    assert [quante(T) for T in (tanti(), tanti(settore="Energy"), tanti(nome="Uguale"), tanti(paese=".PA"), {**tanti(paese=".PA"), **tanti(paese=".DE")})] == [3, 2, 1, 1, 2]
+    assert quante(tanti(paese=".DE"), eu=male) == 0
+    # le storie: errori dei dati tolti, Londra in sterline
+    buona, date = onda(0.5, -0.4, n=20), np.arange(20)
+    rotta = buona.copy()
+    rotta[10] *= 1.6                                                       # un giorno solo, e il giorno dopo torna com'era
+    d1, c1, o1 = IE._pulisci(np.r_[date, 19], np.r_[rotta, buona[-1]], np.r_[buona, 7.0])
+    assert list(d1) == [i for i in range(20) if i != 10] and len(c1) == len(o1) == 19 and o1[-1] == 7.0
+    crollo = np.r_[buona[:10], buona[10:] * 0.6]
+    assert len(IE._pulisci(date, crollo)[0]) == 20                         # un crollo vero resta
+    with Sostituisci(MD, grafico=lambda s, *a, **k: storia(onda(n=230), dt.date(2026, 11, 17), "SHEL.L", valuta="GBp") if s == "SHEL.L" else 1 / 0):
+        T = IE.storie(["SHEL.L", "ROTTO"])
+    for m, nome in (({"longName": None, "shortName": "Breve"}, "Breve"), ({"longName": None}, "SHEL.L"), ({}, "Prova")):
+        with Sostituisci(MD, grafico=lambda *a, **k: (lambda A, x: (A, dict(x, **m)))(*storia(onda(n=230), dt.date(2026, 11, 17), "SHEL.L"))):
+            assert IE.storie(["SHEL.L"])["SHEL.L"]["nome"] == nome
+    assert list(T) == ["SHEL.L"] and T["SHEL.L"]["valuta"] == "GBP" and abs(T["SHEL.L"]["c"][-1] - onda(n=230)[-1] / 100) < 1e-12 and set(T["SHEL.L"]) == {"d", "c", "o", "v", "valuta", "nome"}
+    # i numeri scritti nei messaggi sono coerenti tra loro
+    x = IE.PROVA
+    assert x["tendenza"]["acquisti"] + x["balzo"]["acquisti"] == x["insieme"]["acquisti"] == sum(x["uscite"].values()) and x["anni"][0][0] == 2006 and x["anni"][-1][0] == 2026
+    assert x["uscite"]["FINE DELLE 20 SEDUTE"] == x["balzo"]["acquisti"] and x["perdita_massima_pct"] < 0 and x["dopo_tasse_annuo_pct"] < x["rendimento_annuo_pct"]
+
+
+def test_conti_della_prova_storica():
+    """I conti in euro della prova storica rifatti a mano: costi, cambio, tasse con le perdite degli anni prima, valore giorno per giorno."""
+    n = 2300                                                               # una seduta al giorno dal 2019 al 2025
+    d = np.arange(n) + dt.date(2019, 1, 1).toordinal()
+    anno = np.array([dt.date.fromordinal(int(g)).year for g in d])
+    un = lambda c, o=None, **k: dict({"d": d, "c": c, "o": c if o is None else o, "v": np.full(len(c), 1e6), "valuta": "USD", "nome": f"Nome {c[-1]:.6f}",          # noqa: E731
+                                      "settore": "Energy", "costo": 2.0}, **k)
+    fx, sp = np.linspace(1.0, 1.4, n), onda(0.5, -0.4, n=n)
+    calmi = {f"C{i}": un(onda(0.3, -0.2, n=n), nome=f"Calmo {i}") for i in range(8)}
+    tardi = onda(1.5, -1.2, n=900)
+    calmi["TARDI"] = un(tardi, d=d[-900:])                                 # una storia più corta: nella media conta solo da quando c'è
+
+    def balzante(mosse):
+        """Un titolo tranquillo che balza del 9% alle sedute `mosse` e poi per 22 sedute si muove della percentuale data: (chiusure, aperture, volumi)."""
+        passi, v = np.where(np.arange(n) % 2 == 0, 0.3, -0.2), np.full(n, 1e6)
+        for s, x in mosse.items():
+            passi[s], passi[s + 1:s + 23], v[s] = 9.0, x, 9e6
+        c = 50 * np.cumprod(1 + passi / 100)
+        return c, np.r_[50.0, c[:-1]] * 1.004, v
+
+    def rifatto(mosse, da, tasse=0.0):
+        """La stessa prova rifatta a mano, un'operazione alla volta: (rendimento, perdita massima, anno per anno, [netto %])."""
+        c, o, _ = balzante(mosse)
+        curva, V, netti, guadagni = np.ones(n), 1.0, [], {}
+        for s in sorted(mosse):
+            entra, esce = s + 1, s + 21
+            for fine in range(anno[da], anno[entra]):                      # le tasse degli anni finiti prima di questo acquisto
+                V, curva = paga(V, curva, guadagni, fine, tasse)
+            quota = 0.15 * V
+            dentro = quota * 0.99 * (c / fx) / (o[entra] / fx[entra])
+            curva[entra:esce] = V - quota + dentro[entra:esce]
+            incasso = quota * 0.99 * (o[esce] / fx[esce]) / (o[entra] / fx[entra]) * 0.99
+            guadagni[int(anno[esce])] = guadagni.get(int(anno[esce]), 0) + incasso - quota
+            V += incasso - quota
+            curva[esce:] = V
+            netti.append((o[esce] / fx[esce] / (o[entra] / fx[entra]) - 1) * 100 - 2.0)
+        for fine in range(anno[da], 2025):
+            if fine >= max(guadagni):
+                V, curva = paga(V, curva, guadagni, fine, tasse)
+        k = curva[da:n - 1]
+        ultimi = [np.flatnonzero(anno[da:n - 1] == y)[-1] for y in range(anno[da], 2026)]
+        per_anno = [k[ultimi[0]] - 1] + [k[b] / k[a] - 1 for a, b in zip(ultimi, ultimi[1:])]
+        return (k[-1] ** (252 / len(k)) - 1) * 100, (k / np.maximum.accumulate(k) - 1).min() * 100, [x * 100 for x in per_anno], netti
+
+    def paga(V, curva, guadagni, fine, tasse):
+        """Il primo giorno dell'anno dopo: il 26% dei guadagni dell'anno finito, tolte le perdite dei 4 anni prima non ancora usate."""
+        if not tasse or fine in paga.fatti:
+            return V, curva
+        paga.fatti.add(fine)
+        g = guadagni.get(fine, 0)
+        if g < 0:
+            paga.perdite[fine] = -g
+            return V, curva
+        for y in sorted(paga.perdite):
+            usa = min(paga.perdite[y], g) if fine - y <= 4 else 0
+            paga.perdite[y] -= usa
+            g -= usa
+        curva = curva.copy()
+        curva[np.flatnonzero(anno == fine + 1)[0]:] -= tasse * g
+        return V - tasse * g, curva
+    uguali = lambda a, b, passo=0.0501: abs(a - b) <= passo          # noqa: E731  la prova arrotonda a un decimale
+    da = 200
+    # 2019 in perdita, 2021 guadagno che ne usa una parte, 2023 guadagno grande; poi una perdita del 2019 troppo vecchia per un guadagno del 2024
+    for mosse in ({250: -6.0, 800: 1.5, 1500: 5.0, 1620: 5.0}, {250: -6.0, 1900: 6.0}, {250: -6.0, 1700: 6.0}, {300: 6.0, 700: -4.0}):
+        c, o, v = balzante(mosse)
+        R_ = IE.prepara_prova({"^GSPC": un(sp), "J": un(c, o, v=v), **calmi}, {"USD": (d, fx)})
+        assert list(np.flatnonzero(R_["X"]["J"]["balzo"])) == sorted(mosse)
+        esiti = []
+        for tasse in (0.0, 0.26):
+            paga.fatti, paga.perdite = set(), {}
+            x = IE.prova_storica(R_, dt.date.fromordinal(int(d[da])), dt.date.fromordinal(int(d[-1])), tasse=tasse, tipi=("balzo",))
+            annuo, calo, anni, netti = rifatto(mosse, da, tasse)
+            assert uguali(x["rendimento_annuo_pct"], annuo) and uguali(x["perdita_massima_pct"], calo), (mosse, tasse, x["rendimento_annuo_pct"], annuo, x["perdita_massima_pct"], calo)
+            assert [y for y, _, _ in x["anni"]] == list(range(2019, 2026)) and all(uguali(a[1], b) for a, b in zip(x["anni"], anni)), (mosse, tasse, x["anni"], anni)
+            q = x["balzo"]
+            assert q["acquisti"] == len(mosse) and q["netto_medio_pct"] == round(np.mean(netti), 2) and q["errore_pct"] == round(1.96 * np.std(netti) / len(netti) ** 0.5, 2)
+            assert q["peggiore_pct"] == round(min(netti), 1) and q["in_guadagno_pct"] == round(np.mean(np.array(netti) > 0) * 100, 1)
+            esiti.append(annuo)
+        assert esiti[0] - esiti[1] > 0.3, mosse                            # la differenza delle tasse si vede davvero
+    # l'indice e gli stessi titoli tenuti sempre, in euro; un salto oltre il 60% in un giorno è un errore dei dati e non conta
+    k = slice(da, n - 1)
+    sp_eur = sp / fx
+    assert uguali(x["indice_annuo_pct"], ((sp_eur[n - 2] / sp_eur[da - 1]) ** (252 / (n - 1 - da)) - 1) * 100) and uguali(
+        x["indice_perdita_pct"], (sp_eur[k] / np.maximum.accumulate(sp_eur[k]) - 1).min() * 100)
+    assert all(uguali(a[2], b) for a, b in zip(x["anni"][1:], [(sp_eur[k][anno[k] == y][-1] / sp_eur[k][anno[k] == y - 1][-1] - 1) * 100 for y in range(2020, 2026)]))
+    salta = onda(0.2, -0.1, n=n)
+    salta[1000:] *= 1.8
+    R_ = IE.prepara_prova({"^GSPC": un(sp), "SALTA": un(salta), "TARDI": calmi["TARDI"]}, {"USD": (d, fx)})
+    r = np.full((2, n), np.nan)
+    r[0, 1:], r[1, -899:] = salta[1:] / fx[1:] / (salta[:-1] / fx[:-1]) - 1, tardi[1:] / fx[-899:] / (tardi[:-1] / fx[-900:-1]) - 1
+    r[0, 1000] = np.nan
+    media = np.array([np.mean(q[~np.isnan(q)]) if (~np.isnan(q)).any() else 0 for q in r.T])
+    y, tutti = IE.prova_storica(R_, dt.date.fromordinal(int(d[da])), dt.date.fromordinal(int(d[-1])), tipi=("balzo",)), np.cumprod(1 + media[k])
+    assert uguali(y["stessi_titoli_annuo_pct"], (tutti[-1] ** (252 / len(tutti)) - 1) * 100) and uguali(y["stessi_titoli_perdita_pct"], (tutti / np.maximum.accumulate(tutti) - 1).min() * 100)
+    # un balzo troppo vicino alla fine dei dati resta aperto, anche se crolla
+    c, o, v = balzante({n - 12: -6.0})
+    x = IE.prova_storica(IE.prepara_prova({"^GSPC": un(sp), "J": un(c, o, v=v), **calmi}, {"USD": (d, fx)}), dt.date.fromordinal(int(d[da])), dt.date.fromordinal(int(d[-1])), tipi=("balzo",))
+    assert x["balzo"] == {"acquisti": 0} and x["uscite"] == {} and x["perdita_massima_pct"] < -5
+    # un titolo in tendenza, sotto la SMA 50 fino al giorno prima del segnale, che apre in calo del 3%: si vende all'apertura dopo la prima chiusura al
+    # target, contato dall'apertura; le chiusure di prima dell'acquisto non contano
+    i = 349
+    passi = np.where(np.arange(n) % 2 == 0, 1.4, -0.9)
+    passi[i - 1], passi[i] = -12.0, 14.0
+    c = 50 * np.cumprod(1 + passi / 100)
+    o = np.r_[c[0], c[:-1]] * 1.002
+    o[i + 1] = c[i] * 0.97
+    c[i + 1:] *= 0.98
+    vol = np.log(c[i - 62:i + 1] / c[i - 63:i]).std()
+    esce = next(j for j in range(i + 1, n) if c[j] >= o[i + 1] * (1 + max(0.08, vol * 63 ** 0.5))) + 1
+    R_ = IE.prepara_prova({"^GSPC": un(sp), "T": un(c, o)}, {"USD": (d, fx)})
+    x = IE.prova_storica(R_, dt.date.fromordinal(int(d[i + 1])), dt.date.fromordinal(int(d[esce + 1])))
+    assert x["tendenza"]["acquisti"] == 1 and x["uscite"] == {"TAKE PROFIT": 1} and x["tendenza"]["sedute_medie"] == esce - i - 1 > 10
+    assert x["tendenza"]["netto_medio_pct"] == round((o[esce] / fx[esce] / (o[i + 1] / fx[i + 1]) - 1) * 100 - 2, 2)
+    assert uguali(x["indice_annuo_pct"], ((sp_eur[esce] / sp_eur[i]) ** (252 / (esce - i)) - 1) * 100)
+    # un titolo che sparisce dalla borsa il giorno in cui si dovrebbe vendere resta al suo ultimo prezzo, senza errori
+    c2 = np.r_[c[:400], c[399] * 0.7]
+    y = IE.prova_storica(IE.prepara_prova({"^GSPC": un(sp), "T": un(c2, d=d[:401], settore="Energy")}, {"USD": (d, fx)}), dt.date.fromordinal(int(d[380])), dt.date.fromordinal(int(d[420])))
+    assert y["tendenza"] == {"acquisti": 0} and -7 < y["perdita_massima_pct"] < -3
+    # il filtro guarda la chiusura prima dell'acquisto: l'indice che crolla il giorno stesso non si può sapere, il giorno dopo sì
+    giu = sp.copy()
+    giu[i + 1:] *= 0.8
+    R_ = IE.prepara_prova({"^GSPC": un(giu), "T": un(c, o)}, {"USD": (d, fx)})
+    compra = lambda g, **k: len(comprati(R_, g, g + 1, **k))          # noqa: E731
+
+    def comprati(R_, da, a, **k):
+        prese, vero = [], IE.target_stimato
+        with Sostituisci(IE, target_stimato=lambda *q: prese.append(q[0]) or vero(*q)):
+            IE.prova_storica(R_, dt.date.fromordinal(int(d[da])), dt.date.fromordinal(int(d[a])), **k)
+        return prese
+    assert compra(i + 1) == 1 and compra(i + 2) == 0
+    margine = (sp[i] / sp[i - 199:i + 1].mean() - 1) * 100
+    assert compra(i + 1, margine_pct=margine - 0.01) == 1 and compra(i + 1, margine_pct=margine + 0.01) == 0
+    # tre balzi lo stesso giorno: due soli; e con tre in tendenza e tre balzi i posti sono cinque
+    tre = {f"J{i}": un(*(lambda c, o, v: (c, o))(*balzante({400: 0.1 * i})), v=balzante({400: 0})[2], nome=f"J{i}", settore=f"S{i}") for i in range(3)}
+    R_ = IE.prepara_prova({"^GSPC": un(sp), **tre, **calmi}, {"USD": (d, fx)})
+    assert IE.prova_storica(R_, dt.date.fromordinal(int(d[300])), dt.date.fromordinal(int(d[500])), tipi=("balzo",))["balzo"]["acquisti"] == 2
+    tre = {f"J{i}": un(*(lambda c, o, v: (c, o))(*balzante({400 + i: 0.1})), v=balzante({400 + i: 0})[2], nome=f"J{i}", settore=f"S{i}") for i in range(3)}
+    forti = {f"T{i}": un(onda(1.4 - 0.01 * i, n=n), nome=f"T{i}", settore=f"T{i}") for i in range(3)}
+    R_ = IE.prepara_prova({"^GSPC": un(sp), **tre, **forti, **calmi}, {"USD": (d, fx)})
+    with Sostituisci(IE, motivo_vendita=lambda *a: None):
+        assert IE.prova_storica(R_, dt.date.fromordinal(int(d[390])), dt.date.fromordinal(int(d[500])))["balzo"]["acquisti"] == 2          # il terzo balzo non trova posto
 
 
 def venduta(causa="mercato", netto=-5.0, n=0, **k):
@@ -2519,7 +3210,7 @@ def test_diagnosi_e_correzioni_degli_investimenti():
     assert DT.correggi(W, righe, GIORNO) == ([], []) and W["appresi_lungo"]["margine_mercato_pct"] == 0
     righe += con_diagnosi(venduta("mercato", n=2))
     fatte, _ = DT.correggi(W, righe, GIORNO)
-    assert W["appresi_lungo"]["margine_mercato_pct"] == 1 and "investimenti: margine dell'S&P 500 sulla media a 200 sedute 0% → 1%" in fatte[0].replace(" 0 → 1%", " 0% → 1%"), fatte
+    assert W["appresi_lungo"]["margine_mercato_pct"] == 1 and "investimenti: margine dell'indice di zona sulla media a 200 sedute 0% → 1%" in fatte[0].replace(" 0 → 1%", " 0% → 1%"), fatte
     assert W["appresi"] == pesi()["appresi"]                               # i parametri intraday non si toccano
     W = pochi()                                                             # una vendita senza ora vale da mezzanotte, senza errori
     assert DT.correggi(W, con_diagnosi(venduta("mercato", n=1, ora_uscita=""), venduta("mercato", n=2, ora_uscita="")), GIORNO)[0] and W["appresi_lungo"]["margine_mercato_pct"] == 1
@@ -2530,6 +3221,12 @@ def test_diagnosi_e_correzioni_degli_investimenti():
     for causa in ("volumi", "stop"):                                       # senza un parametro da correggere: solo la diagnosi
         W = pochi()
         assert DT.correggi(W, con_diagnosi(*[venduta(causa, n=i) for i in range(1, 5)]), GIORNO) == ([], []) and W["appresi_lungo"] == pesi()["appresi_lungo"]
+    # un balzo ha solo la diagnosi: senza stop né target, e i parametri della tendenza non c'entrano
+    balzi = [venduta("mercato", n=i, regola="BALZO", stop="", target="", esito="FINE DELLE 20 SEDUTE", margine_sp200="-3") for i in range(1, 5)]
+    DT.diagnosi(balzi[0])
+    assert balzi[0]["causa"] == "mercato" and "Previsione: dopo il balzo il titolo continua a salire per 20 sedute" in balzi[0]["diagnosi"]
+    W = pochi()
+    assert DT.correggi(W, con_diagnosi(*balzi), GIORNO) == ([], []) and W["appresi_lungo"] == pesi()["appresi_lungo"]
     # la realtà misurata sulle candele giornaliere, dall'acquisto alla vendita
     ieri = dt.date(2026, 11, 17)
     r = venduta("breakout", ticker="AZIONE", data="2026-11-02", data_uscita="2026-11-17", prezzo_ingresso="100")
@@ -2553,6 +3250,13 @@ def test_diagnosi_e_correzioni_degli_investimenti():
         G = FonteLunga(SERA, {"AZIONE": ("Technology", storia(np.full(300, 100.0), ieri, volume=1000.0)), "XLK": ("", S_)}, indice=B)
         assert DT.diagnostica([r, perdita("volumi", netto=1.0)], ora("2026-11-18 22:30"), F, G, SILENZIO) == [r]
     assert (r["indice_rif"], r["settore_rif"], r["causa"]) == ("^GSPC", "XLK", "mercato") and r["indice_dopo"] == r["settore_dopo"] == -4 and [x[0] for x in F.chieste] == ["AZIONE"]
+    # un titolo di Tokyo si confronta con il Nikkei; se il titolo ha reso ma in euro no, la causa è lo yen
+    r = venduta("breakout", ticker="9999.T", valuta="JPY", data="2026-11-02", data_uscita="2026-11-17", indice_rif="", settore_rif="", indice_dopo="", rvol_dopo="", rend_pct="1.6",
+                netto_pct="1.0", netto_leva_pct="-3.0", cambio_ingresso="180", cambio_uscita="187.5")
+    with Sostituisci(MD, carica_universo=lambda: U):
+        G = FonteLunga(SERA, {"9999.T": ("Energy", storia(np.full(300, 100.0), ieri, "9999.T"))}, zone={"^N225": storia(np.r_[np.full(289, 1000.0), np.full(11, 970.0)], ieri, "^N225")})
+        DT.diagnostica([r], ora("2026-11-18 22:30"), FontePiatta(None), G, SILENZIO)
+    assert (r["indice_rif"], r["indice_dopo"], r["causa"]) == ("^N225", -3, "cambio") and "il cambio EUR/JPY è passato da 180,0000 a 187,5000" in r["diagnosi"], r["diagnosi"]
 
 
 # ---------------------------------------------------------------- motore di ogni ora: S&P 500 e Nasdaq 100
@@ -2977,6 +3681,7 @@ def test_occasioni():
     F = GiornataFinta()
     giro = lambda s: NT.ascolta(quando(s), log.append)          # noqa: E731
     with Chat() as C:
+        CE.scrivi_json(CE.INVESTIMENTI, {"ultimo_controllo": "9999"})         # qui contano solo le scansioni
         C.scrivi(1, "/occasioni", "2026-11-18 03:00")
         assert giro("03:05") and len(C.risposte) == 1 and "le borse sono chiuse. Si riparte mercoledì 18/11 alle 09:15" in C.risposte[0] and CE.memoria()["quadro_chiesto"] is None
         CE.scrivi_json(NT.STATO_FILE, dict(NT.stato_vuoto(GIORNO), ultima_scansione="2026-11-18T17:00+01:00", quadri={"16:15": "16:15"}))
@@ -4056,7 +4761,8 @@ def test_risposta_a_stato():
 
     def rispondi(manca=(), **vivi):
         azzera_memoria()
-        S = dict(IE.carica(), attivi=[dict(a), dict(b)], in_pausa_dal="2026-11-10", cambio=dict(FX, ts=int(ora("2026-11-17 18:30").timestamp())))
+        S = dict(IE.carica(), attivi=[dict(a), dict(b)], cambio=dict(FX, ts=int(ora("2026-11-17 18:30").timestamp())), zone=ZONE,
+                 in_attesa=[{"ticker": "NVDA", "nome": "NVIDIA", "paese": "Stati Uniti", "tipo": "balzo", "dalle": "2026-11-18T16:45"}])
         IE.salva(S)
         PP.salva(P)
         prima = open(CE.percorso(CE.INVESTIMENTI), encoding="utf-8").read()
@@ -4072,11 +4778,11 @@ def test_risposta_a_stato():
     righe = t.split("\n")
     assert righe[0] == NT.LUNGO + " -> STATO DEL PORTAFOGLIO" and righe[1] == "Mercoledì 18/11/2026 ore 12:00"
     assert righe[2] == f"Conto di prova: {NT.euro(saldo, False, 2)}, {NT.pct((saldo / 10000 - 1) * 100)} dai €10.000 virtuali del 02/11/2026", righe[2]
-    assert "INVESTIMENTI ATTIVI: 2 su 5, rendimenti con cambio e spread compresi, senza dividendi e tasse" in t
+    assert "INVESTIMENTI ATTIVI: 2 su 5, rendimenti con cambio e costi compresi, senza dividendi e tasse" in t
     assert f"1. AZIONE · Azione Inc.: {NT.pct(rend_a)} in euro ({NT.euro(ris_a)}). Comprata il 02/11/2026 a $100,00, ora $110,00 (~€100,00)" in t, t
-    assert "2. EURO.DE · Euro AG: −2,20% in euro (−€22). Comprata il 02/11/2026 a €50,00, ora €49,00. Si vende sotto €46,50" in t
-    assert "Nuovi acquisti fermi dal 10/11/2026: l'S&P 500 è sotto la sua media a 200 sedute" in t and "SEGNALI INTRADAY: attivi, oggi 0 inviati e 0 ancora aperti" in t
-    assert "Euro al cambio EUR/USD 1,1000" in t and t.endswith(NT.AVVERTENZA)
+    assert "2. EURO.DE · Euro AG: −2,20% in euro (−€22). Comprata il 02/11/2026 a €50,00, ora €49,00. Si vende se chiude sotto €46,50" in t
+    assert "DOVE È FERMO (indice sotto): S&P 500 −0,91% dal 10/11, Hang Seng −9,90% dal 10/11" in t and "SEGNALI INTRADAY: attivi, oggi 0 inviati e 0 ancora aperti" in t
+    assert "dalle 16:45 del 18/11" in t and "Euro al cambio EUR/USD 1,1000" in t and t.endswith(NT.AVVERTENZA)
     fermo = rispondi(manca=("AZIONE", "EURO.DE"))                         # niente prezzi nuovi: i valori dell'ultimo controllo
     assert "1. AZIONE · Azione Inc.: +3,80% in euro (+€57)" in fermo and "2. EURO.DE · Euro AG: −0,20% in euro (−€2)" in fermo
     assert "1. AZIONE · Azione Inc.: +3,80% in euro (+€57)" in rispondi(AZIONE=55.0)            # prezzo dimezzato di colpo: uno split, non un crollo
@@ -4086,6 +4792,11 @@ def test_risposta_a_stato():
     assert "ora $170,00" in rispondi(AZIONE=170.0) and "ora $110,00" not in rispondi(AZIONE=110.0)
     del a["ultimo_prezzo"]
     assert "ora $110,00" in rispondi(AZIONE=110.0) and "ora $170,00" not in rispondi(AZIONE=170.0)
+    # Londra: Yahoo dà i pence e la posizione è in sterline; il cambio della sterlina si chiede solo se serve
+    a.update(ticker="SHEL.L", valuta="GBP", scala=100, prezzo_ingresso=25.0, prezzo_ingresso_eur=30.0, ultimo_prezzo=25.0, stop=23.0, sma50=23.0, target=29.0, massimo=25.0, costo_pct=0.6)
+    t = rispondi(**{"SHEL.L": 2600.0, "EURGBP=X": 0.8})
+    assert f"1. SHEL.L · Azione Inc.: {NT.pct((26 / 0.8 / 30 - 1) * 100 - 0.6)} in euro" in t and "ora 26,00 GBP (~€32,50)" in t, t
+    assert "1. SHEL.L · Azione Inc.: " in rispondi(**{"SHEL.L": 2600.0}) and "ora 26,00 GBP" not in rispondi(**{"SHEL.L": 2600.0})          # senza cambio: l'ultimo controllo
     azzera_memoria()
 
 

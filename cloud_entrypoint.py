@@ -6,15 +6,15 @@ Europe/Rome (zoneinfo: ora solare e ora legale comprese) e il calendario delle b
 - 09:15-21:55, a borsa aperta: SCANSIONE intraday a ogni giro (signal_engine.py). Due giri arrivati quasi insieme non
   scansionano due volte: servono almeno 3 minuti dall'ultima scansione, scritta in sent_alerts_today.json. Nell'ultima ora
   di seduta il bot non cerca nuovi ingressi: segue i segnali aperti e manda i promemoria di chiusura (17:15 e 21:40);
-- finestra 18:25-18:45: controllo serale degli INVESTIMENTI di lungo termine (investment_engine.py), prima le vendite e poi
-  gli acquisti. Una volta al giorno: la data è in active_investments.json;
+- 9:45, 10:45 ... 21:45: controllo degli INVESTIMENTI di lungo termine (investment_engine.py), prima le vendite e poi gli
+  acquisti. Una volta l'ora: l'ultimo riuscito è in active_investments.json, uno non riuscito si ripete al giro dopo;
 - finestra 22:25-22:45: ALLENAMENTO serale (daily_trainer.py): risultato del giorno, perché delle perdite, quasi-segnali
   scartati, correzioni e report. Una volta a sera: la data è in bot_state.json;
 - domenica, finestra 17:55-18:20: RIEPILOGO SETTIMANALE con il saldo del conto di prova, gli investimenti attivi e le nuove
   opportunità;
 - sabato, giorni in cui Scalable Capital è chiusa e tutte le altre ore: solo i comandi, poi esce senza scaricare dati.
 I server gratuiti di GitHub possono arrivare tardi. Il lavoro parte al primo giro dentro la finestra; se GitHub salta tutta la
-finestra parte al primo giro dopo, la stessa sera (fino alle 22:24, alle 23:59 e, la domenica, alle 21:59).
+finestra parte al primo giro dopo, la stessa sera (gli investimenti fino alle 22:24, l'allenamento alle 23:59, il riepilogo alle 21:59).
 Nelle settimane in cui l'ora legale americana ed europea non coincidono (circa 3 l'anno) New York apre alle 14:30 di Roma
 invece che alle 15:30 e chiude alle 21:00: gli orari americani si spostano da soli con la seduta.
 I giri non si sovrappongono: su GitHub il gruppo di concorrenza «trading-bot» li mette in fila e qui un file di blocco
@@ -76,7 +76,7 @@ SCALABLE_DA, SCALABLE_FINO = dt.time(7, 30), dt.time(23, 0)              # gette
 SCANSIONE_DA = dt.time(9, 15)
 OGNI_MINUTI = 5                             # una scansione ogni N minuti (15 in un repository privato, a pagamento)
 # Finestre: si parte al primo giro utile, una volta sola. La fine comprende il recupero dei giri di GitHub in ritardo.
-CONTROLLO_DA, CONTROLLO_FINO = dt.time(18, 25), dt.time(22, 24)          # investimenti, dal lunedì al venerdì
+CONTROLLO_DA, CONTROLLO_FINO = dt.time(9, 45), dt.time(22, 24)           # investimenti: 9:45, 10:45 ... 21:45, dal lunedì al venerdì
 ALLENAMENTO_DA, ALLENAMENTO_FINO = dt.time(22, 25), dt.time(23, 59)
 SETTIMANALE_DA, SETTIMANALE_FINO = dt.time(17, 55), dt.time(21, 59)      # riepilogo della domenica
 FINE_ANNO = ((12, 20), (1, 3))              # (mese, giorno): dal 20 dicembre al 3 gennaio, liquidità ridotta
@@ -277,6 +277,17 @@ def mercati_di_ingresso(ora, iniziali=15, finali=60):
     return out
 
 
+def controllo_dovuto(ora, ultimo):
+    """Il controllo degli investimenti da fare all'ora data, scritto "2026-12-23T10:45": uno ogni ora, dalle 9:45 alle 21:45, nei giorni e
+    nelle ore in cui Scalable Capital è aperta. None se è troppo presto o se è già riuscito (ultimo: l'ultimo riuscito)."""
+    banco, q = scalable(ora.date()), ora.replace(minute=CONTROLLO_DA.minute, second=0, microsecond=0)
+    q -= dt.timedelta(hours=int(q > ora))
+    if not banco or not banco[0] <= ora < banco[1] or q.time() < CONTROLLO_DA or ora.time() > CONTROLLO_FINO:
+        return None
+    s = f"{q:%Y-%m-%dT%H:%M}"
+    return None if ultimo and ultimo >= s else s
+
+
 def giorno_di_borsa(giorno):
     """True se quel giorno si può operare: Scalable Capital è aperta, e con lei Xetra."""
     return scalable(giorno) is not None
@@ -313,7 +324,7 @@ def gia_fatto(giorno):
     settimanale e allenamento."""
     inv = leggi_json(INVESTIMENTI)
     inv, oggi = inv if isinstance(inv, dict) else {}, giorno.isoformat()
-    return {"scansione": ultima_scansione(giorno), "investimenti": inv.get("ultimo_controllo") == oggi,
+    return {"scansione": ultima_scansione(giorno), "investimenti": inv.get("ultimo_controllo"),
             "settimanale": inv.get("ultimo_riepilogo") == oggi, "allenamento": memoria()["ultimo_allenamento"] == oggi,
             "quadro": (memoria()["quadro_chiesto"] or "").startswith(oggi)}
 
@@ -346,12 +357,10 @@ def azioni_per(ora, fatto=None):
         else:
             fare.append("scansione")
             motivi.append(f"scansione ogni {OGNI_MINUTI} minuti, aperti: " + ", ".join(sorted(aperti)))
-    if CONTROLLO_DA <= t <= CONTROLLO_FINO and not chiusa:
-        if not fatto["investimenti"]:
-            fare.append("investimenti")
-            motivi.append("controllo serale degli investimenti")
-        else:
-            motivi.append("investimenti già controllati oggi")
+    controllo = controllo_dovuto(ora, fatto["investimenti"])
+    if controllo:
+        fare.append("investimenti")
+        motivi.append(f"controllo degli investimenti delle {controllo[-5:]}")
     return fare, "; ".join(motivi)
 
 
@@ -420,7 +429,7 @@ def testo_conferma(ora, azioni, motivo, scelta, righe_dati=()):
     righe += ["Segreti: " + ", ".join(chiavi), *righe_dati,
               "Riceverai tre tipi di messaggi, riconoscibili dalla prima riga:",
               f"{notifier.INTRADAY}: segnali a leva, da chiudere in giornata",
-              f"{notifier.LUNGO}: COMPRA e VENDI ORA, controllo tra le {CONTROLLO_DA:%H:%M} e le 18:45, riepilogo la domenica alle 18:00 circa",
+              f"{notifier.LUNGO}: COMPRA e VENDI ORA, controllo ogni ora dalle {CONTROLLO_DA:%H:%M} alle 21:45, riepilogo la domenica alle 18:00 circa",
               f"{notifier.SERVIZIO}: messaggi come questo e il report delle {ALLENAMENTO_DA:%H:%M}",
               notifier.AIUTO,
               "Se leggi questo messaggio, Telegram è configurato correttamente."]
@@ -469,7 +478,7 @@ def esegui(azioni, ora, simulata, forza=False):
                 codice = daily_trainer.allena(ora, forza=forza, storico=simulata)
             else:
                 import investment_engine
-                codice = investment_engine.controllo_serale(ora) if azione == "investimenti" else investment_engine.riepilogo(ora)
+                codice = investment_engine.controllo(ora) if azione == "investimenti" else investment_engine.riepilogo(ora)
         except Exception:
             traceback.print_exc()
             codice = 1
@@ -502,7 +511,7 @@ def simula_giornata(giorno, log=print, fonte=None, impara=False):
             log(f"SIMULAZIONE di {GIORNI[giorno.weekday()]} {giorno:%d/%m/%Y} (dati veri di quel giorno, nessun invio)")
             scansioni = 0
             for ora in orari_giri(giorno):
-                fatto = {"scansione": None, "investimenti": True, "settimanale": True, "allenamento": True}
+                fatto = {"scansione": None, "investimenti": "9999", "settimanale": True, "allenamento": True}      # solo le scansioni
                 if "scansione" in azioni_per(ora, fatto)[0]:
                     scansioni += 1
                     hourly_engine.giro(ora, storico=True, fonte=fonte, log=log)

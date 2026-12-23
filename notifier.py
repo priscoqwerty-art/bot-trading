@@ -3,7 +3,7 @@
 Ogni messaggio comincia con un'etichetta che dice a quale operatività appartiene; `invia` rifiuta i testi senza etichetta e
 la ripete in ogni parte dei messaggi lunghi:
   ⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]            segnali, aggiornamenti, Quadro del mercato, promemoria di chiusura
-  🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]      ACQUISTO AZIONE/ETF, VENDI ORA, acquisti in pausa, riepilogo
+  🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]      ACQUISTO AZIONE, VENDI ORA, acquisti in pausa, riepilogo, /stato
   ⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]     report serale, conferma dell'avvio a mano, avvisi di errore
 
 Comandi dalla chat (`ascolta`, all'inizio di ogni giro): /occasioni chiede il Quadro del mercato di adesso, a qualsiasi ora di
@@ -29,8 +29,9 @@ sent_alerts_today.json (salvato nel repository a ogni giro):
 
 Prezzi negli avvisi: i titoli europei in euro (€457,96); quelli americani in dollari con accanto il controvalore in
 euro, $31,67 (~€29,67), al cambio EUR/USD del momento, scritto con la sua ora nel messaggio stesso (se non si scarica
-vale l'ultimo salvato, al massimo di 4 giorni fa); gli indici in punti. Ingresso, stop-loss e target scattano sempre
-sul prezzo del titolo sottostante: gli euro dei titoli americani sono indicativi.
+vale l'ultimo salvato, al massimo di 4 giorni fa); quelli delle altre borse nello stesso modo, 3.120,00 JPY (~€17,05);
+gli indici in punti. Ingresso, stop-loss e target scattano sempre sul prezzo del titolo sottostante: gli euro dei titoli
+in un'altra valuta sono indicativi.
 Con la liquidità ridotta (fine anno, mezze sedute, volumi di mercato sotto il 70% della media) ogni segnale porta la
 scritta AVVISO_LIQUIDITA e la leva massima è 3x.
 
@@ -120,6 +121,17 @@ def _cambio_ok(cambio):
         return False
 
 
+def tasso(valuta, cambio):
+    """Quante unità della valuta vale un euro al cambio dato ({"valore": dollari, "altri": {"GBP": {"valore", "ts"}}}); None se manca."""
+    val = (valuta or "").upper()
+    if val == "EUR":
+        return 1.0
+    if val == "USD":
+        return float(cambio["valore"]) if _cambio_ok(cambio) else None
+    x = ((cambio or {}).get("altri") or {}).get(val)
+    return float(x["valore"]) if x and x["valore"] > 0 else None
+
+
 def cambio_del_momento(stato, leggi, ora, log=print):
     """Il cambio EUR/USD per gli euro accanto ai dollari: quello di adesso (`leggi(ora)`), salvato nello stato; se non si
     scarica, l'ultimo salvato (al massimo 4 giorni fa: la sua data è scritta nel messaggio); altrimenti None."""
@@ -151,8 +163,8 @@ def riga_cambio(cambio):
 
 
 def importo(v, valuta, cambio=None, indice=False):
-    """Un prezzo del sottostante: €457,96 per i titoli in euro; $31,67 (~€29,67) per quelli in dollari, al cambio
-    EUR/USD `cambio` ({"valore": dollari per un euro, "ts", "fonte"}); gli indici in punti, senza conversione."""
+    """Un prezzo del sottostante: €457,96 per i titoli in euro; $31,67 (~€29,67) per quelli in dollari e 3.120,00 JPY (~€17,05)
+    per le altre valute, al cambio `cambio` (tasso()); gli indici in punti, senza conversione."""
     if v is None:
         return "n/d"
     if indice:
@@ -160,9 +172,8 @@ def importo(v, valuta, cambio=None, indice=False):
     val = (valuta or "").upper()
     if val == "EUR":
         return f"€{prezzo(v)}"
-    if val == "USD":
-        return f"${prezzo(v)}" + (f" (~€{prezzo(v / float(cambio['valore']))})" if _cambio_ok(cambio) else "")
-    return f"{prezzo(v)} {valuta}".strip()
+    x = tasso(val, cambio)
+    return (f"${prezzo(v)}" if val == "USD" else f"{prezzo(v)} {val}".strip()) + (f" (~€{prezzo(v / x)})" if x else "")
 
 
 def importo_fascia(lo, hi, valuta, cambio=None, indice=False):
@@ -182,17 +193,20 @@ def importo_fascia(lo, hi, valuta, cambio=None, indice=False):
 
 
 def nota_livelli(valuta, cambio=None, indice=False):
-    """La riga che dice su che cosa scattano i livelli e, per i titoli in dollari, a che cambio sono gli euro."""
+    """La riga che dice su che cosa scattano i livelli e, per i titoli in un'altra valuta, a che cambio sono gli euro."""
     if indice:
         return "I livelli sono valori dell'indice (punti), non prezzi del certificato."
-    if (valuta or "").upper() != "USD":
+    val = (valuta or "").upper()
+    if val in ("", "EUR"):
         return "I livelli scattano sul prezzo del titolo sottostante, non su quello del certificato."
-    if _cambio_ok(cambio):
-        quando = dt.datetime.fromtimestamp(int(cambio.get("ts") or time.time()), CE.ROME)
-        return (f"I livelli scattano sul prezzo del titolo sottostante in dollari; gli euro sono indicativi, al cambio "
-                f"EUR/USD {num(float(cambio['valore']), 4)} ({cambio.get('fonte') or 'Yahoo'}, {quando:%d/%m %H:%M}).")
-    return ("I livelli scattano sul prezzo del titolo sottostante in dollari; controvalore in euro non disponibile "
-            "(cambio EUR/USD non scaricato).")
+    x, moneta = tasso(val, cambio), "dollari" if val == "USD" else val
+    if x:
+        c = cambio if val == "USD" else cambio["altri"][val]
+        quando = dt.datetime.fromtimestamp(int(c.get("ts") or time.time()), CE.ROME)
+        return (f"I livelli scattano sul prezzo del titolo sottostante in {moneta}; gli euro sono indicativi, al cambio "
+                f"EUR/{val} {num(x, 4)} ({c.get('fonte') or 'Yahoo'}, {quando:%d/%m %H:%M}).")
+    return (f"I livelli scattano sul prezzo del titolo sottostante in {moneta}; controvalore in euro non disponibile "
+            f"(cambio EUR/{val} non scaricato).")
 
 
 # ---------------------------------------------------------------- Telegram
@@ -359,7 +373,7 @@ def _risposta_stato(ora, m, log):
     S, P = IE.carica(), PP.carica(ora.date())
     cambio = IE.prezzi_di_adesso(S, ora, log)
     return testo_stato(S["attivi"], PP.riassunto(P, S["attivi"], ora.date()), carica_stato(ora.date()), m, ora, cambio,
-                       IE.REGOLE["posizioni_max"], S["in_pausa_dal"])
+                       IE.REGOLE["posizioni_max"], S["zone"], S["in_attesa"])
 
 
 # ---------------------------------------------------------------- memoria del giorno
@@ -818,91 +832,144 @@ def _analisti(p):
     return f"{chi} {importo(a['target'], p['valuta'])} ({pct((a['target'] / p['prezzo_ingresso'] - 1) * 100, 1)}, {a['fonte']})"
 
 
+def _del_balzo(p):
+    """Il balzo che ha fatto scattare l'acquisto."""
+    b = p["balzo"]
+    return (f"{pct(b['pct'], 1)} nella seduta del {dt.date.fromisoformat(b['giorno']):%d/%m/%Y}, {num(b['sigma'], 1)} volte la sua oscillazione "
+            f"tipica, con {num(b['volume'], 1)} volte i volumi normali")
+
+
+def _dove(p):
+    """La borsa, il paese e la valuta di un titolo."""
+    return ", ".join(x for x in (p.get("borsa"), p.get("paese"), p["valuta"]) if x)
+
+
+def _prova(prova, tipo):
+    """La prova storica in due righe: il tipo di acquisto e il portafoglio intero. prova: investment_engine.PROVA."""
+    x, anni = prova[tipo], prova["anni"][-3:]
+    return [f"Prova storica dal {prova['dal'][:4]} con i titoli che oggi sono grandi (quindi ottimista): {num(x['acquisti'], 0)} acquisti di "
+            f"questo tipo, in guadagno il {num(x['in_guadagno_pct'], 1)}%, in media {pct(x['netto_medio_pct'])} netto in {num(x['sedute_medie'], 0)} "
+            f"sedute, il peggiore {pct(x['peggiore_pct'], 1)}. Può perdere",
+            f"Tutto il portafoglio, in euro: {pct(prova['rendimento_annuo_pct'], 1)} l'anno contro {pct(prova['indice_annuo_pct'], 1)} dell'S&P 500, "
+            f"con una perdita massima del {pct(prova['perdita_massima_pct'], 1)}. Ultimi anni, bot contro S&P 500: "
+            + ", ".join(f"{a} {pct(m, 1)} contro {pct(i, 1)}" for a, m, i in anni)]
+
+
 def testo_compra(p, ora, cambio, prova, conto=10000):
     """COMPRA: p è la posizione che finisce in active_investments.json; prova i numeri della prova storica; conto: quello
     dell'esempio in euro."""
     imp = lambda x: importo(x, p["valuta"], cambio)          # noqa: E731
     var = lambda x: (x / p["prezzo_ingresso"] - 1) * 100          # noqa: E731
-    eur = conto * p["quota_pct"] / 100
-    return "\n".join([
-        f"{LUNGO} -> ACQUISTO AZIONE/ETF",
-        f"COMPRA: {p['ticker']} · {p['nome']} ({p['borsa']}, {p['valuta']}) · {p['settore']} · {ora:%d/%m/%Y} ore {ora:%H:%M}",
-        f"Prezzo di Acquisto: {imp(p['prezzo_ingresso'])}, con un Ordine Limite non oltre {imp(p['limite'])}"
-        + (" (la borsa di questo titolo è già chiusa: lascia l'ordine valido anche domani)" if p["mercato"] == "EU" else ""),
-        f"Stop-Loss strutturale: {imp(p['stop'])} ({pct(var(p['stop']), 1)}), la SMA 50 di oggi",
-        f"Target stimato a 1-3 mesi: {imp(p['target'])} ({pct(var(p['target']), 1)})",
-        f"Quota: {num(p['quota_pct'], 0)}% del conto. Su un conto di €{num(conto, 0)} sono €{num(eur, 0)}: circa "
-        f"{euro(eur * var(p['stop']) / 100)} allo stop e {euro(eur * var(p['target']) / 100)} al target",
-        "Orizzonte: settimane o mesi. Compra direttamente il titolo su Scalable: VIETATI certificati ed ETP a leva",
-        f"Perché: prezzo sopra la SMA 50 ({importo(p['sma50'], p['valuta'])}) e la SMA 200 ({importo(p['sma200'], p['valuta'])}), "
-        f"{pct(p['forza'], 1).replace('%', ' punti')} sull'S&P 500 in 3 mesi, RSI 14 a {num(p['rsi'], 1)}; {_conti(p['conti'])}; {_analisti(p)}",
-        "Quando vendere: il bot lo controlla ogni sera tra le 18:25 e le 18:45 e ti scrive VENDI ORA. Fino ad allora si tiene",
-        f"Prova storica del metodo dal {prova['dal'][:4]}, con i titoli che oggi sono negli indici (quindi ottimista): {num(prova['acquisti'], 0)} "
-        f"acquisti, in guadagno il {num(prova['in_guadagno_pct'], 1)}%, in media {pct(prova['netto_medio_pct'])} netto in "
-        f"{num(prova['sedute_medie'], 0)} sedute, il peggiore {pct(prova['peggiore_pct'], 1)}. Rifatto sera per sera, in euro, contro l'S&P 500: "
-        + ", ".join(f"{a} {pct(m, 1)} contro {pct(i, 1)}" for a, m, i in prova["ultimi_anni"]) + ". Può perdere",
-        nota_livelli(p["valuta"], cambio) if p["valuta"] == "USD" else "Livelli sul prezzo dell'azione in euro.", AVVERTENZA])
+    eur, balzo = conto * p["quota_pct"] / 100, p["tipo"] == "balzo"
+    righe = [
+        f"{LUNGO} -> ACQUISTO AZIONE",
+        f"COMPRA ({'BALZO' if balzo else 'TENDENZA'}): {p['ticker']} · {p['nome']} ({_dove(p)}) · {p['settore']} · {ora:%d/%m/%Y} ore {ora:%H:%M}",
+        f"Prezzo di Acquisto: {imp(p['prezzo_ingresso'])}, con un Ordine Limite non oltre {imp(p['limite'])}",
+        "Su Scalable cercala " + (f"con l'ISIN {p['isin']}" if p["isin"] else "per nome")
+        + ". Se non c'è, o se tra prezzo di acquisto e di vendita passa più dello 0,60%, salta questo acquisto"]
+    if balzo:
+        righe += [
+            "Nessuno stop-loss e nessun target: si vende dopo 20 sedute" + (f", intorno al {dt.date.fromisoformat(p['uscita']):%d/%m/%Y}" if p.get("uscita") else "")
+            + ". Nella prova storica uno stop stretto ha peggiorato il risultato: metti solo soldi che puoi lasciare fermi un mese",
+            f"Quota: {num(p['quota_pct'], 0)}% del conto. Su un conto di €{num(conto, 0)} sono €{num(eur, 0)}: nel caso peggiore della prova "
+            f"storica circa {euro(eur * prova['balzo']['peggiore_pct'] / 100)}"]
+    else:
+        righe += [
+            f"Stop-Loss strutturale: {imp(p['stop'])} ({pct(var(p['stop']), 1)}), la SMA 50 di oggi",
+            f"Target stimato a 1-3 mesi: {imp(p['target'])} ({pct(var(p['target']), 1)})",
+            f"Quota: {num(p['quota_pct'], 0)}% del conto. Su un conto di €{num(conto, 0)} sono €{num(eur, 0)}: circa "
+            f"{euro(eur * var(p['stop']) / 100)} allo stop e {euro(eur * var(p['target']) / 100)} al target"]
+    righe += ["Compra direttamente il titolo su Scalable: VIETATI certificati ed ETP a leva"]
+    if balzo:
+        righe += [f"Perché: {_del_balzo(p)}. Dopo un balzo così, in media un titolo continua a salire un po' più degli altri per qualche settimana",
+                  "Prima di comprare guarda la notizia: se è un'offerta di acquisto (OPA) il prezzo è già fermo vicino all'offerta, salta"]
+    else:
+        righe += [f"Perché: prezzo sopra la SMA 50 ({importo(p['sma50'], p['valuta'])}) e la SMA 200 ({importo(p['sma200'], p['valuta'])}), "
+                  f"{pct(p['forza'], 1).replace('%', ' punti')} sull'S&P 500 in 3 mesi, RSI 14 a {num(p['rsi'], 1)}; {_conti(p['conti'])}; {_analisti(p)}"]
+    return "\n".join(righe + [
+        "Quando vendere: il bot la controlla ogni ora, dalle 9:45 alle 21:45, e ti scrive VENDI ORA. Fino ad allora si tiene",
+        *_prova(prova, p["tipo"]), f"Costi già contati: {num(p['costo_pct'])}% tra acquisto e vendita (spread stimato e tassa sull'acquisto, dove c'è)",
+        nota_livelli(p["valuta"], cambio) if p["valuta"] != "EUR" else "Livelli sul prezzo dell'azione in euro.", AVVERTENZA])
 
 
 def testo_vendi(p, tipo, spiegazione, ora, cambio):
     """VENDI ORA: la regola scattata, il risultato in euro e i prezzi. p: la posizione già aggiornata al prezzo di adesso."""
-    imp = lambda x: importo(x, p["valuta"], cambio)          # noqa: E731
     d = dt.date.fromisoformat(p["data_ingresso"])
-    ingresso = f"{importo(p['prezzo_ingresso'], p['valuta'])}" + (
-        f" (~€{prezzo(p['prezzo_ingresso_eur'])})" if p["valuta"] == "USD" and p.get("prezzo_ingresso_eur") else "")
-    in_eur = (f"{pct(p['rend_eur_pct'])} in euro, cambio e spread compresi: nel conto di prova {euro(p['risultato_eur'])} su "
+    ingresso = importo(p["prezzo_ingresso"], p["valuta"]) + (
+        f" (~€{prezzo(p['prezzo_ingresso_eur'])})" if p["valuta"] != "EUR" and p.get("prezzo_ingresso_eur") else "")
+    in_eur = (f"{pct(p['rend_eur_pct'])} in euro, cambio e costi compresi: nel conto di prova {euro(p['risultato_eur'])} su "
               f"€{num(p['importo_eur'], 0)} investiti"
-              if p.get("rend_eur_pct") is not None else f"{pct(p['rend_pct'])} in {p['valuta']}, spread compreso (cambio non disponibile)")
+              if p.get("rend_eur_pct") is not None else f"{pct(p['rend_pct'])} in {p['valuta']}, costi compresi (cambio non disponibile)")
     return "\n".join([
         f"{LUNGO} -> VENDI ORA",
-        f"VENDI: {p['ticker']} · {p['nome']} ({p['borsa']}, {p['valuta']}) · {ora:%d/%m/%Y} ore {ora:%H:%M}",
+        f"VENDI: {p['ticker']} · {p['nome']} ({_dove(p)}) · {ora:%d/%m/%Y} ore {ora:%H:%M}",
         f"{tipo}: {spiegazione}",
-        f"Prezzo adesso: {imp(p['ultimo_prezzo'])} · comprata il {d:%d/%m/%Y} a {ingresso} · massimo raggiunto {importo(p['massimo'], p['valuta'])}",
+        f"Prezzo adesso: {importo(p['ultimo_prezzo'], p['valuta'], cambio)} · comprata il {d:%d/%m/%Y} a {ingresso} · massimo raggiunto "
+        f"{importo(p['massimo'], p['valuta'])}",
         f"Risultato: {in_eur}",
         "Vendi tutta la posizione su Scalable con un Ordine Limite vicino al prezzo di adesso. Il titolo esce dagli investimenti attivi",
         AVVERTENZA])
 
 
 def _riga_attivo(i, p, cambio):
-    """Un investimento attivo nel riepilogo della domenica."""
+    """Un investimento attivo in /stato e nel riepilogo della domenica."""
     d = dt.date.fromisoformat(p["data_ingresso"])
     if p.get("ultimo_prezzo") is None:
         return f"{i}. {p['ticker']} · {p['nome']}: comprata il {d:%d/%m/%Y} a {importo(p['prezzo_ingresso'], p['valuta'])}, prezzo di adesso non disponibile"
+    righe = (f"{i}. {p['ticker']} · {p['nome']}: {pct(p['rend_eur_pct'])} in euro ({euro(p['risultato_eur'])}). Comprata il {d:%d/%m/%Y} a "
+             f"{importo(p['prezzo_ingresso'], p['valuta'])}, ora {importo(p['ultimo_prezzo'], p['valuta'], cambio)}. ")
+    if p.get("tipo") == "balzo":
+        return righe + ("Balzo: si vende dopo 20 sedute" + (f", intorno al {dt.date.fromisoformat(p['uscita']):%d/%m/%Y}" if p.get("uscita") else ""))
     livello = max(x for x in (p["stop"], p.get("sma50"), p.get("stop_dinamico")) if x)
-    return (f"{i}. {p['ticker']} · {p['nome']}: {pct(p['rend_eur_pct'])} in euro ({euro(p['risultato_eur'])}). Comprata il {d:%d/%m/%Y} a "
-            f"{importo(p['prezzo_ingresso'], p['valuta'])}, ora {importo(p['ultimo_prezzo'], p['valuta'], cambio)}. Si vende sotto "
-            f"{importo(livello, p['valuta'])} ({'stop dinamico' if livello == p.get('stop_dinamico') else 'SMA 50 o stop iniziale'}) o al target "
-            f"{importo(p['target'], p['valuta'])}")
+    return righe + (f"Si vende se chiude sotto {importo(livello, p['valuta'])} "
+                    f"({'stop dinamico' if livello == p.get('stop_dinamico') else 'SMA 50 o stop iniziale'}) o al target {importo(p['target'], p['valuta'])}")
 
 
 def _riga_nuova(p, cambio):
     """Un titolo che passa la selezione, solo da osservare."""
-    return (f"- {p['ticker']} · {p['nome']} ({p['settore']}): {importo(p['prezzo_ingresso'], p['valuta'], cambio)}, target "
-            f"{importo(p['target'], p['valuta'])}, stop {importo(p['stop'], p['valuta'])}; {pct(p['forza'], 1).replace('%', ' punti')} "
-            f"sull'S&P 500 in 3 mesi, RSI 14 a {num(p['rsi'], 1)}; {_conti(p['conti'])}; {_analisti(p)}")
+    testa = f"- {p['ticker']} · {p['nome']} ({p['paese']}, {p['settore']}): {importo(p['prezzo_ingresso'], p['valuta'], cambio)}"
+    if p["tipo"] == "balzo":
+        return f"{testa}; BALZO, {_del_balzo(p)}"
+    return (f"{testa}, target {importo(p['target'], p['valuta'])}, stop {importo(p['stop'], p['valuta'])}; "
+            f"{pct(p['forza'], 1).replace('%', ' punti')} sull'S&P 500 in 3 mesi, RSI 14 a {num(p['rsi'], 1)}; {_conti(p['conti'])}; {_analisti(p)}")
 
 
 def _riga_senza(senza):
     return ["Esclusi perché il target degli analisti non è disponibile: " + ", ".join(senza)] if senza else []
 
 
-def _sotto_media(sp, livello, margine):
-    return (f"l'ultima chiusura dell'S&P 500 ({num(sp)}) è sotto la sua media a 200 sedute"
-            + (f" più il {num(margine, 0)}% chiesto dall'allenamento" if margine else "") + f" ({num(livello)})")
+def _righe_zone(zone):
+    """Dove si può comprare in tendenza: l'ultima chiusura dell'indice di ogni zona rispetto alla sua media a 200 sedute (più il margine
+    dell'allenamento). zone: S["zone"] di investment_engine.py."""
+    if not zone:
+        return []
+    ordine = sorted(zone.values(), key=lambda z: -z["scarto_pct"])
+    margine = ordine[0]["margine_pct"]
+    si, no = [", ".join(f"{z['nome']} {pct(z['scarto_pct'])}" + ("" if k else f" dal {dt.date.fromisoformat(z['dal']):%d/%m}")
+                        for z in ordine if z["compra"] is k) for k in (True, False)]
+    livello = "media a 200 sedute" + (f" più il {num(margine, 0)}% chiesto dall'allenamento" if margine else "")
+    return [f"DOVE COMPRA IN TENDENZA (indice sopra la sua {livello}): {si or 'in nessuna zona, per ora'}",
+            *([f"DOVE È FERMO (indice sotto): {no}"] if no else []), "I balzi si comprano in tutte le zone"]
 
 
-def testo_pausa(nuove, sp, livello, margine, ora, cambio, prova, senza=()):
-    """ACQUISTI IN PAUSA: il filtro di mercato ferma i nuovi acquisti. Parte una volta sola, quando la pausa comincia. livello:
-    la media a 200 sedute, più il margine dell'allenamento."""
+def _righe_attesa(attesa):
+    """I titoli già scelti la cui borsa è chiusa."""
+    if not attesa:
+        return []
+    nomi = [f"{p['ticker']} · {p['nome']} ({p['paese']})" + (f" dalle {dt.datetime.fromisoformat(p['dalle']):%H:%M del %d/%m}" if p["dalle"] else "")
+            for p in attesa]
+    return ["SCELTI, IN ATTESA CHE APRA LA LORO BORSA (non comprare prima del messaggio COMPRA): " + "; ".join(nomi)]
+
+
+def testo_pausa(zone, ora, prova):
+    """ACQUISTI IN TENDENZA IN PAUSA: nessuna zona è sopra la media a 200 sedute. Parte una volta sola, quando la pausa comincia."""
     return "\n".join([
-        f"{LUNGO} -> ACQUISTI IN PAUSA",
-        f"{ora:%d/%m/%Y} ore {ora:%H:%M}: {_sotto_media(sp, livello, margine)}. Finché resta sotto, niente messaggi COMPRA; i titoli già "
-        "in portafoglio si controllano ogni sera come sempre",
+        f"{LUNGO} -> ACQUISTI IN TENDENZA IN PAUSA",
+        f"{ora:%d/%m/%Y} ore {ora:%H:%M}: tutti gli indici sono sotto la loro media a 200 sedute. Finché resta così il bot non compra titoli in "
+        "tendenza; controlla ogni ora i titoli già in portafoglio e compra solo i balzi",
         f"Perché: nella prova storica dal {prova['dal'][:4]}, comprando anche in questi periodi la perdita massima del portafoglio sarebbe stata "
         f"{pct(prova['senza_filtro_perdita_pct'], 1)} invece di {pct(prova['perdita_massima_pct'], 1)}",
-        "Titoli che oggi passano tutte le altre condizioni, SOLO DA OSSERVARE:" if nuove else "Oggi nessun titolo passa tutte le altre condizioni",
-        *[_riga_nuova(p, cambio) for p in nuove], *_riga_senza(senza),
-        "Quando l'S&P 500 torna sopra la media gli acquisti ripartono da soli, con i titoli che passano la selezione quel giorno", AVVERTENZA])
+        *_righe_zone(zone), "Quando un indice torna sopra la media gli acquisti in quella zona ripartono da soli", AVVERTENZA])
 
 
 def _righe_conto(c, periodo):
@@ -919,13 +986,13 @@ def _righe_conto(c, periodo):
 
 
 def _righe_attivi(attivi, posti, cambio):
-    return [f"INVESTIMENTI ATTIVI: {len(attivi)} su {posti}" + (", rendimenti con cambio e spread compresi, senza dividendi e tasse" if attivi else ""),
+    return [f"INVESTIMENTI ATTIVI: {len(attivi)} su {posti}" + (", rendimenti con cambio e costi compresi, senza dividendi e tasse" if attivi else ""),
             *[_riga_attivo(i, p, cambio) for i, p in enumerate(attivi, 1)]]
 
 
-def testo_stato(attivi, conto, stato, m, ora, cambio, posti, acquisti_fermi_dal=None):
+def testo_stato(attivi, conto, stato, m, ora, cambio, posti, zone=None, attesa=()):
     """Risposta a /stato: conto di prova, investimenti attivi e stato dei segnali intraday. conto: paper_portfolio.riassunto();
-    stato: gli avvisi di oggi; m: CE.memoria(); acquisti_fermi_dal: da quando l'S&P 500 sotto la media ferma gli acquisti."""
+    stato: gli avvisi di oggi; m: CE.memoria(); zone e attesa: S["zone"] e S["in_attesa"] di investment_engine.py."""
     ore = stato.get("ogni_ora") or {}
     indici = [p for p in (ore.get("aperte") or {}).values() if p.get("inviato")]
     aperti = sum(1 for s in stato["segnali"].values() if s.get("stato") in APERTI) + len(indici)
@@ -933,34 +1000,31 @@ def testo_stato(attivi, conto, stato, m, ora, cambio, posti, acquisti_fermi_dal=
     return "\n".join([
         f"{LUNGO} -> STATO DEL PORTAFOGLIO", f"{CE.GIORNI[ora.weekday()].capitalize()} {ora:%d/%m/%Y} ore {ora:%H:%M}",
         *_righe_conto(conto, f"Da ieri sera {euro(conto['da_ieri_eur'], d=2)}"), *_righe_attivi(attivi, posti, cambio),
-        *([f"Nuovi acquisti fermi dal {dt.date.fromisoformat(acquisti_fermi_dal):%d/%m/%Y}: l'S&P 500 è sotto la sua media a 200 sedute"]
-          if acquisti_fermi_dal else []),
+        *_righe_attesa(attesa), *_righe_zone(zone),
         "SEGNALI INTRADAY: " + (f"in pausa {dal(m['in_pausa_dal'])}, scrivi /riprendi per riattivarli" if m["paused"] else
                                 f"attivi, oggi {quanti(inviati, 'inviato', 'inviati')} e {quanti(aperti, 'ancora aperto', 'ancora aperti')}. Entrano nel conto la sera, dopo la verifica"),
         *(f"- {p['nome']}: LEVA {p['lato']} {p['leva']}x delle {p['ora']}, si chiude alle {dt.datetime.fromtimestamp(p['esci_ts'], CE.ROME):%H:%M}" for p in indici),
-        *([f"Euro al cambio EUR/USD {num(float(cambio['valore']), 4)}"] if cambio else []), AVVERTENZA])
+        *([f"Euro al cambio EUR/USD {num(tasso('USD', cambio), 4)}"] if tasso("USD", cambio) else []), AVVERTENZA])
 
 
-def testo_riepilogo(attivi, nuove, conto, ora, cambio, prossimo, posti, pausa=None, senza=(), scadenze=()):
+def testo_riepilogo(attivi, nuove, conto, ora, cambio, prossimo, posti, zone=None, senza=(), scadenze=()):
     """Il riepilogo della domenica: saldo del conto di prova, investimenti attivi e nuove opportunità. conto:
-    paper_portfolio.riassunto(). pausa: (S&P 500, livello da superare, margine dell'allenamento) se gli acquisti sono fermi. senza:
-    titoli esclusi perché manca il target degli analisti. scadenze: signal_engine.date_in_scadenza()."""
+    paper_portfolio.riassunto(). zone: _righe_zone(). senza: titoli esclusi perché manca il target degli analisti.
+    scadenze: signal_engine.date_in_scadenza()."""
     righe = [f"{LUNGO} -> RIEPILOGO SETTIMANALE", f"{CE.GIORNI[ora.weekday()].capitalize()} {ora:%d/%m/%Y}",
              *_righe_conto(conto, f"Ultima settimana {euro(conto['settimana_eur'])}"), *_righe_attivi(attivi, posti, cambio)]
-    if pausa:
-        righe.append(f"ACQUISTI IN PAUSA: {_sotto_media(*pausa)}")
+    righe += _righe_zone(zone)
     if nuove:
-        righe.append("NUOVE OPPORTUNITÀ con le ultime chiusure, SOLO DA OSSERVARE: " + (
-            "il messaggio COMPRA parte solo quando la pausa finisce" if pausa else
-            f"se le condizioni valgono ancora, il messaggio COMPRA parte al controllo serale di {CE.GIORNI[prossimo.weekday()]} {prossimo:%d/%m}"))
+        righe.append("NUOVE OPPORTUNITÀ con le ultime chiusure, SOLO DA OSSERVARE: se le condizioni valgono ancora, il messaggio COMPRA parte "
+                     f"{CE.GIORNI[prossimo.weekday()]} {prossimo:%d/%m}, al primo controllo con la loro borsa aperta")
         righe += [_riga_nuova(p, cambio) for p in nuove]
     else:
         righe.append("NUOVE OPPORTUNITÀ: " + ("nessuna, il portafoglio è pieno" if len(attivi) >= posti else "nessun titolo supera tutti i filtri"))
     righe += _riga_senza(senza)
     righe += [f"Da fare: le date {ente} salvate per lo scudo macro arrivano al {d:%d/%m/%Y}. Aggiungi quelle nuove in DECISIONI_TASSI "
               "(signal_engine.py)" for ente, d in scadenze]
-    if cambio:
-        righe.append(f"Euro al cambio EUR/USD {num(float(cambio['valore']), 4)}")
+    if tasso("USD", cambio):
+        righe.append(f"Euro al cambio EUR/USD {num(tasso('USD', cambio), 4)}")
     righe.append(AVVERTENZA)
     return "\n".join(righe)
 

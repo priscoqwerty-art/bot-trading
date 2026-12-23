@@ -433,12 +433,12 @@ def smentite(r, contrarie=()):
     q, side, perso = INVERSIONE["lungo termine" if lungo else "intraday"], 1 if r["lato"] == "LONG" else -1, _f(r["netto_pct"])
     pct, out = NT.pct, []
     if perso > 0:                                                 # il titolo è andato bene: ha perso il dollaro
-        return [("cambio", f"il titolo ha reso {pct(perso)} netto, ma il cambio EUR/USD è passato da {NT.num(_f(r['cambio_ingresso']), 4)} "
+        return [("cambio", f"il titolo ha reso {pct(perso)} netto, ma il cambio EUR/{valuta_di(r)} è passato da {NT.num(_f(r['cambio_ingresso']), 4)} "
                  f"a {NT.num(_f(r['cambio_uscita']), 4)} e in euro il risultato è negativo")]
     if contrarie:
         out.append(("notizia", f"dopo l'ingresso è uscita la notizia «{contrarie[0][:120]}»"))
     if lungo:
-        stop, atr = abs(_f(r["stop"]) / _f(r["prezzo_ingresso"]) - 1) * 100, _f(r.get("atr_pct"))
+        stop, atr = abs((_f(r["stop"]) or 0) / _f(r["prezzo_ingresso"]) - 1) * 100, _f(r.get("atr_pct"))
         if r["esito"].startswith("STOP") and atr and stop < 1.5 * atr:
             out.append(("stop", f"lo stop era a {pct(stop)[1:]} dal prezzo, meno di 1,5 movimenti giornalieri tipici (ATR {pct(atr)[1:]})"))
     else:
@@ -466,6 +466,8 @@ def smentite(r, contrarie=()):
 
 def previsione_di(r):
     """Che cosa aveva previsto il bot all'ingresso, in poche parole."""
+    if r.get("regola") == "BALZO":
+        return f"dopo il balzo il titolo continua a salire per {IE.REGOLE['balzo_sedute']} sedute"
     if r.get("motore") == "lungo termine":
         return (f"tendenza al rialzo, {NT.pct(_f(r['forza_relativa']), 1).replace('%', ' punti')} sull'S&P 500 in 3 mesi, RSI 14 a "
                 f"{NT.num(_f(r['rsi_ieri']), 1)}, target {NT.pct((_f(r['target']) / _f(r['prezzo_ingresso']) - 1) * 100, 1)}")
@@ -506,8 +508,8 @@ def diagnostica(righe, ora, fonte, fonte_lungo=None, log=print):
     if lunghi:
         U = MD.carica_universo()
         for r in lunghi:
-            r.update(indice_rif=IE.RIF, settore_rif=MD.settore_rif(U, r["ticker"]) or "")
-        servono = {r["ticker"] for r in lunghi} | {r["settore_rif"] for r in lunghi if r["settore_rif"]} | {IE.RIF, MD.VIX, MD.TNX}
+            r.update(indice_rif=IE.borsa_di(r["ticker"]).indice, settore_rif=MD.settore_rif(U, r["ticker"]) or "")
+        servono = {r[k] for r in lunghi for k in ("ticker", "indice_rif", "settore_rif") if r[k]} | {MD.VIX, MD.TNX}
         dati = (fonte_lungo or IE.Fonte(log)).giornaliere(sorted(servono))
         for r in lunghi:
             realta_lungo(r, dati)
@@ -523,7 +525,7 @@ NOMI_PARAMETRI = {
     "rvol_min": ("volume relativo minimo", 2, "", 0), "malus_contesto": ("punti tolti se indice o settore non sono allineati", 0, "", 0),
     "stop_x": ("ampiezza dello stop", 1, " volte quella della regola", 0), "soglia_extra": ("soglia dello score", 0, "", SE.SOGLIE_UTENTE["moderato"]),
     "notizie_ore": ("notizie lette nelle ultime ore", 0, "", 0), "forza_min": ("forza relativa minima", 0, " punti", 0),
-    "margine_mercato_pct": ("margine dell'S&P 500 sulla media a 200 sedute", 0, "%", 0)}
+    "margine_mercato_pct": ("margine dell'indice di zona sulla media a 200 sedute", 0, "%", 0)}
 
 
 def testo_modifica(chiave, prima, dopo):
@@ -625,7 +627,7 @@ def correggi(W, righe, oggi):
     ops = [dict(r, _ts=ts(r["data"], r["ora"])) for r in casi_unici(righe, lambda r: r.get("inviato") == "sì")]
     fatte, ferme = _correggi_motore(W, ops, casi, SE.APPRESI, "appresi", oggi)
     lunghi = sorted((dict(r, _ts=ts(r["data_uscita"], r["ora_uscita"])) for r in righe if r.get("motore") == "lungo termine"
-                     and netto(r) is not None), key=lambda r: r["_ts"])
+                     and r.get("regola") != "BALZO" and netto(r) is not None), key=lambda r: r["_ts"])     # i parametri sono della tendenza
     f2, n2 = _correggi_motore(W, lunghi, lunghi, SE.APPRESI_LUNGO, "appresi_lungo", oggi)
     W["storia"] = W["storia"][-100:]
     SE.controlla_pesi(W)

@@ -153,7 +153,7 @@ PESI_BASE = {
 # sul sottostante, meno lo spread. cambio_ingresso e cambio_uscita: EUR/USD, solo per i titoli in dollari. netto_leva_pct,
 # netto_eur e netto_r: in euro, con spread, leva e cambio. Le colonne «_dopo» vanno dall'ingresso all'uscita: variazione % di
 # indice, settore, VIX e Treasury, volume relativo di quelle ore. prove_stop: il netto_pct con lo stop a 1,0, 1,1, 1,2 e 1,3 volte
-# quello della regola. margine_sp200 (lungo termine): quanto l'S&P 500 era sopra la sua media a 200 sedute all'acquisto, in %.
+# quello della regola. margine_sp200 (lungo termine): quanto l'indice della zona era sopra la sua media a 200 sedute all'acquisto, in %.
 COLONNE = ["data", "ora", "ts", "origine", "motore", "ticker", "nome", "mercato", "valuta", "gruppo", "lato", "classe",
            "score", "inviato", "motivo", "regola", "minuti", "rvol", "movimento", "gap", "atr_pct", "rsi_ieri", "beta",
            "forza_relativa", "posizione", "indice_rif", "indice_oggi", "settore_rif", "settore_oggi", "orizzonti", "vix",

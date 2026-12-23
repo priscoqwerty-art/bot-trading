@@ -1,8 +1,8 @@
 """Conto di prova da €10.000 virtuali (rodaggio reale): paper_portfolio.json, salvato nel repository.
 
-Parte dal primo giorno in cui il bot gira e segue tutti gli avvisi mandati, al netto dello 0,20% di spread:
+Parte dal primo giorno in cui il bot gira e segue tutti gli avvisi mandati, al netto dei costi (di norma lo 0,20% di spread):
 - COMPRA: 15% del saldo (8% per ETF e indici) nel titolo, senza leva, al prezzo dell'avviso; VENDI ORA: incassa il risultato in
-  euro, cambio compreso. Lo tiene aggiornato investment_engine.py al controllo serale;
+  euro, con il cambio e i costi stimati di quel titolo. Lo tiene aggiornato investment_engine.py a ogni controllo;
 - segnali intraday a leva: 15% del saldo (8% per gli indici) con la leva dell'avviso. Entrano la sera, dopo la verifica candela
   per candela di daily_trainer.py: solo se il prezzo di ingresso è stato raggiunto davvero, con lo stop, il target o la
   chiusura che si sono verificati e con il cambio EUR/USD di entrata e di uscita;
@@ -96,7 +96,7 @@ def segna_saldo(P, attivi, oggi):
 
 def segna_riferimento(P, sp500, cambio):
     """S&P 500 e cambio EUR/USD del primo controllo, per confrontare il conto con l'indice in euro."""
-    if not P["riferimento"] and sp500 and cambio:
+    if not P["riferimento"] and sp500 and (cambio or {}).get("valore"):
         P["riferimento"] = {"sp500": round(sp500, 2), "cambio": round(float(cambio["valore"]), 5)}
 
 
@@ -116,7 +116,7 @@ def riassunto(P, attivi, oggi, sp500=None, cambio=None):
         netti = [o["netto_eur"] for o in P["operazioni"] if o["motore"] == m]
         motori[m] = {"chiuse": len(netti), "in_guadagno": sum(1 for x in netti if x > 0), "netto_eur": round(sum(netti), 2)}
     rif, indice = P["riferimento"], None
-    if rif and sp500 and cambio:
+    if rif and sp500 and (cambio or {}).get("valore"):
         indice = (sp500 / float(cambio["valore"])) / (rif["sp500"] / rif["cambio"]) * 100 - 100
     return {"dal": P["attivato_il"], "saldo": adesso, "iniziale": inizio, "rend_pct": (adesso / inizio - 1) * 100,
             "settimana_eur": adesso - (prima[-1] if prima else inizio), "da_ieri_eur": adesso - (ieri[-1] if ieri else inizio),

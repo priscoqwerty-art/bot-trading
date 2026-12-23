@@ -6,7 +6,7 @@ run-name: Bot di trading, ${{ inputs.automatico && 'avviato dalla staffetta' || 
 # giri fuori orario esce subito. Un giro di troppo non fa danni: se la scansione è appena stata fatta, esce.
 on:
   schedule:
-    # Lun-Ven: scansione ogni 5 minuti a borsa aperta, investimenti tra le 18:25 e le 18:45, allenamento tra le 22:25 e le 22:45
+    # Lun-Ven: scansione ogni 5 minuti a borsa aperta, investimenti ogni ora dalle 9:45 alle 21:45, allenamento tra le 22:25 e le 22:45
     - cron: '*/5 7-22 * * 1-5'
     # Domenica: riepilogo alle 18:00 di Roma (le 17 UTC d'inverno, le 16 d'estate), al primo giro nella finestra 17:55-18:20
     - cron: '*/10 15-17 * * 0'

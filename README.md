@@ -5,8 +5,8 @@ Il bot gira da solo su GitHub, con il PC spento, e scrive su Telegram. Ha due mo
 - ⚡ **Intraday a leva:** ogni 5 minuti scansiona circa 600 titoli e manda segnali LEVA LONG o LEVA SHORT da chiudere in
   giornata; ogni mezz'ora, dalle 10:00 alle 20:30, cerca un segnale di 3 ore su S&P 500 e Nasdaq 100. Quattro volte al giorno, e ogni
   volta che lo chiedi con `/occasioni`, manda il Quadro del mercato: indici, oro, azioni più forti e più deboli del momento.
-- 🏛️ **Investimenti di lungo termine, senza leva:** ogni sera tra le 18:25 e le 18:45 dice quali azioni comprare e, per quelle
-  già comprate, quando venderle.
+- 🏛️ **Investimenti di lungo termine, senza leva:** ogni ora, dalle 9:45 alle 21:45, guarda circa 980 grandi società di tutto il
+  mondo e dice quali comprare e, per quelle già comprate, quando venderle.
 
 Ogni sera tra le 22:25 e le 22:45 confronta le previsioni con quello che è successo davvero, spiega ogni perdita, controlla i
 segnali scartati per poco e corregge i parametri quando la stessa causa si ripete. Un conto di prova da €10.000 virtuali
@@ -22,11 +22,11 @@ La prima riga dice sempre di che cosa si tratta:
 | Prima riga | Che cosa contiene |
 |---|---|
 | `⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]` | `-> LEVA LONG` o `-> LEVA SHORT`: ingresso, stop-loss, target, leva massima e ora entro cui chiudere. `-> CHIUDI ORA`: stop o target toccato, oppure promemoria di fine seduta. `-> ANNULLA L'ORDINE`: ingresso non raggiunto in tempo. `-> QUADRO DEL MERCATO`: idee LONG e SHORT da osservare. `-> STOP AI NUOVI SEGNALI`: due stop-loss di fila. `-> SEGNALI IN PAUSA` e `-> SEGNALI ATTIVI`: risposte ai comandi. |
-| `🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]` | `-> ACQUISTO AZIONE/ETF`: prezzo, stop-loss, target e quota. `-> VENDI ORA`: motivo e risultato in euro. `-> ACQUISTI IN PAUSA`: mercato debole. `-> STATO DEL PORTAFOGLIO`: risposta a /stato. `-> RIEPILOGO SETTIMANALE`: la domenica. |
+| `🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]` | `-> ACQUISTO AZIONE`: prezzo, ISIN, quota e quando si vende. `-> VENDI ORA`: motivo e risultato in euro. `-> ACQUISTI IN TENDENZA IN PAUSA`: borse deboli in tutto il mondo. `-> STATO DEL PORTAFOGLIO`: risposta a /stato. `-> RIEPILOGO SETTIMANALE`: la domenica. |
 | `⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]` | Report serale, risposta a un comando sconosciuto, conferma dell'avvio a mano, avviso se il bot ha un problema. |
 
-- **Prezzi.** I titoli americani sono in dollari ed euro, al cambio EUR/USD del momento; quelli europei in euro. I livelli
-  scattano sul prezzo del titolo, non su quello del certificato.
+- **Prezzi.** Nella valuta del titolo (dollari, yen, sterline...) e in euro, al cambio del momento. I livelli scattano sul prezzo
+  del titolo, non su quello del certificato.
 - **Niente doppioni.** Gli avvisi già mandati stanno in `sent_alerts_today.json`: un titolo si ripete solo se passa da
   MODERATO a FORTE. È una conferma della stessa operazione: valgono i livelli del primo avviso, senza altro capitale.
 - **Quadro del mercato.** Alle 10:30, 13:30, 16:15 e 19:00, anche se sono già partiti dei segnali: direzione prevista di S&P 500,
@@ -39,7 +39,7 @@ La prima riga dice sempre di che cosa si tratta:
 | Comando | Che cosa fa |
 |---|---|
 | `/occasioni` | Il Quadro del mercato di adesso, a qualsiasi ora in cui si può entrare (09:15-21:00). Con le borse chiuse dice quando si riparte. |
-| `/stato` | Saldo del conto di prova da €10.000 e investimenti attivi, ai prezzi di adesso. |
+| `/stato` | Saldo del conto di prova da €10.000, investimenti attivi ai prezzi di adesso, titoli scelti che aspettano l'apertura della loro borsa, zone del mondo in cui si compra. |
 | `/pausa` | Niente nuovi segnali intraday e niente Quadro. Quelli già aperti si seguono fino alla chiusura, gli investimenti continuano. |
 | `/riprendi` | I segnali intraday ripartono. |
 
@@ -138,37 +138,55 @@ leva 2x costa circa il 14% della cifra investita, cioè circa il 2% del conto.
 
 ## 5. Motore degli investimenti di lungo termine
 
-Azioni comprate direttamente, senza leva, da tenere settimane o mesi. Titoli: S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50.
+Azioni comprate direttamente, senza leva, da tenere settimane. **Titoli:** S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50 e altre 390 grandi
+società di Regno Unito, Svizzera, paesi nordici, resto dell'euro, Canada, Giappone, Hong Kong e Australia: circa 980.
 
-**COMPRA**, dal lunedì al venerdì tra le 18:25 e le 18:45. Servono tutte queste condizioni:
+**A ogni ora si guardano tutti**, anche quelli la cui borsa è chiusa. Si compra e si vende però solo a un prezzo di oggi: Europa dalle 9:45,
+America dalle 16:45, Asia e Australia la mattina, al prezzo di chiusura. Un titolo scelto a borsa chiusa resta in attesa, con il posto
+occupato: lo vedi con `/stato`.
 
-- prezzo > SMA 50 > SMA 200;
-- negli ultimi 3 mesi il titolo è salito più dell'S&P 500;
-- RSI 14 tra 50 e 68;
-- ricavi e utili in crescita sull'anno prima, e utile positivo;
-- target medio degli analisti almeno l'8% sopra il prezzo;
-- S&P 500 sopra la sua media a 200 sedute.
+**COMPRA** per uno di questi due motivi. Prima vengono i balzi.
 
-Vince la forza relativa più alta. Al massimo 2 acquisti a sera, 2 titoli per settore e 5 investimenti attivi, il 15% del conto
-ciascuno (75% in tutto: il resto serve per l'intraday). Stop-loss: la SMA 50 del giorno dell'acquisto. Target a 1-3 mesi: il
-movimento tipico di 63 sedute, almeno l'8% e mai oltre il target degli analisti. Il cambio EUR/USD dell'acquisto resta in
-`active_investments.json`: il rendimento si calcola in euro, cambio compreso.
+1. **BALZO.** Nell'ultima seduta il titolo è salito, più della media della sua zona, di almeno 5 volte la sua oscillazione giornaliera
+   tipica, con almeno 4 volte i volumi normali: quasi sempre conti, accordi o previsioni alzate. Si compra il giorno dopo e **si vende
+   dopo 20 sedute**, senza stop né target: nella prova uno stop stretto peggiora il risultato. Prima di comprare guarda la notizia: con
+   un'offerta di acquisto (OPA) il prezzo resta fermo, e si salta.
+2. **TENDENZA.** Servono tutte queste condizioni:
+   - prezzo > SMA 50 > SMA 200;
+   - negli ultimi 3 mesi il titolo è salito più dell'S&P 500;
+   - RSI 14 tra 50 e 68;
+   - ricavi e utili in crescita sull'anno prima, e utile positivo;
+   - target medio degli analisti almeno l'8% sopra il prezzo;
+   - l'indice della sua zona sopra la media a 200 sedute (S&P 500, Euro Stoxx 50, FTSE 100, SMI, S&P/TSX, Nikkei 225, Hang Seng, ASX 200).
 
-**VENDI ORA**, allo stesso controllo e prima dei nuovi acquisti, alla prima di queste condizioni:
+   Vince la forza relativa più alta. Stop-loss: la SMA 50 del giorno dell'acquisto. Target a 1-3 mesi: il movimento tipico di 63 sedute,
+   almeno l'8% e mai oltre il target degli analisti.
 
-1. **TAKE PROFIT:** target raggiunto, oppure RSI sopra 78.
-2. **TRAILING STOP:** dopo un guadagno di almeno l'8%, prezzo sceso del 4% dal massimo raggiunto.
-3. **STOP-LOSS STRUTTURALE:** ultima chiusura sotto la SMA 50 o sotto lo stop iniziale.
+**Limiti:** 5 investimenti attivi, il 15% del conto ciascuno (75% in tutto: il resto serve per l'intraday), al massimo 3 per motivo e 2
+acquisti al giorno. Tra i titoli in tendenza, 2 per settore e uno per paese fuori dagli Stati Uniti. Mai due volte la stessa società.
 
-**Il filtro sull'S&P 500** non era tra le condizioni richieste: l'ha aggiunto chi ha scritto il bot, perché nella prova storica
-senza di lui la perdita massima passa dal 34,2% al 65,8%. Quando l'indice è sotto la media arriva una volta il messaggio ACQUISTI
-IN PAUSA, con i titoli che passerebbero il resto; le vendite continuano. Per toglierlo, in `investment_engine.py` scrivi
-`"filtro_mercato": False`.
+**VENDI ORA**, allo stesso controllo e prima dei nuovi acquisti. Un balzo si vende dopo 20 sedute. Un titolo in tendenza alla prima di queste
+condizioni:
+
+1. **TAKE PROFIT:** target raggiunto, oppure RSI sopra 78, con il prezzo di adesso.
+2. **TRAILING STOP:** dopo un guadagno di almeno l'8%, una chiusura del 4% sotto il massimo raggiunto.
+3. **STOP-LOSS STRUTTURALE:** una chiusura sotto la SMA 50 o sotto lo stop iniziale.
+
+Gli stop guardano le chiusure e non i prezzi della giornata: su 59.202 acquisti simulati, vendere appena il prezzo li tocca rendeva meno.
+
+**Costi.** Il rendimento è in euro, con il cambio dell'acquisto e della vendita e con i costi stimati di ogni titolo: 0,20% di spread (0,60% se
+non è in euro o in dollari: è una mia ipotesi prudente) e le tasse sull'acquisto di Francia (0,40%), Italia (0,20%) e Spagna (0,20%).
+**Prima di comprare cerca il titolo su Scalable con l'ISIN:** se non c'è, o se tra prezzo di acquisto e di vendita passa più di quanto dice il
+messaggio, salta. Guarda anche i costi che Scalable mostra prima dell'ordine, soprattutto per i titoli inglesi.
+
+**Il filtro sulle zone** non era tra le condizioni richieste: l'ha aggiunto chi ha scritto il bot, perché nella prova storica senza di lui la
+perdita massima passa dal 28,7% al 47,4%. Riguarda solo la tendenza: i balzi si comprano sempre. Se nessuna zona è sopra la media arriva una
+volta il messaggio ACQUISTI IN TENDENZA IN PAUSA. Per toglierlo, in `investment_engine.py` scrivi `"filtro_mercato": False`.
 
 ## 6. Conto di prova e allenamento serale
 
 **Conto di prova** (`paper_portfolio.json`): €10.000 virtuali dal primo giorno in cui il bot gira. Segue tutti gli avvisi, al
-netto dello 0,20% di spread e con l'effetto del cambio EUR/USD, e non mette mai più soldi di quelli che ha. Le operazioni
+netto dei costi stimati (0,20% di spread; per gli investimenti quelli del punto 5) e con l'effetto del cambio, e non mette mai più soldi di quelli che ha. Le operazioni
 intraday entrano solo se il prezzo di ingresso è stato raggiunto davvero. Il saldo arriva ogni sera nel report, la domenica
 nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stato`. Non conta dividendi, tasse e commissioni.
 
@@ -204,8 +222,8 @@ nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stat
    | Stop | ampiezza dello stop | 1,0 | 1,3 volte |
    | Falso breakout | soglia dello score | 65 | 80 |
    | Notizia | ore di notizie lette | 12 | 24 |
-   | Mercato (lungo termine) | margine dell'S&P 500 sulla media | 0% | 3% |
-   | Falso breakout (lungo termine) | forza relativa minima | 0 | 40 punti |
+   | Mercato (lungo termine, solo tendenza) | margine dell'indice di zona sulla media | 0% | 3% |
+   | Falso breakout (lungo termine, solo tendenza) | forza relativa minima | 0 | 40 punti |
 
 6. **Penalità.** Una regola che perde in media negli ultimi 60 giorni perde punti, fino a non mandare più segnali.
 7. **Report** con il risultato netto del giorno in euro, il perché delle perdite, gli shadow trades, le previsioni di ogni ora e i
@@ -257,23 +275,31 @@ Scalable):
   i segnali che contano sono quelli delle tre regole sulle azioni.
 - Con il codice vero sulle 35 sedute dal 13 ottobre al 22 dicembre 2026: 45 operazioni, 60,0% in guadagno, +0,130% in media. Pochi casi.
 
-**Lungo termine.** Prova storica con le stesse regole tecniche, 5 posizioni, costi compresi, senza dividendi:
+**Lungo termine.** Prova storica con le stesse regole tecniche su 974 titoli, 5 posizioni, in euro, cambi e costi compresi, senza dividendi:
 
-| Periodo | Metodo, all'anno | Dopo il 26% di tasse | Perdita massima | Gli stessi titoli sempre in mano | S&P 500 |
+| Periodo | Metodo, all'anno | Dopo il 26% di tasse | Perdita massima | Gli stessi titoli sempre in mano | S&P 500 in euro |
 |---|---|---|---|---|---|
-| 2006-2015 | +13,3% | +9,8% | −21,0% | +12,4% | +4,9% |
-| 2016-2026 | +20,7% | +16,2% | −34,2% | +15,3% | +12,6% |
-| 2006-2026 | +17,0% | +13,1% | −34,2% | +13,9% | +8,8% |
+| 2006-2015 | +16,5% | +12,6% | −22,6% | +12,4% | +5,9% |
+| 2016-2026 | +22,7% | +18,1% | −28,7% | +15,4% | +12,6% |
+| 2006-2026 | +19,6% | +15,3% | −28,7% | +14,0% | +9,4% |
 
-- **I numeri sono più alti del vero:** i titoli sono quelli che OGGI stanno negli indici, cioè quelli andati bene. Dopo le tasse il
-  metodo rende meno degli stessi titoli tenuti fermi.
-- **Il vantaggio sull'S&P 500 non è dimostrato.** La stessa prova 2016-2026 su metà dei titoli presi a sorte, ripetuta 60 volte, rende
-  +12,8% all'anno (valore di mezzo; 8 volte su 10 tra +8,7% e +17,2%) contro +12,6% dell'indice, e lo batte nel 53% delle volte.
-- **Negli ultimi due anni è andato peggio dell'indice:** 2025 +10,4% contro +16,8%, 2026 +6,3% contro +7,4%.
-- **Il motore vero, rifatto sera per sera** con i prezzi delle 18:30, spread e cambio compresi, da febbraio 2024 al 21 dicembre 2026:
-  +39,9% in euro contro +53,4% dell'S&P 500, perdita massima −28,2%, 259 vendite. Anno per anno: 2024 +19,2% contro +26,0%, 2025
-  +13,8% contro +3,1%, 2026 −15,0% contro +18,1%. Con 5 titoli il caso pesa molto: un anno solo dice poco.
-- Va in guadagno circa un acquisto su due (53,0%), in media +1,97%; il peggiore ha perso il 44,5%.
+| Motivo | Acquisti | In guadagno | Guadagno medio | Incertezza | Il peggiore |
+|---|---|---|---|---|---|
+| Tendenza | 839 | 51,8% | +1,94% | ±0,90% | −44,3% |
+| Balzo | 560 | 57,0% | +2,10% | ±0,97% | −43,3% |
+
+- **I numeri sono più alti del vero:** i titoli sono quelli che OGGI sono grandi, cioè quelli andati bene. Il confronto giusto è con gli
+  stessi titoli tenuti sempre in mano, non con l'S&P 500: dopo le tasse il metodo fa poco meglio, con meno perdite.
+- **Il caso pesa.** La prova 2016-2026 su metà dei titoli presi a sorte, ripetuta 40 volte, rende +17,8% all'anno (valore di mezzo; 8 volte su
+  10 tra +12,6% e +24,6%) e, prima delle tasse, batte gli stessi titoli tenuti fermi nel 73% delle volte.
+- **Ci sono anni pessimi:** 2021 −12,3% contro +37,8% dell'S&P 500 in euro, 2022 −5,7% contro −14,4%, 2024 +25,9% contro +31,2%.
+- **I balzi sono la parte più solida, ma il guadagno è piccolo.** La regola è stata scelta su Stati Uniti ed Europa e poi provata su Giappone,
+  Hong Kong, Canada, Australia e paesi nordici, mai guardati prima: 1.042 casi, +1,03% più della media di quelle borse in 20 sedute. In
+  assoluto va in guadagno poco più di un caso su due.
+- **Allargare al mondo aiuta poco il rendimento:** con i soli titoli degli indici +17,7% all'anno, con tutti +19,6%. Serve ad avere
+  occasioni a ogni ora.
+- **Il motore di prima** (solo tendenza, solo S&P 500 come filtro), rifatto sera per sera da febbraio 2024 al 21 dicembre 2026: +39,9% in euro
+  contro +53,4% dell'S&P 500. Quello nuovo, dal vivo, non ha ancora storia: la misura il conto di prova.
 - Crescita dei conti e target degli analisti non hanno uno storico gratuito: nella prova non ci sono.
 
 **Consiglio:** qualche settimana di solo conto di prova, prima di metterci soldi veri.
@@ -285,12 +311,12 @@ Scalable):
 | Lun-Ven, 09:15-22:00 | Scansione ogni 5 minuti se almeno una borsa è aperta |
 | Lun-Ven, 10:00-20:30 | Ogni mezz'ora, previsione a 3 ore su S&P 500, Nasdaq 100 e oro |
 | Lun-Ven, 10:30, 13:30, 16:15 e 19:00 | Quadro del mercato |
-| Lun-Ven, 18:25-18:45 | Controllo degli investimenti: prima le vendite, poi gli acquisti |
+| Lun-Ven, 09:45, 10:45 ... 21:45 | Controllo degli investimenti su tutte le borse: prima le vendite, poi gli acquisti |
 | Lun-Ven, 22:25-22:45 | Allenamento e report |
 | Domenica, 17:55-18:20 | Riepilogo settimanale |
 | Sabato, domenica e giorni in cui Scalable è chiusa, un giro all'ora | Solo i comandi `/occasioni`, `/stato`, `/pausa`, `/riprendi` |
 
-Ogni compito della sera si fa una volta sola: se GitHub ritarda o salta la finestra, parte al primo giro utile della stessa sera.
+Ogni compito si fa una volta sola: se GitHub ritarda o salta la finestra, parte al primo giro utile.
 **Chi avvia i giri.** Il workflow «Staffetta» (`staffetta.py`): nelle ore di lavoro del bot ogni passaggio aspetta 5 minuti, prenota
 il passaggio dopo e avvia il bot. Di notte e nei festivi la staffetta si ferma. La mattina la riavvia il cron di GitHub:
 dalle 5 di Roma (le 6 d'estate) ha un'occasione ogni 5 minuti e gliene basta una. Se parte prima dell'apertura, la staffetta la
@@ -312,6 +338,10 @@ nessun elenco da aggiornare. Quando l'ora legale di Stati Uniti ed Europa è sfa
   Yahoo.
 - **Yahoo è gratuito e senza garanzie.** Se non risponde, il giro si salta e si riprova dopo 5 minuti; dopo tre giri falliti di fila
   arriva un messaggio ⚙️.
+- **Candele mancanti.** La mattina Yahoo lascia vuota la candela di ieri di quasi tutti i titoli: il motore di lungo termine la completa con
+  l'ultimo prezzo o con la chiusura precedente, e la controlla con quelle dei giorni prima. Se non ci riesce, quel titolo aspetta.
+- **Festivi delle altre borse.** Il bot conosce quelli di New York e di Xetra; per Tokyo, Londra e le altre se ne accorge dai dati, perché quel
+  giorno il titolo non scambia. La data di vendita di un balzo può quindi spostarsi di qualche giorno.
 - **Volume relativo.** Confronta il volume di oggi con la media delle ultime 20 sedute alla stessa ora, sempre sulle barre a 5 minuti.
   Il volume giornaliero di Yahoo comprende le aste, che in Europa pesano oltre metà degli scambi, e a seduta aperta ingannerebbe.
 - **Volumi sbagliati di Yahoo.** A seduta aperta, in qualche barra a 5 minuti Yahoo scrive il volume di tutta la giornata: la sera del
@@ -332,7 +362,7 @@ nessun elenco da aggiornare. Quando l'ora legale di Stati Uniti ed Europa è sfa
 | `market_discovery.py` | Universo, prezzi, settori, notizie, cambio. |
 | `signal_engine.py` | Regole intraday, score, protezioni, leva, date di FED e BCE. |
 | `hourly_engine.py`, `hourly_model.json` | Motore di ogni ora su S&P 500, Nasdaq 100 e oro, con il suo modello. |
-| `investment_engine.py` | Investimenti di lungo termine. |
+| `investment_engine.py`, `world_universe.json` | Investimenti di lungo termine, con l'elenco dei titoli fuori dagli indici principali e gli ISIN. |
 | `paper_portfolio.py` | Conto di prova. |
 | `daily_trainer.py` | Verifica, diagnosi, shadow trades, correzioni, report. |
 | `notifier.py` | Testi e invio dei messaggi, comandi. |
@@ -368,7 +398,7 @@ Il controllo degli investimenti di adesso, a secco.
 python3 investment_engine.py --prova-storica
 ```
 
-Rifà la prova storica del motore di lungo termine.
+Rifà la prova storica del motore di lungo termine: scarica le storie dal 2005, circa un minuto.
 
 Variabili d'ambiente: `BOT_ORA="AAAA-MM-GG HH:MM"` (ora di Roma simulata), `BOT_DRY=1` (stampa i messaggi invece di mandarli),
 `BOT_MEMORIA` e `BOT_CACHE` (cartelle della memoria e delle barre), `BOT_MOTORE=diretto` (richieste dirette a Yahoo, senza yfinance).

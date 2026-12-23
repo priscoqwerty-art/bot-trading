@@ -282,6 +282,8 @@ def grafico(sym, rng, intervallo, timeout=TIMEOUT, tentativi=2):
                 A[n[0]] = np.array([q[n][k] for k in keep], dtype=float)
             A["v"] = np.array([vol[k] or 0 for k in keep], dtype=float)
             meta = res.get("meta") or {}
+            if intervallo == "1d":                   # le candele senza prezzi: (epoch, volume), da investment_engine.completa()
+                meta["vuote"] = [(ts[k], vol[k] or 0) for k in sorted(set(range(len(ts))) - set(keep))]
             return volumi_puliti(in_griglia(A), meta) if intervallo == "5m" else A, meta
         except Exception as e:
             err = e
