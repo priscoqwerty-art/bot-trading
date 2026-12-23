@@ -9789,20 +9789,6 @@
     "adv5": 1530963,
     "prec_del": "2026-12-22"
    },
-   "TLN": {
-    "val20": 367114754,
-    "atr14": 17.53115,
-    "rsi14": 66.65,
-    "beta": 1.688,
-    "prec": 421.49,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Talen Energy Corporation",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 754606,
-    "prec_del": "2026-12-22"
-   },
    "BLLN": {
     "val20": 89216675,
     "atr14": 6.25225,
@@ -9901,20 +9887,6 @@
     "adv5": 54188448,
     "prec_del": "2026-12-22"
    },
-   "IONS": {
-    "val20": 113954381,
-    "atr14": 1.3747,
-    "rsi14": 34.03,
-    "beta": 0.318,
-    "prec": 26.73,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Ionis Pharmaceuticals, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 2795672,
-    "prec_del": "2026-12-22"
-   },
    "RIVN": {
     "val20": 393532103,
     "atr14": 0.71929,
@@ -10011,20 +9983,6 @@
     "nome": "Applied Digital Corporation",
     "ctrl": "2026-12-23:giorno",
     "adv5": 26046506,
-    "prec_del": "2026-12-22"
-   },
-   "PVLA": {
-    "val20": 39228564,
-    "atr14": 9.33729,
-    "rsi14": 57.64,
-    "beta": 0.887,
-    "prec": 167.14,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Palvella Therapeutics, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 187742,
     "prec_del": "2026-12-22"
    },
    "LBRT": {
@@ -10167,20 +10125,6 @@
     "adv5": 1902924,
     "prec_del": "2026-12-22"
    },
-   "JMKE": {
-    "val20": 48471595,
-    "atr14": 0.90242,
-    "rsi14": 44.79,
-    "beta": 0.923,
-    "prec": 18.07,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Jersey Mike's Subs Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 2200663,
-    "prec_del": "2026-12-22"
-   },
    "ASX": {
     "val20": 333361257,
     "atr14": 2.22599,
@@ -10221,34 +10165,6 @@
     "nome": "Power Integrations, Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 555613,
-    "prec_del": "2026-12-22"
-   },
-   "MOH": {
-    "val20": 146384922,
-    "atr14": 9.90637,
-    "rsi14": 56.45,
-    "beta": 0.2,
-    "prec": 218.56,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Molina Healthcare, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 478626,
-    "prec_del": "2026-12-22"
-   },
-   "BIP": {
-    "val20": 183712222,
-    "atr14": 1.49367,
-    "rsi14": 65.93,
-    "beta": 0.178,
-    "prec": 48.61,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Brookfield Infrastructure Partners Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 3925489,
     "prec_del": "2026-12-22"
    },
    "NAMS": {
@@ -10293,34 +10209,6 @@
     "adv5": 9850940,
     "prec_del": "2026-12-22"
    },
-   "TNGX": {
-    "val20": 71473327,
-    "atr14": 1.65273,
-    "rsi14": 57.36,
-    "beta": 1.56,
-    "prec": 26.93,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Tango Therapeutics, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 2183584,
-    "prec_del": "2026-12-22"
-   },
-   "STRL": {
-    "val20": 227948778,
-    "atr14": 23.23339,
-    "rsi14": 51.61,
-    "beta": 2.652,
-    "prec": 295.22,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Sterling Infrastructure, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 625650,
-    "prec_del": "2026-12-22"
-   },
    "SONO": {
     "val20": 37089264,
     "atr14": 0.9442,
@@ -10348,9 +10236,79 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 939351,
     "prec_del": "2026-12-22"
+   },
+   "GME": {
+    "val20": 221139882,
+    "atr14": 1.11935,
+    "rsi14": 28.58,
+    "beta": 0.231,
+    "prec": 20.54,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "GameStop Corp.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 7638404,
+    "prec_del": "2026-12-22"
+   },
+   "NESR": {
+    "val20": 27204863,
+    "atr14": 1.07889,
+    "rsi14": 56.11,
+    "beta": 1.899,
+    "prec": 20.78,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "National Energy Services Reunited Corp.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1066922,
+    "prec_del": "2026-12-22"
+   },
+   "VIST": {
+    "val20": 61275166,
+    "atr14": 2.17385,
+    "rsi14": 41.89,
+    "beta": 0.309,
+    "prec": 52.06,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Vista Energy, S.A.B. de C.V.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1102074,
+    "prec_del": "2026-12-22"
+   },
+   "CLF": {
+    "val20": 206154908,
+    "atr14": 0.70638,
+    "rsi14": 58.08,
+    "beta": 1.522,
+    "prec": 12.92,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Cleveland-Cliffs Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 16393056,
+    "prec_del": "2026-12-22"
+   },
+   "FRSH": {
+    "val20": 47255853,
+    "atr14": 0.55487,
+    "rsi14": 31.07,
+    "beta": 0.426,
+    "prec": 10.7,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Freshworks Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 2853591,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T16:58+01:00"
+  "aggiornate": "2026-12-23T17:03+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
