@@ -1,7 +1,9 @@
 {
- "ultimo_update_id": 0,
- "ultimo_comando": null,
+ "ultimo_update_id": 506709366,
+ "ultimo_comando": 1798016997,
  "paused": false,
  "in_pausa_dal": null,
- "ultimo_allenamento": "2026-12-22"
+ "quadro_chiesto": null,
+ "ultimo_allenamento": "2026-12-22",
+ "idee": []
 }
