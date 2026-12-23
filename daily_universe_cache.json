@@ -9929,20 +9929,6 @@
     "adv5": 555859,
     "prec_del": "2026-12-22"
    },
-   "HSAI": {
-    "val20": 21661929,
-    "atr14": 0.88495,
-    "rsi14": 71.21,
-    "beta": 1.868,
-    "prec": 17.39,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Hesai Group",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1447522,
-    "prec_del": "2026-12-22"
-   },
    "GME": {
     "val20": 221139882,
     "atr14": 1.11935,
@@ -10209,20 +10195,6 @@
     "adv5": 5400749,
     "prec_del": "2026-12-22"
    },
-   "TTAN": {
-    "val20": 136001707,
-    "atr14": 4.44294,
-    "rsi14": 41.9,
-    "beta": 0.329,
-    "prec": 68.55,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "ServiceTitan, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1402796,
-    "prec_del": "2026-12-22"
-   },
    "INTA": {
     "val20": 26016278,
     "atr14": 2.13326,
@@ -10249,20 +10221,6 @@
     "nome": "QXO, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 14784871,
-    "prec_del": "2026-12-22"
-   },
-   "KSS": {
-    "val20": 123910140,
-    "atr14": 1.42433,
-    "rsi14": 43.26,
-    "beta": 1.037,
-    "prec": 21.94,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Kohl's Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 3739462,
     "prec_del": "2026-12-22"
    },
    "YOU": {
@@ -10333,20 +10291,6 @@
     "nome": "AppFolio, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 220051,
-    "prec_del": "2026-12-22"
-   },
-   "AGYS": {
-    "val20": 24345730,
-    "atr14": 4.40952,
-    "rsi14": 38.05,
-    "beta": 0.585,
-    "prec": 107.75,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Agilysys, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 151849,
     "prec_del": "2026-12-22"
    },
    "WULF": {
@@ -10503,20 +10447,6 @@
     "adv5": 1438732,
     "prec_del": "2026-12-22"
    },
-   "MBX": {
-    "val20": 100831754,
-    "atr14": 6.05183,
-    "rsi14": 52.29,
-    "beta": 0.758,
-    "prec": 71.16,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MBX Biosciences, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1185640,
-    "prec_del": "2026-12-22"
-   },
    "SMTC": {
     "val20": 269088002,
     "atr14": 9.50316,
@@ -10559,20 +10489,6 @@
     "adv5": 691129,
     "prec_del": "2026-12-22"
    },
-   "GPK": {
-    "val20": 71340794,
-    "atr14": 0.42124,
-    "rsi14": 41.03,
-    "beta": 0.606,
-    "prec": 9.87,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Graphic Packaging Holding Company",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 3685375,
-    "prec_del": "2026-12-22"
-   },
    "OUST": {
     "val20": 65663495,
     "atr14": 2.58185,
@@ -10601,20 +10517,6 @@
     "adv5": 249365,
     "prec_del": "2026-12-22"
    },
-   "LASR": {
-    "val20": 26448578,
-    "atr14": 2.7357,
-    "rsi14": 63.73,
-    "beta": 2.863,
-    "prec": 44.1,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "nLIGHT, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 472455,
-    "prec_del": "2026-12-22"
-   },
    "AERO": {
     "val20": 6081659,
     "atr14": 0.78348,
@@ -10627,20 +10529,6 @@
     "nome": "Grupo Aeromexico, S.A.B. de C.V",
     "ctrl": "2026-12-23:sera",
     "adv5": 310919,
-    "prec_del": "2026-12-22"
-   },
-   "JBTM": {
-    "val20": 58022734,
-    "atr14": 3.86414,
-    "rsi14": 64.75,
-    "beta": 0.421,
-    "prec": 127.69,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "JBT Marel Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 306730,
     "prec_del": "2026-12-22"
    },
    "BSY": {
@@ -10755,20 +10643,6 @@
     "adv5": 1142314,
     "prec_del": "2026-12-22"
    },
-   "KNF": {
-    "val20": 33512232,
-    "atr14": 2.41884,
-    "rsi14": 46.69,
-    "beta": 1.128,
-    "prec": 51.11,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Knife River Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 428100,
-    "prec_del": "2026-12-22"
-   },
    "KEP": {
     "val20": 11624861,
     "atr14": 0.36196,
@@ -10825,20 +10699,6 @@
     "adv5": 1910334,
     "prec_del": "2026-12-22"
    },
-   "CAI": {
-    "val20": 72490683,
-    "atr14": 1.3373,
-    "rsi14": 37.59,
-    "beta": 1.969,
-    "prec": 16.95,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Caris Life Sciences, Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 2899560,
-    "prec_del": "2026-12-22"
-   },
    "DMRA": {
     "val20": 24193464,
     "atr14": 2.099,
@@ -10852,9 +10712,191 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 679876,
     "prec_del": "2026-12-22"
+   },
+   "DAVE": {
+    "val20": 59885119,
+    "atr14": 15.81933,
+    "rsi14": 42.3,
+    "beta": 2.042,
+    "prec": 229.91,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Dave Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 195717,
+    "prec_del": "2026-12-22"
+   },
+   "LSCC": {
+    "val20": 742940372,
+    "atr14": 11.38677,
+    "rsi14": 80.14,
+    "beta": 2.815,
+    "prec": 187.38,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Lattice Semiconductor Corporation",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 4275330,
+    "prec_del": "2026-12-22"
+   },
+   "DFTX": {
+    "val20": 66759464,
+    "atr14": 2.02859,
+    "rsi14": 54.14,
+    "beta": 1.243,
+    "prec": 33.85,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Definium Therapeutics, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1559947,
+    "prec_del": "2026-12-22"
+   },
+   "GCT": {
+    "val20": 40156003,
+    "atr14": 3.76383,
+    "rsi14": 54.29,
+    "beta": 1.128,
+    "prec": 69.19,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "GigaCloud Technology Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 452342,
+    "prec_del": "2026-12-22"
+   },
+   "BBAR": {
+    "val20": 6682356,
+    "atr14": 0.52378,
+    "rsi14": 59.68,
+    "beta": 0.863,
+    "prec": 10.47,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Banco BBVA Argentina S.A.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 647544,
+    "prec_del": "2026-12-22"
+   },
+   "BSP": {
+    "val20": 207577425,
+    "atr14": 2.94397,
+    "rsi14": 48.5,
+    "beta": 0.896,
+    "prec": 41.54,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Bending Spoons S.p.A.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 4187018,
+    "prec_del": "2026-12-22"
+   },
+   "TRVI": {
+    "val20": 27627792,
+    "atr14": 0.7805,
+    "rsi14": 56.38,
+    "beta": 1.06,
+    "prec": 14.94,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Trevi Therapeutics, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1452898,
+    "prec_del": "2026-12-22"
+   },
+   "MAAS": {
+    "val20": 1660942,
+    "atr14": 1.87229,
+    "rsi14": 71.19,
+    "beta": 0.494,
+    "prec": 19.41,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Maase Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 96319,
+    "prec_del": "2026-12-22"
+   },
+   "GDS": {
+    "val20": 47862002,
+    "atr14": 1.12447,
+    "rsi14": 43.61,
+    "beta": 2.427,
+    "prec": 13.17,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "GDS Holdings Limited",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 3580228,
+    "prec_del": "2026-12-22"
+   },
+   "CORZ": {
+    "val20": 181791161,
+    "atr14": 1.02475,
+    "rsi14": 46.13,
+    "beta": 3.027,
+    "prec": 10.92,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Core Scientific, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 13030364,
+    "prec_del": "2026-12-22"
+   },
+   "FIGR": {
+    "val20": 144588907,
+    "atr14": 1.86272,
+    "rsi14": 50.55,
+    "beta": 2.146,
+    "prec": 24.98,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Figure Technology Solutions, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 4117180,
+    "prec_del": "2026-12-22"
+   },
+   "ADMA": {
+    "val20": 35846538,
+    "atr14": 0.5028,
+    "rsi14": 52.04,
+    "beta": -0.373,
+    "prec": 12.94,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "ADMA Biologics, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1842632,
+    "prec_del": "2026-12-22"
+   },
+   "HIMS": {
+    "val20": 148368747,
+    "atr14": 0.99406,
+    "rsi14": 34.69,
+    "beta": 2.204,
+    "prec": 13.13,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Hims & Hers Health, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 9378057,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T20:02+01:00"
+  "aggiornate": "2026-12-23T20:34+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",
