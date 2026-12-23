@@ -9604,19 +9604,6 @@
     "adv5": 155767992,
     "prec_del": "2026-12-22"
    },
-   "CIM-PA": {
-    "val20": 403950,
-    "atr14": 0.39366,
-    "rsi14": 36.2,
-    "beta": 0.289,
-    "prec": 15.3,
-    "data_prec": "2026-12-22",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Chimera Investment Corporation",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 23768
-   },
    "IREN": {
     "val20": 1089100963,
     "atr14": 1.74625,
@@ -9630,19 +9617,6 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 70034423,
     "prec_del": "2026-12-22"
-   },
-   "LKNCY": {
-    "val20": 55511334,
-    "atr14": 1.30565,
-    "rsi14": 50.43,
-    "beta": 0.116,
-    "prec": 35.95,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "OTC Markets OTCID",
-    "nome": "Luckin Coffee Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 343676
    },
    "PPTA": {
     "val20": 23393132,
@@ -9717,20 +9691,6 @@
     "adv5": 7500492,
     "prec_del": "2026-12-22"
    },
-   "SGHC": {
-    "val20": 26581391,
-    "atr14": 0.39836,
-    "rsi14": 52.13,
-    "beta": 0.364,
-    "prec": 11.295,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Super Group (SGHC) Limited",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1942647,
-    "prec_del": "2026-12-22"
-   },
    "TECK": {
     "val20": 167162310,
     "atr14": 2.14305,
@@ -9758,9 +9718,79 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 555859,
     "prec_del": "2026-12-22"
+   },
+   "CDNA": {
+    "val20": 147909823,
+    "atr14": 4.69797,
+    "rsi14": 65.83,
+    "beta": 1.285,
+    "prec": 86.16,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "CareDx, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1169685,
+    "prec_del": "2026-12-22"
+   },
+   "GDS": {
+    "val20": 47862002,
+    "atr14": 1.12447,
+    "rsi14": 43.61,
+    "beta": 2.427,
+    "prec": 13.17,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "GDS Holdings Limited",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 3580228,
+    "prec_del": "2026-12-22"
+   },
+   "BMNR": {
+    "val20": 516330520,
+    "atr14": 1.0647,
+    "rsi14": 43.13,
+    "beta": 3.069,
+    "prec": 12.73,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Bitmine Immersion Technologies, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 34976174,
+    "prec_del": "2026-12-22"
+   },
+   "BTU": {
+    "val20": 41708741,
+    "atr14": 0.79863,
+    "rsi14": 48.48,
+    "beta": 1.049,
+    "prec": 16.47,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Peabody Energy Corporation",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1958113,
+    "prec_del": "2026-12-22"
+   },
+   "OLLI": {
+    "val20": 172759443,
+    "atr14": 4.14996,
+    "rsi14": 57.23,
+    "beta": 0.53,
+    "prec": 95.99,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Ollie's Bargain Outlet Holdings, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1463447,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T15:45+01:00"
+  "aggiornate": "2026-12-23T15:50+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
