@@ -10382,10 +10382,447 @@
   "DG.PA": "Industrials|Engineering & Construction",
   "NOKIA.HE": "Technology|Communication Equipment",
   "ENGI.PA": "Utilities|Utilities—Diversified",
-  "REC.MI": ""
+  "REC.MI": "",
+  "HAG.DE": "Industrials|Aerospace & Defense",
+  "DLG.MI": "Consumer Cyclical|Furnishings, Fixtures & Appliances",
+  "REY.MI": "Technology|Information Technology Services",
+  "BVI.PA": "Industrials|Consulting Services",
+  "AMS.MC": "Technology|Information Technology Services",
+  "SRT3.DE": "Healthcare|Medical Instruments & Supplies",
+  "RED.MC": "Utilities|Utilities—Regulated Electric"
  },
  "conti": {
   "data": "2026-12-23",
   "eventi": {}
+ },
+ "lungo": {
+  "data": "2026-12-23",
+  "conti": {
+   "IMB.L": {
+    "ricavi": -0.7404893400388757,
+    "utili": -20.742441637964028,
+    "utile": 2071000000.0,
+    "periodo": "2025-09-30",
+    "tipo": "anno"
+   },
+   "SAN.PA": {
+    "ricavi": 16.165353064178863,
+    "utili": 7.815845824411134,
+    "utile": 3021000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "G24.DE": {
+    "ricavi": 14.694529787760002,
+    "utili": 48.07962789320436,
+    "utile": 240043000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "KOG.OL": {
+    "ricavi": 28.050957481337228,
+    "utili": 55.15021459227468,
+    "utile": 7953000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "ARGX.BR": {
+    "ricavi": 52.70629991126885,
+    "utili": 47.093023255813954,
+    "utile": 506000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "QBE.AX": {
+    "ricavi": 4.0597492664710595,
+    "utili": 21.247892074198987,
+    "utile": 2157000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "HAG.DE": {
+    "ricavi": 17.766497461928935,
+    "utili": 341.66666666666663,
+    "utile": 53000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "CPG.L": {
+    "ricavi": 9.685253083186515,
+    "utili": 33.04843304843305,
+    "utile": 1868000000.0,
+    "periodo": "2025-09-30",
+    "tipo": "anno"
+   },
+   "EXPN.L": {
+    "ricavi": 12.255749036288714,
+    "utili": 28.81646655231561,
+    "utile": 1502000000.0,
+    "periodo": "2026-03-31",
+    "tipo": "anno"
+   },
+   "TRYG.CO": {
+    "ricavi": -2.477234896700284,
+    "utili": 9.871534820824882,
+    "utile": 1625000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "PHIA.AS": {
+    "ricavi": 2.115295211529521,
+    "utili": -85.32608695652173,
+    "utile": 27000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "CAP.PA": {
+    "ricavi": 1.6699855177407674,
+    "utili": -4.189108318372233,
+    "utile": 1601000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "GIVN.SW": {
+    "ricavi": 0.809498111171074,
+    "utili": -1.743119266055046,
+    "utile": 1071000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "DLG.MI": {
+    "ricavi": 7.653565998774649,
+    "utili": 18.939820814785595,
+    "utile": 84433000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "REY.MI": {
+    "ricavi": 12.944284141355581,
+    "utili": 9.88374059832433,
+    "utile": 97446000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "BVI.PA": {
+    "ricavi": 3.613260907881876,
+    "utili": 3.2665964172813484,
+    "utile": 588000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "IAG.AX": {
+    "ricavi": 8.13984700040263,
+    "utili": -24.797645327446652,
+    "utile": 1022000000.0,
+    "periodo": "2026-06-30",
+    "tipo": "anno"
+   },
+   "UHR.SW": {
+    "ricavi": -6.755753526354863,
+    "utili": -98.44559585492227,
+    "utile": 3000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "CARL-B.CO": {
+    "ricavi": 18.77591286611297,
+    "utili": -34.6752961825362,
+    "utile": 5955000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "RAND.AS": {
+    "ricavi": -4.332144929939474,
+    "utili": 143.08943089430895,
+    "utile": 299000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "OR.PA": {
+    "ricavi": 1.2997047379894588,
+    "utili": -4.392466490863982,
+    "utile": 6127200000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "SOBI.ST": {
+    "ricavi": 8.495024397740808,
+    "utili": -87.6962676962677,
+    "utile": 478000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "TEN.MI": {
+    "ricavi": 4.170690430940117,
+    "utili": 14.227923193940237,
+    "utile": 509107000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "AMS.MC": {
+    "ricavi": 6.4453005564728185,
+    "utili": 5.709534368070954,
+    "utile": 381400000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "AKZA.AS": {
+    "ricavi": -5.162916627765848,
+    "utili": 17.15867158671587,
+    "utile": 635000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "CPR.MI": {
+    "ricavi": -0.6091602058766044,
+    "utili": 71.77579365079364,
+    "utile": 346300000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "SRT3.DE": {
+    "ricavi": 4.655840506403999,
+    "utili": 84.4047619047619,
+    "utile": 154900000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "IBE.MC": {
+    "ricavi": 2.5309388666604633,
+    "utili": 11.99215965787598,
+    "utile": 6285000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "ERIC-B.ST": {
+    "ricavi": 5.759348494816765,
+    "utili": -47.923580590187456,
+    "utile": 5806000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "SUN.AX": {
+    "ricavi": -0.8816855753646679,
+    "utili": -43.664289632473945,
+    "utile": 1027000000.0,
+    "periodo": "2026-06-30",
+    "tipo": "anno"
+   },
+   "TCL.AX": {
+    "ricavi": 3.3156498673740056,
+    "utili": 175.18796992481202,
+    "utile": 366000000.0,
+    "periodo": "2026-06-30",
+    "tipo": "anno"
+   },
+   "MUV2.DE": {
+    "ricavi": 11.642294713160855,
+    "utili": 6.596051998074145,
+    "utile": 2214000000.0,
+    "periodo": "2026-06-30",
+    "tipo": "trimestre"
+   },
+   "HNR1.DE": {
+    "ricavi": 10.56126673106113,
+    "utili": 6.745543945912723,
+    "utile": 694700000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "SCHP.SW": {
+    "ricavi": -0.6896551724137931,
+    "utili": 2.857142857142857,
+    "utile": 252000000.0,
+    "periodo": "2026-06-30",
+    "tipo": "trimestre"
+   },
+   "AMP.MI": {
+    "ricavi": -0.561836694627063,
+    "utili": -37.173084595594815,
+    "utile": 91334000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "BT-A.L": {
+    "ricavi": -3.4581000098241477,
+    "utili": 2.1821631878557874,
+    "utile": 1077000000.0,
+    "periodo": "2026-03-31",
+    "tipo": "anno"
+   },
+   "PPL.TO": {
+    "ricavi": 21.66387493020659,
+    "utili": 99.3006993006993,
+    "utile": 570000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "ORG.AX": {
+    "ricavi": -9.872648673910502,
+    "utili": 6.351351351351352,
+    "utile": 1574000000.0,
+    "periodo": "2026-06-30",
+    "tipo": "anno"
+   },
+   "TRP.TO": {
+    "ricavi": 8.801295896328295,
+    "utili": 65.46310832025117,
+    "utile": 1054000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "VIE.PA": {
+    "ricavi": -0.6623109281303141,
+    "utili": 10.837887067395265,
+    "utile": 1217000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "RED.MC": {
+    "ricavi": 4.096903533048469,
+    "utili": 37.23964411922766,
+    "utile": 505643000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "MRK.DE": {
+    "ricavi": 5.810455058292591,
+    "utili": -50.110864745011085,
+    "utile": 450000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "ALV.DE": {
+    "ricavi": -12.105977577799004,
+    "utili": -2.212855637513172,
+    "utile": 2784000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "ESSITY-B.ST": {
+    "ricavi": -4.8452035782501754,
+    "utili": -39.41018766756032,
+    "utile": 12656000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "SGSN.SW": {
+    "ricavi": 2.2225493082131296,
+    "utili": 14.974182444061961,
+    "utile": 668000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "ENEL.MI": {
+    "ricavi": 26.40539871223378,
+    "utili": 4.59070796460177,
+    "utile": 1891000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "GJF.OL": {
+    "ricavi": 10.725541168208755,
+    "utili": 27.538177220114772,
+    "utile": 6556100000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "ROP.SW": {
+    "ricavi": 1.5401875150252424,
+    "utili": 55.61193669203818,
+    "utile": 12880000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "IFC.TO": {
+    "ricavi": -6.269592476489027,
+    "utili": -34.72706155632984,
+    "utile": 562000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "CSL.AX": {
+    "ricavi": 1.7368762151652624,
+    "utili": -185.9093937375083,
+    "utile": -2579000000.0,
+    "periodo": "2026-06-30",
+    "tipo": "anno"
+   },
+   "ASSA-B.ST": {
+    "ricavi": 1.4963839053821872,
+    "utili": -5.997825947950637,
+    "utile": 14701000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "DB1.DE": {
+    "ricavi": 5.097536665242774,
+    "utili": 2.4127310061601643,
+    "utile": 1995000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "STO.AX": {
+    "ricavi": -8.382679496669134,
+    "utili": -33.169934640522875,
+    "utile": 818000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "FRE.DE": {
+    "ricavi": 4.186025325680969,
+    "utili": 168.3651804670913,
+    "utile": 1264000000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "FTS.TO": {
+    "ricavi": 6.024506466984343,
+    "utili": 15.081206496519723,
+    "utile": 496000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "NG.L": {
+    "ricavi": -3.759930351507237,
+    "utili": 11.681598897312199,
+    "utile": 3241000000.0,
+    "periodo": "2026-03-31",
+    "tipo": "anno"
+   },
+   "ITX.MC": {
+    "ricavi": 9.144103937320242,
+    "utili": 8.00807537012113,
+    "utile": 1605000000.0,
+    "periodo": "2026-07-31",
+    "tipo": "trimestre"
+   },
+   "BAYN.DE": {
+    "ricavi": 4.068322981366459,
+    "utili": 30.218068535825545,
+    "utile": -672000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "REA.AX": {
+    "ricavi": 4.3090484832771585,
+    "utili": -18.631066528986576,
+    "utile": 551600000.0,
+    "periodo": "2026-06-30",
+    "tipo": "anno"
+   }
+  },
+  "analisti": {
+   "SAN.PA": {
+    "target": 110.98095,
+    "numero": 21,
+    "fonte": "Yahoo"
+   },
+   "G24.DE": {
+    "target": 108.01667,
+    "numero": 18,
+    "fonte": "Yahoo"
+   }
+  }
  }
 }

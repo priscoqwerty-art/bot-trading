@@ -10,10 +10,21 @@
  "stop_di_fila": [],
  "sospeso": null,
  "pausa": null,
- "invii": [],
+ "invii": [
+  {
+   "ora": "09:46",
+   "tipo": "COMPRA",
+   "ticker": "SAN.PA"
+  },
+  {
+   "ora": "09:46",
+   "tipo": "COMPRA",
+   "ticker": "G24.DE"
+  }
+ ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-23T09:41+01:00",
+ "ultima_scansione": "2026-12-23T09:46+01:00",
  "cambio": {
   "valore": 1.070778489112854,
   "ts": 1797969374,

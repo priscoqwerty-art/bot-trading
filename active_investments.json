@@ -1,11 +1,210 @@
 {
- "ultimo_controllo": "2026-12-22",
+ "ultimo_controllo": "2026-12-23T09:45",
  "ultimo_riepilogo": null,
- "in_pausa_dal": "2026-12-22",
+ "in_pausa_dal": null,
  "cambio": {
-  "valore": 1.0707,
-  "ts": 1797966188,
-  "fonte": "Yahoo"
+  "valore": 1.0684,
+  "ts": 1798015570,
+  "fonte": "Yahoo",
+  "altri": {
+   "GBP": {
+    "valore": 0.8365,
+    "ts": 1798015607
+   },
+   "CHF": {
+    "valore": 0.9252,
+    "ts": 1798015607
+   },
+   "SEK": {
+    "valore": 11.2445,
+    "ts": 1798015607
+   },
+   "DKK": {
+    "valore": 7.4756,
+    "ts": 1798015595
+   },
+   "NOK": {
+    "valore": 10.637,
+    "ts": 1798015607
+   },
+   "CAD": {
+    "valore": 1.5344,
+    "ts": 1798015606
+   },
+   "JPY": {
+    "valore": 172.764,
+    "ts": 1798015607
+   },
+   "HKD": {
+    "valore": 8.3699,
+    "ts": 1798015606
+   },
+   "AUD": {
+    "valore": 1.645,
+    "ts": 1798015608
+   }
+  }
  },
- "attivi": []
+ "attivi": [
+  {
+   "ticker": "SAN.PA",
+   "tipo": "tendenza",
+   "nome": "Sanofi",
+   "isin": "FR0000120578",
+   "paese": "Francia",
+   "mercato": "EU",
+   "borsa": "Paris",
+   "valuta": "EUR",
+   "scala": 1,
+   "settore": "Healthcare",
+   "data_ingresso": "2026-12-23",
+   "ora_ingresso": "09:46",
+   "prezzo_ingresso": 99.62,
+   "prezzo_ingresso_eur": 99.62,
+   "cambio_ingresso": null,
+   "limite": 100.6162,
+   "costo_pct": 0.6,
+   "commissioni_eur": 1.98,
+   "stop": 88.3946,
+   "stop_eur": 88.3946,
+   "target": 110.981,
+   "target_eur": 110.981,
+   "massimo": 99.62,
+   "massimo_il": "2026-12-23",
+   "quota_pct": 15,
+   "importo_eur": 1500.0,
+   "margine_sp200": 0.51,
+   "sma50": 88.3946,
+   "sma200": 79.2102,
+   "rsi": 67.0,
+   "forza": 43.9,
+   "conti": {
+    "ricavi": 16.165353064178863,
+    "utili": 7.815845824411134,
+    "utile": 3021000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
+   },
+   "target_analisti": 110.98095,
+   "analisti": {
+    "target": 110.98095,
+    "numero": 21,
+    "fonte": "Yahoo"
+   },
+   "balzo": null,
+   "uscita": null,
+   "chiusura_rif": 99.3,
+   "data_rif": "2026-12-22"
+  },
+  {
+   "ticker": "G24.DE",
+   "tipo": "tendenza",
+   "nome": "Scout24 SE",
+   "isin": "DE000A12DM80",
+   "paese": "Germania",
+   "mercato": "EU",
+   "borsa": "XETRA",
+   "valuta": "EUR",
+   "scala": 1,
+   "settore": "Communication Services",
+   "data_ingresso": "2026-12-23",
+   "ora_ingresso": "09:46",
+   "prezzo_ingresso": 91.15,
+   "prezzo_ingresso_eur": 91.15,
+   "cambio_ingresso": null,
+   "limite": 92.0615,
+   "costo_pct": 0.2,
+   "commissioni_eur": 1.98,
+   "stop": 86.401,
+   "stop_eur": 86.401,
+   "target": 106.2695,
+   "target_eur": 106.2695,
+   "massimo": 91.15,
+   "massimo_il": "2026-12-23",
+   "quota_pct": 15,
+   "importo_eur": 1500.0,
+   "margine_sp200": 0.51,
+   "sma50": 86.401,
+   "sma200": 75.8152,
+   "rsi": 63.0,
+   "forza": 40.4,
+   "conti": {
+    "ricavi": 14.694529787760002,
+    "utili": 48.07962789320436,
+    "utile": 240043000.0,
+    "periodo": "2025-12-31",
+    "tipo": "anno"
+   },
+   "target_analisti": 108.01667,
+   "analisti": {
+    "target": 108.01667,
+    "numero": 18,
+    "fonte": "Yahoo"
+   },
+   "balzo": null,
+   "uscita": null,
+   "chiusura_rif": 90.75,
+   "data_rif": "2026-12-22"
+  }
+ ],
+ "zone": {
+  "^GSPC": {
+   "nome": "S&P 500",
+   "compra": false,
+   "scarto_pct": -0.45,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  },
+  "^STOXX50E": {
+   "nome": "Euro Stoxx 50",
+   "compra": true,
+   "scarto_pct": 0.51,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  },
+  "^FTSE": {
+   "nome": "FTSE 100",
+   "compra": true,
+   "scarto_pct": 2.1,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  },
+  "^SSMI": {
+   "nome": "SMI",
+   "compra": true,
+   "scarto_pct": 6.71,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  },
+  "^GSPTSE": {
+   "nome": "S&P/TSX",
+   "compra": true,
+   "scarto_pct": 0.05,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  },
+  "^N225": {
+   "nome": "Nikkei 225",
+   "compra": false,
+   "scarto_pct": -3.93,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  },
+  "^HSI": {
+   "nome": "Hang Seng",
+   "compra": false,
+   "scarto_pct": -8.26,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  },
+  "^AXJO": {
+   "nome": "ASX 200",
+   "compra": true,
+   "scarto_pct": 1.55,
+   "margine_pct": 0,
+   "dal": "2026-12-23"
+  }
+ },
+ "in_attesa": [],
+ "venduti": []
 }
