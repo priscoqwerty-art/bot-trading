@@ -10279,20 +10279,6 @@
     "adv5": 1402796,
     "prec_del": "2026-12-22"
    },
-   "WING": {
-    "val20": 136230701,
-    "atr14": 8.72256,
-    "rsi14": 51.31,
-    "beta": 0.462,
-    "prec": 150.68,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Wingstop Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 690366,
-    "prec_del": "2026-12-22"
-   },
    "INTA": {
     "val20": 26016278,
     "atr14": 2.13326,
@@ -10475,20 +10461,6 @@
     "adv5": 45047171,
     "prec_del": "2026-12-22"
    },
-   "ACAD": {
-    "val20": 38625711,
-    "atr14": 0.78187,
-    "rsi14": 47.88,
-    "beta": 0.045,
-    "prec": 18.0,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Acadia Pharmaceuticals Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1451362,
-    "prec_del": "2026-12-22"
-   },
    "KD": {
     "val20": 47781500,
     "atr14": 0.83315,
@@ -10515,20 +10487,6 @@
     "nome": "Annaly Capital Management, Inc.",
     "ctrl": "2026-12-23:sera",
     "adv5": 10332234,
-    "prec_del": "2026-12-22"
-   },
-   "GRND": {
-    "val20": 29547233,
-    "atr14": 0.75428,
-    "rsi14": 77.55,
-    "beta": 0.492,
-    "prec": 18.44,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Grindr Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1438732,
     "prec_del": "2026-12-22"
    },
    "CNH": {
@@ -10601,34 +10559,6 @@
     "adv5": 10590833,
     "prec_del": "2026-12-22"
    },
-   "MKSI": {
-    "val20": 258156436,
-    "atr14": 12.46978,
-    "rsi14": 50.67,
-    "beta": 2.622,
-    "prec": 195.13,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MKS Inc.",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 987429,
-    "prec_del": "2026-12-22"
-   },
-   "SMTC": {
-    "val20": 269088002,
-    "atr14": 9.50316,
-    "rsi14": 57.18,
-    "beta": 3.294,
-    "prec": 117.24,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Semtech Corporation",
-    "ctrl": "2026-12-23:sera",
-    "adv5": 1854699,
-    "prec_del": "2026-12-22"
-   },
    "TLN": {
     "val20": 367114754,
     "atr14": 17.53115,
@@ -10684,9 +10614,65 @@
     "ctrl": "2026-12-23:sera",
     "adv5": 1147843,
     "prec_del": "2026-12-22"
+   },
+   "SGHC": {
+    "val20": 26581391,
+    "atr14": 0.39836,
+    "rsi14": 52.13,
+    "beta": 0.364,
+    "prec": 11.3,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Super Group (SGHC) Limited",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1942647,
+    "prec_del": "2026-12-22"
+   },
+   "CALY": {
+    "val20": 40693817,
+    "atr14": 0.63646,
+    "rsi14": 50.67,
+    "beta": 0.844,
+    "prec": 16.96,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Callaway Golf Company",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 1626628,
+    "prec_del": "2026-12-22"
+   },
+   "KVYO": {
+    "val20": 129753473,
+    "atr14": 1.21776,
+    "rsi14": 39.49,
+    "beta": 0.738,
+    "prec": 19.22,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Klaviyo, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 4297249,
+    "prec_del": "2026-12-22"
+   },
+   "FIG": {
+    "val20": 196591224,
+    "atr14": 0.96747,
+    "rsi14": 30.83,
+    "beta": 1.57,
+    "prec": 14.28,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Figma, Inc.",
+    "ctrl": "2026-12-23:sera",
+    "adv5": 9842171,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T18:59+01:00"
+  "aggiornate": "2026-12-23T19:04+01:00"
  },
  "profili": {
   "data_rif": "2026-12-23",

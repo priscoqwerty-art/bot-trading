@@ -222,36 +222,36 @@
  },
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "18:30",
-   "ORO": "18:30"
+   "INDICI USA": "19:00",
+   "ORO": "19:00"
   },
   "previsioni": {
    "ES=F": {
     "atteso": 0.0058,
-    "sigma": 1.6531,
-    "prezzo": 7399.25,
-    "ts": 1798046400,
-    "oggi": 0.0981,
-    "ora": 0.1116,
-    "sma50": -1.7692
+    "sigma": 1.6534,
+    "prezzo": 7415.75,
+    "ts": 1798048200,
+    "oggi": 0.3111,
+    "ora": 0.2738,
+    "sma50": -1.766
    },
    "NQ=F": {
-    "atteso": 0.0144,
-    "sigma": 2.4068,
-    "prezzo": 27931.0,
-    "ts": 1798046400,
-    "oggi": 0.2494,
-    "ora": 0.0045,
-    "sma50": -1.3612
+    "atteso": 0.0151,
+    "sigma": 2.4084,
+    "prezzo": 28017.5,
+    "ts": 1798048200,
+    "oggi": 0.5599,
+    "ora": 0.2998,
+    "sma50": -1.3619
    },
    "GC=F": {
     "atteso": 0.0134,
-    "sigma": 1.7263,
-    "prezzo": 3616.2,
-    "ts": 1798046400,
-    "oggi": -0.2345,
-    "ora": 0.5869,
-    "sma50": -7.3827
+    "sigma": 1.7268,
+    "prezzo": 3623.0,
+    "ts": 1798048200,
+    "oggi": -0.0469,
+    "ora": 0.5718,
+    "sma50": -7.3831
    }
   },
   "aperte": {},
@@ -261,7 +261,8 @@
  "quadri": {
   "10:30": "10:33",
   "13:30": "13:32",
-  "16:15": "16:15"
+  "16:15": "16:15",
+  "19:00": "19:04"
  },
  "idee": {
   "UNI.MI LONG": {
@@ -299,6 +300,42 @@
    "mercato": "US",
    "prezzo": 98.32,
    "stop": 100.45364
+  },
+  "MP LONG": {
+   "ts": 1798049094,
+   "mercato": "US",
+   "prezzo": 45.18,
+   "stop": 42.64819
+  },
+  "MRP LONG": {
+   "ts": 1798049094,
+   "mercato": "US",
+   "prezzo": 23.77,
+   "stop": 23.0105
+  },
+  "SPCX LONG": {
+   "ts": 1798049094,
+   "mercato": "US",
+   "prezzo": 157.33,
+   "stop": 150.1254
+  },
+  "AGLT SHORT": {
+   "ts": 1798049094,
+   "mercato": "US",
+   "prezzo": 15.21,
+   "stop": 16.58747
+  },
+  "APPF SHORT": {
+   "ts": 1798049094,
+   "mercato": "US",
+   "prezzo": 201.44,
+   "stop": 210.0988
+  },
+  "ZETA SHORT": {
+   "ts": 1798049094,
+   "mercato": "US",
+   "prezzo": 36.67,
+   "stop": 38.80734
   }
  },
  "promemoria": {},
@@ -330,14 +367,19 @@
    "ora": "16:15",
    "tipo": "quadro",
    "fascia": "16:15"
+  },
+  {
+   "ora": "19:04",
+   "tipo": "quadro",
+   "fascia": "19:00"
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-23T18:59+01:00",
+ "ultima_scansione": "2026-12-23T19:04+01:00",
  "cambio": {
-  "valore": 1.0679197311401367,
-  "ts": 1798048781,
+  "valore": 1.0678056478500366,
+  "ts": 1798049094,
   "fonte": "Yahoo"
  }
 }
