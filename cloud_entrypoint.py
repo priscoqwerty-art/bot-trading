@@ -12,7 +12,7 @@ Europe/Rome (zoneinfo: ora solare e ora legale comprese) e il calendario delle b
   scartati, correzioni e report. Una volta a sera: la data è in bot_state.json;
 - domenica, finestra 17:55-18:20: RIEPILOGO SETTIMANALE con il saldo del conto di prova, gli investimenti attivi e le nuove
   opportunità;
-- sabato, festivi di entrambe le borse e tutte le altre ore: solo i comandi, poi esce senza scaricare dati.
+- sabato, giorni in cui Scalable Capital è chiusa e tutte le altre ore: solo i comandi, poi esce senza scaricare dati.
 I server gratuiti di GitHub possono arrivare tardi. Il lavoro parte al primo giro dentro la finestra; se GitHub salta tutta la
 finestra parte al primo giro dopo, la stessa sera (fino alle 22:24, alle 23:59 e, la domenica, alle 21:59).
 Nelle settimane in cui l'ora legale americana ed europea non coincidono (circa 3 l'anno) New York apre alle 14:30 di Roma
@@ -29,6 +29,8 @@ Calendario (calcolato, nessun elenco da aggiornare a mano):
   1° maggio, 24, 25, 26 e 31 dicembre. L'ultima seduta dell'anno, di norma il 30 dicembre, chiude alle 14:00. Le chiusure
   di una sola borsa europea (per esempio Milano a Ferragosto) le scopre il bot dai dati: i titoli senza scambi di oggi
   restano fuori.
+- Scalable Capital (gettex, EIX e Xetra): gli stessi giorni di Xetra. Quando è chiusa non si può comprare né vendere, quindi il bot
+  sta fermo anche se New York è aperta (24 e 31 dicembre, Lunedì dell'Angelo, e il 30 dicembre dopo le 14:00).
 
 Uso:
   python3 cloud_entrypoint.py                      decide e fa
@@ -70,6 +72,7 @@ MEMORIA_VUOTA = {"ultimo_update_id": 0, "ultimo_comando": None, "paused": False,
                  "ultimo_allenamento": None, "idee": []}          # idee: [data, quante, in guadagno, somma % netta] degli ultimi 60 giorni
 INVESTIMENTI = "active_investments.json"
 STATO_AVVISI = "sent_alerts_today.json"     # lo stesso file di notifier.STATO_FILE: qui si legge solo l'ora
+SCALABLE_DA, SCALABLE_FINO = dt.time(7, 30), dt.time(23, 0)              # gettex, dal lunedì al venerdì (EIX comincia alle 6:00)
 SCANSIONE_DA = dt.time(9, 15)
 OGNI_MINUTI = 5                             # una scansione ogni N minuti (15 in un repository privato, a pagamento)
 # Finestre: si parte al primo giro utile, una volta sola. La fine comprende il recupero dei giri di GitHub in ritardo.
@@ -242,13 +245,23 @@ def motivo_chiusura(giorno, mercato):
     return f.get(giorno)
 
 
+def scalable(giorno):
+    """(apertura, chiusura) delle borse di Scalable Capital quel giorno, in ora di Roma; None quando non si può comprare né vendere: i
+    festivi di Xetra, anche se New York è aperta. Nell'ultima seduta dell'anno chiudono alle 14:00."""
+    if not seduta(giorno, "EU"):
+        return None
+    fine = dt.time(14, 0) if giorno == mezza_seduta_europa(giorno.year) else SCALABLE_FINO
+    return dt.datetime.combine(giorno, SCALABLE_DA, ROME), dt.datetime.combine(giorno, fine, ROME)
+
+
 def mercati_aperti(ora):
-    """I mercati in seduta all'istante `ora` (datetime con fuso): {"EU": (apertura, chiusura), "US": (...)}."""
+    """I mercati in seduta all'istante `ora` (datetime con fuso): {"EU": (apertura, chiusura), "US": (...)}. Nessuno quando Scalable
+    Capital è chiusa: un segnale non si potrebbe eseguire."""
     ora = ora.astimezone(ROME)
-    out = {}
+    out, banco = {}, scalable(ora.date())
     for m in ("EU", "US"):
         s = seduta(ora.date(), m)
-        if s and s[0] <= ora < s[1]:
+        if s and banco and s[0] <= ora < min(s[1], banco[1]):
             out[m] = s
     return out
 
@@ -265,8 +278,8 @@ def mercati_di_ingresso(ora, iniziali=15, finali=60):
 
 
 def giorno_di_borsa(giorno):
-    """True se almeno una delle due borse apre quel giorno."""
-    return bool(seduta(giorno, "EU") or seduta(giorno, "US"))
+    """True se quel giorno si può operare: Scalable Capital è aperta, e con lei Xetra."""
+    return scalable(giorno) is not None
 
 
 def seduta_precedente(giorno, mercato):
@@ -315,11 +328,13 @@ def azioni_per(ora, fatto=None):
     if giorno.weekday() >= 5:
         return [], f"{GIORNI[giorno.weekday()]}: borse chiuse"
     if not giorno_di_borsa(giorno):
-        return [], f"festivo su entrambe le borse ({motivo_chiusura(giorno, 'EU')} / {motivo_chiusura(giorno, 'US')})"
+        return [], f"Scalable Capital chiusa ({motivo_chiusura(giorno, 'EU')}): oggi non si può operare"
     if t >= ALLENAMENTO_DA:
         return ([], "allenamento serale già fatto oggi") if fatto["allenamento"] else (["allenamento"], "allenamento serale")
-    fare, motivi, aperti = [], [], mercati_aperti(ora)
-    if not aperti:
+    fare, motivi, aperti, chiusa = [], [], mercati_aperti(ora), ora >= scalable(giorno)[1]
+    if chiusa:
+        motivi.append("Scalable Capital ha già chiuso")
+    elif not aperti:
         motivi.append("nessuna borsa aperta adesso (" + ", ".join(
             f"{m} {motivo_chiusura(giorno, m) or 'fuori seduta'}" for m in ("EU", "US")) + ")")
     elif t < SCANSIONE_DA:
@@ -331,7 +346,7 @@ def azioni_per(ora, fatto=None):
         else:
             fare.append("scansione")
             motivi.append(f"scansione ogni {OGNI_MINUTI} minuti, aperti: " + ", ".join(sorted(aperti)))
-    if CONTROLLO_DA <= t <= CONTROLLO_FINO:
+    if CONTROLLO_DA <= t <= CONTROLLO_FINO and not chiusa:
         if not fatto["investimenti"]:
             fare.append("investimenti")
             motivi.append("controllo serale degli investimenti")
@@ -393,6 +408,9 @@ def testo_conferma(ora, azioni, motivo, scelta, righe_dati=()):
         else:
             stato = "aperta" if s[0] <= ora < s[1] else "chiusa adesso"
             righe.append(f"{nome}: {stato}, seduta {s[0]:%H:%M}-{s[1]:%H:%M}")
+    banco = scalable(ora.date())
+    righe.append("Scalable Capital: " + (f"si opera dalle {banco[0]:%H:%M} alle {banco[1]:%H:%M}" if banco else
+                                         "chiusa oggi, quindi nessun segnale"))
     scudo = {m: liquidita_festiva(ora.date(), m) for m in ("EU", "US") if seduta(ora.date(), m)}
     if any(scudo.values()):
         righe.append("Scudo liquidità ridotta: ATTIVO (" + "; ".join(sorted({t for t in scudo.values() if t}))
@@ -469,7 +487,7 @@ def simula_giornata(giorno, log=print, fonte=None, impara=False):
     import market_discovery
     import signal_engine
     if not giorno_di_borsa(giorno):
-        log(f"{giorno:%d/%m/%Y}: borse chiuse, niente da simulare")
+        log(f"{giorno:%d/%m/%Y}: Scalable Capital chiusa, niente da simulare")
         return []
     vecchi, data = {k: os.environ.get(k) for k in ("BOT_MEMORIA", "BOT_DRY", "BOT_ORA")}, giorno.isoformat()
     with tempfile.TemporaryDirectory(prefix="simula-") as tmp:
@@ -516,11 +534,11 @@ def stampa_calendario(anno, log=print):
     log(f"Mezze sedute USA {anno} (chiusura 13:00 di New York = 19:00 di Roma):")
     for d, n in sorted(mezze_sedute_usa(anno).items()):
         log(f"  {d:%d/%m} {GIORNI[d.weekday()]}: {n}")
-    log(f"Festivi Europa (Xetra) {anno}:")
+    log(f"Festivi Europa (Xetra) {anno}: anche Scalable Capital è chiusa")
     for d, n in sorted(festivi_europa(anno).items()):
         log(f"  {d:%d/%m} {GIORNI[d.weekday()]}: {n}")
     d = mezza_seduta_europa(anno)
-    log(f"Mezza seduta Europa {anno} (chiusura 14:00):\n  {d:%d/%m} {GIORNI[d.weekday()]}: ultima seduta dell'anno")
+    log(f"Mezza seduta Europa {anno} (Xetra e Scalable Capital chiudono alle 14:00):\n  {d:%d/%m} {GIORNI[d.weekday()]}: ultima seduta dell'anno")
 
 
 def main(argv=()):

@@ -690,7 +690,9 @@ def testo_quadro_chiuso(ora):
     q, aperti = ora, CE.mercati_aperti(ora)
     while not CE.mercati_di_ingresso(q):
         q += dt.timedelta(minutes=5)
-    perche = "è l'ultima ora di seduta: adesso si chiude, non si apre" if aperti else "le borse sono chiuse"
+    festa = CE.motivo_chiusura(ora.date(), "EU")
+    perche = ("è l'ultima ora di seduta: adesso si chiude, non si apre" if aperti else
+              f"su Scalable oggi non si opera ({festa})" if festa and ora.weekday() < 5 else "le borse sono chiuse")
     return "\n".join([f"{INTRADAY} -> QUADRO DEL MERCATO",
                       f"Ore {ora:%H:%M}: {perche}. Si riparte {CE.GIORNI[q.weekday()]} {q:%d/%m} alle {q:%H:%M}: riscrivimi /occasioni da "
                       "quell'ora e ti mando indici, oro e azioni più forti e più deboli del momento.", AVVERTENZA])

@@ -235,11 +235,18 @@ def uscita_prevista(ora):
     return fine
 
 
+def fermo_oggi(giorno):
+    """Perché quel giorno il motore sta fermo (testo), o stringa vuota: servono New York e Scalable Capital aperte fino a sera."""
+    if not CE.seduta(giorno, "US") or giorno in CE.mezze_sedute_usa(giorno.year):
+        return "New York è chiusa o fa mezza seduta"
+    banco = CE.scalable(giorno)
+    return "" if banco and banco[1].time() > CHIUSURA else "Scalable Capital è chiusa o chiude prima"
+
+
 def impedimenti(ora, stato, W):
     """Perché adesso non può partire un segnale (testo), o stringa vuota."""
-    s = CE.seduta(ora.date(), "US")
-    if not s or ora.date() in CE.mezze_sedute_usa(ora.date().year):
-        return "New York è chiusa o fa mezza seduta"
+    if fermo_oggi(ora.date()):
+        return fermo_oggi(ora.date())
     if any(abs((q - ora).total_seconds()) <= 1800 for _, q in SE.annunci_tassi(ora.date())):
         return "scudo eventi macro: decisione sui tassi entro 30 minuti"
     if (uscita_prevista(ora) - ora).total_seconds() < DURATA_MIN * 60:
@@ -340,7 +347,7 @@ def _decidi(m, prev, fascia, ora, stato, W, origine, log):
         if m["decisioni"].get(gruppo) == fascia or not any(s in prev for s in g["simboli"]):
             continue
         p = None if gruppo in m["aperte"] else proposta(gruppo, prev, ora, W)
-        if p and not fermo.startswith(("New York", "scudo", "resta")):
+        if p and not fermo.startswith(("New York", "Scalable", "scudo", "resta")):
             p["inviato"] = g["manda"] and not fermo
             motivo = "" if p["inviato"] else fermo or "solo osservazione: nelle prove questo gruppo è in pareggio"
             if p["inviato"]:
@@ -387,8 +394,8 @@ def giro(ora, storico=False, fonte=None, log=print):
 
 def quadro(ora, stato, fonte, log=print):
     """Le previsioni di adesso per il Quadro del mercato, una voce per future. Quelle dell'ultima decisione valgono per una decina di
-    minuti, poi si rifanno. Lista vuota se New York è chiusa o fa mezza seduta, o senza dati."""
-    if not CE.seduta(ora.date(), "US") or ora.date() in CE.mezze_sedute_usa(ora.date().year):
+    minuti, poi si rifanno. Lista vuota nei giorni in cui il motore sta fermo, o senza dati."""
+    if fermo_oggi(ora.date()):
         return []
     m = memoria_del_giorno(stato)
     prev = m["previsioni"]

@@ -72,8 +72,7 @@ def lavoro(giorno):
         return dt.datetime.combine(giorno, t, CE.ROME)
     if giorno.weekday() == 6:
         return alle(CE.SETTIMANALE_DA), alle(dt.time(18, 20))
-    sedute = [s[0] for s in (CE.seduta(giorno, m) for m in ("EU", "US")) if s]
-    return (min(sedute), alle(FINE_LAVORO)) if sedute else None
+    return (CE.seduta(giorno, "EU")[0], alle(FINE_LAVORO)) if CE.giorno_di_borsa(giorno) else None
 
 
 def prossima_attesa(ora):
