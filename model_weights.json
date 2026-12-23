@@ -53,6 +53,8 @@
  },
  "parametri": {
   "spread_pct": 0.2,
+  "spread_indici_pct": 0.02,
+  "commissione_eur": 0.99,
   "rvol_pieno": 2.2,
   "indice_piatto_pct": 0.1,
   "limite_entra_atr": 0.1,
@@ -72,8 +74,16 @@
   "min_prove": 5,
   "finestra_giorni": 60,
   "ripetizioni": 2,
+  "casi_controprova": 25,
+  "casi_controprova_lungo": 8,
   "ultime_operazioni": 20,
   "operazioni_per_tornare": 10
+ },
+ "ogni_ora": {
+  "spento": false,
+  "casi": 0,
+  "media_pct": 0.0,
+  "aggiornata": "2026-12-23"
  },
  "penalita": {
   "FORZA USA": {
@@ -81,21 +91,21 @@
    "casi": 74,
    "dal_vivo": 0,
    "media_r": 0.072,
-   "aggiornata": "2026-12-22"
+   "aggiornata": "2026-12-23"
   },
   "RIMBALZO FALLITO USA": {
    "punti": 0.0,
    "casi": 40,
    "dal_vivo": 0,
    "media_r": 0.248,
-   "aggiornata": "2026-12-22"
+   "aggiornata": "2026-12-23"
   },
   "CROLLO EUROPA": {
    "punti": 0.0,
    "casi": 3,
    "dal_vivo": 0,
    "media_r": 0.059,
-   "aggiornata": "2026-12-22"
+   "aggiornata": "2026-12-23"
   }
  },
  "regole_spente": [],

@@ -4,6 +4,13 @@
  "paused": false,
  "in_pausa_dal": null,
  "quadro_chiesto": null,
- "ultimo_allenamento": "2026-12-22",
- "idee": []
+ "ultimo_allenamento": "2026-12-23",
+ "idee": [
+  [
+   "2026-12-23",
+   12,
+   3,
+   -8.991
+  ]
+ ]
 }
