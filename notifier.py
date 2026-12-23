@@ -541,6 +541,11 @@ def quota_euro(conto, quota_pct, netto_leva_pct):
     return conto * quota_pct / 100 * netto_leva_pct / 100
 
 
+def commissioni(W):
+    """Quanto costano in euro i due ordini di un'operazione, acquisto e vendita (parametri.commissione_eur in model_weights.json)."""
+    return round(2 * float(((W or {}).get("parametri") or {}).get("commissione_eur") or 0), 2)
+
+
 def netto_in_euro(netto_pct, leva=1, cambio_ingresso=None, cambio_uscita=None):
     """Il rendimento % in euro del capitale investito in un titolo: il netto sul sottostante per la leva, poi il cambio
     EUR/USD tra l'ingresso e l'uscita (titoli in dollari). Il cambio pesa una volta sola: la leva moltiplica il movimento del
@@ -610,10 +615,11 @@ def testo_segnale(v, motivo="", cambio=None, W=None):
                      f"({importo_fascia(*v['fascia'], val, cambio, ind)}), valido fino alle {v['valido_fino']:%H:%M}. Gap di apertura "
                      f"estremo ({num(v['gap_atr'], 1, True)} ATR): vietato entrare subito")
     eur = lambda x: euro(quota_euro(conto, v["quota_pct"], x))          # noqa: E731
+    meno_ordini = f", meno {euro(commissioni(W), False, 2)} di commissioni" if commissioni(W) else ""
     righe += [f"CHIUDI IN GIORNATA: se non scattano prima lo stop o il target, chiudi a mano entro le {chiudi:%H:%M}",
               f"Dimensione: {num(v['quota_pct'], 0)}% del conto. Con leva {v['leva']}x, spread compreso: allo stop "
               f"{pct(-v['perdita_stop_pct'], 1)} del capitale investito, al target {pct(v['guadagno_target_pct'], 1)} "
-              f"(su un conto di €{num(conto, 0)}: {eur(-v['perdita_stop_pct'])} e {eur(v['guadagno_target_pct'])})",
+              f"(su un conto di €{num(conto, 0)}: {eur(-v['perdita_stop_pct'])} e {eur(v['guadagno_target_pct'])}{meno_ordini})",
               f"Perché: regola {v['regola']} · {_misure(v)}",
               f"Prova storica della regola: {prova_storica(v['prova'])}",
               "Conferme: " + ", ".join(f"{k} {'al rialzo' if s > 0 else 'al ribasso' if s < 0 else 'piatto'}" for k, s in v["orizzonti"].items())
@@ -693,7 +699,7 @@ def testo_quadro(ora, aperti, indici, idee, vicini, bilancio, cambio=None, fermi
                   for v in vicini]
     p = SE.PROVA_IDEE
     righe.append(f"Attenzione: nelle prove le azioni scelte così, a ogni ora, hanno PERSO in media {num(-p['media_pct'], 3)}% a operazione, spread "
-                 f"compreso ({num(p['casi'], 0)} casi in {p['sedute']} sedute, {num(p['in_guadagno_pct'], 1)}% in guadagno)"
+                 f"compreso e commissioni escluse ({num(p['casi'], 0)} casi in {p['sedute']} sedute, {num(p['in_guadagno_pct'], 1)}% in guadagno)"
                  + (f". Dal vivo, ultimi 60 giorni: {bilancio[0]} idee, {num(bilancio[1], 1)}% in guadagno, in media {pct(bilancio[2])}" if bilancio else "")
                  + ". Se vuoi operare comunque: quota piccola, leva al massimo 2x, sempre lo stop")
     return "\n".join(righe + [AVVERTENZA])
@@ -718,7 +724,16 @@ def testo_ora(p, g, ora, W):
     side, esci, investito = 1 if p["lato"] == "LONG" else -1, dt.datetime.fromtimestamp(p["esci_ts"], CE.ROME), conto * p["quota_pct"] / 100
     entro, dati = ora + dt.timedelta(minutes=10), dt.datetime.fromtimestamp(p["prezzo_ts"], CE.ROME)
     prezzo_ora, fonte = (p["indice"], "indice") if p.get("indice") else (p["prezzo"], f"future, dato delle {dati:%H:%M}")
-    perdita, atteso = p["leva"] * (p["stop_pct"] + spread), investito * p["leva"] * (abs(p["atteso"]) - spread) / 100
+    perdita, resa = p["leva"] * (p["stop_pct"] + spread), p["leva"] * (abs(p["atteso"]) - spread) / 100          # resa: per ogni euro investito
+    atteso, ordini = investito * resa, commissioni(W)
+    resto = round(atteso - ordini, 2)
+    vale = f"su €{num(investito, 0)} investiti vale in media circa {euro(atteso, d=2)}"
+    if resto > 0:
+        margine = f"È un margine minuscolo: {vale}" + (f", {euro(resto, d=2)} tolti {euro(ordini, False, 2)} per i due ordini" if ordini else "")
+    else:
+        pari = math.ceil(ordini / max(resa, 1e-6) / 100) * 100
+        margine = (f"LE COMMISSIONI SI MANGIANO IL GUADAGNO: {vale}, ma i due ordini costano {euro(ordini, False, 2)}. In media conviene solo da circa "
+                   f"€{num(pari, 0)} investiti in su, cioè con un conto da €{num(math.ceil(pari / p['quota_pct'] / 10) * 1000, 0)}: con meno, puoi saltarlo")
     righe = [f"{INTRADAY} -> LEVA {p['lato']}", *([AVVISO_LIQUIDITA] if p["scudo"] else []),
              f"SEGNALE DI OGNI ORA · {p['classe']} · leva massima {p['leva']}x",
              f"{p['nome']} · ore {ora:%H:%M}",
@@ -731,8 +746,7 @@ def testo_ora(p, g, ora, W):
              f"{p['nome']} {pct(p['oggi'])} dalle 9:00, {pct(p['ultima_ora'])} nell'ultima ora, {pct(p['sma50'], 1)} dalla media a 50 sedute",
              "Prova storica, spread compreso e senza leva: " + "; ".join(
                  f"{nome} {num(n, 0)} operazioni, {num(vinte, 1)}% in guadagno, in media {pct(media, 3)}" for nome, n, _, vinte, media in g["prova"]),
-             f"È un margine minuscolo: qui vale circa {euro(atteso, d=2)} in media su €{num(investito, 0)} investiti, prima delle commissioni. "
-             "Con €0,99 a ordine può sparire del tutto",
+             margine,
              f"Su Scalable: certificato Turbo o Factor {p['lato']} su {p['nome']}, leva fino a {p['leva']}x, con un Ordine Limite e lo stop-loss subito"
              + (f". Mai oltre {W['filtri']['leva_scudo']}x finché la liquidità è ridotta: {p['scudo']}" if p["scudo"] else ""),
              AVVERTENZA]
@@ -888,7 +902,8 @@ def testo_compra(p, ora, cambio, prova, conto=10000):
                   f"{pct(p['forza'], 1).replace('%', ' punti')} sull'S&P 500 in 3 mesi, RSI 14 a {num(p['rsi'], 1)}; {_conti(p['conti'])}; {_analisti(p)}"]
     return "\n".join(righe + [
         "Quando vendere: il bot la controlla ogni ora, dalle 9:45 alle 21:45, e ti scrive VENDI ORA. Fino ad allora si tiene",
-        *_prova(prova, p["tipo"]), f"Costi già contati: {num(p['costo_pct'])}% tra acquisto e vendita (spread stimato e tassa sull'acquisto, dove c'è)",
+        *_prova(prova, p["tipo"]), f"Costi già contati: {num(p['costo_pct'])}% tra acquisto e vendita (spread stimato e tassa sull'acquisto, dove c'è)"
+        + (f". Da aggiungere {euro(p['commissioni_eur'], False, 2)} di commissioni per i due ordini" if p.get("commissioni_eur") else ""),
         nota_livelli(p["valuta"], cambio) if p["valuta"] != "EUR" else "Livelli sul prezzo dell'azione in euro.", AVVERTENZA])
 
 
@@ -898,7 +913,7 @@ def testo_vendi(p, tipo, spiegazione, ora, cambio):
     ingresso = importo(p["prezzo_ingresso"], p["valuta"]) + (
         f" (~€{prezzo(p['prezzo_ingresso_eur'])})" if p["valuta"] != "EUR" and p.get("prezzo_ingresso_eur") else "")
     in_eur = (f"{pct(p['rend_eur_pct'])} in euro, cambio e costi compresi: nel conto di prova {euro(p['risultato_eur'])} su "
-              f"€{num(p['importo_eur'], 0)} investiti"
+              f"€{num(p['importo_eur'], 0)} investiti" + (", tolte anche le commissioni" if p.get("commissioni_eur") else "")
               if p.get("rend_eur_pct") is not None else f"{pct(p['rend_pct'])} in {p['valuta']}, costi compresi (cambio non disponibile)")
     return "\n".join([
         f"{LUNGO} -> VENDI ORA",

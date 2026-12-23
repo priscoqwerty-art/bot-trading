@@ -1039,7 +1039,7 @@ def test_testo_del_quadro():
         "1. TEST · Prova SpA: $106,00 (~€100,95), +6,53% da ieri, volume 2,0 volte la media · stop $100,50, a 5,2% da qui, chiudi entro le 21:40",
         "AZIONI PIÙ DEBOLI ADESSO (idee SHORT): nessuna con volumi sopra la media e dalla parte giusta del VWAP",
         "I PIÙ VICINI A UN SEGNALE:", "- TEST · Prova SpA: LONG, score " + NT.punti(vicino["score"]) + "/100, manca: volume relativo 1,24 (serve almeno 1,25)",
-        "Attenzione: nelle prove le azioni scelte così, a ogni ora, hanno PERSO in media 0,179% a operazione, spread compreso (40.494 casi in 689 sedute, 40,6% in guadagno). "
+        "Attenzione: nelle prove le azioni scelte così, a ogni ora, hanno PERSO in media 0,179% a operazione, spread compreso e commissioni escluse (40.494 casi in 689 sedute, 40,6% in guadagno). "
         "Dal vivo, ultimi 60 giorni: 24 idee, 41,7% in guadagno, in media −0,05%. Se vuoi operare comunque: quota piccola, leva al massimo 2x, sempre lo stop",
         "Non è consulenza finanziaria personalizzata."], t
     piatto = dict(previsti[0], atteso=-0.0199)
@@ -1183,7 +1183,7 @@ def test_testo_completo_di_un_segnale():
         "ENTRA ORA, non sopra $106,55 (~€101,48): valido fino alle 17:40, poi lascia perdere",
         "CHIUDI IN GIORNATA: se non scattano prima lo stop o il target, chiudi a mano entro le 21:40",
         "Dimensione: 15% del conto. Con leva 2x, spread compreso: allo stop −10,8% del capitale investito, al target +12,4% (su un conto di "
-        "€20.000: −€323 e +€372)",
+        "€20.000: −€323 e +€372, meno €1,98 di commissioni)",
         "Perché: regola FORZA USA · volume relativo 2,00 · movimento dall'apertura 1,09 ATR · ATR giornaliero 5,2% · indice dall'apertura +0,50%",
         f"Prova storica della regola: {NT.prova_storica(v['prova'])}",
         "Conferme: 5m al rialzo, 15m al rialzo, 1h al rialzo · ^GSPC (S&P 500) +0,50% dall'apertura, +0,60% da ieri: allineato · SMH "
@@ -1198,6 +1198,9 @@ def test_testo_completo_di_un_segnale():
     # SHORT senza cambio e senza pesi: il conto dell'esempio torna a €10.000, niente riga sui dati macro che mancano
     t = NT.testo_segnale(dict(caso("RIMBALZO FALLITO USA"), orizzonti={"5m": -1, "15m": 0, "1h": 1}), "nuovo titolo", None).split("\n")
     assert t[1] == "SEGNALE FORTE · score 82/100 · leva massima 5x" and t[3] == "Ingresso sottostante: $100,20 | Stop-Loss: $101,20 | Target: $98,02"
+    assert not any("commissioni" in x for x in t)
+    W["parametri"]["commissione_eur"] = 0                                   # con PRIME+ gli ordini da 250 euro in su non pagano
+    assert "commissioni" not in NT.testo_segnale(v, "", fx, W) and NT.commissioni(W) == NT.commissioni(None) == NT.commissioni({}) == 0 and NT.commissioni(pesi()) == 1.98
     assert t[4] == "ENTRA ORA, non sotto $100,00: valido fino alle 16:40, poi lascia perdere"
     assert t[6].endswith("allo stop −6,0% del capitale investito, al target +9,9% (su un conto di €10.000: −€90 e +€148)")
     assert t[7] == ("Perché: regola RIMBALZO FALLITO USA · volume relativo 2,00 · movimento dall'apertura 0,40 ATR · gap di apertura +0,50 ATR · "
@@ -1266,6 +1269,8 @@ def test_testi_completi_del_lungo_termine():
         "Risultato: +9,00% in euro, cambio e costi compresi: nel conto di prova +€135 su €1.500 investiti",
         "Vendi tutta la posizione su Scalable con un Ordine Limite vicino al prezzo di adesso. Il titolo esce dagli investimenti attivi",
         "Non è consulenza finanziaria personalizzata."]
+    assert "nel conto di prova +€133 su €1.500 investiti, tolte anche le commissioni\n" in NT.testo_vendi(dict(v, risultato_eur=133.02, commissioni_eur=1.98), "TAKE PROFIT", "x", o, FX)
+    assert "tassa sull'acquisto, dove c'è). Da aggiungere €1,98 di commissioni per i due ordini\n" in NT.testo_compra(posizione(commissioni_eur=1.98), o, FX, PROVA)
     t = NT.testo_vendi(dict(v, valuta="EUR", rend_eur_pct=None), "TRAILING STOP", "x", o, FX)
     assert "comprata il 02/11/2026 a €100,00 · massimo" in t and "Risultato: +9,80% in EUR, costi compresi (cambio non disponibile)" in t
     assert "a $100,00 · massimo" in NT.testo_vendi(dict(v, prezzo_ingresso_eur=None), "TRAILING STOP", "x", o, FX)
@@ -1472,7 +1477,7 @@ def test_verifica_e_netto():
     assert r["rend_pct"] == round(rend, 3) and r["netto_pct"] == round(rend - 0.2, 3)
     stop = (1 - float(r["stop"]) / 106) * 100
     assert r["netto_r"] == round((rend - 0.2) / (stop + 0.2), 3) and r["netto_leva_pct"] == round((rend - 0.2) * 2, 3)
-    assert r["netto_eur"] == round(10000 * 0.15 * (rend - 0.2) * 2 / 100, 2)
+    assert r["netto_eur"] == round(10000 * 0.15 * (rend - 0.2) * 2 / 100 - 1.98, 2)                  # in euro si tolgono anche i due ordini da €0,99
     assert abs(r["indice_dopo"] - (99.5 / 100.5 - 1) * 100) < 1e-3 and r["settore_dopo"] == r["indice_dopo"]
     assert abs(r["vix_dopo"] - 10) < 1e-3 and r["tnx_dopo"] == "" and r["rvol_dopo"] == 2.0
     prove = [float(x) for x in r["prove_stop"].split()]
@@ -1599,7 +1604,7 @@ def test_effetto_del_cambio():
     netto = (108 / 106 - 1) * 100 - 0.2
     in_euro = ((1 + 2 * netto / 100) * 1.05 / 1.1 - 1) * 100
     assert (r["cambio_ingresso"], r["cambio_uscita"]) == (1.05, 1.1) and r["netto_pct"] == round(netto, 3) and r["netto_leva_pct"] == round(in_euro, 3)
-    assert r["netto_eur"] == round(1500 * in_euro / 100, 2) and abs(DT.netto(r) - in_euro / 2) < 0.001 and abs(r["netto_r"] - in_euro / 2 / 5.4) < 0.01
+    assert r["netto_eur"] == round(1500 * in_euro / 100 - 1.98, 2) and abs(DT.netto(r) - in_euro / 2) < 0.001 and abs(r["netto_r"] - in_euro / 2 / 5.4) < 0.01
     assert senza["cambio_ingresso"] == "" and senza["netto_leva_pct"] == round(2 * netto, 3)                 # senza cambio: solo il titolo
     europea = riga_inviata("CROLLO EUROPA")
     DT.verifica([europea], ora("2026-11-18 22:30"), pesi(), FontePiatta(barre(97.0, lineare(97, 95, 24) + lineare(95, 94.5, 78), "EU"), {MD.CAMBIO_EURUSD: fx}), SILENZIO)
@@ -1869,7 +1874,7 @@ def test_report_serale():
     t = DT.report(GIORNO, [r, v], pesi(), ["volume relativo minimo 1,25 → 1,50 (prova)"], ["stop: nessuna modifica (prova)"], PP.riassunto(P, [], GIORNO), "", FX)
     righe = t.split("\n")
     assert righe[0] == NT.SERVIZIO + " -> REPORT SERALE" and righe[1] == "Mercoledì 18/11/2026"
-    assert righe[2] == "RISULTATO NETTO DEL GIORNO: +€27,00 (azioni intraday +€27,00, indici a ogni ora €0,00, investimenti venduti €0,00)", righe[2]
+    assert righe[2] == "RISULTATO NETTO DEL GIORNO, commissioni comprese: +€27,00 (azioni intraday +€27,00, indici a ogni ora €0,00, investimenti venduti €0,00)", righe[2]
     assert righe[3] == "Conto di prova: €10.027,00, +0,27% dai €10.000 virtuali del 18/11/2026 · da ieri sera +€27,00, contando anche gli investimenti ancora aperti"
     for pezzo in ("⚡ AZIONI INTRADAY A LEVA: 2 segnali inviati", "⚡ INDICI A OGNI ORA: 0 segnali inviati\n", "🏛️ INVESTIMENTI VENDUTI: nessuno", "PERCHÉ LE PERDITE, PREVISIONE CONTRO REALTÀ\n- T40 −€45: ESAURIMENTO DEI VOLUMI. Previsione: ",
                   "SHADOW TRADES, I 3 QUASI-SEGNALI SCARTATI PER POCO: oggi nessuno",
@@ -1877,7 +1882,7 @@ def test_report_serale():
                   "CAMPIONE INSUFFICIENTE (N < 20)", NT.AVVERTENZA):
         assert pezzo in t, (pezzo, t)
     vuoto = DT.report(GIORNO, [dict(r, origine="simulazione")], pesi(), [], [], PP.riassunto(PP.carica(GIORNO), [], GIORNO))
-    assert "RISULTATO NETTO DEL GIORNO: €0,00, nessuna operazione chiusa" in vuoto and "oggi nessuna operazione in perdita" in vuoto and "T40" not in vuoto
+    assert "RISULTATO NETTO DEL GIORNO, commissioni comprese: €0,00, nessuna operazione chiusa" in vuoto and "oggi nessuna operazione in perdita" in vuoto and "T40" not in vuoto
     assert "PARAMETRI AGGIORNATI PER DOMANI: nessuna modifica. Una causa di errore, o un'occasione mancata, deve ripetersi almeno 2 volte" in vuoto
     assert "ci sono anche 1 casi simulati prima dell'avvio" in vuoto
     misti = [dict(r, origine="simulazione"), dict(r, origine="simulazione", ticker="ANTICO", data="2026-06-01"), dict(r, ticker="VERO")]
@@ -1897,8 +1902,8 @@ def test_report_serale():
     vecchi = [perdita("volumi", n=i - 25, ticker=f"V{i}") for i in range(3)]                                # più di 60 giorni fa: fuori dal bilancio
     assert "Segnali sulle azioni inviati negli ultimi 60 giorni: 2 casi chiusi" in DT.report(GIORNO, [r, v] + vecchi + visti, pesi(), [], [])
     azzera_memoria()
-    conto = DT.aggiorna_conto([dict(v, ticker="A"), dict(v, ticker="B", inviato="no"), dict(v, ticker="C", origine="simulazione")], GIORNO)
-    assert conto["oggi"]["intraday"] == 72.0 and conto["chiuse_oggi"] == 1, conto                           # solo i segnali inviati davvero
+    conto = DT.aggiorna_conto([dict(v, ticker="A"), dict(v, ticker="B", inviato="no"), dict(v, ticker="C", origine="simulazione")], GIORNO, pesi())
+    assert conto["oggi"]["intraday"] == 70.02 and conto["chiuse_oggi"] == 1, conto                           # solo i segnali inviati davvero
     azzera_memoria()
     W = pesi()
     W["appresi"].update(rvol_min=1.5, soglia_extra=5)
@@ -1922,7 +1927,7 @@ def test_report_non_partito_e_cambio():
     log = []
     with Sostituisci(NT, invia=lambda *a, **k: False), Sostituisci(DT, prepara_domani=lambda *a: "prova"):
         assert DT.allena(ora("2026-11-18 22:30"), fonte=FontePiatta(barre(100.0, [100.0] * 78)), log=log.append) == 0
-    assert "report serale non inviato: i risultati restano nel registro" in log and CE.memoria()["ultimo_allenamento"] == "2026-11-18" and float(SE.leggi_registro()[0]["netto_eur"]) == 21
+    assert "report serale non inviato: i risultati restano nel registro" in log and CE.memoria()["ultimo_allenamento"] == "2026-11-18" and float(SE.leggi_registro()[0]["netto_eur"]) == 19.02
     azzera_memoria()
 
 
@@ -2137,6 +2142,15 @@ def test_conto_di_prova():
     assert PP.riassunto(Q, [], GIORNO)["oggi"] == {"intraday": 150.0, "ogni ora": 80.0, "lungo termine": 0}
     PP.salva(P)
     assert PP.carica(dt.date(2026, 12, 1)) == P                            # la data di avvio non cambia più
+    # le commissioni dei due ordini: tolte da ogni operazione, tranne quelle senza più liquidità, mai aperte
+    Q, uno = dict(PP.carica(GIORNO), liquidita=10000.0, operazioni=[]), chiusa_intraday("UNO")
+    PP.chiudi_intraday(Q, [], [uno], GIORNO, 1.98)
+    assert uno["netto_eur"] == 148.02 == Q["operazioni"][0]["netto_eur"] and Q["liquidita"] == 10148.02
+    Q = dict(PP.carica(GIORNO), liquidita=0.0, operazioni=[])
+    PP.chiudi_intraday(Q, [posizione(importo_eur=9000.0)], [chiusa_intraday("UNO")], GIORNO, 1.98)
+    assert Q["operazioni"][0]["netto_eur"] == Q["liquidita"] == 0
+    PP.vendi(Q, posizione(risultato_eur=None, rend_pct=-4.0, commissioni_eur=1.98), ora("2026-11-18 18:30"))
+    assert Q["liquidita"] == 1438.02 and Q["operazioni"][-1]["netto_eur"] == -61.98
     azzera_memoria()
 
 
@@ -2798,6 +2812,9 @@ def test_controllo_vendite():
     IE._valorizza(p, 110.0, FX, SERA)
     IE._valorizza(e, 110.0, FX, SERA)
     assert (p["rend_eur_pct"], p["risultato_eur"], p["cambio_ultimo"]) == (9.8, 147.0, 1.05) and (e["rend_eur_pct"], e["risultato_eur"], e["cambio_ultimo"]) == (9.4, 141.0, None)
+    e["commissioni_eur"] = 1.98                                            # i due ordini si tolgono dagli euro, non dalla percentuale
+    IE._valorizza(e, 110.0, FX, SERA)
+    assert (e["rend_eur_pct"], e["risultato_eur"]) == (9.4, 139.02)
     del e["costo_pct"]                                                     # una posizione aperta prima dei costi per titolo
     IE._valorizza(e, 110.0, FX, SERA)
     assert e["rend_eur_pct"] == 9.8 and IE._tipo({}) == "tendenza"
@@ -3441,6 +3458,18 @@ def test_decisione_di_ogni_ora():
     assert p["classe"] == "FORTE" and p["leva"] == 3 and p["scudo"]
     assert HE.proposta("INDICI USA", {"ES=F": previsto(0.09, sigma=30.0)}, o, W) is None                                    # stop così largo che nessuna leva va bene
     assert [HE.proposta("INDICI USA", {"ES=F": previsto(0.09, sigma=x)}, o, W)["leva"] for x in (1.98, 1.985, 2.5)] == [5, 4, 3]          # stop più spread: 10% del capitale
+    # le commissioni: un margine più grande le supera; con lo scudo di fine anno la leva 3x no; senza commissioni resta solo il margine
+    riga = lambda p, W: NT.testo_ora(p, HE.GRUPPI["INDICI USA"], o, W).split("\n")[8 + bool(p["scudo"])]          # noqa: E731
+    gratis = pesi()
+    gratis["parametri"]["commissione_eur"] = 0
+    forte, breve = HE.proposta("INDICI USA", {"ES=F": previsto(0.09)}, o, W), HE.proposta("INDICI USA", {"ES=F": previsto(-0.05)}, o, W)
+    assert riga(forte, W) == "È un margine minuscolo: su €800 investiti vale in media circa +€2,80, +€0,82 tolti €1,98 per i due ordini"
+    assert riga(forte, gratis) == "È un margine minuscolo: su €800 investiti vale in media circa +€2,80"
+    assert riga(p, W).startswith("LE COMMISSIONI SI MANGIANO IL GUADAGNO: su €800 investiti vale in media circa +€1,68, ma i due ordini costano €1,98. In media conviene solo da circa €1.000 ")
+    assert riga(breve, W).endswith("vale in media circa +€1,20, ma i due ordini costano €1,98. In media conviene solo da circa €1.400 investiti in su, cioè con un conto da "
+                                   "€18.000: con meno, puoi saltarlo"), riga(breve, W)
+    pari = dict(forte, leva=1, atteso=0.02 + 1.98 / 8)                     # valgono quanto costano: non conviene ancora
+    assert "In media conviene solo da circa €800 investiti in su, cioè con un conto da €10.000: con" in riga(pari, W), riga(pari, W)
     p = HE.proposta("INDICI USA", {"ES=F": previsto(0.09, sigma=2.5)}, o, W)
     assert "| Stop-Loss: 97,50 punti (−2,50%). Nessun target" in NT.testo_ora(p, HE.GRUPPI["INDICI USA"], o, W)
     assert "Risultato" not in NT.testo_ora_chiudi(dict(p, ingresso=None), "STOP", o, FX, W) and "Risultato allo stop: −2,50%" in NT.testo_ora_chiudi(dict(p, ingresso=100.0), "STOP", o, FX, W)
@@ -3469,7 +3498,8 @@ def test_giro_di_ogni_ora():
         assert t[5] == "Dimensione: 8% del conto. Con leva 5x, spread compreso, lo stop costa −5,1% del capitale investito (su un conto di €10.000: −€41)", t[5]
         assert t[6] == ("Perché: il modello prevede −0,06% nelle prossime 3 ore (segnale da 0,04% in su). Nasdaq 100 +0,30% dalle 9:00, +0,10% nell'ultima ora, +2,0% dalla media a 50 sedute")
         assert "2009-2020 3.296 operazioni, 50,2% in guadagno, in media +0,011%; agosto 2024 - dicembre 2026, mai visti dal modello 278 operazioni, 58,6% in guadagno, in media +0,059%" in t[7]
-        assert t[8] == "È un margine minuscolo: qui vale circa +€1,60 in media su €800 investiti, prima delle commissioni. Con €0,99 a ordine può sparire del tutto"          # 5 × (0,06 − 0,02)% di 800
+        assert t[8] == ("LE COMMISSIONI SI MANGIANO IL GUADAGNO: su €800 investiti vale in media circa +€1,60, ma i due ordini costano €1,98. In media conviene solo da circa "          # 5 × (0,06 − 0,02)% di 800
+                        "€1.000 investiti in su, cioè con un conto da €13.000: con meno, puoi saltarlo"), t[8]
         assert t[9] == "Su Scalable: certificato Turbo o Factor SHORT su Nasdaq 100, leva fino a 5x, con un Ordine Limite e lo stop-loss subito" and t[10] == NT.AVVERTENZA
         m = memoria()
         assert set(m["aperte"]) == {"INDICI USA", "ORO"} and m["decisioni"] == {"INDICI USA": "14:00", "ORO": "14:00"} and not m["aperte"]["ORO"]["inviato"]
@@ -3604,7 +3634,7 @@ def test_verifica_e_freno_di_ogni_ora():
     righe = [r, breve, oro, dict(fai(), esito="STOP"), dict(fai(), data="2026-09-01", ts="1")]
     assert DT.verifica_ore(righe, o, W, F, SILENZIO) == 4 and righe[4]["esito"] == "NON VERIFICABILE" and righe[3]["esito"] == "STOP"
     assert (r["esito"], r["ora_ingresso"], r["ora_uscita"], r["prezzo_ingresso"], r["netto_pct"]) == ("CHIUSURA", "14:00", "17:00", 100.0, 0.58), r
-    assert r["netto_leva_pct"] == 2.9 and r["netto_eur"] == 23.2 and r["data_uscita"] == "2026-11-18"           # 5x, 8% di 10.000: 800 × 2,9%
+    assert r["netto_leva_pct"] == 2.9 and r["netto_eur"] == 21.22 and r["data_uscita"] == "2026-11-18"          # 5x, 8% di 10.000: 800 × 2,9%, meno i due ordini
     assert breve["esito"] == "CHIUSURA" and breve["ora_uscita"] == "18:30" and abs(breve["netto_pct"] + 0.02 + (100.6 / sale[77] - 1) * 100) < 0.001
     assert DT.verifica_ore(righe, o, W, F, SILENZIO) == 0 and DT.verifica_ore([fai(s="19:30")], ora("2026-11-18 21:00"), W, F, SILENZIO) == 0          # già fatte, o ancora aperte
     r2 = fai(s="19:30")
@@ -3616,7 +3646,7 @@ def test_verifica_e_freno_di_ogni_ora():
     # non entrano nelle regole sulle azioni né nella diagnosi delle perdite
     assert DT.casi_unici(righe) == [] and DT.diagnostica([breve], o, F, None, SILENZIO) == [] and DT.intraday(righe) == [] and len(DT.delle_ore(righe)) == 5
     assert DT.bilancio([r, breve])[:2] == (2, 1) and DT.riga_ora(r, FX) == (
-        "- 14:00 S&P 500 LEVA LONG 5x, FORTE, atteso +0,050%: dalle 14:00 alle 17:00, uscita a tempo. Netto +0,58% sull'indice, +2,9% con la leva, +€23,20")
+        "- 14:00 S&P 500 LEVA LONG 5x, FORTE, atteso +0,050%: dalle 14:00 alle 17:00, uscita a tempo. Netto +0,58% sull'indice, +2,9% con la leva, +€21,22")
     assert DT.riga_ora(fai()).endswith("atteso +0,050%: da verificare")
     P = PP.carica(GIORNO)
     assert PP.chiudi_intraday(P, [], [x for x in righe if x["inviato"] == "sì" and x.get("netto_leva_pct")], GIORNO) == 2
@@ -3856,9 +3886,9 @@ def test_giornata_vera_in_perdita():
         assert DT.allena(quando("22:30"), fonte=F, log=log.append) == 0
     t, r, P, W = messaggi(log)[0], SE.leggi_registro()[0], PP.carica(), SE.carica_pesi()
     netto = float(r["netto_leva_pct"])
-    assert r["esito"] == "STOP" and r["origine"] == "dal vivo" and netto < -10 and abs(float(r["netto_eur"]) - 15 * netto) < 0.01
-    assert abs(P["liquidita"] - (10000 + 15 * netto)) < 0.02 and len(P["operazioni"]) == 1 and P["andamento"] == [["2026-11-18", P["liquidita"]]]
-    assert "RISULTATO NETTO DEL GIORNO: −€" in t and "PERCHÉ LE PERDITE, PREVISIONE CONTRO REALTÀ\n- TEST" in t and r["causa"] and r["diagnosi"] in t
+    assert r["esito"] == "STOP" and r["origine"] == "dal vivo" and netto < -10 and abs(float(r["netto_eur"]) - (15 * netto - 1.98)) < 0.01
+    assert abs(P["liquidita"] - (10000 + 15 * netto - 1.98)) < 0.02 and len(P["operazioni"]) == 1 and P["andamento"] == [["2026-11-18", P["liquidita"]]]
+    assert "RISULTATO NETTO DEL GIORNO, commissioni comprese: −€" in t and "PERCHÉ LE PERDITE, PREVISIONE CONTRO REALTÀ\n- TEST" in t and r["causa"] and r["diagnosi"] in t
     assert "PARAMETRI AGGIORNATI PER DOMANI: nessuna modifica" in t and W["appresi"] == pesi()["appresi"] and "Universo per domani: prova." in t
     azzera_memoria()
 

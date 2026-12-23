@@ -136,7 +136,8 @@ PESI_BASE = {
     "appresi_dal": {},
     "leve": {"FORTE": 5, "MODERATO": 3},
     "dimensionamento": {"azione_pct": 15, "indice_pct": 8, "conto_esempio_eur": 10000},
-    "parametri": {"spread_pct": 0.20, "spread_indici_pct": 0.02, "rvol_pieno": 2.2, "indice_piatto_pct": 0.10, "limite_entra_atr": 0.10,
+    # commissione_eur: per ogni ordine. Scalable: 0,99 nel piano senza canone; con PRIME+ 0 per gli ordini da 250 € in su
+    "parametri": {"spread_pct": 0.20, "spread_indici_pct": 0.02, "commissione_eur": 0.99, "rvol_pieno": 2.2, "indice_piatto_pct": 0.10, "limite_entra_atr": 0.10,
                   "validita_entra_min": 10, "validita_attesa_min": 30, "perdita_stop_ideale_pct": 10.0,
                   "perdita_stop_max_pct": 20.0, "ritardo_max_min": 20, "scarto_finnhub_max_pct": 0.5,
                   "minuti_iniziali_esclusi": 15, "minuti_finali_esclusi": 60},
@@ -151,7 +152,7 @@ PESI_BASE = {
 # Il registro: la previsione fatta all'ingresso, poi il risultato e la realtà misurata dopo. inviato: «sì» segnale mandato, «no»
 # caso che rispettava una regola ma un filtro ha fermato, «ombra» quasi-segnale a cui mancava poco per rispettarla. netto_pct:
 # sul sottostante, meno lo spread. cambio_ingresso e cambio_uscita: EUR/USD, solo per i titoli in dollari. netto_leva_pct,
-# netto_eur e netto_r: in euro, con spread, leva e cambio. Le colonne «_dopo» vanno dall'ingresso all'uscita: variazione % di
+# netto_r: in euro, con spread, leva e cambio; netto_eur toglie anche le commissioni dei due ordini. Le colonne «_dopo» vanno dall'ingresso all'uscita: variazione % di
 # indice, settore, VIX e Treasury, volume relativo di quelle ore. prove_stop: il netto_pct con lo stop a 1,0, 1,1, 1,2 e 1,3 volte
 # quello della regola. margine_sp200 (lungo termine): quanto l'indice della zona era sopra la sua media a 200 sedute all'acquisto, in %.
 COLONNE = ["data", "ora", "ts", "origine", "motore", "ticker", "nome", "mercato", "valuta", "gruppo", "lato", "classe",

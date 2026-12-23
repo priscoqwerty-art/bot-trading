@@ -175,7 +175,8 @@ condizioni:
 Gli stop guardano le chiusure e non i prezzi della giornata: su 59.202 acquisti simulati, vendere appena il prezzo li tocca rendeva meno.
 
 **Costi.** Il rendimento è in euro, con il cambio dell'acquisto e della vendita e con i costi stimati di ogni titolo: 0,20% di spread (0,60% se
-non è in euro o in dollari: è una mia ipotesi prudente) e le tasse sull'acquisto di Francia (0,40%), Italia (0,20%) e Spagna (0,20%).
+non è in euro o in dollari: è una mia ipotesi prudente) e le tasse sull'acquisto di Francia (0,40%), Italia (0,20%) e Spagna (0,20%). Nel
+conto di prova si aggiungono €0,99 per ogni ordine (punto 7, «Commissioni»).
 **Prima di comprare cerca il titolo su Scalable con l'ISIN:** se non c'è, o se tra prezzo di acquisto e di vendita passa più di quanto dice il
 messaggio, salta. Guarda anche i costi che Scalable mostra prima dell'ordine, soprattutto per i titoli inglesi.
 
@@ -186,9 +187,9 @@ volta il messaggio ACQUISTI IN TENDENZA IN PAUSA. Per toglierlo, in `investment_
 ## 6. Conto di prova e allenamento serale
 
 **Conto di prova** (`paper_portfolio.json`): €10.000 virtuali dal primo giorno in cui il bot gira. Segue tutti gli avvisi, al
-netto dei costi stimati (0,20% di spread; per gli investimenti quelli del punto 5) e con l'effetto del cambio, e non mette mai più soldi di quelli che ha. Le operazioni
+netto dei costi stimati (0,20% di spread; per gli investimenti quelli del punto 5), di €0,99 per ogni ordine e con l'effetto del cambio, e non mette mai più soldi di quelli che ha. Le operazioni
 intraday entrano solo se il prezzo di ingresso è stato raggiunto davvero. Il saldo arriva ogni sera nel report, la domenica
-nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stato`. Non conta dividendi, tasse e commissioni.
+nel riepilogo accanto al rendimento dell'S&P 500 in euro, e quando scrivi `/stato`. Non conta dividendi e tasse.
 
 **Allenamento**, dal lunedì al venerdì tra le 22:25 e le 22:45, una volta a sera:
 
@@ -239,6 +240,25 @@ aveva alzato le soglie a 75 e 90. Il 22 dicembre 2026 sono tornate a 65 e 80: su
 
 ## 7. Che cosa dicono le prove (leggilo)
 
+**Commissioni.** Il bot conta €0,99 per ogni ordine, il prezzo del piano di Scalable senza canone: due ordini, €1,98 a operazione. Con un
+conto di €10.000 il guadagno medio delle prove diventa:
+
+| Operazione | Investiti | Guadagno medio nelle prove | Tolti i due ordini |
+|---|---|---|---|
+| Azioni intraday, leva 2x | €1.500 | +€11,85 | +€9,87 |
+| Indici di ogni ora, leva 5x | €800 | +€2,36 | +€0,38 |
+| Indici di ogni ora, leva 3x (dal 20 dicembre al 3 gennaio) | €800 | +€1,42 | −€0,56 |
+| Lungo termine, tendenza | €1.500 | +€29,10 | +€27,12 |
+| Lungo termine, balzo | €1.500 | +€31,50 | +€29,52 |
+
+- **I segnali sugli indici sono quelli che ne soffrono.** Ogni messaggio dice quanto vale in media l'operazione, tolti i due ordini, e da quanti
+  euro investiti conviene. Sotto quella cifra puoi saltarlo.
+- **Più soldi per operazione, meno pesano gli ordini:** €1,98 sono lo 0,13% di €1.500 e lo 0,66% di €300.
+- **Con PRIME+** gli ordini da €250 in su non pagano commissioni, anche sui certificati di alcuni emittenti. Però le
+  [condizioni di Scalable](https://it.scalable.capital/condizioni-particolari) dicono che comprare e vendere spesso derivati nello stesso giorno
+  non rientra nell'uso previsto: leggile prima di cambiare piano per l'intraday.
+- Per cambiare la cifra scrivi `commissione_eur` nella voce `parametri` di `model_weights.json` (0 se il tuo piano non fa pagare gli ordini).
+
 **Intraday.** Le tre regole sono le sopravvissute di quasi 1,9 milioni di combinazioni provate su 3.664 azioni e 689 sedute, dal 22
 aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di spread:
 
@@ -270,9 +290,8 @@ Scalable):
 | 2009-2020, anni mai visti dal modello che li prevedeva | 3.296 | 5,9 | 50,2% | +0,011% | ±0,023% |
 | Agosto 2024 - dicembre 2026, mai visti | 278 | 3,6 | 58,6% | +0,059% | ±0,064% |
 
-- **Le commissioni se lo mangiano quasi tutto.** Con l'8% di €10.000 e leva 5x muovi €4.000: +0,059% sono €2,36 a operazione, e due
-  ordini da €0,99 costano €1,98. Questo motore serve a esserci a ogni ora, non a guadagnare di più: se il tuo piano fa pagare gli ordini,
-  i segnali che contano sono quelli delle tre regole sulle azioni.
+- **Le commissioni se lo mangiano quasi tutto** (tabella qui sopra). Questo motore serve a esserci a ogni ora, non a guadagnare di più: se
+  paghi gli ordini, i segnali che contano sono quelli delle tre regole sulle azioni.
 - Con il codice vero sulle 35 sedute dal 13 ottobre al 22 dicembre 2026: 45 operazioni, 60,0% in guadagno, +0,130% in media. Pochi casi.
 
 **Lungo termine.** Prova storica con le stesse regole tecniche su 974 titoli, 5 posizioni, in euro, cambi e costi compresi, senza dividendi:
@@ -301,6 +320,8 @@ Scalable):
 - **Il motore di prima** (solo tendenza, solo S&P 500 come filtro), rifatto sera per sera da febbraio 2024 al 21 dicembre 2026: +39,9% in euro
   contro +53,4% dell'S&P 500. Quello nuovo, dal vivo, non ha ancora storia: la misura il conto di prova.
 - Crescita dei conti e target degli analisti non hanno uno storico gratuito: nella prova non ci sono.
+- **Le commissioni non sono nella tabella.** Con €0,99 a ordine e un conto che resta di €10.000 il metodo passa da +19,6% a +18,0%
+  all'anno, e dopo le tasse da +15,3% a +14,0%.
 
 **Consiglio:** qualche settimana di solo conto di prova, prima di metterci soldi veri.
 
