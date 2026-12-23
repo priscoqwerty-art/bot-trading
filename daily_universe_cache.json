@@ -9635,20 +9635,6 @@
    "SMDS": {
     "ctrl": "2026-12-23:giorno"
    },
-   "MRP": {
-    "val20": 57171748,
-    "atr14": 0.7595,
-    "rsi14": 34.87,
-    "beta": 0.39,
-    "prec": 22.85,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Millrose Properties, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1847772,
-    "prec_del": "2026-12-22"
-   },
    "LBRT": {
     "val20": 56637117,
     "atr14": 0.90722,
@@ -9675,20 +9661,6 @@
     "nome": "Cleveland-Cliffs Inc.",
     "ctrl": "2026-12-23:giorno",
     "adv5": 16388481,
-    "prec_del": "2026-12-22"
-   },
-   "XE": {
-    "val20": 82419306,
-    "atr14": 0.90198,
-    "rsi14": 58.91,
-    "beta": 2.8,
-    "prec": 9.84,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "X-Energy, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 7500492,
     "prec_del": "2026-12-22"
    },
    "TECK": {
@@ -9775,20 +9747,6 @@
     "adv5": 1958113,
     "prec_del": "2026-12-22"
    },
-   "OLLI": {
-    "val20": 172759443,
-    "atr14": 4.14996,
-    "rsi14": 57.23,
-    "beta": 0.53,
-    "prec": 95.99,
-    "data_prec": "2026-12-21",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Ollie's Bargain Outlet Holdings, Inc.",
-    "ctrl": "2026-12-23:giorno",
-    "adv5": 1463447,
-    "prec_del": "2026-12-22"
-   },
    "NEO": {
     "val20": 31289702,
     "atr14": 0.83071,
@@ -9816,9 +9774,79 @@
     "ctrl": "2026-12-23:giorno",
     "adv5": 3091222,
     "prec_del": "2026-12-22"
+   },
+   "IONQ": {
+    "val20": 969154865,
+    "atr14": 2.90412,
+    "rsi14": 62.89,
+    "beta": 3.114,
+    "prec": 32.7,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "IonQ, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 27843123,
+    "prec_del": "2026-12-22"
+   },
+   "PVLA": {
+    "val20": 39228564,
+    "atr14": 9.33729,
+    "rsi14": 57.64,
+    "beta": 0.887,
+    "prec": 167.14,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Palvella Therapeutics, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 187903,
+    "prec_del": "2026-12-22"
+   },
+   "RGTI": {
+    "val20": 255188403,
+    "atr14": 1.07924,
+    "rsi14": 61.28,
+    "beta": 3.308,
+    "prec": 11.39,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Rigetti Computing, Inc.",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 20351596,
+    "prec_del": "2026-12-22"
+   },
+   "HSAI": {
+    "val20": 21661929,
+    "atr14": 0.88495,
+    "rsi14": 71.21,
+    "beta": 1.868,
+    "prec": 17.39,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Hesai Group",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1447658,
+    "prec_del": "2026-12-22"
+   },
+   "SGHC": {
+    "val20": 26581391,
+    "atr14": 0.39836,
+    "rsi14": 52.13,
+    "beta": 0.364,
+    "prec": 11.3,
+    "data_prec": "2026-12-21",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Super Group (SGHC) Limited",
+    "ctrl": "2026-12-23:giorno",
+    "adv5": 1937135,
+    "prec_del": "2026-12-22"
    }
   },
-  "aggiornate": "2026-12-23T15:55+01:00"
+  "aggiornate": "2026-12-23T16:01+01:00"
  },
  "profili": {
   "data_rif": "2026-12-22",
@@ -10663,7 +10691,8 @@
   "BVI.PA": "Industrials|Consulting Services",
   "AMS.MC": "Technology|Information Technology Services",
   "SRT3.DE": "Healthcare|Medical Instruments & Supplies",
-  "RED.MC": "Utilities|Utilities—Regulated Electric"
+  "RED.MC": "Utilities|Utilities—Regulated Electric",
+  "CDNA": "Healthcare|Diagnostics & Research"
  },
  "conti": {
   "data": "2026-12-23",
