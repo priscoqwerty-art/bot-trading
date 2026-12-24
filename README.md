@@ -284,6 +284,14 @@ acquisto e vendita vista su un certificato di questo tipo), commissioni escluse:
 
 - **Aspettare un livello più basso è andato meglio che comprare a −5%, ma non è un vantaggio dimostrato:** il certificato guadagna circa una
   volta su due, la media è piccola rispetto agli alti e bassi, e più il titolo è sceso più spesso si perde tanto.
+- **Nelle sedute più recenti è andata peggio.** Dal 5 ottobre al 23 dicembre 2026, rifatte con le barre da 5 minuti, comprando a ogni avviso e
+  vendendo 20 minuti prima della chiusura: in guadagno il 33,3% di 210 casi a −5%, il 33,6% di 107 a −8% e il 36,9% di 65 a −10%, in media
+  −5,0%, −4,4% e −6,3%. In quel periodo gli otto titoli hanno perso tra il 29% e il 62%, e i cali sono continuati più spesso di quanto
+  siano rientrati. Seguire tutti gli avvisi sarebbe stato in perdita.
+- **Fissare prima il guadagno fa vincere più spesso, non di più.** Con una vendita a limite a +5%, tolta la differenza tra acquisto e vendita,
+  il 5x guadagna nel 73,5% di 1.557 casi dal 2024 (tutte le sedute, anche quelle aperte già sotto −5%), ma in media fa −1,3%: per ogni
+  perdita servono 3,8 guadagni e ne arrivano 2,8. Provate 60 combinazioni di livello d'acquisto, vendita a limite e stop: nessuna è in
+  guadagno medio sia dal 2024 sia nelle ultime 60 sedute.
 - Da −5% si scende fino a −8% nel 44,4% dei casi e fino a −10% nel 22,3%.
 - Su tutte le azioni americane così mosse il rimbalzo è più forte: da −8% il 5x guadagna nel 51,6% di 2.485 casi, in media +2,2%; da −10% nel
   53,8% di 1.189, in media +3,6%.

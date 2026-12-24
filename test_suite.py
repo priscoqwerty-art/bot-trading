@@ -3353,7 +3353,7 @@ def test_crolli_livelli_e_leva():
     assert CA.leva_vera(5, caduta(-15.9)) and CA.leva_vera(5, caduta(-16.0)) is None and CA.leva_vera(5, caduta(-9.0, -16.2)) is None
     # la leva vera è quella del meccanismo: +1% del titolo da −8% (cioè +0,92 punti da ieri) vale 5 × 0,92 = 4,6 punti su un certificato sceso a 60
     assert abs(CA.leva_vera(5, caduta(-8.0)) - 4.6 / 60 * 100) < 1e-9 and [round(CA.perdita_adeguamento(5, caduta(x)), 1) for x in (-5.0, -8.0, -10.0)] == [73.3, 66.7, 60.0]
-    assert set(CA.PROVE) == {"dopo", "apertura"} and all(set(p) == set(CA.LIVELLI) for p in CA.PROVE.values()) and len(CA.TITOLI) == 8
+    assert set(CA.PROVE) == {"dopo", "apertura"} and all(set(p) == set(CA.LIVELLI) for p in [*CA.PROVE.values(), CA.RECENTI]) and len(CA.TITOLI) == 8
 
 
 def test_crolli_orari():
@@ -3373,8 +3373,9 @@ def test_crolli_testo():
         "⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA] -> TITOLI CHE CROLLANO", "Ore 16:20. Da guardare: non sono segnali di acquisto", "",
         "MSTR · Strategy: ha toccato −8% alle 16:15", "Adesso $46,00 (~€43,81), −8,0% da ieri. Minimo di oggi −8,4%", "Se scende ancora: −10% a $45,00 (~€42,86)",
         "Comprando adesso, un certificato 5x si muove 7,7 volte il titolo (un 3x 3,6), in su e in giù: se il titolo arriva a −16% da ieri, il 5x perde il 67%", "",
-        "In passato, comprando lì un 5x e vendendo in chiusura, tolti i costi:",
-        "- −8%: in guadagno 48,2% (529 casi), in media +0,8%, perdite oltre il 30%: 12,5%", "- −10%: in guadagno 50,2% (265 casi), in media +0,4%, perdite oltre il 30%: 19,2%", "",
+        "Dal 2024, comprando lì un 5x e vendendo in chiusura, tolti i costi:",
+        "- −8%: in guadagno 48,2% (529 casi), in media +0,8%, perdite oltre il 30%: 12,5%", "- −10%: in guadagno 50,2% (265 casi), in media +0,4%, perdite oltre il 30%: 19,2%",
+        "Dal 5 ottobre al 23 dicembre 2026, comprando a ogni avviso, è andata peggio:", "- −8%: in guadagno 33,6% (107 casi), in media −4,4%, perdite oltre il 30%: 17,8%", "",
         "Se compri, usa un Ordine Limite e vendi entro le 21:40: di notte un gap può azzerare un certificato",
         "I prezzi sono del titolo a New York, non del certificato; euro al cambio 1,0500", NT.AVVERTENZA], t
     # più titoli insieme: le prove una volta sola per livello; chi apre già sotto ha le sue; senza cambio solo dollari; con lo scudo leva massima 3x
@@ -3382,7 +3383,13 @@ def test_crolli_testo():
     r = t.split("\n")
     assert r[1] == NT.AVVISO_LIQUIDITA and "€" not in t and r[-2] == "I prezzi sono del titolo a New York, non del certificato" and r[-3].endswith("Mai oltre 3x finché la liquidità è ridotta: volumi bassi")
     assert "CRWV · CoreWeave: ha toccato −10% alle 16:15" in r and "QBTS · D-Wave: ha aperto già sotto −8%" in r and sum(x.startswith("Se scende ancora") for x in r) == 2
-    assert [x.split(":")[0] for x in r if x.startswith("- ")] == ["- −8%", "- −10%", "- aperto già sotto −8%"] and sum("si sono adeguati a seduta aperta" in x for x in r) == 1
+    assert [x.split(":")[0] for x in r if x.startswith("- ")] == ["- −8%", "- −10%", "- aperto già sotto −8%", "- −8%", "- −10%"] and sum("si sono adeguati a seduta aperta" in x for x in r) == 1
+    livelli, CA.LIVELLI = CA.LIVELLI, (5, 8, 10, 12)          # un livello aggiunto a mano non ha prove: il messaggio esce lo stesso, senza inventarle
+    try:
+        t = NT.testo_crolli(o, [("MSTR", 12, caduta(-12.5))], fine, FX)
+        assert "MSTR · Strategy: ha toccato −12% alle 16:15" in t and "Dal " not in t and "\n- " not in t and "\n\n\n" not in t and "vendi entro le 21:40" in t
+    finally:
+        CA.LIVELLI = livelli
     tutti = NT.testo_crolli(o, [(x, 5, caduta(-5.5, come="apertura")) for x in CA.TITOLI], fine, FX, {"motivo": "periodo festivo di fine anno (20/12-03/01)"})
     assert len(tutti) < NT.LIMITE and tutti.count("Se scende ancora: −8% a $92,00 (~€87,62), −10% a $90,00 (~€85,71)") == 8          # otto insieme: un messaggio solo
 

@@ -12,6 +12,9 @@ su un certificato di questo tipo; le medie sono per operazione.
 - «dopo»: il livello è toccato durante la seduta. Aspettare −8% o −10% è andato meglio che comprare a −5%, ma il certificato guadagna
   comunque circa una volta su due e più il titolo è sceso più spesso si perde oltre il 30%.
 - «apertura»: il titolo apre già sotto il livello. Comprarlo un'ora dopo non ha dato un vantaggio.
+- RECENTI: le ultime sedute prima dell'avvio, dal 5 ottobre al 23 dicembre 2026, rifatte con questo file e con le barre da 5 minuti. Un 5x
+  comprato al primo avviso di almeno quel livello, per ogni titolo e giorno, e venduto 20 minuti prima della chiusura. È andata peggio: in
+  guadagno circa una volta su tre. In quel periodo gli otto titoli hanno perso tra il 29% e il 62%.
 Da −5% si scende fino a −8% nel 44,4% dei casi e fino a −10% nel 22,3% (1.380 sedute).
 
 La leva di un certificato a leva fissa si conta dalla chiusura di ieri: comprato con il titolo a −8%, un 5x da lì si muove 7,7 volte
@@ -44,6 +47,9 @@ PROVE = {
     "apertura": {5: {"casi": 204, "risale_pct": 46.1, "guadagno_pct": 44.1, "medio_pct": -0.54, "oltre30_pct": 16.2},
                  8: {"casi": 53, "risale_pct": 52.8, "guadagno_pct": 47.2, "medio_pct": 0.17, "oltre30_pct": 17.0},
                  10: {"casi": 27, "risale_pct": 51.9, "guadagno_pct": 44.4, "medio_pct": -3.58, "oltre30_pct": 22.2}}}
+RECENTI = {5: {"casi": 210, "guadagno_pct": 33.3, "medio_pct": -5.00, "oltre30_pct": 18.1},
+           8: {"casi": 107, "guadagno_pct": 33.6, "medio_pct": -4.38, "oltre30_pct": 17.8},
+           10: {"casi": 65, "guadagno_pct": 36.9, "medio_pct": -6.26, "oltre30_pct": 21.5}}
 
 
 def leva_vera(leva, m):

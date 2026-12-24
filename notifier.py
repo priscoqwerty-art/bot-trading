@@ -819,11 +819,11 @@ def testo_crolli(ora, nuovi, chiusura, cambio=None, scudo=None):
                      f"{pct(CA.ADEGUAMENTO, 0)} da ieri, il 5x perde il {num(CA.perdita_adeguamento(5, m), 0)}%" if leve[0]
                      else f"Il titolo è già sceso oltre {pct(CA.ADEGUAMENTO, 0)}: i certificati 5x si sono adeguati a seduta aperta, controlla la leva vera sulla scheda del prodotto")
     casi = sorted({("dopo", x) for _, liv, _ in nuovi for x in CA.LIVELLI if x >= liv} | {(m["tocchi"][liv][1], liv) for _, liv, m in nuovi}, key=lambda c: (c[0] == "apertura", c[1]))
-    righe += ["", "In passato, comprando lì un 5x e vendendo in chiusura, tolti i costi:"]
-    for come, x in casi:
-        p = CA.PROVE[come][x]
-        righe.append(f"- {'aperto già sotto ' if come == 'apertura' else ''}−{x}%: in guadagno {num(p['guadagno_pct'], 1)}% ({num(p['casi'], 0)} casi), in media {pct(p['medio_pct'], 1)}, "
-                     f"perdite oltre il 30%: {num(p['oltre30_pct'], 1)}%")
+    prova = lambda p: f"in guadagno {num(p['guadagno_pct'], 1)}% ({num(p['casi'], 0)} casi), in media {pct(p['medio_pct'], 1)}, perdite oltre il 30%: {num(p['oltre30_pct'], 1)}%"          # noqa: E731
+    storia = [f"- {'aperto già sotto ' if come == 'apertura' else ''}−{x}%: {prova(CA.PROVE[come][x])}" for come, x in casi if x in CA.PROVE[come]]
+    ultime = [f"- −{x}%: {prova(CA.RECENTI[x])}" for x in sorted({liv for _, liv, _ in nuovi}) if x in CA.RECENTI]
+    righe += ["", "Dal 2024, comprando lì un 5x e vendendo in chiusura, tolti i costi:", *storia] if storia else []          # un livello aggiunto a mano non ha prove
+    righe += ["Dal 5 ottobre al 23 dicembre 2026, comprando a ogni avviso, è andata peggio:", *ultime] if ultime else []
     fine = chiusura - dt.timedelta(minutes=PROMEMORIA_MIN["US"])
     return "\n".join(righe + ["", f"Se compri, usa un Ordine Limite e vendi entro le {fine:%H:%M}: di notte un gap può azzerare un certificato"
                               + (f". Mai oltre 3x finché la liquidità è ridotta: {scudo['motivo']}" if scudo else ""),
