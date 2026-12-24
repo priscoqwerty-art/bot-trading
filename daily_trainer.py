@@ -712,11 +712,13 @@ def riga_ombra(i, r):
             f"{r['motivo'].replace('; ', ', ')} → {prova}: {verdetto(r)}")
 
 
-def righe_avvisi(esiti, conto):
-    """Le righe del report sugli avvisi di crolli e salite: com'è finito ognuno e il conto degli ultimi giorni (crash_alerts.verifica)."""
+def righe_avvisi(esiti, conto, commissioni=0.0):
+    """Le righe del report sugli avvisi di crolli e salite: com'è finito ognuno e il conto degli ultimi giorni (crash_alerts.verifica).
+    commissioni: gli euro dei due ordini, che non sono nelle percentuali."""
     if not esiti:
         return []
-    out = [f"📣 AVVISI SU CROLLI E SALITE: {len(esiti)}. Con un 5x comprato a ogni avviso, tolti i costi:"]
+    out = [f"📣 AVVISI SU CROLLI E SALITE: {len(esiti)}. Con un 5x comprato a ogni avviso, tolto solo lo spread"
+           + (f" (con 100 € togli anche {NT.euro(commissioni, False, 2)} di commissioni)" if commissioni else "") + ":"]
     out += [f"- {a['ticker']} {NT.pct(-CA.VERSO[a['lato']] * a['livello'], 0)} alle {a['ora']}, {a['lato'].capitalize()}{' (sconsigliato)' if a['classe'] == 'anomalo' else ''}: "
             f"{NT.pct(finale, 1)} a fine seduta, {NT.pct(meglio, 1)} nel punto migliore" for a, finale, meglio in esiti[:AVVISI_RIGHE]]
     out += [f"- e altri {len(esiti) - AVVISI_RIGHE}"] if len(esiti) > AVVISI_RIGHE else []
@@ -880,7 +882,7 @@ def allena(ora, forza=False, storico=False, fonte=None, fonte_lungo=None, log=pr
     if any(r.get("data") == giorno.isoformat() and r.get("inviato") == "sì" and valuta_di(r) == "USD" for r in intraday(righe)):
         cambio = NT.cambio_del_momento(stato, fonte.cambio, ora, log)
     if not NT.invia(report(giorno, righe, W, modifiche, ferme, conto, info, cambio, simulata=storico, ombre=ombre, idee=trovate,
-                           avvisi=righe_avvisi(avvisi, memoria["crolli"])), log=log):
+                           avvisi=righe_avvisi(avvisi, memoria["crolli"], NT.commissioni(W))), log=log):
         log("report serale non inviato: i risultati restano nel registro")
     CE.ricorda(ultimo_allenamento=giorno.isoformat(), idee=memoria["idee"], crolli=memoria["crolli"])
     log(f"(allenamento completato in {time.time() - t0:.1f} s)")

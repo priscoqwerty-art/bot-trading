@@ -870,9 +870,12 @@ def testo_crolli(ora, lato, schede, chiusura, cambio=None, scudo=None, notizie=N
         if liv in CA.PROVE[lato][classe]:                                            # un livello aggiunto a mano non ha prove
             (_, t1, g1, m1), (_, t2, g2, m2) = CA.PROVE[lato][classe][liv], CA.RECENTI[lato][classe][liv]
             nome = {"normale": "crolli normali" if crollo else "salite normali", "anomalo": "crolli anomali" if crollo else "salite anomale"}[classe]
-            prove.append(f"- {nome} a {segno}{liv}%: in guadagno {num(g1, 0)}% | {num(g2, 0)}%, in media {pct(m1, 1)} | {pct(m2, 1)}. "
+            tre = CA.TRE_X[lato].get(liv) if classe == "normale" else None
+            prove.append(f"- {nome} a {segno}{liv}%: in guadagno {num(g1, 0)}% | {num(g2, 0)}%, in media {pct(m1, 1)} | {pct(m2, 1)}"
+                         + (f" (con un 3x {pct(tre[0], 1)} | {pct(tre[1], 1)})" if tre else "") + ". "
                          f"{'Risaliti' if crollo else 'Scesi'} almeno dell'1% prima di sera: {num(t1, 0)}% | {num(t2, 0)}%")
-    righe += ["", "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolti i costi (dal 2024 | ultime 60 sedute):", *prove] if prove else []
+    righe += ["", "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolto solo lo spread (dal 2024 | ultime 60 sedute):", *prove,
+              *([f"Con 100 € togli anche {euro(2 * commissione, False, 2)} di commissioni per i due ordini"] if commissione else [])] if prove else []
     fine = chiusura - dt.timedelta(minutes=PROMEMORIA_MIN["US"])
     return "\n".join(righe + ["", f"Se compri, usa un Ordine Limite e vendi entro le {fine:%H:%M}: di notte un gap può azzerare un certificato"
                               + (f". Mai oltre 3x finché la liquidità è ridotta: {scudo['motivo']}" if scudo else ""),

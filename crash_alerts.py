@@ -11,7 +11,7 @@ fermano. La sera il report dice com'è finito ogni avviso.
 
 La valutazione (valuta). Le prove: azioni USA con almeno 100 milioni di dollari scambiati al giorno, barre da un'ora dal 29 gennaio 2024 al 23
 dicembre 2026, e da 5 minuti nelle ultime 60 sedute; acquisto alla barra dopo il tocco, vendita a fine seduta, certificato 5x con la sua leva
-vera e costi dell'1,56% (la differenza tra acquisto e vendita vista su un certificato di questo tipo), medie per operazione.
+vera, tolto lo spread dell'1,56% (la differenza tra acquisto e vendita vista su un certificato di questo tipo) ma non le commissioni, medie per operazione.
 - CROLLO NORMALE: il titolo di solito si muove almeno del 5% al giorno e questo calo non è più di 2,2 volte tanto, non ha aperto già sotto −8% e
   non ha volumi enormi. Da −8% in giù il 5x long è stato in guadagno poco più di una volta su due e in media ha reso, nelle due metà del periodo;
   a −5% no. Nelle ultime 60 sedute in media ha perso.
@@ -62,6 +62,8 @@ RECENTI = {"LONG": {"normale": {5: (1007, 67.7, 39.7, -3.25), 8: (370, 66.2, 41.
                     "anomalo": {5: (857, 57.2, 41.2, -2.63), 8: (218, 72.9, 47.2, -3.05), 10: (122, 77.9, 40.2, -5.22), 12: (90, 81.1, 46.7, -0.95)}},
            "SHORT": {"normale": {8: (268, 59.7, 45.9, -1.25), 10: (111, 61.3, 45.9, -2.10), 12: (38, 52.6, 34.2, -9.11)},
                      "anomalo": {8: (310, 73.5, 44.8, -1.68), 10: (195, 76.9, 44.1, -1.23), 12: (129, 82.2, 49.6, 0.50)}}}
+# movimenti normali, la stessa media con un certificato 3x, la leva massima nei giorni di liquidità ridotta: (dal 2024, ultime 60 sedute)
+TRE_X = {"LONG": {5: (-0.92, -2.45), 8: (0.17, -1.97), 10: (0.73, -1.59), 12: (1.14, -1.50)}, "SHORT": {8: (-4.18, -1.59), 10: (-5.32, -2.15), 12: (-5.86, -5.28)}}
 # casi normali, da lì a sera: (ore che mancano alla chiusura, % a favore e % contro raggiunte una volta su due); il valore più prudente dei due periodi
 STRADA = {"LONG": {5: ((4.5, 2.0, 2.3), (2.5, 0.9, 1.4), (0, 0.5, 0.9)), 8: ((4.5, 2.3, 2.4), (2.5, 1.5, 1.8), (0, 0.9, 1.0))},
           "SHORT": {8: ((4.5, 1.9, 2.1), (2.5, 0.9, 2.4), (0, 0.5, 0.9))}}
@@ -283,7 +285,7 @@ def giro(ora, storico=False, fonte=None, log=print):
 
 def esito(B, a, seduta):
     """Com'è finito un avviso (una riga di stato["invii"]) con un certificato 5x comprato all'inizio della prima barra dopo il messaggio: (% netta
-    all'orario del promemoria, % netta nel punto migliore fino a lì), tolti i costi. None se mancano le barre."""
+    all'orario del promemoria, % netta nel punto migliore fino a lì), tolto lo spread, commissioni escluse. None se mancano le barre."""
     import numpy as np
     v, da = VERSO[a["lato"]], lambda k: (B[k] / a["ieri"] - 1) * 100          # % da ieri
     apre, contro, favore = da("o"), *((da("l"), da("h")) if v > 0 else (da("h"), da("l")))

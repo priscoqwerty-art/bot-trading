@@ -3406,6 +3406,7 @@ def test_crolli_valutazione():
     assert [g("normale", x, "LONG") for x in (5, 8, 10, 12, 15)] == ["presto", "guarda", "guarda", "guarda", "guarda"] and g("anomalo", 8, "LONG") == "lascia" == g("anomalo", 8, "SHORT")
     assert g("normale", 12, "SHORT") == "rischio" and g(None, 8, "LONG") == "" and set(CA.PROVE) == set(CA.RECENTI) == set(CA.STRADA) == set(CA.LIVELLI) == set(CA.VERSO)
     for lato, livelli in CA.LIVELLI.items():
+        assert tuple(CA.TRE_X[lato]) == livelli and all(abs(m) < 40 for v in CA.TRE_X[lato].values() for m in v)
         for tabella in (CA.PROVE, CA.RECENTI):
             assert {k: tuple(v) for k, v in tabella[lato].items()} == {"normale": livelli, "anomalo": livelli}
             assert all(n > 30 and 0 < m < 100 and 0 < p < 100 and -40 < media < 40 for v in tabella[lato].values() for n, m, p, media in v.values())
@@ -3458,8 +3459,9 @@ def test_crolli_testo():
         "Nei casi simili, da qui a sera: una volta su due è risalito almeno a $47,06 (~€44,82), +2,3%; una volta su due è sceso ancora almeno a $44,90 (~€42,76), −2,4%",
         "Un 5x Long comprato adesso si muove 7,7 volte il titolo (un 3x 3,6). Con 100 € torni in pari se il titolo arriva a $46,22 (~€44,02), +0,47%. Se arriva a −16% da ieri perdi il 67%",
         "Prossimi livelli: −10% a $45,00 (~€42,86), −12% a $44,00 (~€41,90)", "Ultima notizia (Google News, 18/11 14:05): Bitcoin scende sotto 48.000 dollari", "",
-        "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolti i costi (dal 2024 | ultime 60 sedute):",
-        "- crolli normali a −8%: in guadagno 52% | 41%, in media +2,1% | −2,8%. Risaliti almeno dell'1% prima di sera: 72% | 66%", "",
+        "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolto solo lo spread (dal 2024 | ultime 60 sedute):",
+        "- crolli normali a −8%: in guadagno 52% | 41%, in media +2,1% | −2,8% (con un 3x +0,2% | −2,0%). Risaliti almeno dell'1% prima di sera: 72% | 66%",
+        "Con 100 € togli anche €1,98 di commissioni per i due ordini", "",
         "Se compri, usa un Ordine Limite e vendi entro le 21:40: di notte un gap può azzerare un certificato",
         "I prezzi sono del titolo a New York, non del certificato; euro al cambio 1,0500", NT.AVVERTENZA], t
     t = NT.testo_crolli(o, "SHORT", [scheda("COIN", 8, mossa(8.0, massimo=8.6, come="apertura"), "SHORT", solito=8.1)], fine, None, {"motivo": "volumi bassi"}, commissione=0.0)
@@ -3471,8 +3473,8 @@ def test_crolli_testo():
         "Nei casi simili, da qui a sera: una volta su due è sceso almeno a $105,95, −1,9%; una volta su due è salito ancora almeno a $110,27, +2,1%",
         "Un 5x Short comprato adesso si muove 9,0 volte il titolo (un 3x 4,3). Con 100 € torni in pari se il titolo arriva a $107,81, −0,18%. Se arriva a +16% da ieri perdi il 67%",
         "Prossimi livelli: +10% a $110,00, +12% a $112,00", "",
-        "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolti i costi (dal 2024 | ultime 60 sedute):",
-        "- salite normali a +8%: in guadagno 42% | 46%, in media −6,1% | −1,2%. Scesi almeno dell'1% prima di sera: 63% | 60%", "",
+        "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolto solo lo spread (dal 2024 | ultime 60 sedute):",
+        "- salite normali a +8%: in guadagno 42% | 46%, in media −6,1% | −1,2% (con un 3x −4,2% | −1,6%). Scesi almeno dell'1% prima di sera: 63% | 60%", "",
         "Se compri, usa un Ordine Limite e vendi entro le 21:40: di notte un gap può azzerare un certificato. Mai oltre 3x finché la liquidità è ridotta: volumi bassi",
         "I prezzi sono del titolo a New York, non del certificato", NT.AVVERTENZA], t
     # tre per esteso, gli altri in una riga; gli anomali solo se è uno degli otto; le prove una volta sola per livello
@@ -3484,15 +3486,16 @@ def test_crolli_testo():
     assert r[r.index("ANCHE") + 1:r.index("ANCHE") + 4] == ["- COIN · Coinbase, −5,1% a $94,90: è presto, calo normale", "- CRWV · CoreWeave, −5,2% a $94,80: senza valutazione",
                                                             "- AMD · AMD Inc, −9,0% a $91,00: meglio lasciarlo stare, ha aperto già a −9,0%"]
     assert [x.split(":")[0] for x in r if x.startswith("- crolli")] == ["- crolli normali a −5%", "- crolli normali a −10%", "- crolli anomali a −8%"]
+    assert ["con un 3x" in x for x in r if x.startswith("- crolli")] == [True, True, False]
     assert sum(x.startswith("Nei casi simili") for x in r) == 2 and sum("si sono adeguati a seduta aperta" in x for x in r) == 1 == sum("oltre −16%" in x for x in r)
     r = NT.testo_crolli(o, "LONG", [scheda("CRWV", 12, mossa(-12.5), classe=None)], fine, None).split("\n")
-    assert "VALUTAZIONE: non disponibile, mancano le candele giornaliere" in r and not any("livelli" in x or x.startswith("- ") or "tolti i costi" in x for x in r) and "\n\n\n" not in "\n".join(r)
+    assert "VALUTAZIONE: non disponibile, mancano le candele giornaliere" in r and not any("livelli" in x or x.startswith("- ") or "tolto solo lo spread" in x for x in r) and "\n\n\n" not in "\n".join(r)
     r = NT.testo_crolli(o, "SHORT", [scheda("AMD", 10, mossa(10.5), "SHORT", "anomalo", ["corre"]), scheda("MU", 10, mossa(10.1), "SHORT", nome="Micron")], fine, None).split("\n")
     assert [x for x in r if " · " in x] == ["MU · Micron: ha toccato +10% alle 16:15", "- AMD · AMD, +10,5% a $110,50: meglio lasciarlo stare, corre"]
     # un livello aggiunto a mano non ha prove: il messaggio esce lo stesso, senza inventarle
     with Sostituisci(CA, LIVELLI={"LONG": (5, 8, 10, 12, 15), "SHORT": (8, 10, 12)}):
         t = NT.testo_crolli(o, "LONG", [scheda("MSTR", 15, mossa(-15.2))], fine, FX)
-        assert "MSTR · Strategy: ha toccato −15% alle 16:15" in t and "VALUTAZIONE: da guardare" in t and "tolti i costi" not in t and "\n- " not in t and "\n\n\n" not in t
+        assert "MSTR · Strategy: ha toccato −15% alle 16:15" in t and "VALUTAZIONE: da guardare" in t and "tolto solo lo spread" not in t and "commissioni" not in t and "\n- " not in t and "\n\n\n" not in t
     # una giornata nera: tutti i titoli sono nominati, dodici in un messaggio solo; quaranta con nomi e notizie lunghissimi al massimo in due
     scudo, S = {"motivo": "periodo festivo di fine anno (20/12-03/01)"}, [scheda(x, 8, mossa(-8.5, ieri=123.0)) for x in [*CA.TITOLI, *(f"T{i:03d}" for i in range(32))]]
     t = NT.testo_crolli(o, "LONG", S[:12], fine, FX, scudo, {x["ticker"]: n for x in S}, 0.99)
@@ -3626,7 +3629,7 @@ def test_crolli_elenchi_di_yahoo():
 
 
 def test_crolli_esito():
-    """La sera: un 5x comprato alla prima barra dopo l'avviso, venduto alle 21:40 o nel punto migliore, tolti i costi; il conto degli ultimi giorni."""
+    """La sera: un 5x comprato alla prima barra dopo l'avviso, venduto alle 21:40 o nel punto migliore, tolto lo spread; il conto degli ultimi giorni."""
     azzera_memoria()
     s, netto = CE.seduta(GIORNO, "US"), lambda x: (x * (1 - 0.0156) - 1) * 100
     a = lambda alle="15:41", lato="LONG", t="MSTR", classe="normale", liv=8: {"tipo": "crollo" if lato == "LONG" else "salita", "ticker": t, "lato": lato, "livello": liv, "classe": classe, "ora": alle,          # noqa: E731
@@ -3659,12 +3662,13 @@ def test_crolli_esito():
                              ["2026-11-18", "LONG", "normale", 2, 2, round(2 * E[1][1], 2), round(2 * E[1][2], 2)], ["2026-11-18", "SHORT", "normale", 1, 0, -1.56, round(E[0][2], 2)]], mem
     assert CA.verifica(dict(st, invii=[]), mem, ora("2026-11-18 22:25"), F, SILENZIO) == [] and CA.verifica(st, mem, ora("2026-11-26 22:25"), F, SILENZIO) == [] and len(mem["crolli"]) == 4
     r = DT.righe_avvisi(E, mem["crolli"])
-    assert r == ["📣 AVVISI SU CROLLI E SALITE: 4. Con un 5x comprato a ogni avviso, tolti i costi:", "- COIN +8% alle 15:46, Short: −1,6% a fine seduta, −1,6% nel punto migliore",
+    assert r == ["📣 AVVISI SU CROLLI E SALITE: 4. Con un 5x comprato a ogni avviso, tolto solo lo spread:", "- COIN +8% alle 15:46, Short: −1,6% a fine seduta, −1,6% nel punto migliore",
                  "- MSTR −8% alle 15:41, Long: +14,8% a fine seduta, +31,3% nel punto migliore", "- MSTR −8% alle 15:50, Long: +14,8% a fine seduta, +31,3% nel punto migliore",
                  "- AMD −8% alle 15:41, Long (sconsigliato): −1,6% a fine seduta, −1,6% nel punto migliore",
                  "Ultimi 60 giorni, crolli normali: 4 avvisi, 3 in guadagno a fine seduta, in media +6,4%; nel punto migliore +18,1%",
                  "Ultimi 60 giorni, crolli anomali: 1 avviso, 0 in guadagno a fine seduta, in media −1,6%; nel punto migliore −1,6%",
                  "Ultimi 60 giorni, salite normali: 1 avviso, 0 in guadagno a fine seduta, in media −1,6%; nel punto migliore −1,6%"], r
+    assert DT.righe_avvisi(E, [], 1.98)[0].endswith("tolto solo lo spread (con 100 € togli anche €1,98 di commissioni):")
     assert DT.righe_avvisi([], mem["crolli"]) == [] and len([x for x in DT.righe_avvisi(E * 5, mem["crolli"]) if x.startswith("- ")]) == DT.AVVISI_RIGHE + 1 and "- e altri 10" in DT.righe_avvisi(E * 5, [])
     t = DT.report(GIORNO, [], pesi(), [], [], None, avvisi=r).split("\n")
     assert t.index(r[0]) < t.index(r[-1]) < next(i for i, x in enumerate(t) if x.startswith("🏛️ INVESTIMENTI VENDUTI"))

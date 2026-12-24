@@ -133,8 +133,8 @@ Ogni avviso ha una **valutazione**:
   con €100 dopo spread e commissioni, quanto perdi se il titolo arriva a ±16% da ieri, i prossimi livelli e l'ultima notizia.
 - **È un avviso, non un segnale:** decide chi legge. Non ha uno score, non entra nel conto di prova e arriva anche dopo il circuit breaker.
 - **Niente doppioni:** uno al giorno per titolo, livello e verso. Se il titolo è già rientrato (meno del 60% della strada) l'avviso non parte.
-- **La sera** il report dice com'è finito ogni avviso con un 5x comprato subito dopo: a fine seduta e nel punto migliore. E il conto degli ultimi
-  60 giorni.
+- **La sera** il report dice com'è finito ogni avviso con un 5x comprato subito dopo, a fine seduta e nel punto migliore, tolto lo spread ma non le
+  commissioni. E il conto degli ultimi 60 giorni.
 - **Leva vera.** La leva di un certificato a leva fissa si conta dalla chiusura di ieri. Un 5x LONG comprato con il titolo a −5% da lì si muove
   6,3 volte il titolo, a −8% 7,7 volte, a −10% 9 volte, in su e in giù; un 5x SHORT comprato a +8% 9 volte, a +10% 11 volte.
 - **Prezzi controllati.** Se le due chiusure di ieri di Yahoo non vanno d'accordo, o il minimo o il massimo di una barra non è confermato da
@@ -305,6 +305,10 @@ questo tipo), commissioni escluse. Dal 29 gennaio 2024 al 23 dicembre 2026 con l
 | Salita normale a +10% | 953 | 40,8% | −7,51% | 45,9% | −2,10% |
 | Salita anomala a +10% | 1.929 | 43,0% | −4,14% | 44,1% | −1,23% |
 
+- **Le commissioni non sono nella tabella, e con poche decine o centinaia di euro contano.** Con €0,99 a ordine un 5x comprato a −8% lascia in media
+  +€0,13 a operazione dal 2024 e −€4,73 nelle ultime 60 sedute se ci metti €100, +€8,59 e −€15,71 se ce ne metti €500.
+- **Con un 3x, la leva massima nei giorni di liquidità ridotta, non resta quasi niente.** Lo stesso acquisto a −8% rende in media +0,17% dal 2024 e −1,97%
+  nelle ultime 60 sedute, a −10% +0,73% e −1,59%, sempre prima delle commissioni e con lo stesso spread dell'1,56%.
 - **I crolli normali da −8% in giù sono il caso migliore, ma non un vantaggio dimostrato.** Hanno reso in tutte e due le metà del periodo, e nelle
   ultime 60 sedute hanno perso: il certificato guadagna circa una volta su due. Le perdite si concentrano nei giorni in cui crollano in tanti: contando ogni
   giornata una volta sola, a −8% la media è +2,60% (455 sedute) e a −10% +4,68% (281). Le soglie della valutazione sono scelte su questi stessi dati.
