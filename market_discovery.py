@@ -412,6 +412,22 @@ def screener_usa(log=print):
     return {"simboli": simboli, "nomi": {s: nomi[s] for s in simboli}, "conti": {s: conti[s] for s in simboli if s in conti}}
 
 
+def mossi_vivi(ora):
+    """Le azioni USA che oggi si muovono di più, dagli elenchi di Yahoo dei peggiori e dei migliori: {ticker: {"nome", "minimo", "massimo"
+    (% da ieri), "scambi" (dollari al giorno, media di tre mesi)}}. Un errore se non risponde nessuno dei due elenchi."""
+    elenchi = in_parallelo(righe_screener, ["day_losers", "day_gainers"])
+    if not elenchi:
+        raise RuntimeError("gli elenchi dei peggiori e dei migliori non rispondono")
+    out, oggi = {}, ora.astimezone(CE.NEW_YORK).date()
+    for x in (x for righe in elenchi.values() for x in righe):
+        s, ieri, prezzo = simbolo_yahoo(x.get("symbol") or ""), float(x.get("regularMarketPreviousClose") or 0), float(x.get("regularMarketPrice") or 0)
+        quando = dt.datetime.fromtimestamp(int(x.get("regularMarketTime") or 0), CE.NEW_YORK).date()
+        if mercato_di(s) == "US" and x.get("quoteType") in (None, "EQUITY") and ieri > 0 and prezzo > 0 and quando == oggi:          # non quelli di ieri
+            out[s] = {"nome": (x.get("longName") or x.get("shortName") or s).strip(), "minimo": (float(x.get("regularMarketDayLow") or prezzo) / ieri - 1) * 100,
+                      "massimo": (float(x.get("regularMarketDayHigh") or prezzo) / ieri - 1) * 100, "scambi": float(x.get("averageDailyVolume3Month") or 0) * prezzo}
+    return out
+
+
 def elenco_credibile(nuovo, vecchio, minimo):
     """Un elenco di componenti si accetta se è abbastanza lungo e ha almeno il 70% dei titoli di quello salvato: gli indici
     cambiano pochi titoli l'anno, un elenco molto diverso è un errore della fonte."""
@@ -1378,6 +1394,12 @@ class FonteViva:
     def barre60(self, sym, ora):
         return raccorda(sym, grafico(sym, "1y", "60m")[0], "60m")
 
+    def giornaliere(self, sym):
+        return grafico(sym, "3mo", "1d")
+
+    def mossi(self, ora):
+        return mossi_vivi(ora)
+
     def contesto(self, simboli, ora):
         return contesto_vivo(simboli, self.log)
 
@@ -1473,6 +1495,18 @@ class FonteStorica:
         if sym not in self._b60:
             self._b60[sym] = raccorda(sym, grafico(sym, "2y", "60m")[0], "60m")
         return self._b60[sym]
+
+    def giornaliere(self, sym):
+        return grafico(sym, "1y", "1d")
+
+    def mossi(self, ora):
+        """Come mossi_vivi, ma solo tra i titoli del paniere: gli elenchi di Yahoo di quel giorno non ci sono più."""
+        U, ieri, out = self.universo(ora), CE.seduta_precedente(self.giorno, "US"), {}
+        T = U["statistiche"]["titoli"]
+        for s, x in self.stato_oggi([s for s in T if s not in INDICI and mercato_di(s) == "US"], ora)[0].items():
+            if p := prec_di(T[s], ieri):
+                out[s] = {"nome": nome_di(U, s), "minimo": (x["minimo"] / p - 1) * 100, "massimo": (x["massimo"] / p - 1) * 100, "scambi": T[s]["val20"]}
+        return out
 
     def contesto(self, simboli, ora):
         return {s: r[0] for s, r in in_parallelo(lambda s: self.barre5(s, ora), simboli).items()}

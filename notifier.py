@@ -803,27 +803,76 @@ def testo_promemoria(mercato, stato, ora, chiusura, cambio=None, spread=0.0):
     return "\n".join(righe)
 
 
-def testo_crolli(ora, nuovi, chiusura, cambio=None, scudo=None):
-    """I titoli di crash_alerts.py arrivati a −5%, −8% o −10% da ieri: da guardare, non sono segnali. nuovi: [(ticker, livello, misura)]."""
+def del_(v, d=1):
+    """Una percentuale con la sua preposizione: "del 9,6%", "dell'8,9%", "dello 0,5%"."""
+    n = num(v, d)
+    intero = n.split(",")[0]
+    return ("dello " if intero == "0" else "dell'" if intero in ("1", "11") or intero[0] == "8" else "del ") + n + "%"
+
+
+def _giudizio_crollo(s, lato):
+    """La valutazione di un crollo o di una salita, in parole."""
     import crash_alerts as CA
-    righe = [f"{INTRADAY} -> TITOLI CHE CROLLANO", *([AVVISO_LIQUIDITA] if scudo else []),
-             f"Ore {ora:%H:%M}. Da guardare: non sono segnali di acquisto"]
-    for t, liv, m in nuovi:
-        quando, come = m["tocchi"][liv]
-        righe += ["", f"{t} · {CA.TITOLI[t]}: " + (f"ha aperto già sotto −{liv}%" if come == "apertura" else f"ha toccato −{liv}% alle {quando:%H:%M}"),
-                  f"Adesso {importo(m['adesso'], 'USD', cambio)}, {pct(m['var'], 1)} da ieri. Minimo di oggi {pct(m['min_var'], 1)}"]
-        if altri := [x for x in CA.LIVELLI if x > liv]:
-            righe.append("Se scende ancora: " + ", ".join(f"−{x}% a {importo(m['ieri'] * (1 - x / 100), 'USD', cambio)}" for x in altri))
-        leve = [CA.leva_vera(x, m) for x in (5, 3)]
-        righe.append(f"Comprando adesso, un certificato 5x si muove {num(leve[0], 1)} volte il titolo (un 3x {num(leve[1], 1)}), in su e in giù: se il titolo arriva a "
-                     f"{pct(CA.ADEGUAMENTO, 0)} da ieri, il 5x perde il {num(CA.perdita_adeguamento(5, m), 0)}%" if leve[0]
-                     else f"Il titolo è già sceso oltre {pct(CA.ADEGUAMENTO, 0)}: i certificati 5x si sono adeguati a seduta aperta, controlla la leva vera sulla scheda del prodotto")
-    casi = sorted({("dopo", x) for _, liv, _ in nuovi for x in CA.LIVELLI if x >= liv} | {(m["tocchi"][liv][1], liv) for _, liv, m in nuovi}, key=lambda c: (c[0] == "apertura", c[1]))
-    prova = lambda p: f"in guadagno {num(p['guadagno_pct'], 1)}% ({num(p['casi'], 0)} casi), in media {pct(p['medio_pct'], 1)}, perdite oltre il 30%: {num(p['oltre30_pct'], 1)}%"          # noqa: E731
-    storia = [f"- {'aperto già sotto ' if come == 'apertura' else ''}−{x}%: {prova(CA.PROVE[come][x])}" for come, x in casi if x in CA.PROVE[come]]
-    ultime = [f"- −{x}%: {prova(CA.RECENTI[x])}" for x in sorted({liv for _, liv, _ in nuovi}) if x in CA.RECENTI]
-    righe += ["", "Dal 2024, comprando lì un 5x e vendendo in chiusura, tolti i costi:", *storia] if storia else []          # un livello aggiunto a mano non ha prove
-    righe += ["Dal 5 ottobre al 23 dicembre 2026, comprando a ogni avviso, è andata peggio:", *ultime] if ultime else []
+    crollo = lato == "LONG"
+    if s["giudizio"] == "lascia":
+        return f"meglio lasciarlo stare. {'Crollo anomalo' if crollo else 'Salita anomala'}: " + "; ".join(s["perche"])
+    if not s["giudizio"]:
+        return "non disponibile, mancano le candele giornaliere"
+    return {"guarda": "da guardare. È un crollo normale", "presto": "è presto, in casi simili ha reso solo da "
+            f"−{min(x for x, p in CA.PROVE['LONG']['normale'].items() if p[3] > 0)}% in giù. È un calo normale",
+            "rischio": "rischioso, chi sale tanto spesso continua. È una salita normale"}[s["giudizio"]] + f" per questo titolo, che di solito in un giorno si muove {del_(s['solito'])}"
+
+
+def _scheda_crollo(s, lato, ore, cambio, notizia, commissione):
+    """Un titolo per esteso nell'avviso sui crolli (lato LONG) o sulle salite (SHORT). ore: quante ne mancano alla chiusura; commissione: euro per ordine."""
+    import crash_alerts as CA
+    m, liv, var, verso, crollo = s["misura"], s["livello"], s["misura"]["var"], CA.VERSO[lato], lato == "LONG"
+    segno, dove = "−" if crollo else "+", lambda x, d=1: f"{importo(m['adesso'] * (1 + x / 100), 'USD', cambio)}, {pct(x, d)}"
+    quando, come = m["tocchi"][lato][liv]
+    righe = [f"{s['ticker']} · {s['nome']}: " + (f"ha aperto già {'sotto' if crollo else 'sopra'} {segno}{liv}%" if come == "apertura" else f"ha toccato {segno}{liv}% alle {quando:%H:%M}"),
+             f"Adesso {importo(m['adesso'], 'USD', cambio)}, {pct(var, 1)} da ieri. {'Minimo' if crollo else 'Massimo'} di oggi {pct(m['estremi'][lato], 1)}",
+             "VALUTAZIONE: " + _giudizio_crollo(s, lato)]
+    if s["classe"] == "normale":
+        su, giu = CA.strada(lato, liv, ore)
+        righe.append(f"Nei casi simili, da qui a sera: una volta su due è {'risalito' if crollo else 'sceso'} almeno a {dove(verso * su)}; "
+                     f"una volta su due è {'sceso' if crollo else 'salito'} ancora almeno a {dove(-verso * giu)}")
+    limite = f"{segno}{num(CA.ADEGUAMENTO, 0)}%"
+    if CA.adeguato(m, lato):
+        righe.append(f"Oggi è già arrivato oltre {limite}: i certificati 5x si sono adeguati a seduta aperta, controlla la leva vera sulla scheda del prodotto")
+    else:
+        righe.append(f"Un 5x {lato.capitalize()} comprato adesso si muove {num(CA.leva_vera(5, var, lato), 1)} volte il titolo (un 3x {num(CA.leva_vera(3, var, lato), 1)}). Con 100 € torni in "
+                     f"pari se il titolo arriva a {dove(verso * CA.pareggio(5, var, lato, 100, commissione), 2)}. Se arriva a {limite} da ieri perdi il {num(CA.perdita_adeguamento(5, var, lato), 0)}%")
+    if altri := [x for x in CA.LIVELLI[lato] if x > liv]:
+        righe.append("Prossimi livelli: " + ", ".join(f"{segno}{x}% a {importo(m['ieri'] * (1 - verso * x / 100), 'USD', cambio)}" for x in altri))
+    if notizia:
+        titolo = " ".join(notizia["titolo"].split())
+        righe.append(f"Ultima notizia ({notizia['fonte']}, {dt.datetime.fromtimestamp(notizia['ts'], CE.ROME):%d/%m %H:%M}): {titolo[:120]}{'…' if len(titolo) > 120 else ''}")
+    return righe
+
+
+def testo_crolli(ora, lato, schede, chiusura, cambio=None, scudo=None, notizie=None, commissione=0.0):
+    """I titoli di crash_alerts.py crollati oggi (lato LONG) o saliti molto (SHORT), con la loro valutazione: non sono segnali. schede:
+    crash_alerts.completa(); i primi per esteso, gli altri in una riga. notizie: {ticker: ultima notizia}."""
+    import crash_alerts as CA
+    crollo, segno = lato == "LONG", "−" if lato == "LONG" else "+"
+    righe = [f"{INTRADAY} -> TITOLI CHE {'CROLLANO' if crollo else 'SALGONO MOLTO'}, DA VALUTARE PER LA LEVA {lato}", *([AVVISO_LIQUIDITA] if scudo else []),
+             f"Ore {ora:%H:%M}. Non sono segnali di acquisto" + ("" if crollo else ": nelle prove la leva short dopo una salita in media ha perso")]
+    estesi = [s for s in schede if s["ticker"] in CA.TITOLI or s["giudizio"] != "lascia"][:CA.IN_DETTAGLIO]
+    for s in estesi:
+        righe += ["", *_scheda_crollo(s, lato, (chiusura - ora).total_seconds() / 3600, cambio, (notizie or {}).get(s["ticker"]), commissione)]
+    if resto := [s for s in schede if s not in estesi]:
+        breve = {"guarda": "da guardare, crollo normale", "presto": "è presto, calo normale", "rischio": "rischioso, salita normale", "": "senza valutazione"}
+        righe += ["", "ANCHE" if estesi else "VISTI E SCARTATI"] + [f"- {s['ticker']} · {s['nome']}, {pct(s['misura']['var'], 1)} a {importo(s['misura']['adesso'], 'USD', cambio)}: "
+                                  + (breve.get(s["giudizio"]) or f"meglio lasciarlo stare, {s['perche'][0]}") for s in resto[:CA.IN_BREVE]]
+        righe += ["- e poi " + ", ".join(f"{s['ticker']} {pct(s['misura']['var'], 1)}" for s in resto[CA.IN_BREVE:])] if len(resto) > CA.IN_BREVE else []
+    prove = []
+    for classe, liv in sorted({(s["classe"], s["livello"]) for s in estesi if s["classe"]}, key=lambda x: (x[0] == "anomalo", x[1])):
+        if liv in CA.PROVE[lato][classe]:                                            # un livello aggiunto a mano non ha prove
+            (_, t1, g1, m1), (_, t2, g2, m2) = CA.PROVE[lato][classe][liv], CA.RECENTI[lato][classe][liv]
+            nome = {"normale": "crolli normali" if crollo else "salite normali", "anomalo": "crolli anomali" if crollo else "salite anomale"}[classe]
+            prove.append(f"- {nome} a {segno}{liv}%: in guadagno {num(g1, 0)}% | {num(g2, 0)}%, in media {pct(m1, 1)} | {pct(m2, 1)}. "
+                         f"{'Risaliti' if crollo else 'Scesi'} almeno dell'1% prima di sera: {num(t1, 0)}% | {num(t2, 0)}%")
+    righe += ["", "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolti i costi (dal 2024 | ultime 60 sedute):", *prove] if prove else []
     fine = chiusura - dt.timedelta(minutes=PROMEMORIA_MIN["US"])
     return "\n".join(righe + ["", f"Se compri, usa un Ordine Limite e vendi entro le {fine:%H:%M}: di notte un gap può azzerare un certificato"
                               + (f". Mai oltre 3x finché la liquidità è ridotta: {scudo['motivo']}" if scudo else ""),
@@ -846,7 +895,7 @@ def dal(iso):
 def testo_pausa_intraday(da):
     """Risposta a /pausa. da: da quando i segnali sono in pausa."""
     return "\n".join([f"{INTRADAY} -> SEGNALI IN PAUSA",
-                      f"Niente nuovi segnali intraday, niente avvisi sui crolli e niente Quadro del mercato, {dal(da)} e finché non scrivi /riprendi. /occasioni funziona "
+                      f"Niente nuovi segnali intraday, niente avvisi su crolli e salite e niente Quadro del mercato, {dal(da)} e finché non scrivi /riprendi. /occasioni funziona "
                       "lo stesso.",
                       "Continuo a seguire i segnali già aperti (stop, target, promemoria di chiusura), gli investimenti di lungo termine, "
                       "il conto di prova e i report.", AVVERTENZA])

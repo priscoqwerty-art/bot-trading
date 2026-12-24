@@ -51,6 +51,7 @@ import sys
 import time
 
 import cloud_entrypoint as CE
+import crash_alerts as CA
 import hourly_engine as HE
 import investment_engine as IE
 import market_discovery as MD
@@ -62,6 +63,7 @@ Z95 = 1.959963984540054
 CHIUSI = ("STOP", "TARGET", "CHIUSURA")
 SEDUTE_REGISTRO = 90              # sedute tenute in predictions_log.csv
 OMBRE = 3                         # shadow trades: quanti casi scartati si verificano ogni sera
+AVVISI_RIGHE = 10                 # avvisi su crolli e salite scritti uno per uno nel report
 FRENO = 1.5                       # motore di ogni ora: si ferma se la media dei casi recenti è sotto zero di oltre 1,5 errori standard
 # I motivi scritti da signal_engine.valuta quando a fermare un caso è un parametro corretto dall'allenamento.
 FILTRI_APPRESI = ("score sotto la soglia", "volume minimo dell'allenamento")
@@ -710,11 +712,28 @@ def riga_ombra(i, r):
             f"{r['motivo'].replace('; ', ', ')} → {prova}: {verdetto(r)}")
 
 
-def report(oggi, righe, W, modifiche, ferme, conto=None, info="", cambio=None, simulata=False, ombre=(), idee=None):
+def righe_avvisi(esiti, conto):
+    """Le righe del report sugli avvisi di crolli e salite: com'è finito ognuno e il conto degli ultimi giorni (crash_alerts.verifica)."""
+    if not esiti:
+        return []
+    out = [f"📣 AVVISI SU CROLLI E SALITE: {len(esiti)}. Con un 5x comprato a ogni avviso, tolti i costi:"]
+    out += [f"- {a['ticker']} {NT.pct(-CA.VERSO[a['lato']] * a['livello'], 0)} alle {a['ora']}, {a['lato'].capitalize()}{' (sconsigliato)' if a['classe'] == 'anomalo' else ''}: "
+            f"{NT.pct(finale, 1)} a fine seduta, {NT.pct(meglio, 1)} nel punto migliore" for a, finale, meglio in esiti[:AVVISI_RIGHE]]
+    out += [f"- e altri {len(esiti) - AVVISI_RIGHE}"] if len(esiti) > AVVISI_RIGHE else []
+    for lato, classe in (("LONG", "normale"), ("LONG", "anomalo"), ("SHORT", "normale"), ("SHORT", "anomalo")):
+        x = [r[3:] for r in conto if r[1:3] == [lato, classe]]
+        if n := sum(r[0] for r in x):
+            out.append(f"Ultimi {CA.GIORNI_CONTO} giorni, {'crolli' if lato == 'LONG' else 'salite'} {'normali' if classe == 'normale' else 'anomali' if lato == 'LONG' else 'anomale'}: "
+                       f"{NT.quanti(n, 'avviso', 'avvisi')}, {sum(r[1] for r in x)} in guadagno a fine seduta, in media {NT.pct(sum(r[2] for r in x) / n, 1)}; nel punto migliore "
+                       f"{NT.pct(sum(r[3] for r in x) / n, 1)}")
+    return out
+
+
+def report(oggi, righe, W, modifiche, ferme, conto=None, info="", cambio=None, simulata=False, ombre=(), idee=None, avvisi=()):
     """Il report serale: risultato netto del giorno in euro, perché delle perdite (previsione contro realtà), shadow trades,
     parametri aggiornati per domani. Conta solo i casi dal vivo (in una giornata simulata, quelli simulati). conto:
     paper_portfolio.riassunto(), None nelle simulazioni. cambio: EUR/USD del momento, per gli euro accanto ai dollari. idee: il
-    risultato di verifica_idee()."""
+    risultato di verifica_idee(). avvisi: righe_avvisi()."""
     tutti = [r for r in righe if simulata or dal_vivo(r)]
     di_oggi = [r for r in intraday(tutti) if r.get("data") == oggi.isoformat()]
     inviati, osservati = [r for r in di_oggi if r.get("inviato") == "sì"], [r for r in scartati(di_oggi) if r.get("inviato") == "no"]
@@ -742,6 +761,7 @@ def report(oggi, righe, W, modifiche, ferme, conto=None, info="", cambio=None, s
     if idee:
         out.append(f"Idee del Quadro del mercato, solo da osservare: {NT.quanti(idee[1], 'verificata', 'verificate')}, {idee[2]} in guadagno, in media "
                    f"{NT.pct(idee[3] / idee[1])} netto senza leva")
+    out += avvisi
     soldi = lambda r: None if _f(r.get("netto_eur")) is None else NT.euro(_f(r["netto_eur"]))          # noqa: E731
     out.append("🏛️ INVESTIMENTI VENDUTI: " + (", ".join(f"{r['ticker']} {r['esito']} {NT.pct(_f(r['netto_leva_pct']) or _f(r['netto_pct']))}"
                                                         + (f" ({soldi(r)})" if soldi(r) else "") for r in venduti) if venduti else "nessuno"))
@@ -848,6 +868,7 @@ def allena(ora, forza=False, storico=False, fonte=None, fonte_lungo=None, log=pr
     log(f"casi verificati: {verifica(righe, ora, W, fonte, log)}, di ogni ora: {verifica_ore(righe, ora, W, fonte, log)}")
     memoria = CE.memoria()
     trovate = verifica_idee(stato, memoria, ora, W, fonte, log)
+    avvisi = CA.verifica(stato, memoria, ora, fonte, log)
     log(f"perdite con la diagnosi: {len(diagnostica(righe, ora, fonte, fonte_lungo, log))}")
     conto = None if storico else aggiorna_conto(righe, giorno, W)
     SE.scrivi_registro(righe)
@@ -858,9 +879,10 @@ def allena(ora, forza=False, storico=False, fonte=None, fonte_lungo=None, log=pr
     info, cambio = "" if storico else prepara_domani(ora, log), None
     if any(r.get("data") == giorno.isoformat() and r.get("inviato") == "sì" and valuta_di(r) == "USD" for r in intraday(righe)):
         cambio = NT.cambio_del_momento(stato, fonte.cambio, ora, log)
-    if not NT.invia(report(giorno, righe, W, modifiche, ferme, conto, info, cambio, simulata=storico, ombre=ombre, idee=trovate), log=log):
+    if not NT.invia(report(giorno, righe, W, modifiche, ferme, conto, info, cambio, simulata=storico, ombre=ombre, idee=trovate,
+                           avvisi=righe_avvisi(avvisi, memoria["crolli"])), log=log):
         log("report serale non inviato: i risultati restano nel registro")
-    CE.ricorda(ultimo_allenamento=giorno.isoformat(), idee=memoria["idee"])
+    CE.ricorda(ultimo_allenamento=giorno.isoformat(), idee=memoria["idee"], crolli=memoria["crolli"])
     log(f"(allenamento completato in {time.time() - t0:.1f} s)")
     return 0
 

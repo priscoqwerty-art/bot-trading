@@ -7,7 +7,7 @@ Europe/Rome (zoneinfo: ora solare e ora legale comprese) e il calendario delle b
   scansionano due volte: servono almeno 3 minuti dall'ultima scansione, scritta in sent_alerts_today.json. Nell'ultima ora
   di seduta il bot non cerca nuovi ingressi: segue i segnali aperti e manda i promemoria di chiusura (17:15 e 21:40). Prima di
   ogni scansione guarda gli indici (hourly_engine.py) e, dall'apertura di New York a mezz'ora prima della chiusura, gli otto
-  titoli dell'avviso sui crolli (crash_alerts.py);
+  titoli degli avvisi su crolli e salite (crash_alerts.py);
 - 9:45, 10:45 ... 21:45: controllo degli INVESTIMENTI di lungo termine (investment_engine.py), prima le vendite e poi gli
   acquisti. Una volta l'ora: l'ultimo riuscito è in active_investments.json, uno non riuscito si ripete al giro dopo;
 - finestra 22:25-22:45: ALLENAMENTO serale (daily_trainer.py): risultato del giorno, perché delle perdite, quasi-segnali
@@ -71,7 +71,8 @@ NEW_YORK = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEMORIA = "bot_state.json"                  # comandi Telegram già letti, pausa e data dell'ultimo allenamento
 MEMORIA_VUOTA = {"ultimo_update_id": 0, "ultimo_comando": None, "paused": False, "in_pausa_dal": None, "quadro_chiesto": None,
-                 "ultimo_allenamento": None, "idee": []}          # idee: [data, quante, in guadagno, somma % netta] degli ultimi 60 giorni
+                 "ultimo_allenamento": None, "idee": [],          # idee: [data, quante, in guadagno, somma % netta] degli ultimi 60 giorni
+                 "crolli": []}          # esiti degli avvisi su crolli e salite: vedi crash_alerts.verifica
 INVESTIMENTI = "active_investments.json"
 STATO_AVVISI = "sent_alerts_today.json"     # lo stesso file di notifier.STATO_FILE: qui si legge solo l'ora
 SCALABLE_DA, SCALABLE_FINO = dt.time(7, 30), dt.time(23, 0)              # gettex, dal lunedì al venerdì (EIX comincia alle 6:00)

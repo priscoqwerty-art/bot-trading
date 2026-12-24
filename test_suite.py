@@ -11,7 +11,8 @@ Che cosa controllano:
 - portafoglio: due segnali per settore, tre posizioni, niente doppioni, circuit breaker, promemoria di chiusura;
 - Quadro del mercato: orari, testo, idee e la loro verifica serale, /occasioni;
 - motore di ogni ora: modello, misure, decisione, stop e uscita a tempo, freno, dati mancanti;
-- avviso sui crolli: livelli toccati, chiusura di ieri, minimi sbagliati, orari, niente doppioni, leva vera, testo, guasti;
+- avvisi su crolli e salite: livelli toccati, chiusura di ieri, estremi sbagliati, valutazione, orari, niente doppioni, titoli fuori
+  dagli otto, leva vera, testo, guasti, esito della sera;
 - messaggi: l'etichetta nella prima riga di ogni messaggio, dollari ed euro, effetto del cambio;
 - comandi Telegram: /occasioni, /stato, /pausa e /riprendi, solo dalla chat giusta e una risposta sola per comando;
 - allenamento: esito candela per candela, netto dall'ingresso, MAE e MFE, diagnosi di ogni causa di errore, shadow trades,
@@ -1116,7 +1117,7 @@ def test_etichetta_in_ogni_messaggio():
     intraday = [NT.testo_segnale(caso(r), "", FX, W) for r in SE.REGOLE] + [
         NT.testo_quadro(o, {"US": 1}, [], {"LONG": [], "SHORT": []}, [caso("FORZA USA", volume=1240.0)], None, FX), NT.testo_quadro_chiuso(o),
         NT.testo_promemoria("US", st, o, o, FX), NT.testo_sospensione(["A alle 16:00"], o),
-        NT.testo_crolli(o, [("MSTR", 5, caduta(-5.0))], o, FX)] + [
+        *(NT.testo_crolli(o, x, [scheda("MSTR", 8, mossa(y), x)], o, FX) for x, y in (("LONG", -8.0), ("SHORT", 8.0)))] + [
         NT.testo_aggiornamento("A", s, e, o, 105.0, -1.0, 105.5, FX, 0.2) for e in ("STOP TOCCATO", "TARGET RAGGIUNTO", "ANNULLATO", "SCADUTO")]
     conto = PP.riassunto(PP.carica(GIORNO), [venduta], GIORNO)
     lunghi = [NT.testo_compra(posizione(), o, FX, IE.PROVA), NT.testo_vendi(venduta, "TAKE PROFIT", "target raggiunto", o, FX),
@@ -3288,56 +3289,87 @@ def test_diagnosi_e_correzioni_degli_investimenti():
     assert (r["indice_rif"], r["indice_dopo"], r["causa"]) == ("^N225", -3, "cambio") and "il cambio EUR/JPY è passato da 180,0000 a 187,5000" in r["diagnosi"], r["diagnosi"]
 
 
-# ---------------------------------------------------------------- avviso sui titoli che crollano
+# ---------------------------------------------------------------- avvisi su crolli e salite
 
-def caduta(var, minimo=None, come="dopo", alle="16:15", ieri=100.0):
-    """La misura di un titolo a `var` % da ieri, con il minimo del giorno `minimo` % (di norma lo stesso)."""
-    minimo = var if minimo is None else minimo
-    return {"ieri": ieri, "adesso": ieri * (1 + var / 100), "minimo": ieri * (1 + minimo / 100), "var": var, "min_var": minimo,
-            "tocchi": {x: (ora(f"2026-11-18 {alle}"), come) for x in CA.LIVELLI if minimo <= -x + CA.TOLLERANZA}}
+def mossa(var, minimo=None, massimo=None, come="dopo", alle="16:15", ieri=100.0, apertura=0.0, volume=1e6):
+    """La misura di un titolo a `var` % da ieri, con minimo e massimo del giorno in % (di norma lo stesso valore, o zero dall'altra parte)."""
+    minimo, massimo = min(var, 0.0) if minimo is None else minimo, max(var, 0.0) if massimo is None else massimo
+    contro = {"LONG": -minimo, "SHORT": massimo}
+    return {"ieri": ieri, "adesso": ieri * (1 + var / 100), "var": var, "apertura": apertura, "volume": volume, "estremi": {"LONG": minimo, "SHORT": massimo},
+            "tocchi": {lato: {x: (ora(f"2026-11-18 {alle}"), come) for x in CA.LIVELLI[lato] if contro[lato] >= x - CA.TOLLERANZA} for lato in CA.VERSO}}
+
+
+def scheda(ticker, livello, m, lato="LONG", classe="normale", perche=(), solito=9.6, nome=None):
+    return {"ticker": ticker, "nome": nome or CA.TITOLI.get(ticker, ticker), "livello": livello, "classe": classe, "giudizio": CA.giudizio(classe, livello, lato),
+            "perche": list(perche), "misura": m, "solito": solito if classe else None, "scambi": 1e9}
 
 
 class FonteCrolli:
-    """Barre a 5 minuti sintetiche dei titoli dell'avviso: {ticker: (apertura, chiusure)}; ieri tutti a 100. Dal vivo l'ultima è in corso."""
+    """Barre a 5 minuti sintetiche, {ticker: (apertura, chiusure)}, con ieri tutti a 100, e candele giornaliere: {ticker: (oscillazione %, azioni al giorno)};
+    di norma 10% e 10 milioni. Dal vivo l'ultima barra è in corso. L'elenco dei più mossi ha tutti i titoli fuori da TITOLI."""
 
-    def __init__(self, titoli, giorno=GIORNO, storico=False, meta=None):
-        self.titoli, self.storico, self.meta, self.chieste = titoli, storico, meta or {}, []
+    def __init__(self, titoli, giorno=GIORNO, storico=False, meta=None, abitudini=None, elenco=True, notizie=None):
+        self.titoli, self.storico, self.meta, self.chi, self.elenco, self.titoli_giornali, self.chieste, self.lette = titoli, storico, meta or {}, abitudini or {}, elenco, notizie or {}, [], []
         self.barre = {s: barre(*x, giorno=giorno, sedute=2) for s, x in titoli.items()}
 
     def barre5(self, s, o):
         self.chieste.append(s)
         return self.barre[s], self.meta.get(s, {})
 
+    def giornaliere(self, s):
+        self.lette.append(s)
+        oscilla, volume = self.chi.get(s, (10.0, 1e7))
+        A, meta = storia(np.full(40, 100.0), GIORNO, volume=volume)          # l'ultima candela è quella di oggi: non conta
+        A["h"], A["l"], A["h"][-1], A["v"][-1] = A["h"] + oscilla / 2, A["l"] - oscilla / 2, 500.0, 9e9
+        return A, meta
+
+    def mossi(self, o):
+        if not self.elenco:
+            raise OSError("elenco spento")
+        return {s: {"nome": f"Società {s}", "minimo": (min(c) - 100), "massimo": (max(c) - 100), "scambi": 100 * self.chi.get(s, (0, 1e7))[1]}
+                for s, (_, c) in self.titoli.items() if s not in CA.TITOLI}
+
+    def notizie(self, s, nome, o, ore):
+        assert ore == 24
+        return self.titoli_giornali.get(s)
+
     def cambio(self, o):
         return dict(FX, ts=int(o.timestamp()))
 
 
 def test_crolli_misura():
-    """I livelli toccati, a che ora e da che parte; la chiusura di ieri, quella ufficiale quando c'è; dal vivo i minimi si controllano."""
+    """I livelli toccati, a che ora e da che parte; la chiusura di ieri, quella ufficiale quando c'è; dal vivo gli estremi si controllano."""
     s = CE.seduta(GIORNO, "US")
-    B = barre(99.0, [98.0, 95.06, 95.04, 91.0, 92.0, 89.0, 93.0])          # il minimo di ogni barra è 0,001 sotto la chiusura più bassa
+    B = barre(99.0, [98.0, 95.06, 95.04, 91.0, 92.0, 87.9, 93.0])          # il minimo di ogni barra è 0,001 sotto la chiusura più bassa
     m = CA.misura(B, {}, ora("2026-11-18 16:10"), s, False)
-    assert {k: (f"{q:%H:%M}", c) for k, (q, c) in m["tocchi"].items()} == {5: ("15:40", "dopo"), 8: ("15:45", "dopo"), 10: ("15:55", "dopo")}, m
-    assert m["ieri"] == 100 and m["adesso"] == 93 and abs(m["var"] + 7) < 1e-9 and abs(m["min_var"] + 11.001) < 1e-9 and abs(m["minimo"] - 88.999) < 1e-9
+    tocchi = lambda x, lato="LONG": {k: (f"{q:%H:%M}", c) for k, (q, c) in x["tocchi"][lato].items()}          # noqa: E731
+    assert tocchi(m) == {5: ("15:40", "dopo"), 8: ("15:45", "dopo"), 10: ("15:55", "dopo"), 12: ("15:55", "dopo")} and m["tocchi"]["SHORT"] == {}, m
+    assert m["ieri"] == 100 and m["adesso"] == 93 and abs(m["var"] + 7) < 1e-9 and abs(m["apertura"] + 1) < 1e-9 and m["volume"] == 7 * 2000.0
+    assert abs(m["estremi"]["LONG"] + 12.101) < 1e-9 and abs(m["estremi"]["SHORT"] + 0.999) < 1e-9
     a = lambda o, live=False: CA.misura(B, {}, ora(f"2026-11-18 {o}"), s, live)          # noqa: E731
-    assert a("15:34") is None and a("15:30", True)["tocchi"] == {} and a("15:30", True)["adesso"] == 98             # nel passato solo barre chiuse
-    assert a("15:40")["tocchi"] == {} and list(a("15:40", True)["tocchi"]) == [5] == list(a("15:45")["tocchi"])       # −4,941% no, −4,961% sì: si legge −5,0%
+    assert a("15:34") is None and not a("15:30", True)["tocchi"]["LONG"] and a("15:30", True)["adesso"] == 98             # nel passato solo barre chiuse
+    assert not a("15:40")["tocchi"]["LONG"] and list(a("15:40", True)["tocchi"]["LONG"]) == [5] == list(a("15:45")["tocchi"]["LONG"])       # −4,941% no, −4,961% sì: si legge −5,0%
     assert a("15:29", True) is None and CA.misura(B, {}, ora("2026-11-19 16:00"), CE.seduta(dt.date(2026, 11, 19), "US"), True) is None      # nessuno scambio oggi
     B = barre(91.9, [94.0, 91.0, 89.9])                                    # apre già sotto −8%: vale per −5% e −8%, non per −10%
-    assert {k: c for k, (_, c) in CA.misura(B, {}, ora("2026-11-18 15:45"), s, False)["tocchi"].items()} == {5: "apertura", 8: "apertura", 10: "dopo"}
+    assert {k: c for k, (_, c) in CA.misura(B, {}, ora("2026-11-18 15:45"), s, False)["tocchi"]["LONG"].items()} == {5: "apertura", 8: "apertura", 10: "dopo"}
+    B = barre(108.0, [107.0, 109.94, 109.96, 104.0])                      # e dall'altra parte: una salita, a +8% già all'apertura
+    m = CA.misura(B, {}, ora("2026-11-18 15:50"), s, False)
+    assert tocchi(m, "SHORT") == {8: ("15:30", "apertura"), 10: ("15:40", "dopo")} and m["tocchi"]["LONG"] == {} and abs(m["estremi"]["SHORT"] - 9.961) < 1e-9
     # la chiusura ufficiale di ieri vale più dell'ultima barra; se distano troppo (frazionamento, dato vecchio) il titolo si salta
     B, o = barre(99.0, [97.0, 96.5]), ora("2026-11-18 15:42")
     testa = lambda **k: dict({"exchangeTimezoneName": "America/New_York", "regularMarketTime": int(o.timestamp())}, **k)          # noqa: E731
     v = lambda **k: CA.misura(B, testa(**k), o, s, True)          # noqa: E731
-    assert v()["ieri"] == 100 and v(previousClose=102.0)["ieri"] == 102 and list(v(previousClose=102.0)["tocchi"]) == [5] and v()["tocchi"] == {}
+    giu = lambda **k: list(v(**k)["tocchi"]["LONG"])          # noqa: E731
+    assert v()["ieri"] == 100 and v(previousClose=102.0)["ieri"] == 102 and giu(previousClose=102.0) == [5] and giu() == []
     assert v(previousClose=103.1) is None and v(previousClose=50.0) is None and v(previousClose=97.2)["ieri"] == 97.2 and v(previousClose=96.9) is None
     assert CA.misura(B, testa(previousClose=102.0), o, s, False)["ieri"] == 100                                    # nel passato i dati di testa sono di oggi: non valgono
-    # prezzo e minimo ufficiali: un minimo che non confermano è uno scambio sbagliato
-    B["l"][-2] = 60.0
-    assert list(v()["tocchi"]) == [5, 8, 10] and v(regularMarketDayLow=96.4)["tocchi"] == {} and abs(v(regularMarketDayLow=96.4)["min_var"] + 3.6) < 1e-9
-    assert list(v(regularMarketDayLow=91.5)["tocchi"]) == [5, 8] and v(regularMarketPrice=95.5)["adesso"] == 95.5
+    # prezzo, minimo e massimo ufficiali: un estremo che non confermano è uno scambio sbagliato
+    B["l"][-2], B["h"][-1] = 60.0, 140.0
+    assert giu() == [5, 8, 10, 12] and giu(regularMarketDayLow=96.4) == [] and abs(v(regularMarketDayLow=96.4)["estremi"]["LONG"] + 3.6) < 1e-9
+    assert giu(regularMarketDayLow=91.5) == [5, 8] and v(regularMarketPrice=95.5)["adesso"] == 95.5
+    assert list(v()["tocchi"]["SHORT"]) == [8, 10, 12] and v(regularMarketDayHigh=99.2)["tocchi"]["SHORT"] == {} and abs(v(regularMarketDayHigh=99.2)["estremi"]["SHORT"] + 0.8) < 1e-9
     fermo = CA.misura(B, testa(regularMarketPrice=99.5, regularMarketDayLow=96.4, regularMarketTime=int(ora("2026-11-17 22:00").timestamp())), o, s, True)
-    assert fermo["ieri"] == 99.5 and fermo["adesso"] == 96.5 and list(fermo["tocchi"]) == [5, 8, 10]                 # testa ancora ferma a ieri: il suo prezzo è la chiusura di ieri
+    assert fermo["ieri"] == 99.5 and fermo["adesso"] == 96.5 and list(fermo["tocchi"]["LONG"]) == [5, 8, 10, 12]     # testa ancora ferma a ieri: il suo prezzo è la chiusura di ieri
     # manca la seduta di ieri: niente misura; con la chiusura ufficiale sì
     manca = {k: x[(B["t"] < ora("2026-11-17 00:00").timestamp()) | (B["t"] > ora("2026-11-18 00:00").timestamp())] for k, x in B.items()}
     assert CA.misura(manca, {}, o, s, True) is None and CA.misura(manca, testa(previousClose=100.0), o, s, True)["ieri"] == 100
@@ -3345,15 +3377,65 @@ def test_crolli_misura():
     assert CA.misura(solo, {}, o, s, True) is None and CA.misura(solo, testa(previousClose=100.0), o, s, True)["ieri"] == 100
 
 
+def test_crolli_valutazione():
+    """Come si muove di solito un titolo e quando un movimento è anomalo, soglia per soglia."""
+    c = np.r_[np.full(19, 100.0), np.linspace(101.0, 120.0, 20), 60.0]                 # l'ultima è la candela di oggi: non conta
+    A, meta = storia(c, GIORNO, volume=np.r_[np.full(19, 5e6), np.full(20, 1e6), 9e9])
+    A["h"], A["l"] = A["c"] + 6.0, A["c"] - 3.0                                        # ogni giorno 9 dollari di escursione, più del salto dalla chiusura prima
+    x = CA.abitudini(A, meta, GIORNO)
+    assert x == {"solito": 7.5, "volume": 1000000, "scambi": round(1e6 * np.linspace(101, 120, 20).mean()), "mese": 20.0}, x          # 9 su 120; +20% da 100
+    A["h"][-3] = A["c"][-4] - 30.0                                                     # un salto notturno: conta la chiusura prima
+    A["l"][-3] = A["c"][-4] - 51.0
+    A["h"][-5], A["l"][-5] = A["c"][-6] + 40.0, A["c"][-6] + 20.0                      # e uno in su
+    assert CA.abitudini(A, meta, GIORNO)["solito"] == round((9 * 12 + 51 + 40) / 14 / 120 * 100, 2)
+    for B in ({k: v[-21:] for k, v in A.items()}, dict(A, v=A["v"] * 0)):              # 20 candele prima di oggi, o nessuno scambio
+        assert errore(CA.abitudini, B, meta, GIORNO), "le abitudini senza dati"
+    chi = {"solito": 6.0, "volume": 1e6, "scambi": 1e9, "mese": 0.0}
+    classe = lambda m, lato="LONG", **k: CA.valuta(m, lato, dict(chi, **k))[0]          # noqa: E731
+    assert CA.valuta(mossa(-8.0), "LONG", chi) == ("normale", []) and classe(mossa(-13.2)) == "normale" and classe(mossa(-13.3)) == "anomalo"          # 2,2 volte 6
+    assert classe(mossa(-8.0), solito=5.0) == "normale" and classe(mossa(-8.0), solito=4.99) == "anomalo"
+    assert classe(mossa(-9.0, apertura=-7.9)) == "normale" and classe(mossa(-9.0, apertura=-8.0)) == "anomalo" and classe(mossa(-9.0, apertura=8.0)) == "normale"
+    assert classe(mossa(-8.0, volume=1.5e6)) == "normale" and classe(mossa(-8.0, volume=1.51e6)) == "anomalo"
+    assert classe(mossa(-8.0), mese=60.0) == "normale" and classe(mossa(8.0), "SHORT", mese=19.9) == "normale" and classe(mossa(8.0), "SHORT", mese=20.0) == "anomalo"
+    assert classe(mossa(9.0, apertura=8.0), "SHORT") == "anomalo" and classe(mossa(9.0, apertura=-8.0), "SHORT") == "normale"
+    assert CA.valuta(mossa(14.0, apertura=9.0, volume=3e6), "SHORT", dict(chi, mese=57.4)) == ("anomalo", [
+        "nell'ultimo mese era già salito del 57%, e chi corre così spesso continua", "di solito si muove solo del 6,0% al giorno",
+        "ha aperto già a +9,0%: di solito c'è una notizia", "ha già scambiato 3,0 volte una giornata normale"])
+    # il giudizio segue le prove: un crollo normale vale da dove in media ha reso; le tabelle hanno gli stessi livelli
+    g = lambda *a: CA.giudizio(*a)          # noqa: E731
+    assert [g("normale", x, "LONG") for x in (5, 8, 10, 12, 15)] == ["presto", "guarda", "guarda", "guarda", "guarda"] and g("anomalo", 8, "LONG") == "lascia" == g("anomalo", 8, "SHORT")
+    assert g("normale", 12, "SHORT") == "rischio" and g(None, 8, "LONG") == "" and set(CA.PROVE) == set(CA.RECENTI) == set(CA.STRADA) == set(CA.LIVELLI) == set(CA.VERSO)
+    for lato, livelli in CA.LIVELLI.items():
+        for tabella in (CA.PROVE, CA.RECENTI):
+            assert {k: tuple(v) for k, v in tabella[lato].items()} == {"normale": livelli, "anomalo": livelli}
+            assert all(n > 30 and 0 < m < 100 and 0 < p < 100 and -40 < media < 40 for v in tabella[lato].values() for n, m, p, media in v.values())
+    assert CA.strada("LONG", 8, 6.4) == CA.strada("LONG", 12, 4.5) == (2.3, 2.4) and CA.strada("LONG", 8, 4.4) == (1.5, 1.8) and CA.strada("LONG", 5, 0.5) == (0.5, 0.9)
+    assert CA.strada("SHORT", 10, 3.0) == (0.9, 2.4) and len(CA.TITOLI) == 8
+
+
 def test_crolli_livelli_e_leva():
-    M = {"MSTR": caduta(-5.2), "COIN": caduta(-9.0, -10.4), "NBIS": caduta(-4.9), "SNDK": caduta(-2.9, -8.3), "ASTS": caduta(-3.0, -5.0), "IONQ": caduta(3.0)}
-    assert [(t, liv) for t, liv, _ in CA.nuovi_livelli(M, {})] == [("COIN", 10), ("MSTR", 5), ("ASTS", 5)]           # il livello più basso, dal più caduto; rientrati no
-    assert [(t, liv) for t, liv, _ in CA.nuovi_livelli(M, {"COIN": 8, "MSTR": 5, "ASTS": 8})] == [("COIN", 10)] and CA.nuovi_livelli(M, {"COIN": 10, "MSTR": 5, "ASTS": 5}) == []
-    assert [round(CA.leva_vera(5, caduta(x)), 2) for x in (0.0, -5.0, -8.0, -10.0, -12.0)] == [5.0, 6.33, 7.67, 9.0, 11.0] and round(CA.leva_vera(3, caduta(-10.0)), 2) == 3.86
-    assert CA.leva_vera(5, caduta(-15.9)) and CA.leva_vera(5, caduta(-16.0)) is None and CA.leva_vera(5, caduta(-9.0, -16.2)) is None
+    f = lambda M, av=None, lato="LONG": [(t, liv) for t, liv, _ in CA.nuovi_livelli(M, {k: {"livello": x} for k, x in (av or {}).items()}, lato)]          # noqa: E731
+    M = {"MSTR": mossa(-5.2), "COIN": mossa(-9.0, -10.4), "NBIS": mossa(-4.9), "SNDK": mossa(-2.9, -8.3), "ASTS": mossa(-3.0, -5.0), "IONQ": mossa(3.0), "AMD": mossa(-7.9),
+         "NVDA": mossa(-8.0), "QBTS": mossa(-4.7, -8.3)}
+    assert f(M) == [("MSTR", 5), ("COIN", 10), ("ASTS", 5), ("NVDA", 8), ("QBTS", 5)]          # il livello più lontano a cui il titolo è ancora vicino (60% della strada)
+    assert f(M, {"COIN": 8, "MSTR": 5, "ASTS": 8}) == [("COIN", 10), ("NVDA", 8), ("QBTS", 5)] and f(M, {"COIN": 10, "MSTR": 5, "ASTS": 5, "NVDA": 8, "QBTS": 5}) == []
+    M = {"MSTR": mossa(8.0), "COIN": mossa(4.7, massimo=8.0), "AMD": mossa(9.9), "NVDA": mossa(12.3), "NBIS": mossa(-12.0)}
+    assert f(M, lato="SHORT") == [("MSTR", 8), ("NVDA", 12)]                                     # gli altri titoli da +10%
     # la leva vera è quella del meccanismo: +1% del titolo da −8% (cioè +0,92 punti da ieri) vale 5 × 0,92 = 4,6 punti su un certificato sceso a 60
-    assert abs(CA.leva_vera(5, caduta(-8.0)) - 4.6 / 60 * 100) < 1e-9 and [round(CA.perdita_adeguamento(5, caduta(x)), 1) for x in (-5.0, -8.0, -10.0)] == [73.3, 66.7, 60.0]
-    assert set(CA.PROVE) == {"dopo", "apertura"} and all(set(p) == set(CA.LIVELLI) for p in [*CA.PROVE.values(), CA.RECENTI]) and len(CA.TITOLI) == 8
+    leve = lambda lato, *x: [round(CA.leva_vera(5, v, lato), 2) for v in x]          # noqa: E731
+    assert leve("LONG", 0.0, -5.0, -8.0, -10.0, -12.0) == [5.0, 6.33, 7.67, 9.0, 11.0] and leve("SHORT", 0.0, 8.0, 10.0, 12.0) == [5.0, 9.0, 11.0, 14.0]
+    assert abs(CA.leva_vera(5, -8.0, "LONG") - 4.6 / 60 * 100) < 1e-9 and round(CA.leva_vera(3, -10.0, "LONG"), 2) == 3.86
+    assert [round(CA.perdita_adeguamento(5, x, "LONG"), 1) for x in (-5.0, -8.0, -10.0)] == [73.3, 66.7, 60.0] and round(CA.perdita_adeguamento(5, 8.0, "SHORT"), 1) == 66.7
+    assert CA.adeguato(mossa(-9.0, -16.0), "LONG") and not CA.adeguato(mossa(-15.9), "LONG") and CA.adeguato(mossa(16.0), "SHORT") and not CA.adeguato(mossa(16.0), "LONG")
+    # il valore del certificato (ieri = 1): a −16% ne resta un quinto e la leva riparte da lì; e di nuovo dopo un altro 16%
+    v = lambda *a: round(CA.valore(5, *a), 6)          # noqa: E731
+    assert v(-8.0, -8.0, "LONG") == 0.6 and v(8.0, 8.0, "SHORT") == 0.6 and v(-8.0, -15.9, "LONG") == 0.6 and v(8.0, -3.0, "LONG") == 1.4
+    assert v(-16.0, -16.0, "LONG") == 0.2 and v(-8.0, -16.0, "LONG") == round(0.2 * (1 + 5 * (0.92 / 0.84 - 1)), 6) and v(-30.0, -30.0, "LONG") == round(0.04 * (1 + 5 * (0.70 / 0.7056 - 1)), 6)
+    assert v(10.0, 16.0, "SHORT") == round(0.2 * (1 - 5 * (1.10 / 1.16 - 1)), 6)
+    # il pareggio: rifatto a mano con 100 € di certificato, 0,99 € a ordine e l'1,56% tra acquisto e vendita
+    p = CA.pareggio(5, -5.0, "LONG", 100, 0.99)
+    assert abs((100 - 0.99) * (1 - 0.0156) * (1 + p / 100 * 5 * 0.95 / 0.75) - (100 + 0.99)) < 1e-9 and round(p, 2) == 0.57
+    assert round(CA.pareggio(5, -5.0, "LONG", 500, 0.99), 2) == 0.31 and round(CA.pareggio(5, -8.0, "LONG", 100, 0.0), 2) == 0.21 and CA.pareggio(5, 8.0, "SHORT", 100, 0.99) > 0
 
 
 def test_crolli_orari():
@@ -3366,72 +3448,111 @@ def test_crolli_orari():
 
 
 def test_crolli_testo():
-    """Tutto il messaggio, riga per riga."""
-    o, fine = ora("2026-11-18 16:20"), ora("2026-11-18 22:00")
-    t = NT.testo_crolli(o, [("MSTR", 8, caduta(-8.0, -8.4, ieri=50.0))], fine, FX)
+    """Tutto il messaggio, riga per riga, per i crolli e per le salite."""
+    o, fine, n = ora("2026-11-18 16:20"), ora("2026-11-18 22:00"), {"fonte": "Google News", "ts": int(ora("2026-11-18 14:05").timestamp()), "titolo": "Bitcoin  scende sotto\n48.000 dollari"}
+    t = NT.testo_crolli(o, "LONG", [scheda("MSTR", 8, mossa(-8.0, -8.4, ieri=50.0))], fine, FX, notizie={"MSTR": n}, commissione=0.99)
     assert t.split("\n") == [
-        "⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA] -> TITOLI CHE CROLLANO", "Ore 16:20. Da guardare: non sono segnali di acquisto", "",
-        "MSTR · Strategy: ha toccato −8% alle 16:15", "Adesso $46,00 (~€43,81), −8,0% da ieri. Minimo di oggi −8,4%", "Se scende ancora: −10% a $45,00 (~€42,86)",
-        "Comprando adesso, un certificato 5x si muove 7,7 volte il titolo (un 3x 3,6), in su e in giù: se il titolo arriva a −16% da ieri, il 5x perde il 67%", "",
-        "Dal 2024, comprando lì un 5x e vendendo in chiusura, tolti i costi:",
-        "- −8%: in guadagno 48,2% (529 casi), in media +0,8%, perdite oltre il 30%: 12,5%", "- −10%: in guadagno 50,2% (265 casi), in media +0,4%, perdite oltre il 30%: 19,2%",
-        "Dal 5 ottobre al 23 dicembre 2026, comprando a ogni avviso, è andata peggio:", "- −8%: in guadagno 33,6% (107 casi), in media −4,4%, perdite oltre il 30%: 17,8%", "",
+        "⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA] -> TITOLI CHE CROLLANO, DA VALUTARE PER LA LEVA LONG", "Ore 16:20. Non sono segnali di acquisto", "",
+        "MSTR · Strategy: ha toccato −8% alle 16:15", "Adesso $46,00 (~€43,81), −8,0% da ieri. Minimo di oggi −8,4%",
+        "VALUTAZIONE: da guardare. È un crollo normale per questo titolo, che di solito in un giorno si muove del 9,6%",
+        "Nei casi simili, da qui a sera: una volta su due è risalito almeno a $47,06 (~€44,82), +2,3%; una volta su due è sceso ancora almeno a $44,90 (~€42,76), −2,4%",
+        "Un 5x Long comprato adesso si muove 7,7 volte il titolo (un 3x 3,6). Con 100 € torni in pari se il titolo arriva a $46,22 (~€44,02), +0,47%. Se arriva a −16% da ieri perdi il 67%",
+        "Prossimi livelli: −10% a $45,00 (~€42,86), −12% a $44,00 (~€41,90)", "Ultima notizia (Google News, 18/11 14:05): Bitcoin scende sotto 48.000 dollari", "",
+        "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolti i costi (dal 2024 | ultime 60 sedute):",
+        "- crolli normali a −8%: in guadagno 52% | 41%, in media +2,1% | −2,8%. Risaliti almeno dell'1% prima di sera: 72% | 66%", "",
         "Se compri, usa un Ordine Limite e vendi entro le 21:40: di notte un gap può azzerare un certificato",
         "I prezzi sono del titolo a New York, non del certificato; euro al cambio 1,0500", NT.AVVERTENZA], t
-    # più titoli insieme: le prove una volta sola per livello; chi apre già sotto ha le sue; senza cambio solo dollari; con lo scudo leva massima 3x
-    t = NT.testo_crolli(o, [("CRWV", 10, caduta(-17.0)), ("QBTS", 8, caduta(-8.5, come="apertura")), ("COIN", 8, caduta(-8.2))], fine, None, {"motivo": "volumi bassi"})
-    r = t.split("\n")
-    assert r[1] == NT.AVVISO_LIQUIDITA and "€" not in t and r[-2] == "I prezzi sono del titolo a New York, non del certificato" and r[-3].endswith("Mai oltre 3x finché la liquidità è ridotta: volumi bassi")
-    assert "CRWV · CoreWeave: ha toccato −10% alle 16:15" in r and "QBTS · D-Wave: ha aperto già sotto −8%" in r and sum(x.startswith("Se scende ancora") for x in r) == 2
-    assert [x.split(":")[0] for x in r if x.startswith("- ")] == ["- −8%", "- −10%", "- aperto già sotto −8%", "- −8%", "- −10%"] and sum("si sono adeguati a seduta aperta" in x for x in r) == 1
-    livelli, CA.LIVELLI = CA.LIVELLI, (5, 8, 10, 12)          # un livello aggiunto a mano non ha prove: il messaggio esce lo stesso, senza inventarle
-    try:
-        t = NT.testo_crolli(o, [("MSTR", 12, caduta(-12.5))], fine, FX)
-        assert "MSTR · Strategy: ha toccato −12% alle 16:15" in t and "Dal " not in t and "\n- " not in t and "\n\n\n" not in t and "vendi entro le 21:40" in t
-    finally:
-        CA.LIVELLI = livelli
-    tutti = NT.testo_crolli(o, [(x, 5, caduta(-5.5, come="apertura")) for x in CA.TITOLI], fine, FX, {"motivo": "periodo festivo di fine anno (20/12-03/01)"})
-    assert len(tutti) < NT.LIMITE and tutti.count("Se scende ancora: −8% a $92,00 (~€87,62), −10% a $90,00 (~€85,71)") == 8          # otto insieme: un messaggio solo
+    t = NT.testo_crolli(o, "SHORT", [scheda("COIN", 8, mossa(8.0, massimo=8.6, come="apertura"), "SHORT", solito=8.1)], fine, None, {"motivo": "volumi bassi"}, commissione=0.0)
+    assert t.split("\n") == [
+        "⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA] -> TITOLI CHE SALGONO MOLTO, DA VALUTARE PER LA LEVA SHORT", NT.AVVISO_LIQUIDITA,
+        "Ore 16:20. Non sono segnali di acquisto: nelle prove la leva short dopo una salita in media ha perso", "",
+        "COIN · Coinbase: ha aperto già sopra +8%", "Adesso $108,00, +8,0% da ieri. Massimo di oggi +8,6%",
+        "VALUTAZIONE: rischioso, chi sale tanto spesso continua. È una salita normale per questo titolo, che di solito in un giorno si muove dell'8,1%",
+        "Nei casi simili, da qui a sera: una volta su due è sceso almeno a $105,95, −1,9%; una volta su due è salito ancora almeno a $110,27, +2,1%",
+        "Un 5x Short comprato adesso si muove 9,0 volte il titolo (un 3x 4,3). Con 100 € torni in pari se il titolo arriva a $107,81, −0,18%. Se arriva a +16% da ieri perdi il 67%",
+        "Prossimi livelli: +10% a $110,00, +12% a $112,00", "",
+        "Com'è andata con un 5x comprato lì e venduto a fine seduta, tolti i costi (dal 2024 | ultime 60 sedute):",
+        "- salite normali a +8%: in guadagno 42% | 46%, in media −6,1% | −1,2%. Scesi almeno dell'1% prima di sera: 63% | 60%", "",
+        "Se compri, usa un Ordine Limite e vendi entro le 21:40: di notte un gap può azzerare un certificato. Mai oltre 3x finché la liquidità è ridotta: volumi bassi",
+        "I prezzi sono del titolo a New York, non del certificato", NT.AVVERTENZA], t
+    # tre per esteso, gli altri in una riga; gli anomali solo se è uno degli otto; le prove una volta sola per livello
+    S = [scheda("NVDA", 10, mossa(-10.2), nome="NVIDIA"), scheda("QBTS", 5, mossa(-5.5)), scheda("SNDK", 8, mossa(-17.0, -17.0), classe="anomalo", perche=["uno", "due"]),
+         scheda("COIN", 5, mossa(-5.1)), scheda("CRWV", 5, mossa(-5.2), classe=None), scheda("AMD", 8, mossa(-9.0), classe="anomalo", perche=["ha aperto già a −9,0%", "due"], nome="AMD Inc")]
+    r = NT.testo_crolli(o, "LONG", S, fine, None).split("\n")
+    assert [x.split(" ·")[0] for x in r if " · " in x and not x.startswith("- ")] == ["NVDA", "QBTS", "SNDK"] and "VALUTAZIONE: meglio lasciarlo stare. Crollo anomalo: uno; due" in r
+    assert "VALUTAZIONE: è presto, in casi simili ha reso solo da −8% in giù. È un calo normale per questo titolo, che di solito in un giorno si muove del 9,6%" in r
+    assert r[r.index("ANCHE") + 1:r.index("ANCHE") + 4] == ["- COIN · Coinbase, −5,1% a $94,90: è presto, calo normale", "- CRWV · CoreWeave, −5,2% a $94,80: senza valutazione",
+                                                            "- AMD · AMD Inc, −9,0% a $91,00: meglio lasciarlo stare, ha aperto già a −9,0%"]
+    assert [x.split(":")[0] for x in r if x.startswith("- crolli")] == ["- crolli normali a −5%", "- crolli normali a −10%", "- crolli anomali a −8%"]
+    assert sum(x.startswith("Nei casi simili") for x in r) == 2 and sum("si sono adeguati a seduta aperta" in x for x in r) == 1 == sum("oltre −16%" in x for x in r)
+    r = NT.testo_crolli(o, "LONG", [scheda("CRWV", 12, mossa(-12.5), classe=None)], fine, None).split("\n")
+    assert "VALUTAZIONE: non disponibile, mancano le candele giornaliere" in r and not any("livelli" in x or x.startswith("- ") or "tolti i costi" in x for x in r) and "\n\n\n" not in "\n".join(r)
+    r = NT.testo_crolli(o, "SHORT", [scheda("AMD", 10, mossa(10.5), "SHORT", "anomalo", ["corre"]), scheda("MU", 10, mossa(10.1), "SHORT", nome="Micron")], fine, None).split("\n")
+    assert [x for x in r if " · " in x] == ["MU · Micron: ha toccato +10% alle 16:15", "- AMD · AMD, +10,5% a $110,50: meglio lasciarlo stare, corre"]
+    # un livello aggiunto a mano non ha prove: il messaggio esce lo stesso, senza inventarle
+    with Sostituisci(CA, LIVELLI={"LONG": (5, 8, 10, 12, 15), "SHORT": (8, 10, 12)}):
+        t = NT.testo_crolli(o, "LONG", [scheda("MSTR", 15, mossa(-15.2))], fine, FX)
+        assert "MSTR · Strategy: ha toccato −15% alle 16:15" in t and "VALUTAZIONE: da guardare" in t and "tolti i costi" not in t and "\n- " not in t and "\n\n\n" not in t
+    # una giornata nera: tutti i titoli sono nominati, dodici in un messaggio solo; quaranta con nomi e notizie lunghissimi al massimo in due
+    scudo, S = {"motivo": "periodo festivo di fine anno (20/12-03/01)"}, [scheda(x, 8, mossa(-8.5, ieri=123.0)) for x in [*CA.TITOLI, *(f"T{i:03d}" for i in range(32))]]
+    t = NT.testo_crolli(o, "LONG", S[:12], fine, FX, scudo, {x["ticker"]: n for x in S}, 0.99)
+    assert len(NT.parti(t)) == 1 and all(x["ticker"] in t for x in S[:12]) and "- e poi T003 −8,5%" in t
+    t = NT.testo_crolli(o, "LONG", [dict(x, nome="Una società dal nome piuttosto lungo Inc") for x in S], fine, FX, scudo, {x["ticker"]: dict(n, titolo="parola " * 40) for x in S}, 0.99)
+    assert len(NT.parti(t)) == 2 and all(x["ticker"] in t for x in S) and "- e poi T003 −8,5%, T004 −8,5%" in t and max(len(x) for x in t.split("\n") if x.startswith("Ultima")) < 175
+    assert [NT.del_(x) for x in (0.47, 1.0, 1.9, 5.0, 8.1, 10.9, 11.2, 18.0, 80.0)] == ["dello 0,5%", "dell'1,0%", "dell'1,9%", "del 5,0%", "dell'8,1%", "del 10,9%", "dell'11,2%", "del 18,0%", "dell'80,0%"]
 
 
 def test_crolli_giro():
-    """Un avviso per titolo e livello al giorno, anche tra giri diversi; con /pausa, senza Telegram e con i dati che mancano."""
+    """Un avviso per titolo, livello e verso al giorno, anche tra giri diversi; con /pausa, senza Telegram e con i dati che mancano."""
     azzera_memoria()
     log, giro = [], lambda s, F, **k: CA.giro(ora(f"2026-11-18 {s}"), fonte=F, log=log.append, **k)
     piatti = {t: (100.0, [100.0] * 78) for t in CA.TITOLI}
     F = FonteCrolli(dict(piatti, MSTR=(99.0, [98.0, 94.9, 94.0, 91.5, 91.0, 89.5] + [89.8] * 72), IONQ=(100.0, [99.0] * 3 + [94.5] * 75)))
-    titoli = lambda: [[x.split(" · ")[0] + x.rsplit("−", 1)[1][:3].strip(" %a") for x in t.split("\n") if " · " in x] for t in messaggi(log)]          # noqa: E731
+    # i titoli per esteso di ogni messaggio, con il loro livello
+    titoli = lambda: [[x.split(" · ")[0] + x.split(": ha ")[1].split("%")[0].split()[-1].strip("−+") for x in t.split("\n") if ": ha " in x] for t in messaggi(log)]          # noqa: E731
     assert giro("15:20", F) == 0 and F.chieste == [] and not os.path.exists(CE.percorso(NT.STATO_FILE))              # borsa chiusa: non chiede nemmeno i dati
-    assert giro("15:31", F) == 0 and sorted(F.chieste) == sorted(CA.TITOLI) and titoli() == []
+    assert giro("15:31", F) == 0 and sorted(F.chieste) == sorted(CA.TITOLI) and F.lette == [] and titoli() == []
     assert giro("15:36", F) == 0 and giro("15:41", F) == 0 and titoli() == [["MSTR5"]]
     assert giro("15:46", F) == 0 and titoli() == [["MSTR5"], ["MSTR8", "IONQ5"]]                                      # due insieme: un messaggio solo
     assert giro("15:51", F) == 0 and giro("15:56", F) == 0 and giro("16:01", F) == 0 and giro("21:25", F) == 0 and titoli()[2:] == [["MSTR10"]]
     st = NT.carica_stato(GIORNO)
-    assert st["crolli"]["avvisati"] == {"MSTR": 10, "IONQ": 5} and [(x["ora"], x["ticker"], x["livello"]) for x in st["invii"]] == [
-        ("15:36", "MSTR", 5), ("15:46", "MSTR", 8), ("15:46", "IONQ", 5), ("15:56", "MSTR", 10)] and {x["tipo"] for x in st["invii"]} == {"crollo"}
+    assert st["crolli"]["avvisati"] == {"LONG": {"MSTR": {"livello": 10, "classe": "normale"}, "IONQ": {"livello": 5, "classe": "normale"}}, "SHORT": {}} and F.lette == ["MSTR", "IONQ"]
+    assert [(x["ora"], x["ticker"], x["livello"], x["ieri"]) for x in st["invii"]] == [("15:36", "MSTR", 5, 100.0), ("15:46", "MSTR", 8, 100.0), ("15:46", "IONQ", 5, 100.0), ("15:56", "MSTR", 10, 100.0)]
+    assert {(x["tipo"], x["lato"], x["classe"]) for x in st["invii"]} == {("crollo", "LONG", "normale")} and st["invii"][0]["ts"] == ora("2026-11-18 15:36").timestamp()
     assert giro("21:30", F) == 0 and len(messaggi(log)) == 3 and NT.carica_stato(dt.date(2026, 11, 19))["crolli"] == {}                 # il giorno dopo si riparte da zero
+    # crolli e salite insieme: un messaggio per verso, con la notizia; stesso titolo prima giù e poi su
+    azzera_memoria()
+    log.clear()
+    N = {"fonte": "Finnhub", "titoli": [{"ts": 1795010000, "titolo": "vecchia"}, {"ts": 1795012000, "titolo": "nuova"}]}
+    F = FonteCrolli(dict(piatti, MSTR=(99.0, [94.9] + [110.5] * 77), COIN=(100.0, [108.1] * 78)), notizie={"MSTR": N})
+    assert giro("15:31", F) == 0 and giro("15:36", F) == 0 and giro("15:41", F) == 0 and titoli() == [["MSTR5"], ["COIN8"], ["MSTR10"]]
+    t = messaggi(log)
+    assert ["LEVA LONG" in x.split("\n")[0] for x in t] == [True, False, False] and ": nuova" in t[0] and "vecchia" not in t[0] and "Ultima notizia" not in t[1]
+    assert [(x["tipo"], x["lato"]) for x in NT.carica_stato(GIORNO)["invii"]] == [("crollo", "LONG"), ("salita", "SHORT"), ("salita", "SHORT")]
     # in pausa non scrive e non segna: alla ripresa avvisa; se Telegram non risponde riprova al giro dopo
     azzera_memoria()
     log.clear()
+    F = FonteCrolli(dict(piatti, MSTR=(99.0, [98.0, 94.9, 94.0, 91.5] + [91.0] * 74)))
     CE.ricorda(paused=True, in_pausa_dal="2026-11-18T09:20")
-    F.chieste.clear()
     assert giro("15:41", F) == 0 and F.chieste == [] and not messaggi(log)
     CE.ricorda(paused=False, in_pausa_dal=None)
     with Sostituisci(NT, invia=lambda t, log=None: False):
-        assert giro("15:41", F) == 0 and NT.carica_stato(GIORNO)["crolli"]["avvisati"] == {} and NT.carica_stato(GIORNO)["invii"] == []
-    assert giro("15:46", F) == 0 and titoli() == [["MSTR8", "IONQ5"]]
-    # nel passato conta solo la barra già chiusa; titoli che mancano: si va avanti con gli altri
+        assert giro("15:41", F) == 0 and NT.carica_stato(GIORNO)["crolli"]["avvisati"] == {"LONG": {}, "SHORT": {}} and NT.carica_stato(GIORNO)["invii"] == []
+    assert giro("15:46", F) == 0 and titoli() == [["MSTR8"]]
+    # nel passato conta solo la barra già chiusa; titoli che mancano: si va avanti con gli altri, e senza candele giornaliere l'avviso parte senza valutazione
     azzera_memoria()
     log.clear()
-    P = FonteCrolli({k: F.titoli[k] for k in ("MSTR", "COIN")}, storico=True)
+    P = FonteCrolli({k: F.titoli[k] for k in ("MSTR", "COIN")}, storico=True, elenco=False)
+    P.giornaliere = lambda s: ({k: v[-5:] for k, v in FonteCrolli.giornaliere(P, s)[0].items()}, {})
     assert giro("15:36", P, storico=True) == 0 and titoli() == [] and giro("15:40", P, storico=True) == 0 and titoli() == [["MSTR5"]]
-    assert "crolli, senza dati sicuri di oggi: NBIS, SNDK, ASTS, QBTS, IONQ, CRWV" in log
+    assert "VALUTAZIONE: non disponibile" in messaggi(log)[0] and "crolli e salite, senza dati sicuri di oggi: NBIS, SNDK, ASTS, QBTS, IONQ, CRWV" in log
+    assert "elenco dei titoli più mossi non disponibile (OSError: elenco spento): guardo solo gli otto di sempre" in log
     # nessun dato: il giro fallisce, un avviso di servizio al terzo di fila, e il contatore delle scansioni resta il suo
     azzera_memoria()
     log.clear()
     with Sostituisci(traceback, format_exc=lambda: "traccia"):
         assert [giro(f"16:{m:02d}", FonteCrolli({})) for m in (0, 5, 10, 15)] == [1] * 4
-    assert [t.split("\n")[:3] for t in messaggi(log)] == [[NT.SERVIZIO, "3 letture di fila dei titoli che crollano non riuscite (ultima alle 16:10).",
+    assert [t.split("\n")[:3] for t in messaggi(log)] == [[NT.SERVIZIO, "3 letture di fila di crolli e salite non riuscite (ultima alle 16:10).",
                                                           "Errore: RuntimeError: barre a 5 minuti non disponibili per nessuno dei 8 titoli"]]
     st = NT.carica_stato(GIORNO)
     assert st["errori_consecutivi"] == 0 and st["crolli"]["errori_consecutivi"] == 4 and giro("16:20", F) == 0 and NT.carica_stato(GIORNO)["crolli"]["errori_consecutivi"] == 0
@@ -3440,6 +3561,120 @@ def test_crolli_giro():
     segna = lambda x, codice=0: lambda *a, **k: fatte.append(x) or codice          # noqa: E731
     with Sostituisci(HE, giro=segna("indici")), Sostituisci(CA, giro=segna("crolli", 1)), Sostituisci(SE, esegui_scansione=segna("scansione")):
         assert CE.esegui(["scansione"], ora("2026-11-18 16:00"), False) == 1 and fatte == ["indici", "crolli", "scansione"]
+    azzera_memoria()
+
+
+def test_crolli_altri_titoli():
+    """I titoli fuori dagli otto: dagli elenchi di Yahoo, solo se molto scambiati, con un riposo tra un messaggio e l'altro; gli anomali accompagnano."""
+    azzera_memoria()
+    log, giro = [], lambda s, F: CA.giro(ora(f"2026-11-18 {s}"), fonte=F, log=log.append)
+    piatti = {t: (100.0, [100.0] * 78) for t in CA.TITOLI}
+    dalle = lambda n, p, prima=99.0: (99.0, [prima] * n + [p] * (78 - n))          # noqa: E731
+    # NVDA giù alle 15:30, AMD anomalo (di solito si muove poco), MU poco scambiato, TSLA alle 15:35, ORCL sale del 9%: sotto il primo livello delle salite
+    F = FonteCrolli(dict(piatti, NVDA=dalle(0, 91.5), AMD=dalle(0, 91.0), MU=dalle(0, 91.0), TSLA=dalle(1, 91.0), ORCL=dalle(0, 109.0), APP=dalle(0, 97.0)),
+                    abitudini={"AMD": (3.0, 1e7), "MU": (10.0, 2.9e6), "ORCL": (10.0, 1e7)})
+    righe = lambda t: [x for x in t.split("\n") if " · " in x]          # noqa: E731
+    assert giro("15:31", F) == 0 and [righe(t) for t in messaggi(log)] == [[
+        "NVDA · Società NVDA: ha toccato −8% alle 15:30", "- AMD · Società AMD, −9,0% a $91,00 (~€86,67): meglio lasciarlo stare, di solito si muove solo del 3,0% al giorno"]]
+    assert "APP" not in F.chieste and "MU" in F.chieste and "MU" not in str(NT.carica_stato(GIORNO)["crolli"]["avvisati"])          # APP non si è mosso abbastanza per l'elenco
+    assert giro("15:41", F) == 0 and len(messaggi(log)) == 1 and any(r.startswith("crolli a un livello nuovo, senza messaggio: TSLA −9,0% (normale)") for r in log)          # riposo di 15 minuti
+    assert giro("15:46", F) == 0 and [r.split(":")[0] for r in righe(messaggi(log)[1])] == ["TSLA · Società TSLA"] and giro("16:20", F) == 0 and len(messaggi(log)) == 2
+    # uno degli otto non aspetta il riposo e porta con sé gli altri; un titolo anomalo da solo non fa partire niente, e si dice una volta sola
+    azzera_memoria()
+    log.clear()
+    F = FonteCrolli(dict(piatti, MSTR=dalle(3, 91.9), NVDA=dalle(0, 91.5), TSLA=dalle(2, 91.0), AMD=(99.0, [91.0] * 6 + [89.0] * 72), INTC=dalle(4, 91.0)), abitudini={"AMD": (3.0, 1e7), "INTC": (3.0, 1e7)})
+    assert [giro(x, F) for x in ("15:31", "15:41", "15:46")] == [0] * 3 and [[r.split(" ·")[0] for r in righe(t)] for t in messaggi(log)] == [["NVDA", "- AMD"], ["MSTR", "TSLA"]]
+    assert giro("15:51", F) == 0 and giro("16:10", F) == 0 and len(messaggi(log)) == 2 and NT.carica_stato(GIORNO)["crolli"]["avvisati"]["LONG"]["AMD"] == {"livello": 8, "classe": "anomalo"}
+    # un titolo avvisato come normale che scende ancora e diventa anomalo si dice
+    azzera_memoria()
+    log.clear()
+    F = FonteCrolli(dict(piatti, NVDA=(99.0, [91.5] * 6 + [84.0] * 72)), abitudini={"NVDA": (6.0, 1e7)})
+    assert giro("15:31", F) == 0 and giro("16:05", F) == 0 and [righe(t)[0] for t in messaggi(log)] == [
+        "NVDA · Società NVDA: ha toccato −8% alle 15:30", "- NVDA · Società NVDA, −16,0% a $84,00 (~€80,00): meglio lasciarlo stare, di solito si muove solo del 6,0% al giorno"]
+    assert "\nANCHE\n" not in messaggi(log)[1] and "\nVISTI E SCARTATI\n" in messaggi(log)[1] and giro("16:30", F) == 0 and len(messaggi(log)) == 2
+    # non più di ELENCO_MAX titoli dall'elenco, i più scambiati
+    azzera_memoria()
+    F = FonteCrolli(dict(piatti, **{f"T{i:03d}": dalle(0, 91.0) for i in range(60)}), abitudini={f"T{i:03d}": (10.0, 1e7 + i) for i in range(60)})
+    assert giro("15:31", F) == 0 and sorted(set(F.chieste) - set(CA.TITOLI)) == [f"T{i:03d}" for i in range(20, 60)]
+    azzera_memoria()
+
+
+def test_crolli_elenchi_di_yahoo():
+    """I più mossi dagli elenchi dei peggiori e dei migliori, solo azioni americane con scambi di oggi; nel passato, dal paniere."""
+    o = ora("2026-11-18 16:00")
+    r = lambda s, **k: dict({"symbol": s, "longName": f"{s} Inc ", "regularMarketPrice": 90.0, "regularMarketPreviousClose": 100.0, "regularMarketDayLow": 88.0, "regularMarketDayHigh": 101.0,          # noqa: E731
+                             "averageDailyVolume3Month": 1e7, "regularMarketTime": int(o.timestamp()) - 60, "quoteType": "EQUITY"}, **k)
+    elenchi = {"day_losers": [r("AAA"), r("BRK.B", longName=None, shortName="Berkshire"), r("VECCHIO", regularMarketTime=int(ora("2026-11-17 22:00").timestamp())), r("SPY", quoteType="ETF"),
+                              r("ZERO", regularMarketPreviousClose=0), r("SENZA", regularMarketPrice=None), r("SAP.DE"), {"symbol": None}],
+               "day_gainers": [r("SU", regularMarketPrice=112.0, regularMarketDayLow=None, regularMarketDayHigh=None)]}
+    with Sostituisci(MD, righe_screener=lambda nome: elenchi[nome]):
+        x = MD.mossi_vivi(o)
+        assert list(x) == ["AAA", "BRK-B", "SU"] and {k: round(v, 6) if k != "nome" else v for k, v in x["AAA"].items()} == {"nome": "AAA Inc", "minimo": -12.0, "massimo": 1.0, "scambi": 9e8}
+        assert x["BRK-B"]["nome"] == "Berkshire" and round(x["SU"]["minimo"], 6) == round(x["SU"]["massimo"], 6) == 12.0
+        elenchi.pop("day_losers")                                          # ne basta uno; se non risponde nessuno è un errore
+        assert list(MD.mossi_vivi(o)) == ["SU"] == list(MD.FonteViva(SILENZIO).mossi(o))
+        elenchi.pop("day_gainers")
+        assert errore(MD.mossi_vivi, o)
+    F = MD.FonteStorica(GIORNO, SILENZIO)
+    U = {"nomi": {"GIU": "Giù Inc"}, "statistiche": {"titoli": {s: {"prec": 100.0, "prec_data": "2026-11-17", "val20": 5e8} for s in ("GIU", "SAP.DE", "^GSPC")}}}
+    with Sostituisci(F, universo=lambda ora: U, stato_oggi=lambda simboli, ora: ({s: {"minimo": 90.0, "massimo": 101.0} for s in simboli}, {})), Sostituisci(
+            MD, prec_di=lambda st, seduta: st["prec"] if seduta == dt.date(2026, 11, 17) else None, nome_di=lambda U, s: U["nomi"][s]):
+        x = F.mossi(o)
+    assert list(x) == ["GIU"] and x["GIU"]["nome"] == "Giù Inc" and round(x["GIU"]["minimo"], 6) == -10 and round(x["GIU"]["massimo"], 6) == 1 and x["GIU"]["scambi"] == 5e8
+
+
+def test_crolli_esito():
+    """La sera: un 5x comprato alla prima barra dopo l'avviso, venduto alle 21:40 o nel punto migliore, tolti i costi; il conto degli ultimi giorni."""
+    azzera_memoria()
+    s, netto = CE.seduta(GIORNO, "US"), lambda x: (x * (1 - 0.0156) - 1) * 100
+    a = lambda alle="15:41", lato="LONG", t="MSTR", classe="normale", liv=8: {"tipo": "crollo" if lato == "LONG" else "salita", "ticker": t, "lato": lato, "livello": liv, "classe": classe, "ora": alle,          # noqa: E731
+                                                                              "ts": int(ora(f"2026-11-18 {alle}").timestamp()), "ieri": 100.0}
+    # 15:30 a 92, avviso alle 15:41, si compra all'apertura delle 15:45 (92); massimo 96,001 alle 16:00; alle 21:40 si vende a 94
+    B = barre(99.0, [92.0, 92.0, 92.0, 92.0, 92.0, 92.0, 96.0] + [94.0] * 71, sedute=2)
+    f, m = CA.esito(B, a(), s)
+    assert abs(f - netto(0.70 / 0.60)) < 1e-9 and abs(m - netto((1 - 5 * 0.03999) / 0.60)) < 1e-9, (f, m)          # valori con ieri = 1: 0,60 comprato, 0,70 venduto
+    B2 = dict(B, o=np.where(B["t"] == ora("2026-11-18 21:40").timestamp(), 97.0, B["o"]))                            # il prezzo di vendita è quello delle 21:40
+    assert abs(CA.esito(B2, a(), s)[0] - netto(0.85 / 0.60)) < 1e-9 and CA.esito(B2, a(), s)[1] == CA.esito(B2, a(), s)[0]
+    # lo stesso allo specchio, con un 5x short
+    S = barre(101.0, [108.0, 108.0, 108.0, 108.0, 108.0, 108.0, 104.0] + [106.0] * 71, sedute=2)
+    f, m = CA.esito(S, a(lato="SHORT"), s)
+    assert abs(f - netto(0.70 / 0.60)) < 1e-9 and abs(m - netto((1 - 5 * 0.03999) / 0.60)) < 1e-9
+    # se dopo l'acquisto il titolo arriva a −16% il certificato si adegua e la leva riparte da lì; se ci era già arrivato prima, si compra già adeguato
+    G = barre(99.0, [92.0] * 6 + [84.0 - 1e-6, 92.0] + [92.0] * 70, sedute=2)
+    dopo = 0.2 * (1 + 5 * (0.92 / 0.84 - 1))
+    assert abs(CA.esito(G, a(), s)[0] - netto(dopo / 0.60)) < 1e-6
+    G = dict(G, o=np.where(G["t"] == ora("2026-11-18 21:40").timestamp(), 94.0, G["o"]))
+    assert abs(CA.esito(G, a("16:11"), s)[0] - netto(0.2 * (1 + 5 * (0.94 / 0.84 - 1)) / dopo)) < 1e-6
+    assert CA.esito(B, a("21:36"), s) is None and CA.esito({k: v[:-5] for k, v in B.items()}, a(), s) is None          # niente barre dopo l'avviso, o dopo le 21:40
+    # il conto: una riga per verso e classe, 60 giorni, rifatta se si ripete
+    F = FonteCrolli({"MSTR": (99.0, [92.0] * 6 + [96.0] + [94.0] * 71), "COIN": (101.0, [108.0] * 78), "AMD": (99.0, [90.0] * 78)})
+    st = dict(NT.stato_vuoto(GIORNO), invii=[a(t="AMD", classe="anomalo"), a("15:46", "SHORT", "COIN"), a(), a("15:50"), a(t="MANCA"), {"tipo": "segnale", "ticker": "X", "lato": "LONG"}])
+    mem = {"crolli": [["2026-09-18", "LONG", "normale", 9, 9, 1.0, 1.0], ["2026-09-19", "LONG", "normale", 2, 1, -4.0, 10.0], ["2026-11-18", "LONG", "normale", 7, 7, 7.0, 7.0]]}
+    assert CA.verifica(st, mem, ora("2026-11-18 21:59"), F, SILENZIO) == [] and len(mem["crolli"]) == 3                  # New York è ancora aperta
+    log, E = [], CA.verifica(st, mem, ora("2026-11-18 22:25"), F, SILENZIO)
+    assert [(x["ticker"], x["ora"], round(f, 1), round(m, 1)) for x, f, m in E] == [("COIN", "15:46", -1.6, -1.6), ("MSTR", "15:41", 14.8, 31.3), ("MSTR", "15:50", 14.8, 31.3), ("AMD", "15:41", -1.6, -1.6)], E
+    assert mem["crolli"] == [["2026-09-19", "LONG", "normale", 2, 1, -4.0, 10.0], ["2026-11-18", "LONG", "anomalo", 1, 0, -1.56, round(E[3][2], 2)],
+                             ["2026-11-18", "LONG", "normale", 2, 2, round(2 * E[1][1], 2), round(2 * E[1][2], 2)], ["2026-11-18", "SHORT", "normale", 1, 0, -1.56, round(E[0][2], 2)]], mem
+    assert CA.verifica(dict(st, invii=[]), mem, ora("2026-11-18 22:25"), F, SILENZIO) == [] and CA.verifica(st, mem, ora("2026-11-26 22:25"), F, SILENZIO) == [] and len(mem["crolli"]) == 4
+    r = DT.righe_avvisi(E, mem["crolli"])
+    assert r == ["📣 AVVISI SU CROLLI E SALITE: 4. Con un 5x comprato a ogni avviso, tolti i costi:", "- COIN +8% alle 15:46, Short: −1,6% a fine seduta, −1,6% nel punto migliore",
+                 "- MSTR −8% alle 15:41, Long: +14,8% a fine seduta, +31,3% nel punto migliore", "- MSTR −8% alle 15:50, Long: +14,8% a fine seduta, +31,3% nel punto migliore",
+                 "- AMD −8% alle 15:41, Long (sconsigliato): −1,6% a fine seduta, −1,6% nel punto migliore",
+                 "Ultimi 60 giorni, crolli normali: 4 avvisi, 3 in guadagno a fine seduta, in media +6,4%; nel punto migliore +18,1%",
+                 "Ultimi 60 giorni, crolli anomali: 1 avviso, 0 in guadagno a fine seduta, in media −1,6%; nel punto migliore −1,6%",
+                 "Ultimi 60 giorni, salite normali: 1 avviso, 0 in guadagno a fine seduta, in media −1,6%; nel punto migliore −1,6%"], r
+    assert DT.righe_avvisi([], mem["crolli"]) == [] and len([x for x in DT.righe_avvisi(E * 5, mem["crolli"]) if x.startswith("- ")]) == DT.AVVISI_RIGHE + 1 and "- e altri 10" in DT.righe_avvisi(E * 5, [])
+    t = DT.report(GIORNO, [], pesi(), [], [], None, avvisi=r).split("\n")
+    assert t.index(r[0]) < t.index(r[-1]) < next(i for i, x in enumerate(t) if x.startswith("🏛️ INVESTIMENTI VENDUTI"))
+    # nell'allenamento vero: gli esiti nel messaggio della sera e in bot_state.json
+    stato = NT.carica_stato(GIORNO)
+    stato["invii"] = st["invii"][:4]
+    NT.salva_stato(stato)
+    F.quote = lambda *a: {}
+    with Sostituisci(DT, prepara_domani=lambda *a: "", verifica=lambda *a: 0, verifica_ore=lambda *a: 0, diagnostica=lambda *a: []):
+        assert DT.allena(ora("2026-11-18 22:30"), fonte=F, fonte_lungo=None, log=log.append) == 0
+    assert "- MSTR −8% alle 15:41, Long: +14,8% a fine seduta, +31,3% nel punto migliore" in messaggi(log)[-1].split("\n") and [x[1:4] for x in CE.memoria()["crolli"]] == [
+        ["LONG", "anomalo", 1], ["LONG", "normale", 2], ["SHORT", "normale", 1]] and CE.memoria()["ultimo_allenamento"] == "2026-11-18"
     azzera_memoria()
 
 
@@ -4980,7 +5215,7 @@ def test_comandi_telegram():
         # la pausa resta finché non arriva /riprendi, anche se il comando si ripete
         C.scrivi(704, "/pausa", "2026-11-18 09:16")
         assert giro("09:20") and CE.memoria()["paused"] is True and CE.memoria()["in_pausa_dal"] == "2026-11-18T09:20"
-        assert C.risposte[1].startswith(NT.INTRADAY + " -> SEGNALI IN PAUSA\nNiente nuovi segnali intraday, niente avvisi sui crolli e niente Quadro del mercato, dal 18/11/2026 alle 09:20 e finché non scrivi /riprendi. /occasioni funziona lo stesso.")
+        assert C.risposte[1].startswith(NT.INTRADAY + " -> SEGNALI IN PAUSA\nNiente nuovi segnali intraday, niente avvisi su crolli e salite e niente Quadro del mercato, dal 18/11/2026 alle 09:20 e finché non scrivi /riprendi. /occasioni funziona lo stesso.")
         C.scrivi(705, "pausa", "2026-11-19 10:00")
         assert NT.ascolta(ora("2026-11-19 10:05"), log.append) and CE.memoria()["in_pausa_dal"] == "2026-11-18T09:20" and "dal 18/11/2026 alle 09:20" in C.risposte[2]
         C.scrivi(706, "/riprendi", "2026-11-19 10:06")
