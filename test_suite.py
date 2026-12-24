@@ -11,6 +11,7 @@ Che cosa controllano:
 - portafoglio: due segnali per settore, tre posizioni, niente doppioni, circuit breaker, promemoria di chiusura;
 - Quadro del mercato: orari, testo, idee e la loro verifica serale, /occasioni;
 - motore di ogni ora: modello, misure, decisione, stop e uscita a tempo, freno, dati mancanti;
+- avviso sui crolli: livelli toccati, chiusura di ieri, minimi sbagliati, orari, niente doppioni, leva vera, testo, guasti;
 - messaggi: l'etichetta nella prima riga di ogni messaggio, dollari ed euro, effetto del cambio;
 - comandi Telegram: /occasioni, /stato, /pausa e /riprendi, solo dalla chat giusta e una risposta sola per comando;
 - allenamento: esito candela per candela, netto dall'ingresso, MAE e MFE, diagnosi di ogni causa di errore, shadow trades,
@@ -45,6 +46,7 @@ for _k in ("BOT_ORA", "BOT_DECISO", "BOT_AZIONE", "BOT_MANUALE", "FINNHUB_API_KE
 import numpy as np  # noqa: E402
 
 import cloud_entrypoint as CE  # noqa: E402
+import crash_alerts as CA  # noqa: E402
 import daily_trainer as DT  # noqa: E402
 import hourly_engine as HE  # noqa: E402
 import investment_engine as IE  # noqa: E402
@@ -1113,7 +1115,8 @@ def test_etichetta_in_ogni_messaggio():
     venduta = posizione(ultimo_prezzo=110.0, rend_pct=9.8, rend_eur_pct=9.0, risultato_eur=135.0)
     intraday = [NT.testo_segnale(caso(r), "", FX, W) for r in SE.REGOLE] + [
         NT.testo_quadro(o, {"US": 1}, [], {"LONG": [], "SHORT": []}, [caso("FORZA USA", volume=1240.0)], None, FX), NT.testo_quadro_chiuso(o),
-        NT.testo_promemoria("US", st, o, o, FX), NT.testo_sospensione(["A alle 16:00"], o)] + [
+        NT.testo_promemoria("US", st, o, o, FX), NT.testo_sospensione(["A alle 16:00"], o),
+        NT.testo_crolli(o, [("MSTR", 5, caduta(-5.0))], o, FX)] + [
         NT.testo_aggiornamento("A", s, e, o, 105.0, -1.0, 105.5, FX, 0.2) for e in ("STOP TOCCATO", "TARGET RAGGIUNTO", "ANNULLATO", "SCADUTO")]
     conto = PP.riassunto(PP.carica(GIORNO), [venduta], GIORNO)
     lunghi = [NT.testo_compra(posizione(), o, FX, IE.PROVA), NT.testo_vendi(venduta, "TAKE PROFIT", "target raggiunto", o, FX),
@@ -3285,6 +3288,154 @@ def test_diagnosi_e_correzioni_degli_investimenti():
     assert (r["indice_rif"], r["indice_dopo"], r["causa"]) == ("^N225", -3, "cambio") and "il cambio EUR/JPY è passato da 180,0000 a 187,5000" in r["diagnosi"], r["diagnosi"]
 
 
+# ---------------------------------------------------------------- avviso sui titoli che crollano
+
+def caduta(var, minimo=None, come="dopo", alle="16:15", ieri=100.0):
+    """La misura di un titolo a `var` % da ieri, con il minimo del giorno `minimo` % (di norma lo stesso)."""
+    minimo = var if minimo is None else minimo
+    return {"ieri": ieri, "adesso": ieri * (1 + var / 100), "minimo": ieri * (1 + minimo / 100), "var": var, "min_var": minimo,
+            "tocchi": {x: (ora(f"2026-11-18 {alle}"), come) for x in CA.LIVELLI if minimo <= -x + CA.TOLLERANZA}}
+
+
+class FonteCrolli:
+    """Barre a 5 minuti sintetiche dei titoli dell'avviso: {ticker: (apertura, chiusure)}; ieri tutti a 100. Dal vivo l'ultima è in corso."""
+
+    def __init__(self, titoli, giorno=GIORNO, storico=False, meta=None):
+        self.titoli, self.storico, self.meta, self.chieste = titoli, storico, meta or {}, []
+        self.barre = {s: barre(*x, giorno=giorno, sedute=2) for s, x in titoli.items()}
+
+    def barre5(self, s, o):
+        self.chieste.append(s)
+        return self.barre[s], self.meta.get(s, {})
+
+    def cambio(self, o):
+        return dict(FX, ts=int(o.timestamp()))
+
+
+def test_crolli_misura():
+    """I livelli toccati, a che ora e da che parte; la chiusura di ieri, quella ufficiale quando c'è; dal vivo i minimi si controllano."""
+    s = CE.seduta(GIORNO, "US")
+    B = barre(99.0, [98.0, 95.06, 95.04, 91.0, 92.0, 89.0, 93.0])          # il minimo di ogni barra è 0,001 sotto la chiusura più bassa
+    m = CA.misura(B, {}, ora("2026-11-18 16:10"), s, False)
+    assert {k: (f"{q:%H:%M}", c) for k, (q, c) in m["tocchi"].items()} == {5: ("15:40", "dopo"), 8: ("15:45", "dopo"), 10: ("15:55", "dopo")}, m
+    assert m["ieri"] == 100 and m["adesso"] == 93 and abs(m["var"] + 7) < 1e-9 and abs(m["min_var"] + 11.001) < 1e-9 and abs(m["minimo"] - 88.999) < 1e-9
+    a = lambda o, live=False: CA.misura(B, {}, ora(f"2026-11-18 {o}"), s, live)          # noqa: E731
+    assert a("15:34") is None and a("15:30", True)["tocchi"] == {} and a("15:30", True)["adesso"] == 98             # nel passato solo barre chiuse
+    assert a("15:40")["tocchi"] == {} and list(a("15:40", True)["tocchi"]) == [5] == list(a("15:45")["tocchi"])       # −4,941% no, −4,961% sì: si legge −5,0%
+    assert a("15:29", True) is None and CA.misura(B, {}, ora("2026-11-19 16:00"), CE.seduta(dt.date(2026, 11, 19), "US"), True) is None      # nessuno scambio oggi
+    B = barre(91.9, [94.0, 91.0, 89.9])                                    # apre già sotto −8%: vale per −5% e −8%, non per −10%
+    assert {k: c for k, (_, c) in CA.misura(B, {}, ora("2026-11-18 15:45"), s, False)["tocchi"].items()} == {5: "apertura", 8: "apertura", 10: "dopo"}
+    # la chiusura ufficiale di ieri vale più dell'ultima barra; se distano troppo (frazionamento, dato vecchio) il titolo si salta
+    B, o = barre(99.0, [97.0, 96.5]), ora("2026-11-18 15:42")
+    testa = lambda **k: dict({"exchangeTimezoneName": "America/New_York", "regularMarketTime": int(o.timestamp())}, **k)          # noqa: E731
+    v = lambda **k: CA.misura(B, testa(**k), o, s, True)          # noqa: E731
+    assert v()["ieri"] == 100 and v(previousClose=102.0)["ieri"] == 102 and list(v(previousClose=102.0)["tocchi"]) == [5] and v()["tocchi"] == {}
+    assert v(previousClose=103.1) is None and v(previousClose=50.0) is None and v(previousClose=97.2)["ieri"] == 97.2 and v(previousClose=96.9) is None
+    assert CA.misura(B, testa(previousClose=102.0), o, s, False)["ieri"] == 100                                    # nel passato i dati di testa sono di oggi: non valgono
+    # prezzo e minimo ufficiali: un minimo che non confermano è uno scambio sbagliato
+    B["l"][-2] = 60.0
+    assert list(v()["tocchi"]) == [5, 8, 10] and v(regularMarketDayLow=96.4)["tocchi"] == {} and abs(v(regularMarketDayLow=96.4)["min_var"] + 3.6) < 1e-9
+    assert list(v(regularMarketDayLow=91.5)["tocchi"]) == [5, 8] and v(regularMarketPrice=95.5)["adesso"] == 95.5
+    fermo = CA.misura(B, testa(regularMarketPrice=99.5, regularMarketDayLow=96.4, regularMarketTime=int(ora("2026-11-17 22:00").timestamp())), o, s, True)
+    assert fermo["ieri"] == 99.5 and fermo["adesso"] == 96.5 and list(fermo["tocchi"]) == [5, 8, 10]                 # testa ancora ferma a ieri: il suo prezzo è la chiusura di ieri
+    # manca la seduta di ieri: niente misura; con la chiusura ufficiale sì
+    manca = {k: x[(B["t"] < ora("2026-11-17 00:00").timestamp()) | (B["t"] > ora("2026-11-18 00:00").timestamp())] for k, x in B.items()}
+    assert CA.misura(manca, {}, o, s, True) is None and CA.misura(manca, testa(previousClose=100.0), o, s, True)["ieri"] == 100
+    solo = {k: x[B["t"] > ora("2026-11-18 00:00").timestamp()] for k, x in B.items()}
+    assert CA.misura(solo, {}, o, s, True) is None and CA.misura(solo, testa(previousClose=100.0), o, s, True)["ieri"] == 100
+
+
+def test_crolli_livelli_e_leva():
+    M = {"MSTR": caduta(-5.2), "COIN": caduta(-9.0, -10.4), "NBIS": caduta(-4.9), "SNDK": caduta(-2.9, -8.3), "ASTS": caduta(-3.0, -5.0), "IONQ": caduta(3.0)}
+    assert [(t, liv) for t, liv, _ in CA.nuovi_livelli(M, {})] == [("COIN", 10), ("MSTR", 5), ("ASTS", 5)]           # il livello più basso, dal più caduto; rientrati no
+    assert [(t, liv) for t, liv, _ in CA.nuovi_livelli(M, {"COIN": 8, "MSTR": 5, "ASTS": 8})] == [("COIN", 10)] and CA.nuovi_livelli(M, {"COIN": 10, "MSTR": 5, "ASTS": 5}) == []
+    assert [round(CA.leva_vera(5, caduta(x)), 2) for x in (0.0, -5.0, -8.0, -10.0, -12.0)] == [5.0, 6.33, 7.67, 9.0, 11.0] and round(CA.leva_vera(3, caduta(-10.0)), 2) == 3.86
+    assert CA.leva_vera(5, caduta(-15.9)) and CA.leva_vera(5, caduta(-16.0)) is None and CA.leva_vera(5, caduta(-9.0, -16.2)) is None
+    # la leva vera è quella del meccanismo: +1% del titolo da −8% (cioè +0,92 punti da ieri) vale 5 × 0,92 = 4,6 punti su un certificato sceso a 60
+    assert abs(CA.leva_vera(5, caduta(-8.0)) - 4.6 / 60 * 100) < 1e-9 and [round(CA.perdita_adeguamento(5, caduta(x)), 1) for x in (-5.0, -8.0, -10.0)] == [73.3, 66.7, 60.0]
+    assert set(CA.PROVE) == {"dopo", "apertura"} and all(set(p) == set(CA.LIVELLI) for p in CA.PROVE.values()) and len(CA.TITOLI) == 8
+
+
+def test_crolli_orari():
+    """Dall'apertura di New York a mezz'ora prima della chiusura, solo se anche Scalable Capital è aperta."""
+    f = lambda s: bool(CA.finestra(ora(s)))          # noqa: E731
+    assert [f(f"2026-11-18 {x}") for x in ("10:00", "15:29", "15:30", "21:29", "21:30", "22:10")] == [False, False, True, True, False, False]
+    assert [f(f"2026-11-27 {x}") for x in ("15:30", "18:29", "18:30")] == [True, True, False]                       # mezza seduta
+    assert [f(f"2026-10-30 {x}") for x in ("14:29", "14:30", "20:29", "20:30")] == [False, True, True, False]         # ora legale sfasata
+    assert not any(f(f"{g} 16:00") for g in ("2026-11-21", "2026-11-26", "2026-12-24", "2026-12-25", "2026-12-30", "2026-12-31", "2027-03-29")) and f("2026-12-28 15:30")
+
+
+def test_crolli_testo():
+    """Tutto il messaggio, riga per riga."""
+    o, fine = ora("2026-11-18 16:20"), ora("2026-11-18 22:00")
+    t = NT.testo_crolli(o, [("MSTR", 8, caduta(-8.0, -8.4, ieri=50.0))], fine, FX)
+    assert t.split("\n") == [
+        "⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA] -> TITOLI CHE CROLLANO", "Ore 16:20. Da guardare: non sono segnali di acquisto", "",
+        "MSTR · Strategy: ha toccato −8% alle 16:15", "Adesso $46,00 (~€43,81), −8,0% da ieri. Minimo di oggi −8,4%", "Se scende ancora: −10% a $45,00 (~€42,86)",
+        "Comprando adesso, un certificato 5x si muove 7,7 volte il titolo (un 3x 3,6), in su e in giù: se il titolo arriva a −16% da ieri, il 5x perde il 67%", "",
+        "In passato, comprando lì un 5x e vendendo in chiusura, tolti i costi:",
+        "- −8%: in guadagno 48,2% (529 casi), in media +0,8%, perdite oltre il 30%: 12,5%", "- −10%: in guadagno 50,2% (265 casi), in media +0,4%, perdite oltre il 30%: 19,2%", "",
+        "Se compri, usa un Ordine Limite e vendi entro le 21:40: di notte un gap può azzerare un certificato",
+        "I prezzi sono del titolo a New York, non del certificato; euro al cambio 1,0500", NT.AVVERTENZA], t
+    # più titoli insieme: le prove una volta sola per livello; chi apre già sotto ha le sue; senza cambio solo dollari; con lo scudo leva massima 3x
+    t = NT.testo_crolli(o, [("CRWV", 10, caduta(-17.0)), ("QBTS", 8, caduta(-8.5, come="apertura")), ("COIN", 8, caduta(-8.2))], fine, None, {"motivo": "volumi bassi"})
+    r = t.split("\n")
+    assert r[1] == NT.AVVISO_LIQUIDITA and "€" not in t and r[-2] == "I prezzi sono del titolo a New York, non del certificato" and r[-3].endswith("Mai oltre 3x finché la liquidità è ridotta: volumi bassi")
+    assert "CRWV · CoreWeave: ha toccato −10% alle 16:15" in r and "QBTS · D-Wave: ha aperto già sotto −8%" in r and sum(x.startswith("Se scende ancora") for x in r) == 2
+    assert [x.split(":")[0] for x in r if x.startswith("- ")] == ["- −8%", "- −10%", "- aperto già sotto −8%"] and sum("si sono adeguati a seduta aperta" in x for x in r) == 1
+    tutti = NT.testo_crolli(o, [(x, 5, caduta(-5.5, come="apertura")) for x in CA.TITOLI], fine, FX, {"motivo": "periodo festivo di fine anno (20/12-03/01)"})
+    assert len(tutti) < NT.LIMITE and tutti.count("Se scende ancora: −8% a $92,00 (~€87,62), −10% a $90,00 (~€85,71)") == 8          # otto insieme: un messaggio solo
+
+
+def test_crolli_giro():
+    """Un avviso per titolo e livello al giorno, anche tra giri diversi; con /pausa, senza Telegram e con i dati che mancano."""
+    azzera_memoria()
+    log, giro = [], lambda s, F, **k: CA.giro(ora(f"2026-11-18 {s}"), fonte=F, log=log.append, **k)
+    piatti = {t: (100.0, [100.0] * 78) for t in CA.TITOLI}
+    F = FonteCrolli(dict(piatti, MSTR=(99.0, [98.0, 94.9, 94.0, 91.5, 91.0, 89.5] + [89.8] * 72), IONQ=(100.0, [99.0] * 3 + [94.5] * 75)))
+    titoli = lambda: [[x.split(" · ")[0] + x.rsplit("−", 1)[1][:3].strip(" %a") for x in t.split("\n") if " · " in x] for t in messaggi(log)]          # noqa: E731
+    assert giro("15:20", F) == 0 and F.chieste == [] and not os.path.exists(CE.percorso(NT.STATO_FILE))              # borsa chiusa: non chiede nemmeno i dati
+    assert giro("15:31", F) == 0 and sorted(F.chieste) == sorted(CA.TITOLI) and titoli() == []
+    assert giro("15:36", F) == 0 and giro("15:41", F) == 0 and titoli() == [["MSTR5"]]
+    assert giro("15:46", F) == 0 and titoli() == [["MSTR5"], ["MSTR8", "IONQ5"]]                                      # due insieme: un messaggio solo
+    assert giro("15:51", F) == 0 and giro("15:56", F) == 0 and giro("16:01", F) == 0 and giro("21:25", F) == 0 and titoli()[2:] == [["MSTR10"]]
+    st = NT.carica_stato(GIORNO)
+    assert st["crolli"]["avvisati"] == {"MSTR": 10, "IONQ": 5} and [(x["ora"], x["ticker"], x["livello"]) for x in st["invii"]] == [
+        ("15:36", "MSTR", 5), ("15:46", "MSTR", 8), ("15:46", "IONQ", 5), ("15:56", "MSTR", 10)] and {x["tipo"] for x in st["invii"]} == {"crollo"}
+    assert giro("21:30", F) == 0 and len(messaggi(log)) == 3 and NT.carica_stato(dt.date(2026, 11, 19))["crolli"] == {}                 # il giorno dopo si riparte da zero
+    # in pausa non scrive e non segna: alla ripresa avvisa; se Telegram non risponde riprova al giro dopo
+    azzera_memoria()
+    log.clear()
+    CE.ricorda(paused=True, in_pausa_dal="2026-11-18T09:20")
+    F.chieste.clear()
+    assert giro("15:41", F) == 0 and F.chieste == [] and not messaggi(log)
+    CE.ricorda(paused=False, in_pausa_dal=None)
+    with Sostituisci(NT, invia=lambda t, log=None: False):
+        assert giro("15:41", F) == 0 and NT.carica_stato(GIORNO)["crolli"]["avvisati"] == {} and NT.carica_stato(GIORNO)["invii"] == []
+    assert giro("15:46", F) == 0 and titoli() == [["MSTR8", "IONQ5"]]
+    # nel passato conta solo la barra già chiusa; titoli che mancano: si va avanti con gli altri
+    azzera_memoria()
+    log.clear()
+    P = FonteCrolli({k: F.titoli[k] for k in ("MSTR", "COIN")}, storico=True)
+    assert giro("15:36", P, storico=True) == 0 and titoli() == [] and giro("15:40", P, storico=True) == 0 and titoli() == [["MSTR5"]]
+    assert "crolli, senza dati sicuri di oggi: NBIS, SNDK, ASTS, QBTS, IONQ, CRWV" in log
+    # nessun dato: il giro fallisce, un avviso di servizio al terzo di fila, e il contatore delle scansioni resta il suo
+    azzera_memoria()
+    log.clear()
+    with Sostituisci(traceback, format_exc=lambda: "traccia"):
+        assert [giro(f"16:{m:02d}", FonteCrolli({})) for m in (0, 5, 10, 15)] == [1] * 4
+    assert [t.split("\n")[:3] for t in messaggi(log)] == [[NT.SERVIZIO, "3 letture di fila dei titoli che crollano non riuscite (ultima alle 16:10).",
+                                                          "Errore: RuntimeError: barre a 5 minuti non disponibili per nessuno dei 8 titoli"]]
+    st = NT.carica_stato(GIORNO)
+    assert st["errori_consecutivi"] == 0 and st["crolli"]["errori_consecutivi"] == 4 and giro("16:20", F) == 0 and NT.carica_stato(GIORNO)["crolli"]["errori_consecutivi"] == 0
+    # l'ordine nel giro vero, e un guasto qui non ferma la scansione
+    fatte = []
+    segna = lambda x, codice=0: lambda *a, **k: fatte.append(x) or codice          # noqa: E731
+    with Sostituisci(HE, giro=segna("indici")), Sostituisci(CA, giro=segna("crolli", 1)), Sostituisci(SE, esegui_scansione=segna("scansione")):
+        assert CE.esegui(["scansione"], ora("2026-11-18 16:00"), False) == 1 and fatte == ["indici", "crolli", "scansione"]
+    azzera_memoria()
+
+
 # ---------------------------------------------------------------- motore di ogni ora: S&P 500 e Nasdaq 100
 
 def future(oggi, giorno=GIORNO, sedute=205, passo=300, chiusure=(100.0, 101.0), prima=dt.time(9, 0)):
@@ -4822,7 +4973,7 @@ def test_comandi_telegram():
         # la pausa resta finché non arriva /riprendi, anche se il comando si ripete
         C.scrivi(704, "/pausa", "2026-11-18 09:16")
         assert giro("09:20") and CE.memoria()["paused"] is True and CE.memoria()["in_pausa_dal"] == "2026-11-18T09:20"
-        assert C.risposte[1].startswith(NT.INTRADAY + " -> SEGNALI IN PAUSA\nNiente nuovi segnali intraday e niente Quadro del mercato, dal 18/11/2026 alle 09:20 e finché non scrivi /riprendi. /occasioni funziona lo stesso.")
+        assert C.risposte[1].startswith(NT.INTRADAY + " -> SEGNALI IN PAUSA\nNiente nuovi segnali intraday, niente avvisi sui crolli e niente Quadro del mercato, dal 18/11/2026 alle 09:20 e finché non scrivi /riprendi. /occasioni funziona lo stesso.")
         C.scrivi(705, "pausa", "2026-11-19 10:00")
         assert NT.ascolta(ora("2026-11-19 10:05"), log.append) and CE.memoria()["in_pausa_dal"] == "2026-11-18T09:20" and "dal 18/11/2026 alle 09:20" in C.risposte[2]
         C.scrivi(706, "/riprendi", "2026-11-19 10:06")

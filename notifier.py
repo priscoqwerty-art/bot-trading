@@ -379,7 +379,7 @@ def _risposta_stato(ora, m, log):
 # ---------------------------------------------------------------- memoria del giorno
 
 def stato_vuoto(giorno):
-    return {"data": giorno.isoformat(), "segnali": {}, "osservati": {}, "ombre": {}, "ogni_ora": {}, "quadri": {}, "idee": {},
+    return {"data": giorno.isoformat(), "segnali": {}, "osservati": {}, "ombre": {}, "ogni_ora": {}, "crolli": {}, "quadri": {}, "idee": {},
             "promemoria": {}, "stop_di_fila": [], "sospeso": None, "pausa": None, "invii": [], "errori_consecutivi": 0,
             "avviso_errori": None, "ultima_scansione": None}
 
@@ -803,6 +803,34 @@ def testo_promemoria(mercato, stato, ora, chiusura, cambio=None, spread=0.0):
     return "\n".join(righe)
 
 
+def testo_crolli(ora, nuovi, chiusura, cambio=None, scudo=None):
+    """I titoli di crash_alerts.py arrivati a −5%, −8% o −10% da ieri: da guardare, non sono segnali. nuovi: [(ticker, livello, misura)]."""
+    import crash_alerts as CA
+    righe = [f"{INTRADAY} -> TITOLI CHE CROLLANO", *([AVVISO_LIQUIDITA] if scudo else []),
+             f"Ore {ora:%H:%M}. Da guardare: non sono segnali di acquisto"]
+    for t, liv, m in nuovi:
+        quando, come = m["tocchi"][liv]
+        righe += ["", f"{t} · {CA.TITOLI[t]}: " + (f"ha aperto già sotto −{liv}%" if come == "apertura" else f"ha toccato −{liv}% alle {quando:%H:%M}"),
+                  f"Adesso {importo(m['adesso'], 'USD', cambio)}, {pct(m['var'], 1)} da ieri. Minimo di oggi {pct(m['min_var'], 1)}"]
+        if altri := [x for x in CA.LIVELLI if x > liv]:
+            righe.append("Se scende ancora: " + ", ".join(f"−{x}% a {importo(m['ieri'] * (1 - x / 100), 'USD', cambio)}" for x in altri))
+        leve = [CA.leva_vera(x, m) for x in (5, 3)]
+        righe.append(f"Comprando adesso, un certificato 5x si muove {num(leve[0], 1)} volte il titolo (un 3x {num(leve[1], 1)}), in su e in giù: se il titolo arriva a "
+                     f"{pct(CA.ADEGUAMENTO, 0)} da ieri, il 5x perde il {num(CA.perdita_adeguamento(5, m), 0)}%" if leve[0]
+                     else f"Il titolo è già sceso oltre {pct(CA.ADEGUAMENTO, 0)}: i certificati 5x si sono adeguati a seduta aperta, controlla la leva vera sulla scheda del prodotto")
+    casi = sorted({("dopo", x) for _, liv, _ in nuovi for x in CA.LIVELLI if x >= liv} | {(m["tocchi"][liv][1], liv) for _, liv, m in nuovi}, key=lambda c: (c[0] == "apertura", c[1]))
+    righe += ["", "In passato, comprando lì un 5x e vendendo in chiusura, tolti i costi:"]
+    for come, x in casi:
+        p = CA.PROVE[come][x]
+        righe.append(f"- {'aperto già sotto ' if come == 'apertura' else ''}−{x}%: in guadagno {num(p['guadagno_pct'], 1)}% ({num(p['casi'], 0)} casi), in media {pct(p['medio_pct'], 1)}, "
+                     f"perdite oltre il 30%: {num(p['oltre30_pct'], 1)}%")
+    fine = chiusura - dt.timedelta(minutes=PROMEMORIA_MIN["US"])
+    return "\n".join(righe + ["", f"Se compri, usa un Ordine Limite e vendi entro le {fine:%H:%M}: di notte un gap può azzerare un certificato"
+                              + (f". Mai oltre 3x finché la liquidità è ridotta: {scudo['motivo']}" if scudo else ""),
+                              "I prezzi sono del titolo a New York, non del certificato" + (f"; euro al cambio {num(tasso('USD', cambio), 4)}" if tasso("USD", cambio) else ""),
+                              AVVERTENZA])
+
+
 def testo_sospensione(stop_di_fila, ora):
     """Circuit breaker: due stop-loss di fila, niente nuovi segnali fino a domani."""
     return "\n".join([f"{INTRADAY} -> STOP AI NUOVI SEGNALI",
@@ -818,7 +846,7 @@ def dal(iso):
 def testo_pausa_intraday(da):
     """Risposta a /pausa. da: da quando i segnali sono in pausa."""
     return "\n".join([f"{INTRADAY} -> SEGNALI IN PAUSA",
-                      f"Niente nuovi segnali intraday e niente Quadro del mercato, {dal(da)} e finché non scrivi /riprendi. /occasioni funziona "
+                      f"Niente nuovi segnali intraday, niente avvisi sui crolli e niente Quadro del mercato, {dal(da)} e finché non scrivi /riprendi. /occasioni funziona "
                       "lo stesso.",
                       "Continuo a seguire i segnali già aperti (stop, target, promemoria di chiusura), gli investimenti di lungo termine, "
                       "il conto di prova e i report.", AVVERTENZA])

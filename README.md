@@ -4,7 +4,8 @@ Il bot gira da solo su GitHub, con il PC spento, e scrive su Telegram. Ha due mo
 
 - ⚡ **Intraday a leva:** ogni 5 minuti scansiona circa 600 titoli e manda segnali LEVA LONG o LEVA SHORT da chiudere in
   giornata; ogni mezz'ora, dalle 10:00 alle 20:30, cerca un segnale di 3 ore su S&P 500 e Nasdaq 100. Quattro volte al giorno, e ogni
-  volta che lo chiedi con `/occasioni`, manda il Quadro del mercato: indici, oro, azioni più forti e più deboli del momento.
+  volta che lo chiedi con `/occasioni`, manda il Quadro del mercato: indici, oro, azioni più forti e più deboli del momento. Avvisa anche
+  quando uno di otto titoli americani molto mossi crolla: a −5%, −8% e −10% da ieri.
 - 🏛️ **Investimenti di lungo termine, senza leva:** ogni ora, dalle 9:45 alle 21:45, guarda circa 980 grandi società di tutto il
   mondo e dice quali comprare e, per quelle già comprate, quando venderle.
 
@@ -21,7 +22,7 @@ La prima riga dice sempre di che cosa si tratta:
 
 | Prima riga | Che cosa contiene |
 |---|---|
-| `⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]` | `-> LEVA LONG` o `-> LEVA SHORT`: ingresso, stop-loss, target, leva massima e ora entro cui chiudere. `-> CHIUDI ORA`: stop o target toccato, oppure promemoria di fine seduta. `-> ANNULLA L'ORDINE`: ingresso non raggiunto in tempo. `-> QUADRO DEL MERCATO`: idee LONG e SHORT da osservare. `-> STOP AI NUOVI SEGNALI`: due stop-loss di fila. `-> SEGNALI IN PAUSA` e `-> SEGNALI ATTIVI`: risposte ai comandi. |
+| `⚡ [INTRADAY A LEVA - CHIUDERE IN GIORNATA]` | `-> LEVA LONG` o `-> LEVA SHORT`: ingresso, stop-loss, target, leva massima e ora entro cui chiudere. `-> CHIUDI ORA`: stop o target toccato, oppure promemoria di fine seduta. `-> ANNULLA L'ORDINE`: ingresso non raggiunto in tempo. `-> QUADRO DEL MERCATO`: idee LONG e SHORT da osservare. `-> TITOLI CHE CROLLANO`: titoli da guardare, non segnali. `-> STOP AI NUOVI SEGNALI`: due stop-loss di fila. `-> SEGNALI IN PAUSA` e `-> SEGNALI ATTIVI`: risposte ai comandi. |
 | `🏛️ [INVESTIMENTO LUNGO TERMINE - SENZA LEVA (1x)]` | `-> ACQUISTO AZIONE`: prezzo, ISIN, quota e quando si vende. `-> VENDI ORA`: motivo e risultato in euro. `-> ACQUISTI IN TENDENZA IN PAUSA`: borse deboli in tutto il mondo. `-> STATO DEL PORTAFOGLIO`: risposta a /stato. `-> RIEPILOGO SETTIMANALE`: la domenica. |
 | `⚙️ [SERVIZIO DEL BOT - NESSUNA OPERAZIONE DA FARE]` | Report serale, risposta a un comando sconosciuto, conferma dell'avvio a mano, avviso se il bot ha un problema. |
 
@@ -40,7 +41,7 @@ La prima riga dice sempre di che cosa si tratta:
 |---|---|
 | `/occasioni` | Il Quadro del mercato di adesso, a qualsiasi ora in cui si può entrare (09:15-21:00). Con le borse chiuse dice quando si riparte. |
 | `/stato` | Saldo del conto di prova da €10.000, investimenti attivi ai prezzi di adesso, titoli scelti che aspettano l'apertura della loro borsa, zone del mondo in cui si compra. |
-| `/pausa` | Niente nuovi segnali intraday e niente Quadro. Quelli già aperti si seguono fino alla chiusura, gli investimenti continuano. |
+| `/pausa` | Niente nuovi segnali intraday, niente avvisi sui crolli e niente Quadro. Quelli già aperti si seguono fino alla chiusura, gli investimenti continuano. |
 | `/riprendi` | I segnali intraday ripartono. |
 
 Il bot legge i comandi all'inizio di ogni giro: risponde di solito entro 5-6 minuti a borse aperte, entro un'ora di notte e nel fine
@@ -110,6 +111,18 @@ punto 7 c'è scritto perché.
 - **Freno.** Se negli ultimi 60 giorni dal vivo, con almeno 20 operazioni, sta perdendo in modo chiaro, si ferma da solo e lo scrive nel
   report serale. Dopo due stop-loss nella stessa giornata si riparte il giorno dopo.
 - Niente segnali quando New York è chiusa o fa mezza seduta.
+
+**L'avviso sui crolli** (`crash_alerts.py`). Strategy, Coinbase, Nebius, Sandisk, AST SpaceMobile, D-Wave, IonQ e CoreWeave si muovono spesso
+del 5-10% al giorno. A ogni giro, dall'apertura di New York a mezz'ora prima della chiusura, il bot guarda quanto perdono dalla chiusura di
+ieri e scrive quando uno tocca **−5%, −8% o −10%**: un messaggio per giro con tutti i titoli, al massimo uno al giorno per titolo e livello.
+
+- **È un avviso, non un segnale:** serve a chi vuole guardare un titolo che crolla e decidere da solo. Non ha uno score, non entra nel conto
+  di prova e arriva anche dopo il circuit breaker. Le prove sono al punto 7.
+- **Leva vera.** La leva di un certificato a leva fissa si conta dalla chiusura di ieri. Un 5x comprato con il titolo a −5% da lì si muove
+  6,3 volte il titolo, a −8% 7,7 volte, a −10% 9 volte, in su e in giù. Comprato a −10%, se il titolo arriva a −16% perde il 60%.
+- **Prezzi controllati.** Se le due chiusure di ieri di Yahoo non vanno d'accordo, o il minimo di una barra non è confermato da quello
+  ufficiale della giornata, il bot non avvisa per quel dato.
+- Per cambiare titoli o livelli modifica `TITOLI` e `LIVELLI` in `crash_alerts.py`.
 
 **Protezioni**
 
@@ -259,6 +272,23 @@ conto di €10.000 il guadagno medio delle prove diventa:
   non rientra nell'uso previsto: leggile prima di cambiare piano per l'intraday.
 - Per cambiare la cifra scrivi `commissione_eur` nella voce `parametri` di `model_weights.json` (0 se il tuo piano non fa pagare gli ordini).
 
+**Avviso sui crolli.** Otto titoli, dal 2024 al 23 dicembre 2026, solo nelle sedute in cui oscillavano in media di almeno il 5% al giorno.
+Acquisto all'inizio dell'ora dopo il tocco, vendita in chiusura, certificato 5x con la sua leva vera, costi dell'1,56% (la differenza tra
+acquisto e vendita vista su un certificato di questo tipo), commissioni escluse:
+
+| Livello toccato | Casi | Il titolo risale | Il 5x guadagna, tolti i costi | In media | Perdite oltre il 30% |
+|---|---|---|---|---|---|
+| −5% | 1.147 | 48,6% | 45,1% | −1,3% | 8,2% |
+| −8% | 529 | 51,2% | 48,2% | +0,8% | 12,5% |
+| −10% | 265 | 54,3% | 50,2% | +0,4% | 19,2% |
+
+- **Aspettare un livello più basso è andato meglio che comprare a −5%, ma non è un vantaggio dimostrato:** il certificato guadagna circa una
+  volta su due, la media è piccola rispetto agli alti e bassi, e più il titolo è sceso più spesso si perde tanto.
+- Da −5% si scende fino a −8% nel 44,4% dei casi e fino a −10% nel 22,3%.
+- Su tutte le azioni americane così mosse il rimbalzo è più forte: da −8% il 5x guadagna nel 51,6% di 2.485 casi, in media +2,2%; da −10% nel
+  53,8% di 1.189, in media +3,6%.
+- Se il titolo apre già sotto il livello, comprarlo un'ora dopo non ha dato un vantaggio: a −5%, in guadagno il 44,1% di 204 casi.
+
 **Intraday.** Le tre regole sono le sopravvissute di quasi 1,9 milioni di combinazioni provate su 3.664 azioni e 689 sedute, dal 22
 aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di spread:
 
@@ -332,6 +362,7 @@ Scalable):
 | Lun-Ven, 09:15-22:00 | Scansione ogni 5 minuti se almeno una borsa è aperta |
 | Lun-Ven, 10:00-20:30 | Ogni mezz'ora, previsione a 3 ore su S&P 500, Nasdaq 100 e oro |
 | Lun-Ven, 10:30, 13:30, 16:15 e 19:00 | Quadro del mercato |
+| Lun-Ven, 15:30-21:30 | Avviso sui crolli: otto titoli, a ogni giro |
 | Lun-Ven, 09:45, 10:45 ... 21:45 | Controllo degli investimenti su tutte le borse: prima le vendite, poi gli acquisti |
 | Lun-Ven, 22:25-22:45 | Allenamento e report |
 | Domenica, 17:55-18:20 | Riepilogo settimanale |
@@ -387,6 +418,7 @@ nessun elenco da aggiornare. Quando l'ora legale di Stati Uniti ed Europa è sfa
 | `market_discovery.py` | Universo, prezzi, settori, notizie, cambio. |
 | `signal_engine.py` | Regole intraday, score, protezioni, leva, date di FED e BCE. |
 | `hourly_engine.py`, `hourly_model.json` | Motore di ogni ora su S&P 500, Nasdaq 100 e oro, con il suo modello. |
+| `crash_alerts.py` | Avviso quando uno di otto titoli molto mossi tocca −5%, −8% o −10% da ieri. |
 | `investment_engine.py`, `world_universe.json` | Investimenti di lungo termine, con l'elenco dei titoli fuori dagli indici principali e gli ISIN. |
 | `paper_portfolio.py` | Conto di prova. |
 | `daily_trainer.py` | Verifica, diagnosi, shadow trades, correzioni, report. |
@@ -412,6 +444,12 @@ python3 cloud_entrypoint.py --simula 2026-12-21
 ```
 
 Rifà a secco una giornata passata, al massimo 60 giorni fa, senza mandare messaggi.
+
+```bash
+python3 crash_alerts.py
+```
+
+Come stanno adesso, o nell'ultima seduta, gli otto titoli dell'avviso sui crolli.
 
 ```bash
 python3 investment_engine.py

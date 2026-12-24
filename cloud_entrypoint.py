@@ -5,7 +5,9 @@ fine settimana. Ogni giro comincia dai comandi Telegram (/occasioni, /stato, /pa
 Europe/Rome (zoneinfo: ora solare e ora legale comprese) e il calendario delle borse:
 - 09:15-21:55, a borsa aperta: SCANSIONE intraday a ogni giro (signal_engine.py). Due giri arrivati quasi insieme non
   scansionano due volte: servono almeno 3 minuti dall'ultima scansione, scritta in sent_alerts_today.json. Nell'ultima ora
-  di seduta il bot non cerca nuovi ingressi: segue i segnali aperti e manda i promemoria di chiusura (17:15 e 21:40);
+  di seduta il bot non cerca nuovi ingressi: segue i segnali aperti e manda i promemoria di chiusura (17:15 e 21:40). Prima di
+  ogni scansione guarda gli indici (hourly_engine.py) e, dall'apertura di New York a mezz'ora prima della chiusura, gli otto
+  titoli dell'avviso sui crolli (crash_alerts.py);
 - 9:45, 10:45 ... 21:45: controllo degli INVESTIMENTI di lungo termine (investment_engine.py), prima le vendite e poi gli
   acquisti. Una volta l'ora: l'ultimo riuscito è in active_investments.json, uno non riuscito si ripete al giro dopo;
 - finestra 22:25-22:45: ALLENAMENTO serale (daily_trainer.py): risultato del giorno, perché delle perdite, quasi-segnali
@@ -463,13 +465,17 @@ def _blocco():
 
 def esegui(azioni, ora, simulata, forza=False):
     """Fa le azioni una dopo l'altra, nello stesso processo; un errore in una non ferma le altre. La scansione comincia dagli indici
-    (hourly_engine): è un attimo, e le chiusure non aspettano le azioni. Ritorna il codice di uscita: 0 se sono riuscite tutte."""
+    (hourly_engine) e dai titoli che crollano (crash_alerts): è un attimo, e le chiusure e gli avvisi non aspettano le azioni. Ritorna il codice
+    di uscita: 0 se sono riuscite tutte."""
     uscita = 0
-    for azione in [p for a in AZIONI if a in azioni for p in (("indici", a) if a == "scansione" else (a,))]:
+    for azione in [p for a in AZIONI if a in azioni for p in (("indici", "crolli", a) if a == "scansione" else (a,))]:
         try:
             if azione == "indici":
                 import hourly_engine
                 codice = hourly_engine.giro(ora, storico=simulata)
+            elif azione == "crolli":
+                import crash_alerts
+                codice = crash_alerts.giro(ora, storico=simulata)
             elif azione == "scansione":
                 import signal_engine
                 codice = signal_engine.esegui_scansione(ora, storico=simulata)
@@ -491,6 +497,7 @@ def simula_giornata(giorno, log=print, fonte=None, impara=False):
     poi l'allenamento serale e il risultato in euro. Nel registro restano solo i casi dei giorni prima; i parametri sono quelli
     di adesso. Memoria in una cartella temporanea, nessun messaggio inviato. impara:
     alla fine i casi e i pesi allenati passano nella memoria vera del bot. Ritorna le righe del registro di quel giorno."""
+    import crash_alerts
     import daily_trainer
     import hourly_engine
     import market_discovery
@@ -515,6 +522,7 @@ def simula_giornata(giorno, log=print, fonte=None, impara=False):
                 if "scansione" in azioni_per(ora, fatto)[0]:
                     scansioni += 1
                     hourly_engine.giro(ora, storico=True, fonte=fonte, log=log)
+                    crash_alerts.giro(ora, storico=True, fonte=fonte, log=log)
                     signal_engine.esegui_scansione(ora, storico=True, fonte=fonte, log=log)
             log(f"(giri di scansione simulati: {scansioni})")
             daily_trainer.allena(dt.datetime.combine(giorno, ALLENAMENTO_DA, ROME), forza=True, storico=True, fonte=fonte, log=log)
