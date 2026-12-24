@@ -4983,6 +4983,54 @@ def test_barre_di_yahoo():
         assert not len(A["t"]) and MD.statistiche(A, meta, dt.date(2026, 12, 22)) is None
 
 
+def test_barre_mancanti_nelle_mezze_sedute():
+    """Il 24/12/2026 (New York chiude alle 13:00) Yahoo con range= si fermava al giorno prima: le barre di oggi si chiedono con le date esatte."""
+    ny = lambda g, h, m=0: int(dt.datetime(2026, 12, g, h, m, tzinfo=MD.tz_di("STRC")).timestamp())
+    viste = []
+
+    def yahoo(vecchie, nuove, ufficiale, fuso="America/New_York"):
+        """Con range= le barre vecchie, con le date quelle nuove (None: la richiesta fallisce); una barra è (ora, prezzo, volume)."""
+        def http(url, **k):
+            viste.append(url)
+            date = "period1=" in url
+            if date and nuove is None:
+                raise OSError("Data doesn't exist")
+            b = nuove if date else vecchie
+            q = dict({k: [x[1] for x in b] for k in ("open", "high", "low", "close")}, volume=[x[2] for x in b])
+            return json.dumps({"chart": {"result": [{"timestamp": [x[0] for x in b], "indicators": {"quote": [q]}, "meta": {
+                "regularMarketTime": ufficiale + 60 * date, "regularMarketPrice": 101.5 if date else 101.0, "exchangeTimezoneName": fuso}}]}}).encode()
+        viste.clear()
+        return http
+
+    ieri = [(ny(23, 9, 30) + 300 * i, 100.0, 10) for i in range(78)]
+    oggi = [(ny(24, 9, 30) + 300 * i, 101.0, 10) for i in range(6)]
+    with Sostituisci(MD, http=yahoo(ieri, ieri[-3:] + oggi, ny(24, 10, 1))):
+        A, meta = MD.grafico("STRC", "1d", "5m")
+        assert list(A["t"]) == [x[0] for x in ieri + oggi] and A["c"][-1] == A["h"][-1] == 101.0 and A["v"].sum() == 840
+        assert (meta["regularMarketPrice"], meta["regularMarketTime"]) == (101.5, ny(24, 10, 2))
+        assert len(viste) == 2 and "range=1d" in viste[0] and f"?period1={ieri[-1][0] + 1}&period2=" in viste[1] and "range=" not in viste[1], viste
+        viste.clear()
+        assert len(MD.grafico("STRC", (ny(23, 0), ny(24, 11)), "5m")[0]["t"]) == 9 and len(viste) == 1        # con le date già esatte, una richiesta sola
+    with Sostituisci(MD, http=yahoo([], ieri, ny(24, 10, 1))):                      # un periodo passato, chiesto con le date: niente barre dopo
+        assert len(MD.grafico("STRC", (ny(23, 0), ny(23, 17)), "5m")[0]["t"]) == 78 and len(viste) == 1
+    with Sostituisci(MD, http=yahoo(ieri, None, ny(24, 10, 1))):                    # la seconda richiesta fallisce: restano le barre di prima
+        assert len(MD.grafico("STRC", "1d", "5m")[0]["t"]) == 78 and len(viste) == 2
+    with Sostituisci(MD, http=yahoo(ieri, oggi, ny(23, 16))):                       # seduta normale già finita
+        assert len(MD.grafico("STRC", "1d", "5m")[0]["t"]) == 78 and len(viste) == 1
+    with Sostituisci(MD, http=yahoo([], oggi, ny(24, 10, 1))):                      # un titolo senza nessuna barra
+        assert not len(MD.grafico("STRC", "1d", "5m")[0]["t"]) and len(viste) == 1
+    giorni = [(ny(g, 9, 30), 100.0, 10) for g in (22, 23)]
+    with Sostituisci(MD, http=yahoo(giorni, [(ny(24, 9, 30), 101.0, 10)], ny(24, 10, 1))):      # anche la candela del giorno
+        assert list(MD.grafico("STRC", "6mo", "1d")[0]["c"]) == [100.0, 100.0, 101.0] and len(viste) == 2
+    with Sostituisci(MD, http=yahoo(giorni, [], ny(23, 16))):
+        assert len(MD.grafico("STRC", "6mo", "1d")[0]["c"]) == 2 and len(viste) == 1
+    notte = int(ora("2026-12-24 01:00").timestamp())                                # le valute: la candela di oggi parte a mezzanotte di Londra
+    with Sostituisci(MD, http=yahoo([(notte - 86400, 1.0, 0), (notte, 1.0, 0)], [(notte + 50000, 1.0, 0)], notte + 85000, "Europe/London")):
+        assert len(MD.grafico("EURUSD=X", "6mo", "1d")[0]["c"]) == 2 and len(viste) == 1
+    with Sostituisci(MD, http=yahoo([(ny(23, 9, 30), 100.0, 10)], oggi, ny(23, 13, 29))):       # un titolo che oggi ha scambiato solo all'apertura
+        assert len(MD.grafico("STRC", "1d", "5m")[0]["t"]) == 1 and len(viste) == 1
+
+
 def test_volumi_sbagliati_di_yahoo():
     """In qualche barra Yahoo scrive il volume di tutta la giornata: torna al volume delle vicine. Gli scambi veri di grossa taglia restano."""
     t0 = int(ora("2026-12-22 15:30").timestamp())

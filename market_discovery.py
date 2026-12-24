@@ -261,6 +261,29 @@ def volume_dubbio(A):
     return bool(((v[2:] > 0) & (v[2:] >= 0.8 * v.cumsum()[1:-1])).any())
 
 
+def aggiungi_mancanti(res, leggi, intervallo):
+    """Nelle mezze sedute di New York (24/12/2026), chieste con range=, le barre dei titoli USA si fermano alla seduta prima, mentre il
+    prezzo ufficiale va avanti: quelle che mancano si chiedono con le date esatte e si aggiungono in coda. Negli altri giorni la risposta
+    resta com'è. leggi: la funzione che scarica un periodo."""
+    ts, meta = res.get("timestamp") or [], res.get("meta") or {}
+    ufficiale = int(meta.get("regularMarketTime") or 0)
+    giorno = lambda t: dt.datetime.fromtimestamp(t, ZoneInfo(meta.get("exchangeTimezoneName") or "UTC")).date()
+    if not ts or (giorno(ufficiale) <= giorno(ts[-1]) if intervallo == "1d" else ufficiale - ts[-1] < 4 * 3600):
+        return res
+    try:
+        nuovo = leggi(f"period1={ts[-1] + 1}&period2={int(time.time()) + 60}")
+        q, n, ultima = res["indicators"]["quote"][0], nuovo["indicators"]["quote"][0], ts[-1]
+        for i, t in enumerate(nuovo.get("timestamp") or []):
+            if t > ultima:
+                for k in ("open", "high", "low", "close", "volume"):
+                    q.setdefault(k, [None] * len(ts)).append(n[k][i])
+                ts.append(t)
+        meta.update({k: v for k, v in nuovo["meta"].items() if v and k in ("regularMarketPrice", "regularMarketTime", "regularMarketVolume")})
+    except Exception:                                # niente barre nuove: restano quelle di prima
+        pass
+    return res
+
+
 def grafico(sym, rng, intervallo, timeout=TIMEOUT, tentativi=2):
     """Candele di Yahoo (v8/finance/chart): ({t, o, h, l, c, v} come array numpy, meta). rng: il periodo ("1d", "6mo", "2y") o
     la coppia (da, a) in epoch. Un titolo che oggi non ha ancora scambiato dà zero barre, non un errore."""
@@ -268,10 +291,14 @@ def grafico(sym, rng, intervallo, timeout=TIMEOUT, tentativi=2):
     err = None
     periodo = f"range={rng}" if isinstance(rng, str) else f"period1={rng[0]}&period2={rng[1]}"
     for i, host in enumerate(("query1", "query2", "query1")[:max(1, tentativi)]):
-        url = (f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}"
-               f"?{periodo}&interval={intervallo}&includePrePost=false")
+        def leggi(quando):
+            url = (f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}"
+                   f"?{quando}&interval={intervallo}&includePrePost=false")
+            return json.loads(http(url, timeout=timeout, tentativi=1))["chart"]["result"][0]
         try:
-            res = json.loads(http(url, timeout=timeout, tentativi=1))["chart"]["result"][0]
+            res = leggi(periodo)
+            if isinstance(rng, str):
+                res = aggiungi_mancanti(res, leggi, intervallo)
             ts = res.get("timestamp") or []
             q = res["indicators"]["quote"][0] if ts else {k: [] for k in ("open", "high", "low", "close")}
             vol = q.get("volume") or [None] * len(ts)

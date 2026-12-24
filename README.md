@@ -432,6 +432,9 @@ nessun elenco da aggiornare. Quando l'ora legale di Stati Uniti ed Europa è sfa
   giorno il titolo non scambia. La data di vendita di un balzo può quindi spostarsi di qualche giorno.
 - **Volume relativo.** Confronta il volume di oggi con la media delle ultime 20 sedute alla stessa ora, sempre sulle barre a 5 minuti.
   Il volume giornaliero di Yahoo comprende le aste, che in Europa pesano oltre metà degli scambi, e a seduta aperta ingannerebbe.
+- **Mezze sedute di New York.** Quando Wall Street chiude alle 19:00 italiane (il 24 dicembre 2026, il giorno dopo il Ringraziamento),
+  Yahoo si ferma alle barre del giorno prima: il bot se ne accorge dal prezzo ufficiale, che va avanti, e chiede quelle di oggi con le
+  date esatte.
 - **Volumi sbagliati di Yahoo.** A seduta aperta, in qualche barra a 5 minuti Yahoo scrive il volume di tutta la giornata: la sera del
   22 dicembre 2026 succedeva in 182 titoli USA su 516, e il volume risultava fino a 3,6 volte quello vero. Il bot riconosce queste
   barre dal volume ufficiale di giornata e le corregge prima di ogni calcolo; gli scambi veri di grossa taglia restano.
