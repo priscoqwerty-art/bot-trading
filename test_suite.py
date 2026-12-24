@@ -3582,9 +3582,11 @@ def test_crolli_altri_titoli():
     # uno degli otto non aspetta il riposo e porta con sé gli altri; un titolo anomalo da solo non fa partire niente, e si dice una volta sola
     azzera_memoria()
     log.clear()
-    F = FonteCrolli(dict(piatti, MSTR=dalle(3, 91.9), NVDA=dalle(0, 91.5), TSLA=dalle(2, 91.0), AMD=(99.0, [91.0] * 6 + [89.0] * 72), INTC=dalle(4, 91.0)), abitudini={"AMD": (3.0, 1e7), "INTC": (3.0, 1e7)})
+    F = FonteCrolli(dict(piatti, MSTR=dalle(3, 91.9), NVDA=dalle(0, 91.5), TSLA=dalle(2, 91.0), AMD=(99.0, [91.0] * 6 + [89.0] * 72), INTC=dalle(4, 91.0), META=dalle(7, 91.0)), abitudini={"AMD": (3.0, 1e7), "INTC": (3.0, 1e7)})
     assert [giro(x, F) for x in ("15:31", "15:41", "15:46")] == [0] * 3 and [[r.split(" ·")[0] for r in righe(t)] for t in messaggi(log)] == [["NVDA", "- AMD"], ["MSTR", "TSLA"]]
-    assert giro("15:51", F) == 0 and giro("16:10", F) == 0 and len(messaggi(log)) == 2 and NT.carica_stato(GIORNO)["crolli"]["avvisati"]["LONG"]["AMD"] == {"livello": 8, "classe": "anomalo"}
+    assert giro("15:51", F) == 0 and giro("16:04", F) == 0 and len(messaggi(log)) == 2
+    assert giro("16:10", F) == 0 and [r.split(" ·")[0] for r in righe(messaggi(log)[2])] == ["META", "- INTC"]          # AMD, scesa ancora, non si ripete
+    assert NT.carica_stato(GIORNO)["crolli"]["avvisati"]["LONG"]["AMD"] == {"livello": 8, "classe": "anomalo"}
     # un titolo avvisato come normale che scende ancora e diventa anomalo si dice
     azzera_memoria()
     log.clear()
