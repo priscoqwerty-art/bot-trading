@@ -274,14 +274,19 @@
    "ora": "16:17",
    "tipo": "quadro",
    "fascia": "16:15"
+  },
+  {
+   "ora": "16:48",
+   "tipo": "COMPRA",
+   "ticker": "CCL"
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T16:43+01:00",
+ "ultima_scansione": "2026-12-28T16:48+01:00",
  "cambio": {
-  "valore": 1.067463755607605,
-  "ts": 1798472612,
+  "valore": 1.0673497915267944,
+  "ts": 1798472919,
   "fonte": "Yahoo"
  }
 }
