@@ -5,36 +5,36 @@
  "ombre": {},
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "14:00",
-   "ORO": "14:00"
+   "INDICI USA": "14:30",
+   "ORO": "14:30"
   },
   "previsioni": {
    "ES=F": {
-    "atteso": 0.0078,
-    "sigma": 1.3448,
-    "prezzo": 7448.25,
-    "ts": 1798462200,
-    "oggi": -0.0168,
-    "ora": -0.0537,
-    "sma50": -0.8931
+    "atteso": 0.0056,
+    "sigma": 1.3451,
+    "prezzo": 7451.25,
+    "ts": 1798464000,
+    "oggi": 0.0168,
+    "ora": 0.0504,
+    "sma50": -0.8933
    },
    "NQ=F": {
-    "atteso": 0.0091,
-    "sigma": 1.9573,
-    "prezzo": 27975.5,
-    "ts": 1798462200,
-    "oggi": 0.2365,
-    "ora": -0.0018,
-    "sma50": -0.0093
+    "atteso": 0.0051,
+    "sigma": 1.9583,
+    "prezzo": 28010.5,
+    "ts": 1798464000,
+    "oggi": 0.3619,
+    "ora": 0.22,
+    "sma50": -0.0064
    },
    "GC=F": {
     "atteso": -0.0248,
-    "sigma": 1.5878,
-    "prezzo": 3604.8999,
-    "ts": 1798462200,
-    "oggi": -0.0721,
-    "ora": -0.1634,
-    "sma50": -6.6181
+    "sigma": 1.5888,
+    "prezzo": 3601.8999,
+    "ts": 1798464000,
+    "oggi": -0.1552,
+    "ora": -0.122,
+    "sma50": -6.6186
    }
   },
   "aperte": {},
@@ -84,7 +84,7 @@
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T14:26+01:00",
+ "ultima_scansione": "2026-12-28T14:31+01:00",
  "cambio": {
   "valore": 1.0676915645599365,
   "ts": 1798055726,
