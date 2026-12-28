@@ -10906,19 +10906,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 16489143
    },
-   "GRAL": {
-    "val20": 107301475,
-    "atr14": 8.16464,
-    "rsi14": 39.43,
-    "beta": 2.387,
-    "prec": 90.39,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "GRAIL, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1023829
-   },
    "RRC": {
     "val20": 200835959,
     "atr14": 1.41205,
@@ -10931,19 +10918,6 @@
     "nome": "Range Resources Corporation",
     "ctrl": "2026-12-28:sera",
     "adv5": 3464836
-   },
-   "SYRE": {
-    "val20": 105497888,
-    "atr14": 4.75617,
-    "rsi14": 54.81,
-    "beta": 1.015,
-    "prec": 105.72,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Spyre Therapeutics, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 702032
    },
    "MANU": {
     "val20": 14749782,
@@ -10970,9 +10944,48 @@
     "nome": "GameStop Corp.",
     "ctrl": "2026-12-28:sera",
     "adv5": 7888997
+   },
+   "CNX": {
+    "val20": 66418955,
+    "atr14": 1.03269,
+    "rsi14": 52.84,
+    "beta": 0.191,
+    "prec": 34.99,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "CNX Resources Corporation",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1294027
+   },
+   "SEPN": {
+    "val20": 16956154,
+    "atr14": 2.49081,
+    "rsi14": 68.92,
+    "beta": 0.853,
+    "prec": 55.0,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Septerna, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 231105
+   },
+   "KYIV": {
+    "val20": 4223408,
+    "atr14": 0.40456,
+    "rsi14": 59.94,
+    "beta": 1.32,
+    "prec": 12.51,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Kyivstar Group Ltd.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 315641
    }
   },
-  "aggiornate": "2026-12-28T19:57+01:00"
+  "aggiornate": "2026-12-28T20:02+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
