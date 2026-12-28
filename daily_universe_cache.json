@@ -9814,19 +9814,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 1204106
    },
-   "AEO": {
-    "val20": 102506824,
-    "atr14": 0.84757,
-    "rsi14": 41.21,
-    "beta": 1.063,
-    "prec": 19.06,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "American Eagle Outfitters, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 6863090
-   },
    "AGLT": {
     "val20": 73291128,
     "atr14": 1.67629,
@@ -9852,19 +9839,6 @@
     "nome": "AST SpaceMobile, Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 14094562
-   },
-   "DDS": {
-    "val20": 111265663,
-    "atr14": 25.92145,
-    "rsi14": 30.99,
-    "beta": 0.776,
-    "prec": 450.73999,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "TXSE",
-    "nome": "Dillard's, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 202213
    },
    "AXTI": {
     "val20": 268293182,
@@ -10581,19 +10555,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 107611
    },
-   "JOYY": {
-    "val20": 27836851,
-    "atr14": 2.27278,
-    "rsi14": 65.99,
-    "beta": 0.371,
-    "prec": 86.96,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "JOYY Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 258968
-   },
    "XE": {
     "val20": 82270234,
     "atr14": 0.90192,
@@ -10620,19 +10581,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 6899359
    },
-   "JBS": {
-    "val20": 152304577,
-    "atr14": 0.51053,
-    "rsi14": 61.63,
-    "beta": -0.11,
-    "prec": 13.84,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "JBS N.V.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 8059437
-   },
    "ATEX": {
     "val20": 35794728,
     "atr14": 8.23057,
@@ -10645,9 +10593,100 @@
     "nome": "Anterix Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 275574
+   },
+   "JMKE": {
+    "val20": 47507581,
+    "atr14": 0.82342,
+    "rsi14": 45.48,
+    "beta": 0.919,
+    "prec": 18.18,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Jersey Mike's Subs Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 2214341
+   },
+   "GRAL": {
+    "val20": 107301475,
+    "atr14": 8.16464,
+    "rsi14": 39.43,
+    "beta": 2.387,
+    "prec": 90.39,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "GRAIL, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1023829
+   },
+   "MXL": {
+    "val20": 75520497,
+    "atr14": 4.63733,
+    "rsi14": 46.46,
+    "beta": 4.361,
+    "prec": 47.25,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "MaxLinear, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1263732
+   },
+   "NET": {
+    "val20": 2111155292,
+    "atr14": 22.45814,
+    "rsi14": 63.74,
+    "beta": 1.839,
+    "prec": 396.92001,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Cloudflare, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 4867691
+   },
+   "XNCR": {
+    "val20": 53552231,
+    "atr14": 2.06472,
+    "rsi14": 48.13,
+    "beta": 1.009,
+    "prec": 36.72,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Xencor, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 788940
+   },
+   "SMMT": {
+    "val20": 262980002,
+    "atr14": 1.6482,
+    "rsi14": 55.7,
+    "beta": 2.148,
+    "prec": 22.61,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Summit Therapeutics Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 10665313
+   },
+   "STEP": {
+    "val20": 44151008,
+    "atr14": 2.23919,
+    "rsi14": 46.63,
+    "beta": 1.523,
+    "prec": 42.24,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "StepStone Group Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 768470
    }
   },
-  "aggiornate": "2026-12-28T16:53+01:00"
+  "aggiornate": "2026-12-28T16:59+01:00"
  },
  "profili": {
   "data_rif": "2026-12-24",
