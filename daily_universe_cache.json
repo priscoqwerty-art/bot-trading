@@ -10334,32 +10334,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 13618371
    },
-   "DOCN": {
-    "val20": 163452159,
-    "atr14": 5.82529,
-    "rsi14": 51.13,
-    "beta": 3.363,
-    "prec": 82.82,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "DigitalOcean Holdings, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1582521
-   },
-   "FSLY": {
-    "val20": 78399559,
-    "atr14": 1.35807,
-    "rsi14": 54.87,
-    "beta": 2.805,
-    "prec": 20.34,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Fastly, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 3321582
-   },
    "FRHC": {
     "val20": 53400090,
     "atr14": 13.95496,
@@ -10424,19 +10398,6 @@
     "nome": "Chewy, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 10102620
-   },
-   "HUT": {
-    "val20": 260445584,
-    "atr14": 5.40106,
-    "rsi14": 49.83,
-    "beta": 2.891,
-    "prec": 58.9,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Hut 8 Corp.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 3839217
    },
    "NVO": {
     "val20": 406734618,
@@ -10503,19 +10464,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1434975
    },
-   "XE": {
-    "val20": 82270234,
-    "atr14": 0.90192,
-    "rsi14": 60.19,
-    "beta": 2.791,
-    "prec": 10.75,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "X-Energy, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 7569699
-   },
    "TSEM": {
     "val20": 283019155,
     "atr14": 11.03034,
@@ -10541,19 +10489,6 @@
     "nome": "Aya Gold & Silver Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 805854
-   },
-   "GLXY": {
-    "val20": 97151300,
-    "atr14": 1.14104,
-    "rsi14": 46.87,
-    "beta": 3.385,
-    "prec": 10.7,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Galaxy Digital",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 7988012
    },
    "VSAT": {
     "val20": 203892887,
@@ -10593,19 +10528,6 @@
     "nome": "Klarna Group plc",
     "ctrl": "2026-12-28:sera",
     "adv5": 4347190
-   },
-   "ATEX": {
-    "val20": 35794728,
-    "atr14": 8.23057,
-    "rsi14": 54.58,
-    "beta": 2.325,
-    "prec": 105.655,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Anterix Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 275299
    },
    "AVAV": {
     "val20": 226757558,
@@ -10659,32 +10581,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 4140433
    },
-   "COCO": {
-    "val20": 76100909,
-    "atr14": 3.6011,
-    "rsi14": 45.07,
-    "beta": 0.41,
-    "prec": 56.49,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "The Vita Coco Company, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1126076
-   },
-   "HMY": {
-    "val20": 53369895,
-    "atr14": 0.57049,
-    "rsi14": 51.07,
-    "beta": 1.267,
-    "prec": 14.72,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Harmony Gold Mining Company Limited",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 2916641
-   },
    "FUTU": {
     "val20": 97123798,
     "atr14": 3.33016,
@@ -10697,19 +10593,6 @@
     "nome": "Futu Holdings Limited",
     "ctrl": "2026-12-28:sera",
     "adv5": 802492
-   },
-   "CRCT": {
-    "val20": 13280739,
-    "atr14": 0.42707,
-    "rsi14": 71.82,
-    "beta": 0.817,
-    "prec": 10.6,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Cricut, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1192373
    },
    "TME": {
     "val20": 105499801,
@@ -10815,32 +10698,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 8147231
    },
-   "TEO": {
-    "val20": 3560273,
-    "atr14": 0.44769,
-    "rsi14": 72.94,
-    "beta": 0.658,
-    "prec": 12.27,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Telecom Argentina S.A.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 293370
-   },
-   "VERA": {
-    "val20": 43595754,
-    "atr14": 1.73676,
-    "rsi14": 46.88,
-    "beta": 1.231,
-    "prec": 29.52,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Vera Therapeutics, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1010384
-   },
    "LYCA": {
     "val20": 28391972,
     "atr14": 3.87376,
@@ -10867,21 +10724,203 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 584861
    },
-   "VIAV": {
-    "val20": 136657955,
-    "atr14": 2.20374,
-    "rsi14": 52.25,
-    "beta": 2.946,
-    "prec": 33.46,
+   "AVAH": {
+    "val20": 25196723,
+    "atr14": 0.49018,
+    "rsi14": 56.7,
+    "beta": 0.515,
+    "prec": 13.04,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Viavi Solutions Inc.",
+    "nome": "Aveanna Healthcare Holdings Inc.",
     "ctrl": "2026-12-28:sera",
-    "adv5": 3366741
+    "adv5": 1382294
+   },
+   "OLLI": {
+    "val20": 162850963,
+    "atr14": 3.96466,
+    "rsi14": 56.6,
+    "beta": 0.578,
+    "prec": 98.735,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Ollie's Bargain Outlet Holdings, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1438187
+   },
+   "ERAS": {
+    "val20": 124670839,
+    "atr14": 1.15023,
+    "rsi14": 61.84,
+    "beta": 1.396,
+    "prec": 19.61,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Erasca, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 5064783
+   },
+   "CM": {
+    "val20": 109900357,
+    "atr14": 2.154,
+    "rsi14": 48.83,
+    "beta": 0.769,
+    "prec": 105.66,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Canadian Imperial Bank of Commerce",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 659520
+   },
+   "CAG": {
+    "val20": 214384816,
+    "atr14": 0.47654,
+    "rsi14": 44.5,
+    "beta": -0.254,
+    "prec": 13.53,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Conagra Brands, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 13187581
+   },
+   "TSM": {
+    "val20": 4449329434,
+    "atr14": 15.3891,
+    "rsi14": 47.23,
+    "beta": 2.297,
+    "prec": 348.10999,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Taiwan Semiconductor Manufacturing Company Limited",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 10887302
+   },
+   "XNCR": {
+    "val20": 53552231,
+    "atr14": 2.06472,
+    "rsi14": 48.13,
+    "beta": 1.009,
+    "prec": 36.72,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Xencor, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 791215
+   },
+   "ZLAB": {
+    "val20": 14473002,
+    "atr14": 1.16087,
+    "rsi14": 54.66,
+    "beta": 1.063,
+    "prec": 24.8,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Zai Lab Limited",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 547456
+   },
+   "PVLA": {
+    "val20": 39110205,
+    "atr14": 8.64543,
+    "rsi14": 53.56,
+    "beta": 0.923,
+    "prec": 167.53999,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Palvella Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 186184
+   },
+   "PEB-PF": {
+    "val20": 365040,
+    "atr14": 0.27232,
+    "rsi14": 68.61,
+    "beta": 0.135,
+    "prec": 20.84,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Pebblebrook Hotel Trust",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 15605
+   },
+   "DFTX": {
+    "val20": 59191852,
+    "atr14": 1.89356,
+    "rsi14": 55.86,
+    "beta": 1.269,
+    "prec": 35.4,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Definium Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1336628
+   },
+   "ENS": {
+    "val20": 74011858,
+    "atr14": 4.64199,
+    "rsi14": 44.44,
+    "beta": 1.529,
+    "prec": 132.96001,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "EnerSys",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 383650
+   },
+   "TRVI": {
+    "val20": 24836292,
+    "atr14": 0.74774,
+    "rsi14": 52.46,
+    "beta": 1.093,
+    "prec": 15.02,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Trevi Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1333185
+   },
+   "SYM": {
+    "val20": 106473464,
+    "atr14": 2.0496,
+    "rsi14": 46.24,
+    "beta": 2.032,
+    "prec": 34.07,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Symbotic Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 2306524
+   },
+   "MBX": {
+    "val20": 102935863,
+    "atr14": 5.48204,
+    "rsi14": 51.76,
+    "beta": 0.758,
+    "prec": 69.55,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "MBX Biosciences, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1229708
    }
   },
-  "aggiornate": "2026-12-28T19:04+01:00"
+  "aggiornate": "2026-12-28T19:36+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
