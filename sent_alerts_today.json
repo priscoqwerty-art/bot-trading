@@ -48,6 +48,12 @@
     "volume": 109040900,
     "scambi": 9963119360,
     "mese": 18.8
+   },
+   "MSTR": {
+    "solito": 6.84,
+    "volume": 38518485,
+    "scambi": 2534358757,
+    "mese": -17.6
    }
   },
   "avvisati": {
@@ -55,12 +61,16 @@
     "SNDK": {
      "livello": 5,
      "classe": "normale"
+    },
+    "MSTR": {
+     "livello": 5,
+     "classe": "normale"
     }
    },
    "SHORT": {}
   },
   "ultimo": {
-   "LONG": 1798468493
+   "LONG": 1798468686
   },
   "errori_consecutivi": 0
  },
@@ -112,14 +122,24 @@
    "livello": 5,
    "classe": "normale",
    "ieri": 87.46
+  },
+  {
+   "ora": "15:38",
+   "ts": 1798468686,
+   "tipo": "crollo",
+   "ticker": "MSTR",
+   "lato": "LONG",
+   "livello": 5,
+   "classe": "normale",
+   "ieri": 65.9
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T15:34+01:00",
+ "ultima_scansione": "2026-12-28T15:38+01:00",
  "cambio": {
-  "valore": 1.0678056478500366,
-  "ts": 1798468493,
+  "valore": 1.0675777196884155,
+  "ts": 1798468686,
   "fonte": "Yahoo"
  }
 }
