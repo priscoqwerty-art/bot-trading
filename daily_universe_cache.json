@@ -9814,19 +9814,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 29093735
    },
-   "HOG": {
-    "val20": 93292275,
-    "atr14": 1.1728,
-    "rsi14": 41.99,
-    "beta": 0.87,
-    "prec": 29.24,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Harley-Davidson, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 2256544
-   },
    "AXTI": {
     "val20": 268293182,
     "atr14": 4.32804,
@@ -10736,9 +10723,74 @@
     "nome": "CNX Resources Corporation",
     "ctrl": "2026-12-28:sera",
     "adv5": 1294027
+   },
+   "NAVN": {
+    "val20": 152941404,
+    "atr14": 1.73669,
+    "rsi14": 59.86,
+    "beta": 1.272,
+    "prec": 32.7,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Navan, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 4140433
+   },
+   "ZLAB": {
+    "val20": 14473002,
+    "atr14": 1.16087,
+    "rsi14": 54.66,
+    "beta": 1.063,
+    "prec": 24.8,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Zai Lab Limited",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 547456
+   },
+   "ATEX": {
+    "val20": 35794728,
+    "atr14": 8.23057,
+    "rsi14": 54.58,
+    "beta": 2.325,
+    "prec": 105.655,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Anterix Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 275299
+   },
+   "IAG": {
+    "val20": 83958181,
+    "atr14": 0.73671,
+    "rsi14": 51.81,
+    "beta": 1.578,
+    "prec": 17.47,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "IAMGOLD Corporation",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 4118684
+   },
+   "TME": {
+    "val20": 105499801,
+    "atr14": 0.32513,
+    "rsi14": 62.36,
+    "beta": 0.172,
+    "prec": 10.6,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Tencent Music Entertainment Group",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 8581292
    }
   },
-  "aggiornate": "2026-12-28T18:33+01:00"
+  "aggiornate": "2026-12-28T18:38+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
