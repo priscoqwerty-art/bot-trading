@@ -5,35 +5,35 @@
  "ombre": {},
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "10:00",
-   "ORO": "10:00"
+   "INDICI USA": "10:30",
+   "ORO": "10:30"
   },
   "previsioni": {
    "ES=F": {
-    "atteso": 0.0035,
+    "atteso": 0.0063,
     "sigma": 1.3448,
-    "prezzo": 7460.5,
-    "ts": 1798447800,
-    "oggi": 0.1477,
-    "ora": 0.1477,
+    "prezzo": 7455.5,
+    "ts": 1798449600,
+    "oggi": 0.0805,
+    "ora": 0.0134,
     "sma50": -0.8931
    },
    "NQ=F": {
     "atteso": 0.0051,
     "sigma": 1.9573,
-    "prezzo": 28007.75,
-    "ts": 1798447800,
-    "oggi": 0.352,
-    "ora": 0.352,
+    "prezzo": 27966.0,
+    "ts": 1798449600,
+    "oggi": 0.2024,
+    "ora": 0.0018,
     "sma50": -0.0093
    },
    "GC=F": {
-    "atteso": -0.02,
+    "atteso": -0.0248,
     "sigma": 1.5878,
-    "prezzo": 3614.8999,
-    "ts": 1798447800,
-    "oggi": 0.2051,
-    "ora": 0.2051,
+    "prezzo": 3614.7,
+    "ts": 1798449600,
+    "oggi": 0.1996,
+    "ora": 0.0471,
     "sma50": -6.6181
    }
   },
@@ -42,16 +42,43 @@
   "errori_consecutivi": 0
  },
  "crolli": {},
- "quadri": {},
- "idee": {},
+ "quadri": {
+  "10:30": "10:34"
+ },
+ "idee": {
+  "BC.MI LONG": {
+   "ts": 1798450488,
+   "mercato": "EU",
+   "prezzo": 72.5,
+   "stop": 70.11738
+  },
+  "BAMI.MI LONG": {
+   "ts": 1798450488,
+   "mercato": "EU",
+   "prezzo": 14.51,
+   "stop": 14.15878
+  },
+  "RHM.DE LONG": {
+   "ts": 1798450488,
+   "mercato": "EU",
+   "prezzo": 847.09998,
+   "stop": 814.64975
+  }
+ },
  "promemoria": {},
  "stop_di_fila": [],
  "sospeso": null,
  "pausa": null,
- "invii": [],
+ "invii": [
+  {
+   "ora": "10:34",
+   "tipo": "quadro",
+   "fascia": "10:30"
+  }
+ ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T10:28+01:00",
+ "ultima_scansione": "2026-12-28T10:34+01:00",
  "cambio": {
   "valore": 1.0676915645599365,
   "ts": 1798055726,
