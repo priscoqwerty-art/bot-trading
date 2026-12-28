@@ -10412,19 +10412,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 2914234
    },
-   "BVN": {
-    "val20": 26423920,
-    "atr14": 0.90119,
-    "rsi14": 42.89,
-    "beta": 1.502,
-    "prec": 21.12,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Compañía de Minas Buenaventura S.A.A.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 890625
-   },
    "CRDO": {
     "val20": 874967892,
     "atr14": 9.8434,
@@ -10529,19 +10516,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 10665313
    },
-   "CHA": {
-    "val20": 17072915,
-    "atr14": 0.61626,
-    "rsi14": 60.31,
-    "beta": -0.388,
-    "prec": 14.01,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Chagee Holdings Limited",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1074140
-   },
    "ENLT": {
     "val20": 12149075,
     "atr14": 2.86112,
@@ -10568,19 +10542,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 5850550
    },
-   "CDNA": {
-    "val20": 160823163,
-    "atr14": 5.07533,
-    "rsi14": 50.4,
-    "beta": 1.266,
-    "prec": 82.63,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "CareDx, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1352816
-   },
    "SEZL": {
     "val20": 78892018,
     "atr14": 10.60218,
@@ -10594,19 +10555,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 428061
    },
-   "TEO": {
-    "val20": 3560273,
-    "atr14": 0.44769,
-    "rsi14": 72.94,
-    "beta": 0.658,
-    "prec": 12.27,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Telecom Argentina S.A.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 293370
-   },
    "HOG": {
     "val20": 93292275,
     "atr14": 1.1728,
@@ -10619,19 +10567,6 @@
     "nome": "Harley-Davidson, Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 2256544
-   },
-   "DDS": {
-    "val20": 111265663,
-    "atr14": 25.92145,
-    "rsi14": 30.99,
-    "beta": 0.776,
-    "prec": 450.73999,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "TXSE",
-    "nome": "Dillard's, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 202213
    },
    "TRMD": {
     "val20": 30469192,
@@ -10762,9 +10697,61 @@
     "nome": "Bullish",
     "ctrl": "2026-12-28:giorno",
     "adv5": 1591014
+   },
+   "STEP": {
+    "val20": 44151008,
+    "atr14": 2.23919,
+    "rsi14": 46.63,
+    "beta": 1.523,
+    "prec": 42.24,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "StepStone Group Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 768470
+   },
+   "LFST": {
+    "val20": 138131545,
+    "atr14": 0.58075,
+    "rsi14": 56.27,
+    "beta": 0.485,
+    "prec": 14.85,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "LifeStance Health Group, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 7513421
+   },
+   "GRND": {
+    "val20": 30787454,
+    "atr14": 0.74455,
+    "rsi14": 68.95,
+    "beta": 0.485,
+    "prec": 18.3,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Grindr Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1444011
+   },
+   "VKTX": {
+    "val20": 203792003,
+    "atr14": 2.61976,
+    "rsi14": 41.67,
+    "beta": 0.932,
+    "prec": 28.77,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Viking Therapeutics, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 5552609
    }
   },
-  "aggiornate": "2026-12-28T17:35+01:00"
+  "aggiornate": "2026-12-28T17:40+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
