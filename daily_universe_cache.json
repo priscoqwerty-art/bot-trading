@@ -10542,19 +10542,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 298911
    },
-   "ZLAB": {
-    "val20": 14473002,
-    "atr14": 1.16087,
-    "rsi14": 54.66,
-    "beta": 1.063,
-    "prec": 24.8,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Zai Lab Limited",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 547311
-   },
    "CM": {
     "val20": 109900357,
     "atr14": 2.154,
@@ -10685,19 +10672,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 15605
    },
-   "SYM": {
-    "val20": 106473464,
-    "atr14": 2.0496,
-    "rsi14": 46.24,
-    "beta": 2.032,
-    "prec": 34.07,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Symbotic Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 2306688
-   },
    "SMTC": {
     "val20": 216666036,
     "atr14": 8.93339,
@@ -10736,19 +10710,6 @@
     "nome": "Navan, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 4140592
-   },
-   "MBX": {
-    "val20": 102935863,
-    "atr14": 5.48204,
-    "rsi14": 51.76,
-    "beta": 0.758,
-    "prec": 69.55,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MBX Biosciences, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1231610
    },
    "BIRK": {
     "val20": 111203249,
@@ -10932,32 +10893,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 186008
    },
-   "KYIV": {
-    "val20": 4223408,
-    "atr14": 0.40456,
-    "rsi14": 59.94,
-    "beta": 1.32,
-    "prec": 12.51,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Kyivstar Group Ltd.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 315660
-   },
-   "SYRE": {
-    "val20": 105497888,
-    "atr14": 4.75617,
-    "rsi14": 54.81,
-    "beta": 1.015,
-    "prec": 105.72,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Spyre Therapeutics, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 702032
-   },
    "CRCT": {
     "val20": 13280739,
     "atr14": 0.42707,
@@ -10971,21 +10906,47 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1192354
    },
-   "LFST": {
-    "val20": 138131545,
-    "atr14": 0.58075,
-    "rsi14": 56.27,
-    "beta": 0.485,
-    "prec": 14.85,
+   "ONTO": {
+    "val20": 147194101,
+    "atr14": 12.76562,
+    "rsi14": 42.7,
+    "beta": 3.289,
+    "prec": 168.72,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Onto Innovation Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 638659
+   },
+   "VSAT": {
+    "val20": 203892887,
+    "atr14": 4.51773,
+    "rsi14": 40.54,
+    "beta": 2.173,
+    "prec": 60.96,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "LifeStance Health Group, Inc.",
+    "nome": "Viasat, Inc.",
     "ctrl": "2026-12-28:sera",
-    "adv5": 7513421
+    "adv5": 1831017
+   },
+   "DOCS": {
+    "val20": 62106028,
+    "atr14": 1.06536,
+    "rsi14": 54.61,
+    "beta": 0.98,
+    "prec": 30.6,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Doximity, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1456996
    }
   },
-  "aggiornate": "2026-12-28T20:39+01:00"
+  "aggiornate": "2026-12-28T20:44+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
