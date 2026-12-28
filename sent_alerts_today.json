@@ -386,10 +386,10 @@
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T19:46+01:00",
+ "ultima_scansione": "2026-12-28T19:52+01:00",
  "cambio": {
   "valore": 1.067008137702942,
-  "ts": 1798483614,
+  "ts": 1798483929,
   "fonte": "Yahoo"
  }
 }
