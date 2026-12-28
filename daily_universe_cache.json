@@ -9983,19 +9983,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 802458
    },
-   "LSCC": {
-    "val20": 809956016,
-    "atr14": 10.88847,
-    "rsi14": 74.7,
-    "beta": 2.781,
-    "prec": 185.39999,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Lattice Semiconductor Corporation",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 4541094
-   },
    "SKHY": {
     "val20": 2174803437,
     "atr14": 8.54264,
@@ -10021,32 +10008,6 @@
     "nome": "Quantinuum Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 3846817
-   },
-   "AAOI": {
-    "val20": 334979896,
-    "atr14": 3.99744,
-    "rsi14": 36.65,
-    "beta": 4.521,
-    "prec": 32.19,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Applied Optoelectronics, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 7928482
-   },
-   "PLSE": {
-    "val20": 17877454,
-    "atr14": 2.93081,
-    "rsi14": 38.78,
-    "beta": 1.151,
-    "prec": 44.61,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Pulse Biosciences, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 298911
    },
    "GDS": {
     "val20": 38501931,
@@ -10113,19 +10074,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 8585353
    },
-   "MTSI": {
-    "val20": 311343460,
-    "atr14": 17.25505,
-    "rsi14": 51.71,
-    "beta": 3.321,
-    "prec": 245.41,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MACOM Technology Solutions Holdings, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 824211
-   },
    "PL": {
     "val20": 152842158,
     "atr14": 0.91064,
@@ -10178,45 +10126,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 1700347
    },
-   "CDE": {
-    "val20": 447616759,
-    "atr14": 0.62651,
-    "rsi14": 44.8,
-    "beta": 1.968,
-    "prec": 12.45,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Coeur Mining, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 30486815
-   },
-   "TSEM": {
-    "val20": 283019155,
-    "atr14": 11.03034,
-    "rsi14": 46.63,
-    "beta": 3.499,
-    "prec": 133.07001,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Tower Semiconductor Ltd.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1667218
-   },
-   "SKM": {
-    "val20": 45722364,
-    "atr14": 0.9705,
-    "rsi14": 54.88,
-    "beta": 1.491,
-    "prec": 31.08,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "SK Telecom Co., Ltd.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1299088
-   },
    "AYA": {
     "val20": 22451486,
     "atr14": 1.20819,
@@ -10229,19 +10138,6 @@
     "nome": "Aya Gold & Silver Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 805738
-   },
-   "APLD": {
-    "val20": 342780833,
-    "atr14": 1.3044,
-    "rsi14": 43.74,
-    "beta": 4.083,
-    "prec": 11.76,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Applied Digital Corporation",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 25255000
    },
    "PENG": {
     "val20": 78537564,
@@ -10269,21 +10165,112 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 1363791
    },
-   "TWST": {
-    "val20": 259260260,
-    "atr14": 10.60948,
-    "rsi14": 51.89,
-    "beta": 2.719,
-    "prec": 122.13,
+   "OLLI": {
+    "val20": 162850963,
+    "atr14": 3.96466,
+    "rsi14": 56.6,
+    "beta": 0.578,
+    "prec": 98.735,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Ollie's Bargain Outlet Holdings, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1437187
+   },
+   "CPB": {
+    "val20": 141743594,
+    "atr14": 0.72556,
+    "rsi14": 40.77,
+    "beta": -0.365,
+    "prec": 20.61,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Twist Bioscience Corporation",
+    "nome": "The Campbell's Company",
     "ctrl": "2026-12-28:giorno",
-    "adv5": 1528307
+    "adv5": 8147231
+   },
+   "AEO": {
+    "val20": 102506824,
+    "atr14": 0.84757,
+    "rsi14": 41.21,
+    "beta": 1.063,
+    "prec": 19.06,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "American Eagle Outfitters, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 6863090
+   },
+   "MAAS": {
+    "val20": 2013950,
+    "atr14": 2.22017,
+    "rsi14": 81.65,
+    "beta": 0.625,
+    "prec": 24.3,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Maase Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 108421
+   },
+   "CELH": {
+    "val20": 233491876,
+    "atr14": 1.84457,
+    "rsi14": 53.88,
+    "beta": 0.882,
+    "prec": 34.38,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Celsius Holdings, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 5850550
+   },
+   "SOFI": {
+    "val20": 679488481,
+    "atr14": 0.58526,
+    "rsi14": 49.52,
+    "beta": 2.127,
+    "prec": 13.36,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "SoFi Technologies, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 49976452
+   },
+   "LEGN": {
+    "val20": 69780202,
+    "atr14": 1.46068,
+    "rsi14": 45.45,
+    "beta": 1.258,
+    "prec": 16.88,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Legend Biotech Corporation",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 3262526
+   },
+   "TEM": {
+    "val20": 291082493,
+    "atr14": 4.60246,
+    "rsi14": 54.23,
+    "beta": 2.548,
+    "prec": 66.57,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Tempus AI, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 4016197
    }
   },
-  "aggiornate": "2026-12-28T15:50+01:00"
+  "aggiornate": "2026-12-28T15:55+01:00"
  },
  "profili": {
   "data_rif": "2026-12-24",
@@ -11140,7 +11127,8 @@
   "SEZL": "Financial Services|Credit Services",
   "PUIG.MC": "Consumer Defensive|Household & Personal Products",
   "BOOT": "Consumer Cyclical|Apparel Retail",
-  "SHAK": "Consumer Cyclical|Restaurants"
+  "SHAK": "Consumer Cyclical|Restaurants",
+  "ANF": "Consumer Cyclical|Apparel Retail"
  },
  "conti": {
   "data": "2026-12-28",
