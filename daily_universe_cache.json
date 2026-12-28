@@ -10451,19 +10451,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 788940
    },
-   "LYCA": {
-    "val20": 28391972,
-    "atr14": 3.87376,
-    "rsi14": 64.79,
-    "beta": -0.055,
-    "prec": 46.81,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Lycia Therapeutics, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 383024
-   },
    "PENG": {
     "val20": 78537564,
     "atr14": 3.44851,
@@ -10541,19 +10528,6 @@
     "nome": "Freedom Holdings Corp.",
     "ctrl": "2026-12-28:sera",
     "adv5": 311201
-   },
-   "KLAR": {
-    "val20": 79428846,
-    "atr14": 0.63426,
-    "rsi14": 56.92,
-    "beta": 1.441,
-    "prec": 15.1,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Klarna Group plc",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 4343549
    },
    "CAG": {
     "val20": 214384816,
@@ -10841,19 +10815,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1231610
    },
-   "AYA": {
-    "val20": 22451486,
-    "atr14": 1.20819,
-    "rsi14": 49.36,
-    "beta": 2.242,
-    "prec": 22.43,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Aya Gold & Silver Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 805738
-   },
    "SKM": {
     "val20": 45722364,
     "atr14": 0.9705,
@@ -10932,21 +10893,86 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1444011
    },
-   "AAOI": {
-    "val20": 334979896,
-    "atr14": 3.99744,
-    "rsi14": 36.65,
-    "beta": 4.521,
-    "prec": 32.19,
+   "PBR": {
+    "val20": 302404151,
+    "atr14": 0.49586,
+    "rsi14": 44.46,
+    "beta": 0.081,
+    "prec": 16.38,
     "data_prec": "2026-12-24",
     "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Applied Optoelectronics, Inc.",
+    "borsa": "NYSE",
+    "nome": "Petróleo Brasileiro S.A. - Petrobras",
     "ctrl": "2026-12-28:sera",
-    "adv5": 7928482
+    "adv5": 16489143
+   },
+   "GRAL": {
+    "val20": 107301475,
+    "atr14": 8.16464,
+    "rsi14": 39.43,
+    "beta": 2.387,
+    "prec": 90.39,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "GRAIL, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1023829
+   },
+   "RRC": {
+    "val20": 200835959,
+    "atr14": 1.41205,
+    "rsi14": 49.55,
+    "beta": 0.192,
+    "prec": 47.92,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Range Resources Corporation",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 3464836
+   },
+   "SYRE": {
+    "val20": 105497888,
+    "atr14": 4.75617,
+    "rsi14": 54.81,
+    "beta": 1.015,
+    "prec": 105.72,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Spyre Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 702032
+   },
+   "MANU": {
+    "val20": 14749782,
+    "atr14": 0.85956,
+    "rsi14": 52.11,
+    "beta": 0.51,
+    "prec": 22.53,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Manchester",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 601050
+   },
+   "GME": {
+    "val20": 212896313,
+    "atr14": 1.06358,
+    "rsi14": 43.74,
+    "beta": 0.262,
+    "prec": 22.22,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "GameStop Corp.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 7888997
    }
   },
-  "aggiornate": "2026-12-28T19:52+01:00"
+  "aggiornate": "2026-12-28T19:57+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
@@ -11808,7 +11834,8 @@
   "KSS": "Consumer Cyclical|Department Stores",
   "IREN": "Financial Services|Capital Markets",
   "ASO": "Consumer Cyclical|Specialty Retail",
-  "WRBY": "Healthcare|Medical Instruments & Supplies"
+  "WRBY": "Healthcare|Medical Instruments & Supplies",
+  "FIVE": "Consumer Cyclical|Specialty Retail"
  },
  "conti": {
   "data": "2026-12-28",
