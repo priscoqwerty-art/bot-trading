@@ -10776,32 +10776,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1299947
    },
-   "TEM": {
-    "val20": 291082493,
-    "atr14": 4.60246,
-    "rsi14": 54.23,
-    "beta": 2.548,
-    "prec": 66.57,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Tempus AI, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 4016128
-   },
-   "CNX": {
-    "val20": 66418955,
-    "atr14": 1.03269,
-    "rsi14": 52.84,
-    "beta": 0.191,
-    "prec": 34.99,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "CNX Resources Corporation",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1294027
-   },
    "GRND": {
     "val20": 30787454,
     "atr14": 0.74455,
@@ -10814,9 +10788,74 @@
     "nome": "Grindr Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 1442982
+   },
+   "HOG": {
+    "val20": 93292275,
+    "atr14": 1.1728,
+    "rsi14": 41.99,
+    "beta": 0.87,
+    "prec": 29.24,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Harley-Davidson, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 2256544
+   },
+   "AVAH": {
+    "val20": 25196723,
+    "atr14": 0.49018,
+    "rsi14": 56.7,
+    "beta": 0.515,
+    "prec": 13.04,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Aveanna Healthcare Holdings Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1380053
+   },
+   "PLSE": {
+    "val20": 17877454,
+    "atr14": 2.93081,
+    "rsi14": 38.78,
+    "beta": 1.151,
+    "prec": 44.61,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Pulse Biosciences, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 298911
+   },
+   "GPGI": {
+    "val20": 23411453,
+    "atr14": 0.68459,
+    "rsi14": 63.79,
+    "beta": 1.408,
+    "prec": 17.05,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "GPGI, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1041584
+   },
+   "FIVE": {
+    "val20": 320301909,
+    "atr14": 9.25115,
+    "rsi14": 27.22,
+    "beta": 0.635,
+    "prec": 171.35001,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Five Below, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1338313
    }
   },
-  "aggiornate": "2026-12-28T18:54+01:00"
+  "aggiornate": "2026-12-28T18:59+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
