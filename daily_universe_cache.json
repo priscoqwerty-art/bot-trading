@@ -10464,19 +10464,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1434975
    },
-   "TSEM": {
-    "val20": 283019155,
-    "atr14": 11.03034,
-    "rsi14": 46.63,
-    "beta": 3.499,
-    "prec": 133.07001,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Tower Semiconductor Ltd.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1667170
-   },
    "AYA": {
     "val20": 22451486,
     "atr14": 1.20819,
@@ -10516,19 +10503,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 5552603
    },
-   "KLAR": {
-    "val20": 79428846,
-    "atr14": 0.63426,
-    "rsi14": 56.92,
-    "beta": 1.441,
-    "prec": 15.1,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Klarna Group plc",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 4347190
-   },
    "AVAV": {
     "val20": 226757558,
     "atr14": 8.09463,
@@ -10541,19 +10515,6 @@
     "nome": "AeroVironment, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 1581984
-   },
-   "AAOI": {
-    "val20": 334979896,
-    "atr14": 3.99744,
-    "rsi14": 36.65,
-    "beta": 4.521,
-    "prec": 32.19,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Applied Optoelectronics, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 7928500
    },
    "XP": {
     "val20": 124520992,
@@ -10880,19 +10841,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 383650
    },
-   "TRVI": {
-    "val20": 24836292,
-    "atr14": 0.74774,
-    "rsi14": 52.46,
-    "beta": 1.093,
-    "prec": 15.02,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Trevi Therapeutics, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1333185
-   },
    "SYM": {
     "val20": 106473464,
     "atr14": 2.0496,
@@ -10918,9 +10866,74 @@
     "nome": "MBX Biosciences, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 1229708
+   },
+   "TXRH": {
+    "val20": 164027095,
+    "atr14": 5.23416,
+    "rsi14": 42.06,
+    "beta": 0.404,
+    "prec": 177.99001,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Texas Roadhouse, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 645014
+   },
+   "NLY": {
+    "val20": 287859136,
+    "atr14": 0.41905,
+    "rsi14": 56.94,
+    "beta": 0.325,
+    "prec": 18.2,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Annaly Capital Management, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 10231877
+   },
+   "BIRK": {
+    "val20": 111203249,
+    "atr14": 1.54952,
+    "rsi14": 43.54,
+    "beta": 1.276,
+    "prec": 28.33,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Birkenstock Holding plc",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 3784298
+   },
+   "HUT": {
+    "val20": 260445584,
+    "atr14": 5.40106,
+    "rsi14": 49.83,
+    "beta": 2.891,
+    "prec": 58.9,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Hut 8 Corp.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 3839217
+   },
+   "RRC": {
+    "val20": 200835959,
+    "atr14": 1.41205,
+    "rsi14": 49.55,
+    "beta": 0.192,
+    "prec": 47.92,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Range Resources Corporation",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 3471911
    }
   },
-  "aggiornate": "2026-12-28T19:36+01:00"
+  "aggiornate": "2026-12-28T19:41+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
