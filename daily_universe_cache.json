@@ -9918,19 +9918,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 2157153
    },
-   "XE": {
-    "val20": 82270234,
-    "atr14": 0.90192,
-    "rsi14": 60.19,
-    "beta": 2.791,
-    "prec": 10.75,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "X-Energy, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 7569668
-   },
    "LI": {
     "val20": 48174272,
     "atr14": 0.42979,
@@ -10217,19 +10204,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 964321
    },
-   "SRRK": {
-    "val20": 86182419,
-    "atr14": 2.04316,
-    "rsi14": 36.85,
-    "beta": 0.673,
-    "prec": 44.61,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Scholar Rock Holding Corporation",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1222942
-   },
    "TXRH": {
     "val20": 164027095,
     "atr14": 5.23416,
@@ -10255,19 +10229,6 @@
     "nome": "Kontoor Brands, Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 629211
-   },
-   "LMND": {
-    "val20": 50396296,
-    "atr14": 2.14583,
-    "rsi14": 57.74,
-    "beta": 1.96,
-    "prec": 43.35,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Lemonade, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1003756
    },
    "LEGN": {
     "val20": 69780202,
@@ -10398,9 +10359,61 @@
     "nome": "Comstock Resources, Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 2198968
+   },
+   "DDS": {
+    "val20": 111265663,
+    "atr14": 25.92145,
+    "rsi14": 30.99,
+    "beta": 0.776,
+    "prec": 450.73999,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "TXSE",
+    "nome": "Dillard's, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 202160
+   },
+   "NU": {
+    "val20": 719466863,
+    "atr14": 0.47021,
+    "rsi14": 59.84,
+    "beta": 1.185,
+    "prec": 13.41,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Nu Holdings Ltd.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 48810723
+   },
+   "SMTC": {
+    "val20": 216666036,
+    "atr14": 8.93339,
+    "rsi14": 49.32,
+    "beta": 3.231,
+    "prec": 112.11,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Semtech Corporation",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1434975
+   },
+   "JBS": {
+    "val20": 152304577,
+    "atr14": 0.51053,
+    "rsi14": 61.63,
+    "beta": -0.11,
+    "prec": 13.84,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "JBS N.V.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 8016186
    }
   },
-  "aggiornate": "2026-12-28T16:33+01:00"
+  "aggiornate": "2026-12-28T16:38+01:00"
  },
  "profili": {
   "data_rif": "2026-12-24",
