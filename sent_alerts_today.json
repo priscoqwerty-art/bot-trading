@@ -54,6 +54,12 @@
     "volume": 38518485,
     "scambi": 2534358757,
     "mese": -17.6
+   },
+   "AXTI": {
+    "solito": 9.96,
+    "volume": 7284445,
+    "scambi": 268293182,
+    "mese": 10.1
    }
   },
   "avvisati": {
@@ -136,10 +142,10 @@
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T15:38+01:00",
+ "ultima_scansione": "2026-12-28T15:45+01:00",
  "cambio": {
-  "valore": 1.0675777196884155,
-  "ts": 1798468686,
+  "valore": 1.0679197311401367,
+  "ts": 1798469100,
   "fonte": "Yahoo"
  }
 }
