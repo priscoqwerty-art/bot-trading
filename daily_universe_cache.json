@@ -9697,19 +9697,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 20309397
    },
-   "TEO": {
-    "val20": 3560273,
-    "atr14": 0.44769,
-    "rsi14": 72.94,
-    "beta": 0.658,
-    "prec": 12.27,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Telecom Argentina S.A.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 293370
-   },
    "BILI": {
     "val20": 43837692,
     "atr14": 0.45499,
@@ -9814,19 +9801,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 28195089
    },
-   "CHA": {
-    "val20": 17072915,
-    "atr14": 0.61626,
-    "rsi14": 60.31,
-    "beta": -0.388,
-    "prec": 14.01,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Chagee Holdings Limited",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1074140
-   },
    "RIVN": {
     "val20": 389852430,
     "atr14": 0.66065,
@@ -9865,19 +9839,6 @@
     "nome": "AXT, Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 6067090
-   },
-   "OLLI": {
-    "val20": 162850963,
-    "atr14": 3.96466,
-    "rsi14": 56.6,
-    "beta": 0.578,
-    "prec": 98.735,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Ollie's Bargain Outlet Holdings, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1437187
    },
    "ASTS": {
     "val20": 464415526,
@@ -10399,19 +10360,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 107611
    },
-   "SMMT": {
-    "val20": 262980002,
-    "atr14": 1.6482,
-    "rsi14": 55.7,
-    "beta": 2.148,
-    "prec": 22.61,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Summit Therapeutics Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 10665313
-   },
    "KLAR": {
     "val20": 79428846,
     "atr14": 0.63426,
@@ -10424,19 +10372,6 @@
     "nome": "Klarna Group plc",
     "ctrl": "2026-12-28:giorno",
     "adv5": 4343549
-   },
-   "TEM": {
-    "val20": 291082493,
-    "atr14": 4.60246,
-    "rsi14": 54.23,
-    "beta": 2.548,
-    "prec": 66.57,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Tempus AI, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 4016197
    },
    "COCO": {
     "val20": 76100909,
@@ -10503,32 +10438,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 2914234
    },
-   "NAVN": {
-    "val20": 152941404,
-    "atr14": 1.73669,
-    "rsi14": 59.86,
-    "beta": 1.272,
-    "prec": 32.7,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Navan, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 4140592
-   },
-   "XE": {
-    "val20": 82270234,
-    "atr14": 0.90192,
-    "rsi14": 60.19,
-    "beta": 2.791,
-    "prec": 10.75,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "X-Energy, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 7569668
-   },
    "VSAT": {
     "val20": 203892887,
     "atr14": 4.51773,
@@ -10554,19 +10463,6 @@
     "nome": "Futu Holdings Limited",
     "ctrl": "2026-12-28:giorno",
     "adv5": 802458
-   },
-   "BEP": {
-    "val20": 67517774,
-    "atr14": 1.11761,
-    "rsi14": 55.93,
-    "beta": 0.56,
-    "prec": 34.61,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Brookfield Renewable Partners Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1350741
    },
    "CRDO": {
     "val20": 874967892,
@@ -10607,32 +10503,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 1299088
    },
-   "XNCR": {
-    "val20": 53552231,
-    "atr14": 2.06472,
-    "rsi14": 48.13,
-    "beta": 1.009,
-    "prec": 36.72,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Xencor, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 788940
-   },
-   "GPGI": {
-    "val20": 23411453,
-    "atr14": 0.68459,
-    "rsi14": 63.79,
-    "beta": 1.408,
-    "prec": 17.05,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "GPGI, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1041584
-   },
    "AYA": {
     "val20": 22451486,
     "atr14": 1.20819,
@@ -10645,32 +10515,6 @@
     "nome": "Aya Gold & Silver Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 805738
-   },
-   "GRND": {
-    "val20": 30787454,
-    "atr14": 0.74455,
-    "rsi14": 68.95,
-    "beta": 0.485,
-    "prec": 18.3,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Grindr Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1444011
-   },
-   "ATEX": {
-    "val20": 35794728,
-    "atr14": 8.23057,
-    "rsi14": 54.58,
-    "beta": 2.325,
-    "prec": 105.655,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Anterix Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 275574
    },
    "GLXY": {
     "val20": 97151300,
@@ -10711,32 +10555,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 10102620
    },
-   "CSQR": {
-    "val20": 21338682,
-    "atr14": 0.92232,
-    "rsi14": 61.53,
-    "beta": 1.743,
-    "prec": 17.61,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Csquare, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 983246
-   },
-   "FRVO": {
-    "val20": 126812408,
-    "atr14": 1.27237,
-    "rsi14": 65.53,
-    "beta": 3.215,
-    "prec": 17.28,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Fervo Energy Company",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 7293544
-   },
    "AGX": {
     "val20": 94719562,
     "atr14": 18.82785,
@@ -10763,19 +10581,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 13618371
    },
-   "RDNT": {
-    "val20": 63317855,
-    "atr14": 2.92747,
-    "rsi14": 36.42,
-    "beta": 0.746,
-    "prec": 62.95,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "RadNet, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 597658
-   },
    "VKTX": {
     "val20": 203792003,
     "atr14": 2.61976,
@@ -10788,9 +10593,152 @@
     "nome": "Viking Therapeutics, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 5552603
+   },
+   "YOU": {
+    "val20": 103568477,
+    "atr14": 3.17808,
+    "rsi14": 51.43,
+    "beta": 0.534,
+    "prec": 54.55,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Clear Secure, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1326963
+   },
+   "AB": {
+    "val20": 17950942,
+    "atr14": 0.83597,
+    "rsi14": 50.93,
+    "beta": 0.344,
+    "prec": 31.29,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "AllianceBernstein Holding L.P.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 576411
+   },
+   "BLSH": {
+    "val20": 37623790,
+    "atr14": 1.52291,
+    "rsi14": 65.78,
+    "beta": 2.357,
+    "prec": 26.2,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Bullish",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1587641
+   },
+   "CLF": {
+    "val20": 216474124,
+    "atr14": 0.67818,
+    "rsi14": 65.38,
+    "beta": 1.532,
+    "prec": 13.65,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Cleveland-Cliffs Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 16777444
+   },
+   "NVO": {
+    "val20": 406734618,
+    "atr14": 0.9569,
+    "rsi14": 47.93,
+    "beta": 0.406,
+    "prec": 39.61,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Novo Nordisk A/S",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 9047829
+   },
+   "SEZL": {
+    "val20": 78892018,
+    "atr14": 10.60218,
+    "rsi14": 49.33,
+    "beta": 1.055,
+    "prec": 146.73,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Sezzle Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 428080
+   },
+   "TSEM": {
+    "val20": 283019155,
+    "atr14": 11.03034,
+    "rsi14": 46.63,
+    "beta": 3.499,
+    "prec": 133.07001,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Tower Semiconductor Ltd.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1667170
+   },
+   "NICE": {
+    "val20": 44169799,
+    "atr14": 3.16833,
+    "rsi14": 47.78,
+    "beta": 0.65,
+    "prec": 89.83,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "NICE Ltd.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 427575
+   },
+   "LIF": {
+    "val20": 28826428,
+    "atr14": 2.05036,
+    "rsi14": 54.11,
+    "beta": 1.544,
+    "prec": 41.14,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Life360, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 584861
+   },
+   "LQDA": {
+    "val20": 95735187,
+    "atr14": 3.01552,
+    "rsi14": 62.24,
+    "beta": 0.432,
+    "prec": 65.15,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Liquidia Corporation",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1113775
+   },
+   "CNX": {
+    "val20": 66418955,
+    "atr14": 1.03269,
+    "rsi14": 52.84,
+    "beta": 0.191,
+    "prec": 34.99,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "CNX Resources Corporation",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1294027
    }
   },
-  "aggiornate": "2026-12-28T18:01+01:00"
+  "aggiornate": "2026-12-28T18:33+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
@@ -11650,7 +11598,8 @@
   "SHAK": "Consumer Cyclical|Restaurants",
   "ANF": "Consumer Cyclical|Apparel Retail",
   "KSS": "Consumer Cyclical|Department Stores",
-  "IREN": "Financial Services|Capital Markets"
+  "IREN": "Financial Services|Capital Markets",
+  "ASO": "Consumer Cyclical|Specialty Retail"
  },
  "conti": {
   "data": "2026-12-28",
