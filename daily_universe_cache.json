@@ -10425,19 +10425,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 890625
    },
-   "HAWK": {
-    "val20": 37044970,
-    "atr14": 1.22637,
-    "rsi14": 65.97,
-    "beta": 1.471,
-    "prec": 21.97,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "HawkEye 360, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1548117
-   },
    "CRDO": {
     "val20": 874967892,
     "atr14": 9.8434,
@@ -10450,19 +10437,6 @@
     "nome": "Credo Technology Group Holding Ltd",
     "ctrl": "2026-12-28:giorno",
     "adv5": 7159648
-   },
-   "OSCR": {
-    "val20": 114239658,
-    "atr14": 1.38362,
-    "rsi14": 48.54,
-    "beta": 1.2,
-    "prec": 26.0,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Oscar Health, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 3552601
    },
    "CSQR": {
     "val20": 21338682,
@@ -10489,19 +10463,6 @@
     "nome": "Klarna Group plc",
     "ctrl": "2026-12-28:giorno",
     "adv5": 4343549
-   },
-   "AAOI": {
-    "val20": 334979896,
-    "atr14": 3.99744,
-    "rsi14": 36.65,
-    "beta": 4.521,
-    "prec": 32.19,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Applied Optoelectronics, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 7928482
    },
    "VEON": {
     "val20": 9550460,
@@ -10542,32 +10503,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 275574
    },
-   "GRAL": {
-    "val20": 107301475,
-    "atr14": 8.16464,
-    "rsi14": 39.43,
-    "beta": 2.387,
-    "prec": 90.39,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "GRAIL, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1023829
-   },
-   "NET": {
-    "val20": 2111155292,
-    "atr14": 22.45814,
-    "rsi14": 63.74,
-    "beta": 1.839,
-    "prec": 396.92001,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Cloudflare, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 4867691
-   },
    "XNCR": {
     "val20": 53552231,
     "atr14": 2.06472,
@@ -10593,19 +10528,6 @@
     "nome": "Summit Therapeutics Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 10665313
-   },
-   "STEP": {
-    "val20": 44151008,
-    "atr14": 2.23919,
-    "rsi14": 46.63,
-    "beta": 1.523,
-    "prec": 42.24,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "StepStone Group Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 768470
    },
    "CHA": {
     "val20": 17072915,
@@ -10646,19 +10568,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 5850550
    },
-   "GLXY": {
-    "val20": 97151300,
-    "atr14": 1.14104,
-    "rsi14": 46.87,
-    "beta": 3.385,
-    "prec": 10.7,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Galaxy Digital",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 7988043
-   },
    "CDNA": {
     "val20": 160823163,
     "atr14": 5.07533,
@@ -10684,9 +10593,178 @@
     "nome": "Sezzle Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 428061
+   },
+   "TEO": {
+    "val20": 3560273,
+    "atr14": 0.44769,
+    "rsi14": 72.94,
+    "beta": 0.658,
+    "prec": 12.27,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Telecom Argentina S.A.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 293370
+   },
+   "HOG": {
+    "val20": 93292275,
+    "atr14": 1.1728,
+    "rsi14": 41.99,
+    "beta": 0.87,
+    "prec": 29.24,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Harley-Davidson, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 2256544
+   },
+   "DDS": {
+    "val20": 111265663,
+    "atr14": 25.92145,
+    "rsi14": 30.99,
+    "beta": 0.776,
+    "prec": 450.73999,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "TXSE",
+    "nome": "Dillard's, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 202213
+   },
+   "TRMD": {
+    "val20": 30469192,
+    "atr14": 1.18843,
+    "rsi14": 59.79,
+    "beta": 0.627,
+    "prec": 38.14,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "TORM plc",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 796138
+   },
+   "BRVE": {
+    "val20": 22823485,
+    "atr14": 3.07396,
+    "rsi14": 59.07,
+    "beta": 1.08,
+    "prec": 33.48,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Braveheart Bio, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 497514
+   },
+   "RKT": {
+    "val20": 799124008,
+    "atr14": 0.60898,
+    "rsi14": 57.82,
+    "beta": 0.446,
+    "prec": 15.64,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Rocket Companies, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 35028787
+   },
+   "AVAV": {
+    "val20": 226757558,
+    "atr14": 8.09463,
+    "rsi14": 58.45,
+    "beta": 1.973,
+    "prec": 135.39,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "AeroVironment, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1581984
+   },
+   "MXL": {
+    "val20": 75520497,
+    "atr14": 4.63733,
+    "rsi14": 46.46,
+    "beta": 4.361,
+    "prec": 47.25,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "MaxLinear, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1263732
+   },
+   "GPGI": {
+    "val20": 23411453,
+    "atr14": 0.68459,
+    "rsi14": 63.79,
+    "beta": 1.408,
+    "prec": 17.05,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "GPGI, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1041584
+   },
+   "VSAT": {
+    "val20": 203892887,
+    "atr14": 4.51773,
+    "rsi14": 40.54,
+    "beta": 2.173,
+    "prec": 60.96,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Viasat, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1831017
+   },
+   "GCT": {
+    "val20": 35006631,
+    "atr14": 3.62081,
+    "rsi14": 47.08,
+    "beta": 1.071,
+    "prec": 65.32,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "GigaCloud Technology Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 399802
+   },
+   "RDNT": {
+    "val20": 63317855,
+    "atr14": 2.92747,
+    "rsi14": 36.42,
+    "beta": 0.746,
+    "prec": 62.95,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "RadNet, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 597398
+   },
+   "BLSH": {
+    "val20": 37623790,
+    "atr14": 1.52291,
+    "rsi14": 65.78,
+    "beta": 2.357,
+    "prec": 26.2,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Bullish",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1591014
    }
   },
-  "aggiornate": "2026-12-28T17:04+01:00"
+  "aggiornate": "2026-12-28T17:35+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
