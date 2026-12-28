@@ -10126,19 +10126,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 1049217
    },
-   "JOYY": {
-    "val20": 27836851,
-    "atr14": 2.27278,
-    "rsi14": 65.99,
-    "beta": 0.371,
-    "prec": 86.96,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "JOYY Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 258968
-   },
    "TSEM": {
     "val20": 283019155,
     "atr14": 11.03034,
@@ -10360,19 +10347,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 2198968
    },
-   "DDS": {
-    "val20": 111265663,
-    "atr14": 25.92145,
-    "rsi14": 30.99,
-    "beta": 0.776,
-    "prec": 450.73999,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "TXSE",
-    "nome": "Dillard's, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 202160
-   },
    "NU": {
     "val20": 719466863,
     "atr14": 0.47021,
@@ -10411,9 +10385,113 @@
     "nome": "JBS N.V.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 8016186
+   },
+   "AEO": {
+    "val20": 102506824,
+    "atr14": 0.84757,
+    "rsi14": 41.21,
+    "beta": 1.063,
+    "prec": 19.06,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "American Eagle Outfitters, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 6863090
+   },
+   "VEON": {
+    "val20": 9550460,
+    "atr14": 3.50637,
+    "rsi14": 47.99,
+    "beta": 1.008,
+    "prec": 76.02,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "VEON Ltd.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 107611
+   },
+   "HUT": {
+    "val20": 260445584,
+    "atr14": 5.40106,
+    "rsi14": 49.83,
+    "beta": 2.891,
+    "prec": 58.9,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Hut 8 Corp.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 3839163
+   },
+   "BMA": {
+    "val20": 19725279,
+    "atr14": 2.54288,
+    "rsi14": 60.04,
+    "beta": 0.706,
+    "prec": 59.65,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Banco Macro S.A.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 332694
+   },
+   "BVN": {
+    "val20": 26423920,
+    "atr14": 0.90119,
+    "rsi14": 42.89,
+    "beta": 1.502,
+    "prec": 21.12,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Compañía de Minas Buenaventura S.A.A.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 890625
+   },
+   "AYA": {
+    "val20": 22451486,
+    "atr14": 1.20819,
+    "rsi14": 49.36,
+    "beta": 2.242,
+    "prec": 22.43,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Aya Gold & Silver Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 805738
+   },
+   "CRDO": {
+    "val20": 874967892,
+    "atr14": 9.8434,
+    "rsi14": 42.39,
+    "beta": 4.066,
+    "prec": 94.15,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Credo Technology Group Holding Ltd",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 7159648
+   },
+   "BABA": {
+    "val20": 714732499,
+    "atr14": 2.42887,
+    "rsi14": 42.66,
+    "beta": 0.687,
+    "prec": 85.29,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Alibaba Group Holding Limited",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 6899359
    }
   },
-  "aggiornate": "2026-12-28T16:38+01:00"
+  "aggiornate": "2026-12-28T16:43+01:00"
  },
  "profili": {
   "data_rif": "2026-12-24",
