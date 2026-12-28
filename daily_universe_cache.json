@@ -10113,19 +10113,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 9188109
    },
-   "AVAV": {
-    "val20": 226757558,
-    "atr14": 8.09463,
-    "rsi14": 58.45,
-    "beta": 1.973,
-    "prec": 135.39,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "AeroVironment, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1581984
-   },
    "CRCL": {
     "val20": 479813153,
     "atr14": 3.32332,
@@ -10788,9 +10775,48 @@
     "nome": "Tencent Music Entertainment Group",
     "ctrl": "2026-12-28:sera",
     "adv5": 8581292
+   },
+   "HOG": {
+    "val20": 93292275,
+    "atr14": 1.1728,
+    "rsi14": 41.99,
+    "beta": 0.87,
+    "prec": 29.24,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Harley-Davidson, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 2264035
+   },
+   "XNCR": {
+    "val20": 53552231,
+    "atr14": 2.06472,
+    "rsi14": 48.13,
+    "beta": 1.009,
+    "prec": 36.72,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Xencor, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 791215
+   },
+   "GPGI": {
+    "val20": 23411453,
+    "atr14": 0.68459,
+    "rsi14": 63.79,
+    "beta": 1.408,
+    "prec": 17.05,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "GPGI, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1041750
    }
   },
-  "aggiornate": "2026-12-28T18:38+01:00"
+  "aggiornate": "2026-12-28T18:43+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
