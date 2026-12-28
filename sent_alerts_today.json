@@ -60,6 +60,12 @@
     "volume": 7284445,
     "scambi": 268293182,
     "mese": 10.1
+   },
+   "IONQ": {
+    "solito": 8.56,
+    "volume": 31246650,
+    "scambi": 985209218,
+    "mese": 31.8
    }
   },
   "avvisati": {
@@ -71,12 +77,16 @@
     "MSTR": {
      "livello": 5,
      "classe": "normale"
+    },
+    "IONQ": {
+     "livello": 5,
+     "classe": "normale"
     }
    },
    "SHORT": {}
   },
   "ultimo": {
-   "LONG": 1798468686
+   "LONG": 1798469439
   },
   "errori_consecutivi": 0
  },
@@ -138,14 +148,24 @@
    "livello": 5,
    "classe": "normale",
    "ieri": 65.9
+  },
+  {
+   "ora": "15:50",
+   "ts": 1798469439,
+   "tipo": "crollo",
+   "ticker": "IONQ",
+   "lato": "LONG",
+   "livello": 5,
+   "classe": "normale",
+   "ieri": 31.02
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T15:45+01:00",
+ "ultima_scansione": "2026-12-28T15:50+01:00",
  "cambio": {
-  "valore": 1.0679197311401367,
-  "ts": 1798469100,
+  "valore": 1.0673497915267944,
+  "ts": 1798469400,
   "fonte": "Yahoo"
  }
 }
