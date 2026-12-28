@@ -9905,19 +9905,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 28195089
    },
-   "AVAH": {
-    "val20": 25196723,
-    "atr14": 0.49018,
-    "rsi14": 56.7,
-    "beta": 0.515,
-    "prec": 13.04,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Aveanna Healthcare Holdings Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1380053
-   },
    "FIGS": {
     "val20": 66485023,
     "atr14": 0.99288,
@@ -10490,19 +10477,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 427612
    },
-   "MXL": {
-    "val20": 75520497,
-    "atr14": 4.63733,
-    "rsi14": 46.46,
-    "beta": 4.361,
-    "prec": 47.25,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MaxLinear, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1263732
-   },
    "CHWY": {
     "val20": 298319393,
     "atr14": 1.25756,
@@ -10554,19 +10528,6 @@
     "nome": "Definium Therapeutics, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 1336603
-   },
-   "PVLA": {
-    "val20": 39110205,
-    "atr14": 8.64543,
-    "rsi14": 53.56,
-    "beta": 0.923,
-    "prec": 167.53999,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Palvella Therapeutics, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 186008
    },
    "PLSE": {
     "val20": 17877454,
@@ -10633,19 +10594,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 10891954
    },
-   "VSAT": {
-    "val20": 203892887,
-    "atr14": 4.51773,
-    "rsi14": 40.54,
-    "beta": 2.173,
-    "prec": 60.96,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Viasat, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1831017
-   },
    "VKTX": {
     "val20": 203792003,
     "atr14": 2.61976,
@@ -10658,19 +10606,6 @@
     "nome": "Viking Therapeutics, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 5552609
-   },
-   "CRDO": {
-    "val20": 874967892,
-    "atr14": 9.8434,
-    "rsi14": 42.39,
-    "beta": 4.066,
-    "prec": 94.15,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Credo Technology Group Holding Ltd",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 7159648
    },
    "CNH": {
     "val20": 158019421,
@@ -10828,19 +10763,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1299088
    },
-   "LIF": {
-    "val20": 28826428,
-    "atr14": 2.05036,
-    "rsi14": 54.11,
-    "beta": 1.544,
-    "prec": 41.14,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Life360, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 584861
-   },
    "BIRK": {
     "val20": 111203249,
     "atr14": 1.54952,
@@ -10853,32 +10775,6 @@
     "nome": "Birkenstock Holding plc",
     "ctrl": "2026-12-28:sera",
     "adv5": 3784763
-   },
-   "ENS": {
-    "val20": 74011858,
-    "atr14": 4.64199,
-    "rsi14": 44.44,
-    "beta": 1.529,
-    "prec": 132.96001,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "EnerSys",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 383138
-   },
-   "HUT": {
-    "val20": 260445584,
-    "atr14": 5.40106,
-    "rsi14": 49.83,
-    "beta": 2.891,
-    "prec": 58.9,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Hut 8 Corp.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 3839163
    },
    "GRND": {
     "val20": 30787454,
@@ -10958,34 +10854,86 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1294027
    },
-   "SEPN": {
-    "val20": 16956154,
-    "atr14": 2.49081,
-    "rsi14": 68.92,
-    "beta": 0.853,
-    "prec": 55.0,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Septerna, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 231105
-   },
-   "KYIV": {
-    "val20": 4223408,
-    "atr14": 0.40456,
-    "rsi14": 59.94,
-    "beta": 1.32,
-    "prec": 12.51,
+   "BSP": {
+    "val20": 157882477,
+    "atr14": 2.65806,
+    "rsi14": 48.34,
+    "beta": 0.886,
+    "prec": 41.3,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Kyivstar Group Ltd.",
+    "nome": "Bending Spoons S.p.A.",
     "ctrl": "2026-12-28:sera",
-    "adv5": 315641
+    "adv5": 3440103
+   },
+   "LYCA": {
+    "val20": 28391972,
+    "atr14": 3.87376,
+    "rsi14": 64.79,
+    "beta": -0.055,
+    "prec": 46.81,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Lycia Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 383024
+   },
+   "BBIO": {
+    "val20": 207855375,
+    "atr14": 2.47382,
+    "rsi14": 58.52,
+    "beta": 0.531,
+    "prec": 89.45,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "BridgeBio Pharma, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1797904
+   },
+   "LQDA": {
+    "val20": 95735187,
+    "atr14": 3.01552,
+    "rsi14": 62.24,
+    "beta": 0.432,
+    "prec": 65.15,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Liquidia Corporation",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1113121
+   },
+   "OSW": {
+    "val20": 29002978,
+    "atr14": 0.89927,
+    "rsi14": 44.41,
+    "beta": 0.667,
+    "prec": 30.34,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "OneSpaWorld Holdings Limited",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 637449
+   },
+   "COCO": {
+    "val20": 76100909,
+    "atr14": 3.6011,
+    "rsi14": 45.07,
+    "beta": 0.41,
+    "prec": 56.49,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "The Vita Coco Company, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1126595
    }
   },
-  "aggiornate": "2026-12-28T20:02+01:00"
+  "aggiornate": "2026-12-28T20:34+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
