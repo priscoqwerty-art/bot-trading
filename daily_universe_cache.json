@@ -9892,19 +9892,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 14094562
    },
-   "TRMD": {
-    "val20": 30469192,
-    "atr14": 1.18843,
-    "rsi14": 59.79,
-    "beta": 0.627,
-    "prec": 38.14,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "TORM plc",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 796138
-   },
    "BRVE": {
     "val20": 22823485,
     "atr14": 3.07396,
@@ -10399,19 +10386,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 2198968
    },
-   "SEZL": {
-    "val20": 78892018,
-    "atr14": 10.60218,
-    "rsi14": 49.33,
-    "beta": 1.055,
-    "prec": 146.73,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Sezzle Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 428061
-   },
    "VEON": {
     "val20": 9550460,
     "atr14": 3.50637,
@@ -10711,19 +10685,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 275574
    },
-   "ZLAB": {
-    "val20": 14473002,
-    "atr14": 1.16087,
-    "rsi14": 54.66,
-    "beta": 1.063,
-    "prec": 24.8,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Zai Lab Limited",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 547311
-   },
    "GLXY": {
     "val20": 97151300,
     "atr14": 1.14104,
@@ -10737,34 +10698,73 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 7988043
    },
-   "LQDA": {
-    "val20": 95735187,
-    "atr14": 3.01552,
-    "rsi14": 62.24,
-    "beta": 0.432,
-    "prec": 65.15,
+   "HL": {
+    "val20": 479307089,
+    "atr14": 0.55294,
+    "rsi14": 42.26,
+    "beta": 1.904,
+    "prec": 11.69,
     "data_prec": "2026-12-24",
     "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Liquidia Corporation",
+    "borsa": "NYSE",
+    "nome": "Hecla Mining Company",
     "ctrl": "2026-12-28:giorno",
-    "adv5": 1113121
+    "adv5": 36899975
    },
-   "KTOS": {
-    "val20": 113205327,
-    "atr14": 1.60793,
-    "rsi14": 52.14,
-    "beta": 1.588,
-    "prec": 33.61,
+   "CHWY": {
+    "val20": 298319393,
+    "atr14": 1.25756,
+    "rsi14": 63.49,
+    "beta": 0.517,
+    "prec": 26.86,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Chewy, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 10102620
+   },
+   "CSQR": {
+    "val20": 21338682,
+    "atr14": 0.92232,
+    "rsi14": 61.53,
+    "beta": 1.743,
+    "prec": 17.61,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Csquare, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 983246
+   },
+   "FRVO": {
+    "val20": 126812408,
+    "atr14": 1.27237,
+    "rsi14": 65.53,
+    "beta": 3.215,
+    "prec": 17.28,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Kratos Defense & Security Solutions, Inc.",
+    "nome": "Fervo Energy Company",
     "ctrl": "2026-12-28:giorno",
-    "adv5": 2721245
+    "adv5": 7293544
+   },
+   "BVN": {
+    "val20": 26423920,
+    "atr14": 0.90119,
+    "rsi14": 42.89,
+    "beta": 1.502,
+    "prec": 21.12,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Compañía de Minas Buenaventura S.A.A.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 891041
    }
   },
-  "aggiornate": "2026-12-28T17:51+01:00"
+  "aggiornate": "2026-12-28T17:56+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
