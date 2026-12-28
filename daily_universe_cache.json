@@ -9879,19 +9879,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 547311
    },
-   "LYFT": {
-    "val20": 176329942,
-    "atr14": 0.70101,
-    "rsi14": 53.79,
-    "beta": 0.824,
-    "prec": 16.22,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Lyft, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 9484493
-   },
    "ASTS": {
     "val20": 464415526,
     "atr14": 2.93392,
@@ -10009,32 +9996,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 2453711
    },
-   "BVN": {
-    "val20": 26423920,
-    "atr14": 0.90119,
-    "rsi14": 42.89,
-    "beta": 1.502,
-    "prec": 21.12,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Compañía de Minas Buenaventura S.A.A.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 890625
-   },
-   "FIGR": {
-    "val20": 143964527,
-    "atr14": 1.80587,
-    "rsi14": 53.7,
-    "beta": 2.152,
-    "prec": 26.9,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Figure Technology Solutions, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 4219958
-   },
    "HMY": {
     "val20": 53369895,
     "atr14": 0.57049,
@@ -10061,19 +10022,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 10672228
    },
-   "BABA": {
-    "val20": 714732499,
-    "atr14": 2.42887,
-    "rsi14": 42.66,
-    "beta": 0.687,
-    "prec": 85.29,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Alibaba Group Holding Limited",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 6899359
-   },
    "EGO": {
     "val20": 61954504,
     "atr14": 1.34772,
@@ -10086,19 +10034,6 @@
     "nome": "Eldorado Gold Corporation",
     "ctrl": "2026-12-28:giorno",
     "adv5": 1700347
-   },
-   "AYA": {
-    "val20": 22451486,
-    "atr14": 1.20819,
-    "rsi14": 49.36,
-    "beta": 2.242,
-    "prec": 22.43,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Aya Gold & Silver Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 805738
    },
    "PENG": {
     "val20": 78537564,
@@ -10152,19 +10087,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 108421
    },
-   "CELH": {
-    "val20": 233491876,
-    "atr14": 1.84457,
-    "rsi14": 53.88,
-    "beta": 0.882,
-    "prec": 34.38,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Celsius Holdings, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 5850550
-   },
    "BB": {
     "val20": 201564357,
     "atr14": 0.6986,
@@ -10204,19 +10126,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 824211
    },
-   "AAOI": {
-    "val20": 334979896,
-    "atr14": 3.99744,
-    "rsi14": 36.65,
-    "beta": 4.521,
-    "prec": 32.19,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Applied Optoelectronics, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 7928482
-   },
    "ORA": {
     "val20": 108741832,
     "atr14": 3.02528,
@@ -10243,19 +10152,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 258968
    },
-   "JBS": {
-    "val20": 152304577,
-    "atr14": 0.51053,
-    "rsi14": 61.63,
-    "beta": -0.11,
-    "prec": 13.84,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "JBS N.V.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 8059437
-   },
    "TSEM": {
     "val20": 283019155,
     "atr14": 11.03034,
@@ -10268,19 +10164,6 @@
     "nome": "Tower Semiconductor Ltd.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 1667218
-   },
-   "CDE": {
-    "val20": 447616759,
-    "atr14": 0.62651,
-    "rsi14": 44.8,
-    "beta": 1.968,
-    "prec": 12.45,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Coeur Mining, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 30486815
    },
    "SKM": {
     "val20": 45722364,
@@ -10295,21 +10178,229 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 1299088
    },
-   "IAG": {
-    "val20": 83958181,
-    "atr14": 0.73671,
-    "rsi14": 51.81,
-    "beta": 1.578,
-    "prec": 17.47,
+   "ASO": {
+    "val20": 120032359,
+    "atr14": 2.54799,
+    "rsi14": 37.44,
+    "beta": 0.486,
+    "prec": 56.91,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Academy Sports and Outdoors, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1583482
+   },
+   "YOU": {
+    "val20": 103568477,
+    "atr14": 3.17808,
+    "rsi14": 51.43,
+    "beta": 0.534,
+    "prec": 54.55,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NYSE",
-    "nome": "IAMGOLD Corporation",
+    "nome": "Clear Secure, Inc.",
     "ctrl": "2026-12-28:giorno",
-    "adv5": 4131294
+    "adv5": 1326963
+   },
+   "SIG": {
+    "val20": 119841554,
+    "atr14": 4.62735,
+    "rsi14": 38.27,
+    "beta": 0.732,
+    "prec": 96.73,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Signet Jewelers Limited",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 964321
+   },
+   "SRRK": {
+    "val20": 86182419,
+    "atr14": 2.04316,
+    "rsi14": 36.85,
+    "beta": 0.673,
+    "prec": 44.61,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Scholar Rock Holding Corporation",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1222942
+   },
+   "TXRH": {
+    "val20": 164027095,
+    "atr14": 5.23416,
+    "rsi14": 42.06,
+    "beta": 0.404,
+    "prec": 177.99001,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Texas Roadhouse, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 649019
+   },
+   "KTB": {
+    "val20": 61411865,
+    "atr14": 2.78276,
+    "rsi14": 34.45,
+    "beta": 0.755,
+    "prec": 70.51,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Kontoor Brands, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 629211
+   },
+   "LMND": {
+    "val20": 50396296,
+    "atr14": 2.14583,
+    "rsi14": 57.74,
+    "beta": 1.96,
+    "prec": 43.35,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Lemonade, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1003756
+   },
+   "LEGN": {
+    "val20": 69780202,
+    "atr14": 1.46068,
+    "rsi14": 45.45,
+    "beta": 1.258,
+    "prec": 16.88,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Legend Biotech Corporation",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 3262526
+   },
+   "SOFI": {
+    "val20": 679488481,
+    "atr14": 0.58526,
+    "rsi14": 49.52,
+    "beta": 2.127,
+    "prec": 13.36,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "SoFi Technologies, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 49976452
+   },
+   "AAL": {
+    "val20": 651778726,
+    "atr14": 0.47854,
+    "rsi14": 48.81,
+    "beta": 1.493,
+    "prec": 12.32,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "American Airlines Group Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 51149610
+   },
+   "WULF": {
+    "val20": 494646414,
+    "atr14": 1.07978,
+    "rsi14": 49.02,
+    "beta": 3.33,
+    "prec": 10.68,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "TeraWulf Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 44006574
+   },
+   "APLD": {
+    "val20": 342780833,
+    "atr14": 1.3044,
+    "rsi14": 43.74,
+    "beta": 4.083,
+    "prec": 11.76,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Applied Digital Corporation",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 25255000
+   },
+   "DOCN": {
+    "val20": 163452159,
+    "atr14": 5.82529,
+    "rsi14": 51.13,
+    "beta": 3.363,
+    "prec": 82.82,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "DigitalOcean Holdings, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1583203
+   },
+   "SA": {
+    "val20": 17977844,
+    "atr14": 1.55511,
+    "rsi14": 55.54,
+    "beta": 2.434,
+    "prec": 23.88,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Seabridge Gold Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 716686
+   },
+   "FSLY": {
+    "val20": 78399559,
+    "atr14": 1.35807,
+    "rsi14": 54.87,
+    "beta": 2.805,
+    "prec": 20.34,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Fastly, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 3321082
+   },
+   "XP": {
+    "val20": 124520992,
+    "atr14": 0.70974,
+    "rsi14": 56.28,
+    "beta": 1.373,
+    "prec": 16.78,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "XP Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 5439239
+   },
+   "CRK": {
+    "val20": 28740670,
+    "atr14": 0.5616,
+    "rsi14": 40.19,
+    "beta": 0.474,
+    "prec": 10.75,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Comstock Resources, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 2198968
    }
   },
-  "aggiornate": "2026-12-28T16:01+01:00"
+  "aggiornate": "2026-12-28T16:33+01:00"
  },
  "profili": {
   "data_rif": "2026-12-24",
