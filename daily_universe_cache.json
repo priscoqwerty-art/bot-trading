@@ -10827,6 +10827,13 @@
     "utile": 570000000.0,
     "periodo": "2026-09-30",
     "tipo": "trimestre"
+   },
+   "HAG.DE": {
+    "ricavi": 17.766497461928935,
+    "utili": 341.66666666666663,
+    "utile": 53000000.0,
+    "periodo": "2026-09-30",
+    "tipo": "trimestre"
    }
   },
   "analisti": {
