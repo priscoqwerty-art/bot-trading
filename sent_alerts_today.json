@@ -60,36 +60,36 @@
  },
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "17:00",
-   "ORO": "17:00"
+   "INDICI USA": "17:30",
+   "ORO": "17:30"
   },
   "previsioni": {
    "ES=F": {
-    "atteso": 0.0059,
-    "sigma": 1.3451,
-    "prezzo": 7459.25,
-    "ts": 1798473000,
-    "oggi": 0.1242,
-    "ora": 0.1242,
-    "sma50": -0.8933
+    "atteso": 0.0081,
+    "sigma": 1.3448,
+    "prezzo": 7456.5,
+    "ts": 1798474800,
+    "oggi": 0.094,
+    "ora": -0.1339,
+    "sma50": -0.8931
    },
    "NQ=F": {
     "atteso": 0.0095,
-    "sigma": 1.9583,
-    "prezzo": 28043.0,
-    "ts": 1798473000,
-    "oggi": 0.4783,
-    "ora": 0.2171,
-    "sma50": -0.0064
+    "sigma": 1.9573,
+    "prezzo": 28017.0,
+    "ts": 1798474800,
+    "oggi": 0.3852,
+    "ora": -0.3016,
+    "sma50": -0.0093
    },
    "GC=F": {
     "atteso": -0.017,
-    "sigma": 1.5888,
-    "prezzo": 3601.8999,
-    "ts": 1798473000,
-    "oggi": -0.1552,
-    "ora": 0.1251,
-    "sma50": -6.6186
+    "sigma": 1.5878,
+    "prezzo": 3606.3,
+    "ts": 1798474800,
+    "oggi": -0.0333,
+    "ora": 0.0194,
+    "sma50": -6.6181
    }
   },
   "aperte": {},
@@ -145,6 +145,12 @@
     "volume": 10241670,
     "scambi": 1211539814,
     "mese": 46.4
+   },
+   "NBIS": {
+    "solito": 8.02,
+    "volume": 21563590,
+    "scambi": 2089154917,
+    "mese": 12.0
    }
   },
   "avvisati": {
@@ -176,12 +182,16 @@
     "ASTS": {
      "livello": 5,
      "classe": "normale"
+    },
+    "NBIS": {
+     "livello": 5,
+     "classe": "normale"
     }
    },
    "SHORT": {}
   },
   "ultimo": {
-   "LONG": 1798474477
+   "LONG": 1798475428
   },
   "errori_consecutivi": 0
  },
@@ -344,14 +354,24 @@
    "livello": 10,
    "classe": "normale",
    "ieri": 131.31
+  },
+  {
+   "ora": "17:30",
+   "ts": 1798475428,
+   "tipo": "crollo",
+   "ticker": "NBIS",
+   "lato": "LONG",
+   "livello": 5,
+   "classe": "normale",
+   "ieri": 95.17
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T17:25+01:00",
+ "ultima_scansione": "2026-12-28T17:30+01:00",
  "cambio": {
-  "valore": 1.0676915645599365,
-  "ts": 1798475100,
+  "valore": 1.0678056478500366,
+  "ts": 1798475400,
   "fonte": "Yahoo"
  }
 }
