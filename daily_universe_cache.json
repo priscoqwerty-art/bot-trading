@@ -9645,19 +9645,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 69267886
    },
-   "MTZ": {
-    "val20": 276588673,
-    "atr14": 10.27999,
-    "rsi14": 56.66,
-    "beta": 1.977,
-    "prec": 190.03999,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "MasTec, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1190407
-   },
    "IQMX": {
     "val20": 17892220,
     "atr14": 1.13724,
@@ -10061,19 +10048,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 2914234
    },
-   "TME": {
-    "val20": 105499801,
-    "atr14": 0.32513,
-    "rsi14": 62.36,
-    "beta": 0.172,
-    "prec": 10.6,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Tencent Music Entertainment Group",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 8585353
-   },
    "PL": {
     "val20": 152842158,
     "atr14": 0.91064,
@@ -10099,19 +10073,6 @@
     "nome": "Alibaba Group Holding Limited",
     "ctrl": "2026-12-28:giorno",
     "adv5": 6899359
-   },
-   "FIG": {
-    "val20": 182115960,
-    "atr14": 0.85786,
-    "rsi14": 29.34,
-    "beta": 1.583,
-    "prec": 14.13,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Figma, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 9758627
    },
    "EGO": {
     "val20": 61954504,
@@ -10152,19 +10113,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 1367419
    },
-   "BEAM": {
-    "val20": 48097865,
-    "atr14": 1.47749,
-    "rsi14": 48.47,
-    "beta": 1.816,
-    "prec": 26.08,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Beam Therapeutics Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1363791
-   },
    "OLLI": {
     "val20": 162850963,
     "atr14": 3.96466,
@@ -10190,19 +10138,6 @@
     "nome": "The Campbell's Company",
     "ctrl": "2026-12-28:giorno",
     "adv5": 8147231
-   },
-   "AEO": {
-    "val20": 102506824,
-    "atr14": 0.84757,
-    "rsi14": 41.21,
-    "beta": 1.063,
-    "prec": 19.06,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "American Eagle Outfitters, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 6863090
    },
    "MAAS": {
     "val20": 2013950,
@@ -10230,47 +10165,151 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 5850550
    },
-   "SOFI": {
-    "val20": 679488481,
-    "atr14": 0.58526,
-    "rsi14": 49.52,
-    "beta": 2.127,
-    "prec": 13.36,
+   "BB": {
+    "val20": 201564357,
+    "atr14": 0.6986,
+    "rsi14": 72.4,
+    "beta": 2.067,
+    "prec": 13.06,
     "data_prec": "2026-12-24",
     "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "SoFi Technologies, Inc.",
+    "borsa": "NYSE",
+    "nome": "BlackBerry Limited",
     "ctrl": "2026-12-28:giorno",
-    "adv5": 49976452
+    "adv5": 16372202
    },
-   "LEGN": {
-    "val20": 69780202,
-    "atr14": 1.46068,
-    "rsi14": 45.45,
-    "beta": 1.258,
-    "prec": 16.88,
+   "LSCC": {
+    "val20": 809956016,
+    "atr14": 10.88847,
+    "rsi14": 74.7,
+    "beta": 2.781,
+    "prec": 185.39999,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Legend Biotech Corporation",
+    "nome": "Lattice Semiconductor Corporation",
     "ctrl": "2026-12-28:giorno",
-    "adv5": 3262526
+    "adv5": 4541094
    },
-   "TEM": {
-    "val20": 291082493,
-    "atr14": 4.60246,
-    "rsi14": 54.23,
-    "beta": 2.548,
-    "prec": 66.57,
+   "MTSI": {
+    "val20": 311343460,
+    "atr14": 17.25505,
+    "rsi14": 51.71,
+    "beta": 3.321,
+    "prec": 245.41,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Tempus AI, Inc.",
+    "nome": "MACOM Technology Solutions Holdings, Inc.",
     "ctrl": "2026-12-28:giorno",
-    "adv5": 4016197
+    "adv5": 824211
+   },
+   "AAOI": {
+    "val20": 334979896,
+    "atr14": 3.99744,
+    "rsi14": 36.65,
+    "beta": 4.521,
+    "prec": 32.19,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Applied Optoelectronics, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 7928482
+   },
+   "ORA": {
+    "val20": 108741832,
+    "atr14": 3.02528,
+    "rsi14": 52.35,
+    "beta": 0.863,
+    "prec": 88.97,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Ormat Technologies, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1049217
+   },
+   "JOYY": {
+    "val20": 27836851,
+    "atr14": 2.27278,
+    "rsi14": 65.99,
+    "beta": 0.371,
+    "prec": 86.96,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "JOYY Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 258968
+   },
+   "JBS": {
+    "val20": 152304577,
+    "atr14": 0.51053,
+    "rsi14": 61.63,
+    "beta": -0.11,
+    "prec": 13.84,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "JBS N.V.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 8059437
+   },
+   "TSEM": {
+    "val20": 283019155,
+    "atr14": 11.03034,
+    "rsi14": 46.63,
+    "beta": 3.499,
+    "prec": 133.07001,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Tower Semiconductor Ltd.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1667218
+   },
+   "CDE": {
+    "val20": 447616759,
+    "atr14": 0.62651,
+    "rsi14": 44.8,
+    "beta": 1.968,
+    "prec": 12.45,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Coeur Mining, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 30486815
+   },
+   "SKM": {
+    "val20": 45722364,
+    "atr14": 0.9705,
+    "rsi14": 54.88,
+    "beta": 1.491,
+    "prec": 31.08,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "SK Telecom Co., Ltd.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1299088
+   },
+   "IAG": {
+    "val20": 83958181,
+    "atr14": 0.73671,
+    "rsi14": 51.81,
+    "beta": 1.578,
+    "prec": 17.47,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "IAMGOLD Corporation",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 4131294
    }
   },
-  "aggiornate": "2026-12-28T15:55+01:00"
+  "aggiornate": "2026-12-28T16:01+01:00"
  },
  "profili": {
   "data_rif": "2026-12-24",
