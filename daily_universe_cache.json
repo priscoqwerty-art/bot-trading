@@ -11167,7 +11167,9 @@
   "PUIG.MC": "Consumer Defensive|Household & Personal Products",
   "BOOT": "Consumer Cyclical|Apparel Retail",
   "SHAK": "Consumer Cyclical|Restaurants",
-  "ANF": "Consumer Cyclical|Apparel Retail"
+  "ANF": "Consumer Cyclical|Apparel Retail",
+  "KSS": "Consumer Cyclical|Department Stores",
+  "IREN": "Financial Services|Capital Markets"
  },
  "conti": {
   "data": "2026-12-28",
