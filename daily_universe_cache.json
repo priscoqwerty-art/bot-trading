@@ -7560,7 +7560,7 @@
     "adv5": 2505102
    },
    "TECH": {
-    "ctrl": "2026-12-28:giorno"
+    "ctrl": "2026-12-28:sera"
    },
    "GL": {
     "val20": 105445563,
@@ -7654,7 +7654,7 @@
     "adv5": 2860574
    },
    "AES": {
-    "ctrl": "2026-12-28:giorno"
+    "ctrl": "2026-12-28:sera"
    },
    "UHS": {
     "val20": 130274318,
@@ -10594,19 +10594,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 5439239
    },
-   "TSEM": {
-    "val20": 283019155,
-    "atr14": 11.03034,
-    "rsi14": 46.63,
-    "beta": 3.499,
-    "prec": 133.07001,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Tower Semiconductor Ltd.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1667218
-   },
    "SKM": {
     "val20": 45722364,
     "atr14": 0.9705,
@@ -10750,21 +10737,60 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 7293544
    },
-   "BVN": {
-    "val20": 26423920,
-    "atr14": 0.90119,
-    "rsi14": 42.89,
-    "beta": 1.502,
-    "prec": 21.12,
+   "AGX": {
+    "val20": 94719562,
+    "atr14": 18.82785,
+    "rsi14": 65.4,
+    "beta": 2.244,
+    "prec": 380.17999,
     "data_prec": "2026-12-24",
     "valuta": "USD",
     "borsa": "NYSE",
-    "nome": "Compañía de Minas Buenaventura S.A.A.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 891041
+    "nome": "Argan, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 234020
+   },
+   "QXO": {
+    "val20": 175279259,
+    "atr14": 0.63409,
+    "rsi14": 45.21,
+    "beta": 2.273,
+    "prec": 10.81,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "QXO, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 13618371
+   },
+   "RDNT": {
+    "val20": 63317855,
+    "atr14": 2.92747,
+    "rsi14": 36.42,
+    "beta": 0.746,
+    "prec": 62.95,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "RadNet, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 597658
+   },
+   "VKTX": {
+    "val20": 203792003,
+    "atr14": 2.61976,
+    "rsi14": 41.67,
+    "beta": 0.932,
+    "prec": 28.77,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Viking Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 5552603
    }
   },
-  "aggiornate": "2026-12-28T17:56+01:00"
+  "aggiornate": "2026-12-28T18:01+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
