@@ -60,36 +60,36 @@
  },
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "18:30",
-   "ORO": "18:30"
+   "INDICI USA": "19:00",
+   "ORO": "19:00"
   },
   "previsioni": {
    "ES=F": {
-    "atteso": 0.0081,
-    "sigma": 1.3448,
-    "prezzo": 7468.75,
-    "ts": 1798478400,
-    "oggi": 0.2584,
-    "ora": 0.1643,
-    "sma50": -0.8931
+    "atteso": 0.0059,
+    "sigma": 1.3451,
+    "prezzo": 7468.0,
+    "ts": 1798480200,
+    "oggi": 0.2416,
+    "ora": 0.0134,
+    "sma50": -0.8933
    },
    "NQ=F": {
     "atteso": 0.0095,
-    "sigma": 1.9573,
-    "prezzo": 28085.5,
-    "ts": 1798478400,
-    "oggi": 0.6306,
-    "ora": 0.2445,
-    "sma50": -0.0093
+    "sigma": 1.9583,
+    "prezzo": 28067.5,
+    "ts": 1798480200,
+    "oggi": 0.5661,
+    "ora": -0.0436,
+    "sma50": -0.0064
    },
    "GC=F": {
     "atteso": -0.017,
-    "sigma": 1.5878,
-    "prezzo": 3601.8,
-    "ts": 1798478400,
-    "oggi": -0.158,
-    "ora": -0.1248,
-    "sma50": -6.6181
+    "sigma": 1.5888,
+    "prezzo": 3602.3999,
+    "ts": 1798480200,
+    "oggi": -0.1414,
+    "ora": -0.0777,
+    "sma50": -6.6186
    }
   },
   "aperte": {},
@@ -198,7 +198,8 @@
  "quadri": {
   "10:30": "10:34",
   "13:30": "13:33",
-  "16:15": "16:17"
+  "16:15": "16:17",
+  "19:00": "19:04"
  },
  "idee": {
   "BC.MI LONG": {
@@ -248,6 +249,18 @@
    "mercato": "US",
    "prezzo": 17.65,
    "stop": 18.38902
+  },
+  "WRBY SHORT": {
+   "ts": 1798481079,
+   "mercato": "US",
+   "prezzo": 17.66,
+   "stop": 19.17721
+  },
+  "STZ SHORT": {
+   "ts": 1798481079,
+   "mercato": "US",
+   "prezzo": 130.44,
+   "stop": 133.82506
   }
  },
  "promemoria": {},
@@ -364,14 +377,19 @@
    "livello": 5,
    "classe": "normale",
    "ieri": 95.17
+  },
+  {
+   "ora": "19:04",
+   "tipo": "quadro",
+   "fascia": "19:00"
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T18:59+01:00",
+ "ultima_scansione": "2026-12-28T19:04+01:00",
  "cambio": {
-  "valore": 1.067121982574463,
-  "ts": 1798480763,
+  "valore": 1.067008137702942,
+  "ts": 1798481079,
   "fonte": "Yahoo"
  }
 }

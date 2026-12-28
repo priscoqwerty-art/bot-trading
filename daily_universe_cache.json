@@ -9788,19 +9788,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 50005595
    },
-   "TXRH": {
-    "val20": 164027095,
-    "atr14": 5.23416,
-    "rsi14": 42.06,
-    "beta": 0.404,
-    "prec": 177.99001,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Texas Roadhouse, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 645014
-   },
    "RGTI": {
     "val20": 256852398,
     "atr14": 1.05043,
@@ -10672,19 +10659,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 4140433
    },
-   "ZLAB": {
-    "val20": 14473002,
-    "atr14": 1.16087,
-    "rsi14": 54.66,
-    "beta": 1.063,
-    "prec": 24.8,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Zai Lab Limited",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 547456
-   },
    "COCO": {
     "val20": 76100909,
     "atr14": 3.6011,
@@ -10710,19 +10684,6 @@
     "nome": "Harmony Gold Mining Company Limited",
     "ctrl": "2026-12-28:sera",
     "adv5": 2916641
-   },
-   "XNCR": {
-    "val20": 53552231,
-    "atr14": 2.06472,
-    "rsi14": 48.13,
-    "beta": 1.009,
-    "prec": 36.72,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Xencor, Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 791215
    },
    "FUTU": {
     "val20": 97123798,
@@ -10802,19 +10763,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 2256544
    },
-   "AVAH": {
-    "val20": 25196723,
-    "atr14": 0.49018,
-    "rsi14": 56.7,
-    "beta": 0.515,
-    "prec": 13.04,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Aveanna Healthcare Holdings Inc.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1380053
-   },
    "PLSE": {
     "val20": 17877454,
     "atr14": 2.93081,
@@ -10853,9 +10801,87 @@
     "nome": "Five Below, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 1338313
+   },
+   "CPB": {
+    "val20": 141743594,
+    "atr14": 0.72556,
+    "rsi14": 40.77,
+    "beta": -0.365,
+    "prec": 20.61,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "The Campbell's Company",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 8147231
+   },
+   "TEO": {
+    "val20": 3560273,
+    "atr14": 0.44769,
+    "rsi14": 72.94,
+    "beta": 0.658,
+    "prec": 12.27,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Telecom Argentina S.A.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 293370
+   },
+   "VERA": {
+    "val20": 43595754,
+    "atr14": 1.73676,
+    "rsi14": 46.88,
+    "beta": 1.231,
+    "prec": 29.52,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Vera Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1010384
+   },
+   "LYCA": {
+    "val20": 28391972,
+    "atr14": 3.87376,
+    "rsi14": 64.79,
+    "beta": -0.055,
+    "prec": 46.81,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Lycia Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 383024
+   },
+   "LIF": {
+    "val20": 28826428,
+    "atr14": 2.05036,
+    "rsi14": 54.11,
+    "beta": 1.544,
+    "prec": 41.14,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Life360, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 584861
+   },
+   "VIAV": {
+    "val20": 136657955,
+    "atr14": 2.20374,
+    "rsi14": 52.25,
+    "beta": 2.946,
+    "prec": 33.46,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Viavi Solutions Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 3366741
    }
   },
-  "aggiornate": "2026-12-28T18:59+01:00"
+  "aggiornate": "2026-12-28T19:04+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
