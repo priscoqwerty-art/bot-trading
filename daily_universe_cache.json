@@ -10750,19 +10750,6 @@
     "ctrl": "2026-12-28:sera",
     "adv5": 1231610
    },
-   "SKM": {
-    "val20": 45722364,
-    "atr14": 0.9705,
-    "rsi14": 54.88,
-    "beta": 1.491,
-    "prec": 31.08,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "SK Telecom Co., Ltd.",
-    "ctrl": "2026-12-28:sera",
-    "adv5": 1299088
-   },
    "BIRK": {
     "val20": 111203249,
     "atr14": 1.54952,
@@ -10931,9 +10918,74 @@
     "nome": "The Vita Coco Company, Inc.",
     "ctrl": "2026-12-28:sera",
     "adv5": 1126595
+   },
+   "PVLA": {
+    "val20": 39110205,
+    "atr14": 8.64543,
+    "rsi14": 53.56,
+    "beta": 0.923,
+    "prec": 167.53999,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Palvella Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 186008
+   },
+   "KYIV": {
+    "val20": 4223408,
+    "atr14": 0.40456,
+    "rsi14": 59.94,
+    "beta": 1.32,
+    "prec": 12.51,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Kyivstar Group Ltd.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 315660
+   },
+   "SYRE": {
+    "val20": 105497888,
+    "atr14": 4.75617,
+    "rsi14": 54.81,
+    "beta": 1.015,
+    "prec": 105.72,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Spyre Therapeutics, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 702032
+   },
+   "CRCT": {
+    "val20": 13280739,
+    "atr14": 0.42707,
+    "rsi14": 71.82,
+    "beta": 0.817,
+    "prec": 10.6,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Cricut, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 1192354
+   },
+   "LFST": {
+    "val20": 138131545,
+    "atr14": 0.58075,
+    "rsi14": 56.27,
+    "beta": 0.485,
+    "prec": 14.85,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "LifeStance Health Group, Inc.",
+    "ctrl": "2026-12-28:sera",
+    "adv5": 7513421
    }
   },
-  "aggiornate": "2026-12-28T20:34+01:00"
+  "aggiornate": "2026-12-28T20:39+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
