@@ -9788,19 +9788,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 3235836
    },
-   "URBN": {
-    "val20": 119514856,
-    "atr14": 2.67212,
-    "rsi14": 34.2,
-    "beta": 0.606,
-    "prec": 67.35,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Urban Outfitters, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1379984
-   },
    "IQMX": {
     "val20": 17892220,
     "atr14": 1.13724,
@@ -10399,19 +10386,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 4016197
    },
-   "GDS": {
-    "val20": 38501931,
-    "atr14": 1.04829,
-    "rsi14": 41.75,
-    "beta": 2.431,
-    "prec": 13.46,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "GDS Holdings Limited",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 2453711
-   },
    "CDE": {
     "val20": 447616759,
     "atr14": 0.62651,
@@ -10490,19 +10464,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 3552601
    },
-   "AVAV": {
-    "val20": 226757558,
-    "atr14": 8.09463,
-    "rsi14": 58.45,
-    "beta": 1.973,
-    "prec": 135.39,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "AeroVironment, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1581984
-   },
    "CSQR": {
     "val20": 21338682,
     "atr14": 0.92232,
@@ -10568,19 +10529,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 7569668
    },
-   "BABA": {
-    "val20": 714732499,
-    "atr14": 2.42887,
-    "rsi14": 42.66,
-    "beta": 0.687,
-    "prec": 85.29,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Alibaba Group Holding Limited",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 6899359
-   },
    "ATEX": {
     "val20": 35794728,
     "atr14": 8.23057,
@@ -10594,19 +10542,6 @@
     "ctrl": "2026-12-28:giorno",
     "adv5": 275574
    },
-   "JMKE": {
-    "val20": 47507581,
-    "atr14": 0.82342,
-    "rsi14": 45.48,
-    "beta": 0.919,
-    "prec": 18.18,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Jersey Mike's Subs Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 2214341
-   },
    "GRAL": {
     "val20": 107301475,
     "atr14": 8.16464,
@@ -10619,19 +10554,6 @@
     "nome": "GRAIL, Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 1023829
-   },
-   "MXL": {
-    "val20": 75520497,
-    "atr14": 4.63733,
-    "rsi14": 46.46,
-    "beta": 4.361,
-    "prec": 47.25,
-    "data_prec": "2026-12-24",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MaxLinear, Inc.",
-    "ctrl": "2026-12-28:giorno",
-    "adv5": 1263732
    },
    "NET": {
     "val20": 2111155292,
@@ -10684,9 +10606,87 @@
     "nome": "StepStone Group Inc.",
     "ctrl": "2026-12-28:giorno",
     "adv5": 768470
+   },
+   "CHA": {
+    "val20": 17072915,
+    "atr14": 0.61626,
+    "rsi14": 60.31,
+    "beta": -0.388,
+    "prec": 14.01,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Chagee Holdings Limited",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1074140
+   },
+   "ENLT": {
+    "val20": 12149075,
+    "atr14": 2.86112,
+    "rsi14": 61.57,
+    "beta": 1.537,
+    "prec": 80.78,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Enlight Renewable Energy Ltd",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 131564
+   },
+   "CELH": {
+    "val20": 233491876,
+    "atr14": 1.84457,
+    "rsi14": 53.88,
+    "beta": 0.882,
+    "prec": 34.38,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Celsius Holdings, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 5850550
+   },
+   "GLXY": {
+    "val20": 97151300,
+    "atr14": 1.14104,
+    "rsi14": 46.87,
+    "beta": 3.385,
+    "prec": 10.7,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Galaxy Digital",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 7988043
+   },
+   "CDNA": {
+    "val20": 160823163,
+    "atr14": 5.07533,
+    "rsi14": 50.4,
+    "beta": 1.266,
+    "prec": 82.63,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "CareDx, Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 1352816
+   },
+   "SEZL": {
+    "val20": 78892018,
+    "atr14": 10.60218,
+    "rsi14": 49.33,
+    "beta": 1.055,
+    "prec": 146.73,
+    "data_prec": "2026-12-24",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Sezzle Inc.",
+    "ctrl": "2026-12-28:giorno",
+    "adv5": 428061
    }
   },
-  "aggiornate": "2026-12-28T16:59+01:00"
+  "aggiornate": "2026-12-28T17:04+01:00"
  },
  "profili": {
   "data_rif": "2026-12-24",
