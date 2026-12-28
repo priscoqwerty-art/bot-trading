@@ -5,43 +5,65 @@
  "ombre": {},
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "15:00",
-   "ORO": "15:00"
+   "INDICI USA": "15:30",
+   "ORO": "15:30"
   },
   "previsioni": {
    "ES=F": {
-    "atteso": 0.0078,
-    "sigma": 1.3448,
-    "prezzo": 7455.5,
-    "ts": 1798465800,
-    "oggi": 0.0805,
-    "ora": 0.0973,
-    "sma50": -0.8931
+    "atteso": 0.0041,
+    "sigma": 1.3451,
+    "prezzo": 7461.75,
+    "ts": 1798467600,
+    "oggi": 0.1577,
+    "ora": 0.1409,
+    "sma50": -0.8933
    },
    "NQ=F": {
     "atteso": 0.0051,
-    "sigma": 1.9573,
-    "prezzo": 28030.75,
-    "ts": 1798465800,
-    "oggi": 0.4344,
-    "ora": 0.1975,
-    "sma50": -0.0093
+    "sigma": 1.9583,
+    "prezzo": 28090.5,
+    "ts": 1798467600,
+    "oggi": 0.6485,
+    "ora": 0.2856,
+    "sma50": -0.0064
    },
    "GC=F": {
     "atteso": -0.0248,
-    "sigma": 1.5878,
-    "prezzo": 3600.3999,
-    "ts": 1798465800,
-    "oggi": -0.1968,
-    "ora": -0.1248,
-    "sma50": -6.6181
+    "sigma": 1.5888,
+    "prezzo": 3610.8999,
+    "ts": 1798467600,
+    "oggi": 0.0942,
+    "ora": 0.2499,
+    "sma50": -6.6186
    }
   },
   "aperte": {},
   "chiuse": [],
   "errori_consecutivi": 0
  },
- "crolli": {},
+ "crolli": {
+  "titoli": {
+   "SNDK": {
+    "solito": 8.98,
+    "volume": 109040900,
+    "scambi": 9963119360,
+    "mese": 18.8
+   }
+  },
+  "avvisati": {
+   "LONG": {
+    "SNDK": {
+     "livello": 5,
+     "classe": "normale"
+    }
+   },
+   "SHORT": {}
+  },
+  "ultimo": {
+   "LONG": 1798468493
+  },
+  "errori_consecutivi": 0
+ },
  "quadri": {
   "10:30": "10:34",
   "13:30": "13:33"
@@ -80,14 +102,24 @@
    "ora": "13:33",
    "tipo": "quadro",
    "fascia": "13:30"
+  },
+  {
+   "ora": "15:34",
+   "ts": 1798468493,
+   "tipo": "crollo",
+   "ticker": "SNDK",
+   "lato": "LONG",
+   "livello": 5,
+   "classe": "normale",
+   "ieri": 87.46
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T15:29+01:00",
+ "ultima_scansione": "2026-12-28T15:34+01:00",
  "cambio": {
-  "valore": 1.0676915645599365,
-  "ts": 1798055726,
+  "valore": 1.0678056478500366,
+  "ts": 1798468493,
   "fonte": "Yahoo"
  }
 }
