@@ -83,7 +83,7 @@
   "spento": false,
   "casi": 0,
   "media_pct": 0.0,
-  "aggiornata": "2026-12-23"
+  "aggiornata": "2026-12-28"
  },
  "penalita": {
   "FORZA USA": {
@@ -91,21 +91,21 @@
    "casi": 74,
    "dal_vivo": 0,
    "media_r": 0.072,
-   "aggiornata": "2026-12-23"
+   "aggiornata": "2026-12-28"
   },
   "RIMBALZO FALLITO USA": {
    "punti": 0.0,
    "casi": 40,
    "dal_vivo": 0,
    "media_r": 0.248,
-   "aggiornata": "2026-12-23"
+   "aggiornata": "2026-12-28"
   },
   "CROLLO EUROPA": {
    "punti": 0.0,
    "casi": 3,
    "dal_vivo": 0,
    "media_r": 0.059,
-   "aggiornata": "2026-12-23"
+   "aggiornata": "2026-12-28"
   }
  },
  "regole_spente": [],
