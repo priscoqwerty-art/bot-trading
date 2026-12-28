@@ -115,7 +115,7 @@
      "classe": "normale"
     },
     "CBRS": {
-     "livello": 8,
+     "livello": 10,
      "classe": "normale"
     },
     "ASTS": {
@@ -126,7 +126,7 @@
    "SHORT": {}
   },
   "ultimo": {
-   "LONG": 1798470064
+   "LONG": 1798474477
   },
   "errori_consecutivi": 0
  },
@@ -279,14 +279,24 @@
    "ora": "16:48",
    "tipo": "COMPRA",
    "ticker": "CCL"
+  },
+  {
+   "ora": "17:14",
+   "ts": 1798474477,
+   "tipo": "crollo",
+   "ticker": "CBRS",
+   "lato": "LONG",
+   "livello": 10,
+   "classe": "normale",
+   "ieri": 131.31
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-28T17:09+01:00",
+ "ultima_scansione": "2026-12-28T17:14+01:00",
  "cambio": {
   "valore": 1.0672358274459839,
-  "ts": 1798474178,
+  "ts": 1798474477,
   "fonte": "Yahoo"
  }
 }
