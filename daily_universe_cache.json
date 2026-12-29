@@ -10701,32 +10701,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 46462
    },
-   "LPG": {
-    "val20": 28427938,
-    "atr14": 1.92515,
-    "rsi14": 54.2,
-    "beta": 0.56,
-    "prec": 49.52,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Dorian LPG Ltd.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 402795
-   },
-   "BEAM": {
-    "val20": 48250673,
-    "atr14": 1.4341,
-    "rsi14": 48.61,
-    "beta": 1.812,
-    "prec": 26.11,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Beam Therapeutics Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1327179
-   },
    "MXL": {
     "val20": 75688005,
     "atr14": 4.45967,
@@ -10857,19 +10831,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1702071
    },
-   "SHC": {
-    "val20": 39805932,
-    "atr14": 0.4446,
-    "rsi14": 64.38,
-    "beta": 0.603,
-    "prec": 17.79,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Sotera Health Company",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1694906
-   },
    "FORM": {
     "val20": 80424668,
     "atr14": 5.59022,
@@ -10909,19 +10870,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 6007480
    },
-   "TTMI": {
-    "val20": 172909384,
-    "atr14": 5.24626,
-    "rsi14": 48.71,
-    "beta": 3.894,
-    "prec": 68.48,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "TTM Technologies, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 2078895
-   },
    "TSEM": {
     "val20": 280813386,
     "atr14": 10.63675,
@@ -10934,19 +10882,6 @@
     "nome": "Tower Semiconductor Ltd.",
     "ctrl": "2026-12-29:sera",
     "adv5": 1635160
-   },
-   "QNT": {
-    "val20": 228428311,
-    "atr14": 5.45709,
-    "rsi14": 59.7,
-    "beta": 2.437,
-    "prec": 59.36,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Quantinuum Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 3782443
    },
    "FRHC": {
     "val20": 54854628,
@@ -10961,32 +10896,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 305452
    },
-   "EEFT": {
-    "val20": 64817136,
-    "atr14": 2.37429,
-    "rsi14": 56.76,
-    "beta": 0.44,
-    "prec": 71.01,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Euronet Worldwide, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 506212
-   },
-   "CHA": {
-    "val20": 17349173,
-    "atr14": 0.61153,
-    "rsi14": 63.02,
-    "beta": -0.385,
-    "prec": 14.3,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Chagee Holdings Limited",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1073250
-   },
    "SIMO": {
     "val20": 116492317,
     "atr14": 10.76234,
@@ -10999,9 +10908,178 @@
     "nome": "Silicon Motion Technology Corporation",
     "ctrl": "2026-12-29:sera",
     "adv5": 585394
+   },
+   "YOU": {
+    "val20": 108790193,
+    "atr14": 3.22251,
+    "rsi14": 58.47,
+    "beta": 0.526,
+    "prec": 58.12,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Clear Secure, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1361607
+   },
+   "VSXY": {
+    "val20": 209960248,
+    "atr14": 5.14192,
+    "rsi14": 39.85,
+    "beta": 0.472,
+    "prec": 76.41,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Victorias Secret & Co.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2187925
+   },
+   "IOND": {
+    "val20": 21040585,
+    "atr14": 3.88631,
+    "rsi14": 52.01,
+    "beta": 1.579,
+    "prec": 59.03,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Ionic Digital Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 296424
+   },
+   "ENTG": {
+    "val20": 462478327,
+    "atr14": 10.30184,
+    "rsi14": 50.33,
+    "beta": 3.134,
+    "prec": 147.53,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Entegris, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2184951
+   },
+   "DAVE": {
+    "val20": 57070366,
+    "atr14": 14.64015,
+    "rsi14": 38.76,
+    "beta": 2.042,
+    "prec": 222.27,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Dave Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 186136
+   },
+   "UFPT": {
+    "val20": 28006696,
+    "atr14": 12.03589,
+    "rsi14": 59.01,
+    "beta": 1.327,
+    "prec": 329.88,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "UFP Technologies, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 68331
+   },
+   "ENPH": {
+    "val20": 90607569,
+    "atr14": 1.24318,
+    "rsi14": 50.67,
+    "beta": 1.913,
+    "prec": 22.45,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Enphase Energy, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 3525517
+   },
+   "MTCH": {
+    "val20": 151818320,
+    "atr14": 1.24426,
+    "rsi14": 56.25,
+    "beta": 0.616,
+    "prec": 43.28,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Match Group, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2563728
+   },
+   "BIDU": {
+    "val20": 167885561,
+    "atr14": 2.19222,
+    "rsi14": 37.05,
+    "beta": 1.182,
+    "prec": 60.9,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Baidu, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2158913
+   },
+   "NIQ": {
+    "val20": 18488668,
+    "atr14": 0.67801,
+    "rsi14": 42.8,
+    "beta": 0.727,
+    "prec": 16.36,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "NIQ Global Intelligence plc",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 825484
+   },
+   "PII": {
+    "val20": 49884180,
+    "atr14": 2.2179,
+    "rsi14": 52.78,
+    "beta": 1.111,
+    "prec": 61.2,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Polaris Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 563591
+   },
+   "EQPT": {
+    "val20": 58334227,
+    "atr14": 1.13963,
+    "rsi14": 60.91,
+    "beta": 2.683,
+    "prec": 18.69,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "EquipmentShare.com Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2045058
+   },
+   "RMBS": {
+    "val20": 129216387,
+    "atr14": 5.30394,
+    "rsi14": 60.39,
+    "beta": 3.034,
+    "prec": 95.01,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Rambus Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1201260
    }
   },
-  "aggiornate": "2026-12-29T19:34+01:00"
+  "aggiornate": "2026-12-29T19:39+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
@@ -11872,7 +11950,8 @@
   "TXG": "Healthcare|Medical Devices",
   "ET": "Energy|Oil & Gas Midstream",
   "DAVE": "Technology|Software—Application",
-  "BABA": "Consumer Cyclical|Internet Retail"
+  "BABA": "Consumer Cyclical|Internet Retail",
+  "BIDU": "Communication Services|Internet Content & Information"
  },
  "conti": {
   "data": "2026-12-29",
