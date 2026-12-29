@@ -21,7 +21,7 @@ Che cosa controllano:
 - investimenti di lungo termine: borse del mondo e loro orari, tendenza e balzi, ogni condizione di acquisto e di vendita, limiti,
   attese a borsa chiusa, valute, candele mancanti di Yahoo, zone, split, riepilogo, prova storica;
 - dati simulati di Yahoo, Finnhub e Telegram, rete assente, chiavi, contenuto dei workflow;
-- staffetta: orari delle attese, una sola in corso, timer mancante, GitHub che non risponde, bot disattivato.
+- staffetta: orari delle attese, una sola in corso, timer mancante, GitHub che non risponde o lascia un passaggio in coda, bot disattivato.
 """
 import ast
 import contextlib
@@ -5433,9 +5433,13 @@ def test_staffetta_orari():
             assert sum(p.astimezone(R).date() == giorno for p in passaggi) < 200, giorno
 
 
-def staffetta(altre=(), stato="active", guasti=(), adesso=None, torna=None, **ambiente):
-    """Un passaggio con un GitHub finto: (continua, avvii chiesti, secondi aspettati, log). altre: (id, titolo, stato, minuti fa)."""
+def staffetta(altre=(), stato="active", guasti=(), adesso=None, torna=None, bloccati=0, **ambiente):
+    """Un passaggio con un GitHub finto: (continua, avvii chiesti, secondi aspettati, log). altre: (id, titolo, stato, minuti fa).
+    I passaggi prenotati aspettano il loro orario, tranne i primi `bloccati`: restano in coda, con o senza il titolo."""
     adesso, avvii, dormite, log, prima = adesso or ora("2026-12-23 11:00").timestamp(), [], [], [], dict(os.environ)
+    altre, bloccati = list(altre), [bloccati]
+    if ambiente.get("GITHUB_RUN_ID") != "controlla":                                                           # nell'elenco c'è anche lui
+        altre.append((500, f"Staffetta {ambiente.get('CATENA', '')}".strip(), "in_progress", 5))
 
     def github(metodo, percorso, corpo=None):
         nome = percorso.split("/")[2].split("?")[0]
@@ -5443,6 +5447,10 @@ def staffetta(altre=(), stato="active", guasti=(), adesso=None, torna=None, **am
             raise urllib.error.URLError("prova")
         if metodo == "POST":
             assert percorso.endswith("/dispatches") and corpo["ref"] == "main"
+            if nome == "staffetta.yml" and corpo["inputs"]:
+                bloccati[0] -= 1
+                titolo = "Staffetta" if bloccati[0] > 0 and bloccati[0] % 2 else f"Staffetta {corpo['inputs']['catena']}"
+                altre.append((600 + len(altre), titolo, "queued" if bloccati[0] >= 0 else "waiting", 0))
             return avvii.append((nome, corpo["inputs"])) or {}
         if percorso.endswith("/runs?per_page=50"):
             return {"workflow_runs": [{"id": i, "display_title": t, "status": s, "created_at":
@@ -5464,11 +5472,13 @@ def test_staffetta_passaggio():
     bot = ("auto_trading.yml", {"azione": "auto", "automatico": "true"})
     def dopo(catena, attesa="attesa-5-minuti", dalle=t):  # noqa: E306
         return ("staffetta.yml", {"attesa": attesa, "dalle": str(dalle), "catena": str(catena)})
-    assert staffetta()[:3] == (True, [dopo(500), bot], [])                                                    # il primo passaggio non aspetta
-    assert staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 305))[:3] == (True, [dopo(300), bot], [])
+    visto = [ST.PARTENZA]                                                                                     # il controllo del passaggio prenotato
+    assert staffetta()[:3] == (True, [dopo(500), bot], visto)                                                 # il primo passaggio non aspetta
+    assert staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 305))[:3] == (True, [dopo(300), bot], visto)
     assert staffetta(adesso=ora("2026-12-23 23:00").timestamp())[1][0] == dopo(500, "attesa-60-minuti", int(ora("2026-12-23 23:00").timestamp()))
     # più staffette insieme: resta quella più vecchia; dentro la stessa, il giro più nuovo
     for altre, continua in (([(400, "Staffetta", "waiting", 3)], False), ([(600, "Staffetta 400", "in_progress", 3)], False), ([(600, "Staffetta 550", "queued", 1)], True),
+                            ([(400, "Staffetta", "queued", 9)], False), ([(400, "Staffetta", "queued", 11)], True), ([(400, "Staffetta", "in_progress", 11)], False),
                             ([(400, "Staffetta", "completed", 3)], True), ([(400, "Staffetta", "waiting", 121)], True), ([(500, "Staffetta", "in_progress", 0)], True)):
         assert staffetta(altre)[:2] == (continua, [dopo(500), bot] if continua else []), altre
     for giro, continua in ((501, False), (499, True)):
@@ -5479,26 +5489,50 @@ def test_staffetta_passaggio():
     r = staffetta(guasti=[("POST", "staffetta.yml")])
     assert r[:3] == (False, [bot], [60] * 10) and "::warning title=GitHub non risponde" in r[3] and "prenotato: no" in r[3]
     r = staffetta(guasti=[("POST", "staffetta.yml")], torna=180)                                              # GitHub torna dopo tre minuti
-    assert r[:3] == (True, [bot, dopo(500, dalle=t + 180)], [60] * 3) and "prenotato: sì" in r[3]
+    assert r[:3] == (True, [bot, dopo(500, dalle=t + 180)], [60] * 3 + visto) and "prenotato: sì" in r[3]
     r = staffetta(guasti=[("POST", "auto_trading.yml")])
     assert r[:2] == (True, [dopo(500)]) and "bot avviato: no" in r[3] and "bot avviato: sì" in staffetta()[3]
+
+
+def test_staffetta_passaggio_bloccato_in_coda():
+    """Il 29/12/2026 GitHub ha lasciato in coda per sempre un passaggio prenotato: dopo un minuto se ne prenota un altro."""
+    t = int(ora("2026-12-23 11:00").timestamp())
+    c = {"CATENA": "300", "ATTESA": "attesa-5-minuti", "DALLE": str(t - 305)}
+    for bloccati, prenotati, controlli in ((0, 1, 1), (1, 2, 2), (2, 3, 3), (9, 4, 3)):
+        r = staffetta(bloccati=bloccati, **c)
+        prenotazioni = [d for nome, d in r[1] if nome == "staffetta.yml"]
+        assert r[0] is True and len(prenotazioni) == prenotati and r[2] == [ST.PARTENZA] * controlli, bloccati
+        assert [int(d["dalle"]) - t for d in prenotazioni] == [ST.PARTENZA * i for i in range(prenotati)] and {d["catena"] for d in prenotazioni} == {"300"}
+        assert sum(nome == "auto_trading.yml" for nome, _ in r[1]) == 1 and r[3].count("Passaggio bloccato") == prenotati - 1, bloccati
+    # il passaggio di un'altra staffetta non vale come quello prenotato; se GitHub non risponde al controllo non si prenota alla cieca
+    assert len([1 for nome, _ in staffetta([(700, "Staffetta 650", "waiting", 0)], bloccati=1, **c)[1] if nome == "staffetta.yml"]) == 2
+    r = staffetta(guasti=[("GET", "staffetta.yml")], bloccati=9, **c)
+    assert len(r[1]) == 2 and r[2] == [ST.PARTENZA] * 3
+    # quello bloccato, quando si sveglia, trova il più nuovo della stessa staffetta e si ferma; il più nuovo va avanti
+    assert staffetta([(601, "Staffetta 300", "waiting", 1)], **c)[0] is False
+    assert staffetta([(400, "Staffetta 300", "in_progress", 9)], **c)[0] is True
+    # l'attesa più lunga dei controlli sta sempre dentro i 5 minuti prima del passaggio dopo, e tutto dentro il tempo massimo del workflow
+    assert 3 * ST.PARTENZA < ST.ATTESE["attesa-5-minuti"] * 60 and ST.BLOCCATO > ST.ATTESE["attesa-5-minuti"] * 60 + ST.PARTENZA
+    y = open(os.path.join(HERE, ".github", "workflows", ST.STAFFETTA), encoding="utf-8").read()
+    assert (60 + 10) * 60 + 3 * ST.PARTENZA < int(re.search(r"timeout-minutes: (\d+)", y).group(1)) * 60
 
 
 def test_staffetta_timer_mancante():
     """Senza il timer dell'ambiente il passaggio parte subito: 5 minuti si aspettano qui, un'ora solo se il lavoro è vicino."""
     t = int(ora("2026-12-23 11:00").timestamp())
     continua, avvii, dormite, _ = staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 10))
-    assert continua and dormite == [290] and avvii[0][1]["dalle"] == str(t + 290)
-    assert staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 239))[2] == [61] and staffetta(ATTESA="attesa-5-minuti", DALLE=str(t - 240))[2] == []
-    assert staffetta(ATTESA="attesa-5-minuti", DALLE=str(t + 900))[2] == [300]                                # orologi sfasati: mai più di 5 minuti
+    visto = [ST.PARTENZA]
+    assert continua and dormite == [290] + visto and avvii[0][1]["dalle"] == str(t + 290)
+    assert staffetta(CATENA="300", ATTESA="attesa-5-minuti", DALLE=str(t - 239))[2] == [61] + visto and staffetta(ATTESA="attesa-5-minuti", DALLE=str(t - 240))[2] == visto
+    assert staffetta(ATTESA="attesa-5-minuti", DALLE=str(t + 900))[2] == [300] + visto                        # orologi sfasati: mai più di 5 minuti
     # la notte si ferma, da 3 ore prima dell'inizio del lavoro (le 8 di Roma) aspetta; nei festivi e nel fine settimana si ferma
     for quando, continua in (("2026-12-22 22:51", False), ("2026-12-23 04:59", False), ("2026-12-23 05:00", True), ("2026-12-23 07:44", True), ("2026-12-25 07:44", False),
                              ("2026-12-24 08:00", False), ("2026-12-24 11:30", False), ("2026-12-26 12:00", False), ("2026-12-27 13:54", False), ("2026-12-27 13:55", True),
                              ("2026-12-27 18:30", False), ("2026-12-27 23:00", False), ("2026-12-28 05:30", True)):
         t = int(ora(quando).timestamp())
         r = staffetta(adesso=t, CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 10))
-        assert r[0] is continua and r[2] == ([3590] if continua else []) and len(r[1]) == 2 * continua and ("riparte da sola" in r[3]) is not continua, quando
-        assert staffetta(adesso=t, CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 3540))[0::2] == (True, []), quando      # con il timer l'attesa è già finita
+        assert r[0] is continua and r[2] == ([3590] + visto if continua else []) and len(r[1]) == 2 * continua and ("riparte da sola" in r[3]) is not continua, quando
+        assert staffetta(adesso=t, CATENA="300", ATTESA="attesa-60-minuti", DALLE=str(t - 3540))[0::2] == (True, visto), quando   # con il timer l'attesa è già finita
 
 
 def test_staffetta_riparte_la_mattina():
@@ -5531,6 +5565,8 @@ def test_staffetta_controllata_dal_bot():
     c = {"GITHUB_RUN_ID": "controlla"}
     assert staffetta(**c)[:2] == (True, [("staffetta.yml", {})])
     assert staffetta([(400, "Staffetta 300", "waiting", 4)], **c)[:2] == (False, []) and staffetta([(400, "Staffetta", "waiting", 200)], **c)[0] is True
+    # in coda da poco è in corso; in coda da più di dieci minuti è bloccato, e la staffetta riparte
+    assert staffetta([(400, "Staffetta", "queued", 2)], **c)[:2] == (False, []) and staffetta([(400, "Staffetta", "queued", 11)], **c)[:2] == (True, [("staffetta.yml", {})])
     r = staffetta(guasti=[("GET", "staffetta.yml")], **c)
     assert r[:2] == (False, []) and "::warning title=Staffetta non controllata" in r[3]
 

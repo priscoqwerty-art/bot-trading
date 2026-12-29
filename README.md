@@ -402,10 +402,11 @@ Scalable):
 
 Ogni compito si fa una volta sola: se GitHub ritarda o salta la finestra, parte al primo giro utile.
 **Chi avvia i giri.** Il workflow «Staffetta» (`staffetta.py`): nelle ore di lavoro del bot ogni passaggio aspetta 5 minuti, prenota
-il passaggio dopo e avvia il bot. Di notte e nei festivi la staffetta si ferma. La mattina la riavvia il cron di GitHub:
-dalle 5 di Roma (le 6 d'estate) ha un'occasione ogni 5 minuti e gliene basta una. Se parte prima dell'apertura, la staffetta la
-aspetta. Con i due timer del punto 3 continua anche di notte, con un passaggio l'ora. Un giro di
-troppo esce subito, e ogni giro del bot riavvia la staffetta se si è fermata.
+il passaggio dopo e avvia il bot. Se GitHub lascia in coda il passaggio prenotato, dopo un minuto ne prenota un altro. Di notte e
+nei festivi la staffetta si ferma. La mattina la riavvia il cron di GitHub: dalle 5 di Roma (le 6 d'estate) ha un'occasione ogni
+5 minuti e gliene basta una. Se parte prima dell'apertura, la staffetta la aspetta. Con i due timer del punto 3 continua anche di
+notte, con un passaggio l'ora. Un giro di troppo esce subito, e ogni giro del bot avviato dal cron riavvia la staffetta se si è
+fermata o se è bloccata in coda da più di dieci minuti.
 
 **Quando Scalable è chiusa il bot sta fermo**, anche se New York è aperta: un segnale non si potrebbe eseguire. Scalable segue i festivi di
 Xetra: 1° gennaio, Venerdì Santo, Lunedì dell'Angelo, 1° maggio, 24, 25, 26 e 31 dicembre. Nell'ultima seduta dell'anno, di norma il 30

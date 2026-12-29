@@ -1,7 +1,8 @@
 """Staffetta: avvia il bot ogni 5 minuti senza dipendere dal cron di GitHub, che può tardare di ore o saltare.
 
-Ogni passaggio (.github/workflows/staffetta.yml) aspetta, prenota il passaggio dopo e avvia il bot (auto_trading.yml). Nelle ore di
-lavoro del bot aspetta il programma stesso. Di notte e nei festivi la staffetta si ferma; prima dell'apertura la riavvia il cron di
+Ogni passaggio (.github/workflows/staffetta.yml) aspetta, prenota il passaggio dopo e avvia il bot (auto_trading.yml). Prima di finire
+controlla che GitHub abbia preso in carico il passaggio prenotato: se è rimasto in coda ne prenota un altro. Nelle ore di lavoro del
+bot aspetta il programma stesso. Di notte e nei festivi la staffetta si ferma; prima dell'apertura la riavvia il cron di
 GitHub, che ha molte occasioni a partire da 3 ore prima, e da lì aspetta l'apertura. Chi vuole può impostare i timer dei due ambienti
 (Settings, Environments): allora l'attesa non occupa nessuna macchina e la staffetta non si ferma nemmeno di notte.
 
@@ -26,6 +27,9 @@ ATTESE = {"attesa-5-minuti": 5, "attesa-60-minuti": 60}      # ambienti di GitHu
 FINE_LAVORO = dt.time(22, 50)                                # dopo l'allenamento serale
 VICINE = 3                                                   # ore prima del lavoro in cui, senza timer, si aspetta anche per un'ora
 FERMA = 2 * 3600                                             # secondi: un passaggio più vecchio di così non conta come in corso
+CODA = ("queued", "requested", "pending")                    # stati di un giro che GitHub non ha ancora preso in carico
+BLOCCATO = 10 * 60                                           # secondi: in coda da più di così è bloccato e non conta come in corso
+PARTENZA = 60                                                # secondi in cui il passaggio prenotato esce dalla coda, se tutto va bene
 
 
 def github(metodo, percorso, corpo=None, tentativi=4, dormi=time.sleep):
@@ -54,15 +58,21 @@ def avvia(workflow, **dati):
            {"ref": os.environ.get("GITHUB_REF_NAME") or "main", "inputs": {k: str(v) for k, v in dati.items()}})
 
 
-def in_corso(adesso):
-    """I passaggi non ancora finiti, come (catena, giro). La catena, uguale per tutti i passaggi della stessa staffetta, è il
-    numero in fondo al titolo; il primo passaggio non ce l'ha e vale il numero del suo giro."""
+def passaggi(adesso):
+    """I passaggi non ancora finiti, come (catena, giro, è in coda, secondi di vita). La catena, uguale per tutti i passaggi della
+    stessa staffetta, è il numero in fondo al titolo; il primo passaggio non ce l'ha e vale il numero del suo giro."""
     fuori = []
     for g in github("GET", f"actions/workflows/{STAFFETTA}/runs?per_page=50").get("workflow_runs") or []:
-        if g["status"] != "completed" and adesso - dt.datetime.fromisoformat(g["created_at"].replace("Z", "+00:00")).timestamp() < FERMA:
+        if g["status"] != "completed":
             ultima = ((g.get("display_title") or "").split() or [""])[-1]
-            fuori.append((int(ultima) if ultima.isdigit() else g["id"], g["id"]))
+            fuori.append((int(ultima) if ultima.isdigit() else g["id"], g["id"], g["status"] in CODA,
+                          adesso - dt.datetime.fromisoformat(g["created_at"].replace("Z", "+00:00")).timestamp()))
     return fuori
+
+
+def in_corso(adesso):
+    """I passaggi in corso, come (catena, giro): senza quelli troppo vecchi e quelli che GitHub ha lasciato bloccati in coda."""
+    return [(c, g) for c, g, in_coda, eta in passaggi(adesso) if eta < (BLOCCATO if in_coda else FERMA)]
 
 
 def lavoro(giorno):
@@ -129,6 +139,14 @@ def passaggio(adesso=time.time, dormi=time.sleep, log=print):
         dormi(60)
         prenotato = prenota()
     log(f"bot avviato: {'sì' if avviato else 'no'} · passaggio dopo prenotato: {'sì' if prenotato else 'no'} ({dopo})")
+    for _ in range(3 if prenotato else 0):                   # GitHub può lasciare per ore in coda il passaggio prenotato
+        dormi(PARTENZA)
+        vivi = prova(lambda: passaggi(adesso()))
+        if vivi is not None:
+            if any(c == catena and g > giro and not in_coda for c, g, in_coda, _ in vivi):
+                break
+            log("::warning title=Passaggio bloccato::GitHub ha lasciato in coda il passaggio prenotato: ne prenoto un altro")
+            prenota()                                        # se poi parte anche il primo si ferma da solo: resta il più nuovo
     return prenotato
 
 
