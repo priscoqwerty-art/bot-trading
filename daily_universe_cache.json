@@ -9606,19 +9606,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 69065162
    },
-   "QNT": {
-    "val20": 228428311,
-    "atr14": 5.45709,
-    "rsi14": 59.7,
-    "beta": 2.437,
-    "prec": 59.36,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Quantinuum Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 3782443
-   },
    "MTSI": {
     "val20": 313785880,
     "atr14": 16.84041,
@@ -9736,19 +9723,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 4365291
    },
-   "XE": {
-    "val20": 83386038,
-    "atr14": 0.88679,
-    "rsi14": 58.92,
-    "beta": 2.799,
-    "prec": 10.61,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "X-Energy, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 7476697
-   },
    "AGLT": {
     "val20": 77871577,
     "atr14": 1.73656,
@@ -9800,19 +9774,6 @@
     "nome": "Karman Holdings Inc.",
     "ctrl": "2026-12-29:giorno",
     "adv5": 2088491
-   },
-   "PL": {
-    "val20": 155589810,
-    "atr14": 0.89988,
-    "rsi14": 47.58,
-    "beta": 2.208,
-    "prec": 12.13,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Planet Labs PBC",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 10515963
    },
    "APLD": {
     "val20": 344211387,
@@ -9905,34 +9866,190 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 1660098
    },
-   "PBF": {
-    "val20": 138021425,
-    "atr14": 2.74098,
-    "rsi14": 49.61,
-    "beta": 0.456,
-    "prec": 61.25,
+   "TXG": {
+    "val20": 142532961,
+    "atr14": 4.7863,
+    "rsi14": 58.82,
+    "beta": 2.425,
+    "prec": 70.79,
     "data_prec": "2026-12-28",
     "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "PBF Energy Inc.",
+    "borsa": "NasdaqGS",
+    "nome": "10x Genomics, Inc.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 1607773
+    "adv5": 1695887
    },
-   "CMBT": {
-    "val20": 20565057,
-    "atr14": 0.6069,
-    "rsi14": 68.05,
-    "beta": 0.717,
-    "prec": 20.83,
+   "FIGR": {
+    "val20": 145613415,
+    "atr14": 1.75331,
+    "rsi14": 50.71,
+    "beta": 2.153,
+    "prec": 26.14,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Figure Technology Solutions, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 4119987
+   },
+   "LEGN": {
+    "val20": 70957140,
+    "atr14": 1.43991,
+    "rsi14": 41.65,
+    "beta": 1.266,
+    "prec": 15.99,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Legend Biotech Corporation",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 3248207
+   },
+   "DFTX": {
+    "val20": 57599819,
+    "atr14": 1.86473,
+    "rsi14": 51.83,
+    "beta": 1.277,
+    "prec": 34.24,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Definium Therapeutics, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 1316638
+   },
+   "OLED": {
+    "val20": 49501191,
+    "atr14": 3.09484,
+    "rsi14": 48.24,
+    "beta": 1.191,
+    "prec": 76.81,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Universal Display Corporation",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 454162
+   },
+   "BMNR": {
+    "val20": 496699917,
+    "atr14": 0.98645,
+    "rsi14": 47.19,
+    "beta": 3.045,
+    "prec": 13.29,
     "data_prec": "2026-12-28",
     "valuta": "USD",
     "borsa": "NYSE",
-    "nome": "Cmb.Tech NV",
+    "nome": "Bitmine Immersion Technologies, Inc.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 860540
+    "adv5": 33601928
+   },
+   "INSW": {
+    "val20": 75886297,
+    "atr14": 4.09244,
+    "rsi14": 61.75,
+    "beta": 0.561,
+    "prec": 111.36,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "International Seaways, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 502772
+   },
+   "FPS": {
+    "val20": 147779454,
+    "atr14": 1.67269,
+    "rsi14": 52.5,
+    "beta": 3.655,
+    "prec": 23.74,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Forgent Power Solutions, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 5720937
+   },
+   "SOFI": {
+    "val20": 698238328,
+    "atr14": 0.56988,
+    "rsi14": 47.14,
+    "beta": 2.129,
+    "prec": 13.15,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "SoFi Technologies, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 49233836
+   },
+   "MDA": {
+    "val20": 32862173,
+    "atr14": 1.39596,
+    "rsi14": 56.69,
+    "beta": 1.553,
+    "prec": 32.04,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "MDA Space Ltd.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 589119
+   },
+   "MAT": {
+    "val20": 72400507,
+    "atr14": 0.47612,
+    "rsi14": 50.87,
+    "beta": 0.457,
+    "prec": 14.35,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Mattel, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 3702462
+   },
+   "WULF": {
+    "val20": 499906734,
+    "atr14": 1.0448,
+    "rsi14": 49.85,
+    "beta": 3.355,
+    "prec": 10.82,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "TeraWulf Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 43305031
+   },
+   "NU": {
+    "val20": 695131736,
+    "atr14": 0.45877,
+    "rsi14": 57.04,
+    "beta": 1.184,
+    "prec": 13.23,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Nu Holdings Ltd.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 47389227
+   },
+   "TWST": {
+    "val20": 261767006,
+    "atr14": 10.16237,
+    "rsi14": 51.4,
+    "beta": 2.717,
+    "prec": 121.4,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Twist Bioscience Corporation",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 1493342
    }
   },
-  "aggiornate": "2026-12-29T16:03+01:00"
+  "aggiornate": "2026-12-29T16:35+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
