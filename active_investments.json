@@ -1,47 +1,47 @@
 {
- "ultimo_controllo": "2026-12-29T09:45",
+ "ultimo_controllo": "2026-12-29T10:45",
  "ultimo_riepilogo": "2026-12-27",
  "in_pausa_dal": null,
  "cambio": {
-  "valore": 1.068,
-  "ts": 1798533944,
+  "valore": 1.067,
+  "ts": 1798537725,
   "fonte": "Yahoo",
   "altri": {
    "GBP": {
-    "valore": 0.8348,
-    "ts": 1798533963
+    "valore": 0.8339,
+    "ts": 1798537728
    },
    "CHF": {
-    "valore": 0.9229,
-    "ts": 1798533963
+    "valore": 0.9222,
+    "ts": 1798537728
    },
    "SEK": {
-    "valore": 11.2199,
-    "ts": 1798533962
+    "valore": 11.2111,
+    "ts": 1798537727
    },
    "DKK": {
-    "valore": 7.4755,
-    "ts": 1798533949
+    "valore": 7.4756,
+    "ts": 1798537699
    },
    "NOK": {
-    "valore": 10.5894,
-    "ts": 1798533963
+    "valore": 10.5765,
+    "ts": 1798537728
    },
    "CAD": {
-    "valore": 1.5337,
-    "ts": 1798533963
+    "valore": 1.531,
+    "ts": 1798537728
    },
    "JPY": {
-    "valore": 173.68,
-    "ts": 1798533962
+    "valore": 173.621,
+    "ts": 1798537728
    },
    "HKD": {
-    "valore": 8.3689,
-    "ts": 1798533962
+    "valore": 8.361,
+    "ts": 1798537728
    },
    "AUD": {
-    "valore": 1.637,
-    "ts": 1798533962
+    "valore": 1.6354,
+    "ts": 1798537728
    }
   }
  },
@@ -76,7 +76,7 @@
    "margine_sp200": 0.51,
    "sma50": 89.563,
    "sma200": 79.2102,
-   "rsi": 68.8,
+   "rsi": 68.9,
    "forza": 43.9,
    "conti": {
     "ricavi": 16.165353064178863,
@@ -97,13 +97,13 @@
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
    "sedute": 3,
-   "ultimo_prezzo": 100.64,
-   "ultimo_prezzo_eur": 100.64,
-   "ultimo_il": "2026-12-29T09:45",
+   "ultimo_prezzo": 100.66,
+   "ultimo_prezzo_eur": 100.66,
+   "ultimo_il": "2026-12-29T10:48",
    "cambio_ultimo": null,
-   "rend_pct": 0.424,
-   "rend_eur_pct": 0.424,
-   "risultato_eur": 4.38
+   "rend_pct": 0.444,
+   "rend_eur_pct": 0.444,
+   "risultato_eur": 4.68
   },
   {
    "ticker": "G24.DE",
@@ -135,7 +135,7 @@
    "margine_sp200": 0.51,
    "sma50": 86.632,
    "sma200": 75.8152,
-   "rsi": 61.6,
+   "rsi": 62.4,
    "forza": 40.4,
    "conti": {
     "ricavi": 14.694529787760002,
@@ -156,13 +156,13 @@
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
    "sedute": 2,
-   "ultimo_prezzo": 91.0,
-   "ultimo_prezzo_eur": 91.0,
-   "ultimo_il": "2026-12-29T09:45",
+   "ultimo_prezzo": 91.3,
+   "ultimo_prezzo_eur": 91.3,
+   "ultimo_il": "2026-12-29T10:48",
    "cambio_ultimo": null,
-   "rend_pct": -0.365,
-   "rend_eur_pct": -0.365,
-   "risultato_eur": -7.46
+   "rend_pct": -0.035,
+   "rend_eur_pct": -0.035,
+   "risultato_eur": -2.5
   },
   {
    "ticker": "CCL",
@@ -216,12 +216,12 @@
    "stop_dinamico": null,
    "sedute": 1,
    "ultimo_prezzo": 29.92,
-   "ultimo_prezzo_eur": 28.015,
-   "ultimo_il": "2026-12-29T09:45",
-   "cambio_ultimo": 1.068,
+   "ultimo_prezzo_eur": 28.0412,
+   "ultimo_il": "2026-12-29T10:48",
+   "cambio_ultimo": 1.067,
    "rend_pct": -0.066,
-   "rend_eur_pct": -0.132,
-   "risultato_eur": -3.96
+   "rend_eur_pct": -0.038,
+   "risultato_eur": -2.55
   }
  ],
  "zone": {
