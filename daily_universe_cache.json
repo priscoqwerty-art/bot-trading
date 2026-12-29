@@ -10870,19 +10870,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 344757
    },
-   "NTSK": {
-    "val20": 463278651,
-    "atr14": 2.35535,
-    "rsi14": 72.8,
-    "beta": 1.495,
-    "prec": 40.38,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Netskope, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 9972646
-   },
    "FRPT": {
     "val20": 57220827,
     "atr14": 2.40595,
@@ -11013,58 +11000,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1073250
    },
-   "DAVE": {
-    "val20": 57070366,
-    "atr14": 14.64015,
-    "rsi14": 38.76,
-    "beta": 2.042,
-    "prec": 222.27,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Dave Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 186136
-   },
-   "BIRK": {
-    "val20": 115295611,
-    "atr14": 1.52099,
-    "rsi14": 41.01,
-    "beta": 1.274,
-    "prec": 27.61,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Birkenstock Holding plc",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 3767147
-   },
-   "DNTH": {
-    "val20": 141168745,
-    "atr14": 5.57481,
-    "rsi14": 54.21,
-    "beta": 0.905,
-    "prec": 99.32,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Dianthus Therapeutics, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1220296
-   },
-   "MAT": {
-    "val20": 72400507,
-    "atr14": 0.47612,
-    "rsi14": 50.87,
-    "beta": 0.457,
-    "prec": 14.35,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Mattel, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 3702462
-   },
    "JD": {
     "val20": 196961560,
     "atr14": 0.60181,
@@ -11104,19 +11039,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 201374
    },
-   "EEFT": {
-    "val20": 64817136,
-    "atr14": 2.37429,
-    "rsi14": 56.76,
-    "beta": 0.44,
-    "prec": 71.01,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Euronet Worldwide, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 506671
-   },
    "ALGT": {
     "val20": 41812650,
     "atr14": 4.42254,
@@ -11130,19 +11052,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 345358
    },
-   "BIDU": {
-    "val20": 167885561,
-    "atr14": 2.19222,
-    "rsi14": 37.05,
-    "beta": 1.182,
-    "prec": 60.9,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Baidu, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 2159577
-   },
    "IOND": {
     "val20": 21040585,
     "atr14": 3.88631,
@@ -11155,9 +11064,139 @@
     "nome": "Ionic Digital Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 296413
+   },
+   "BWLP": {
+    "val20": 15345253,
+    "atr14": 0.73997,
+    "rsi14": 54.15,
+    "beta": 0.516,
+    "prec": 23.4,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "BW LPG Limited",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 609251
+   },
+   "YOU": {
+    "val20": 108790193,
+    "atr14": 3.22251,
+    "rsi14": 58.47,
+    "beta": 0.526,
+    "prec": 58.12,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Clear Secure, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1361607
+   },
+   "JMKE": {
+    "val20": 49101011,
+    "atr14": 0.83032,
+    "rsi14": 44.25,
+    "beta": 0.92,
+    "prec": 18.04,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Jersey Mike's Subs Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2205775
+   },
+   "TRMD": {
+    "val20": 32320949,
+    "atr14": 1.21497,
+    "rsi14": 64.73,
+    "beta": 0.628,
+    "prec": 39.51,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "TORM plc",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 814064
+   },
+   "CNH": {
+    "val20": 157057688,
+    "atr14": 0.40436,
+    "rsi14": 56.01,
+    "beta": 0.967,
+    "prec": 12.16,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "CNH Industrial N.V.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 11482083
+   },
+   "VSNT": {
+    "val20": 82014012,
+    "atr14": 1.47143,
+    "rsi14": 77.08,
+    "beta": 0.162,
+    "prec": 43.37,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Versant Media Group, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1592086
+   },
+   "PAAS": {
+    "val20": 155552311,
+    "atr14": 1.27995,
+    "rsi14": 41.74,
+    "beta": 1.448,
+    "prec": 33.61,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Pan American Silver Corp.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 3799252
+   },
+   "GFS": {
+    "val20": 124777229,
+    "atr14": 1.92615,
+    "rsi14": 50.62,
+    "beta": 2.232,
+    "prec": 39.03,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "GLOBALFOUNDRIES Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2445618
+   },
+   "CAR": {
+    "val20": 64598629,
+    "atr14": 7.09766,
+    "rsi14": 59.45,
+    "beta": 0.516,
+    "prec": 145.27,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Avis Budget Group, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 237748
+   },
+   "HQY": {
+    "val20": 85225423,
+    "atr14": 2.97202,
+    "rsi14": 59.85,
+    "beta": 0.159,
+    "prec": 103.51,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "HealthEquity, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 613651
    }
   },
-  "aggiornate": "2026-12-29T20:00+01:00"
+  "aggiornate": "2026-12-29T20:05+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
