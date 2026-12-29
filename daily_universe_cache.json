@@ -10165,19 +10165,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 5720937
    },
-   "VSXY": {
-    "val20": 209960248,
-    "atr14": 5.14192,
-    "rsi14": 39.85,
-    "beta": 0.472,
-    "prec": 76.41,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Victorias Secret & Co.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 2187925
-   },
    "PBH": {
     "val20": 27352591,
     "atr14": 1.82183,
@@ -10568,19 +10555,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 10246152
    },
-   "ONTO": {
-    "val20": 149618458,
-    "atr14": 12.54165,
-    "rsi14": 45.92,
-    "beta": 3.294,
-    "prec": 175.0,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Onto Innovation Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 630181
-   },
    "RVMD": {
     "val20": 382466158,
     "atr14": 6.72151,
@@ -10607,19 +10581,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 16586379
    },
-   "ESAB": {
-    "val20": 49937954,
-    "atr14": 3.32701,
-    "rsi14": 53.44,
-    "beta": 1.389,
-    "prec": 78.69,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "ESAB Corporation",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 450704
-   },
    "ACMR": {
     "val20": 40345920,
     "atr14": 2.86655,
@@ -10645,9 +10606,103 @@
     "nome": "Camtek Ltd.",
     "ctrl": "2026-12-29:sera",
     "adv5": 561604
+   },
+   "SBLK": {
+    "val20": 30726975,
+    "atr14": 0.69662,
+    "rsi14": 59.71,
+    "beta": 0.726,
+    "prec": 28.78,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Star Bulk Carriers Corp.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 918102
+   },
+   "CRGY": {
+    "val20": 68661570,
+    "atr14": 0.40975,
+    "rsi14": 46.03,
+    "beta": 0.106,
+    "prec": 10.13,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Crescent Energy Company",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 5124683
+   },
+   "SMDS": {
+    "ctrl": "2026-12-29:sera"
+   },
+   "FRPT": {
+    "val20": 57220827,
+    "atr14": 2.40595,
+    "rsi14": 49.94,
+    "beta": 0.856,
+    "prec": 62.94,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Freshpet, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 680761
+   },
+   "SLM": {
+    "val20": 52693450,
+    "atr14": 0.64206,
+    "rsi14": 43.34,
+    "beta": 1.081,
+    "prec": 15.29,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "SLM Corporation",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2573141
+   },
+   "DAVE": {
+    "val20": 57070366,
+    "atr14": 14.64015,
+    "rsi14": 38.76,
+    "beta": 2.042,
+    "prec": 222.27,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Dave Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 186172
+   },
+   "HQY": {
+    "val20": 85225423,
+    "atr14": 2.97202,
+    "rsi14": 59.85,
+    "beta": 0.159,
+    "prec": 103.51,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "HealthEquity, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 613651
+   },
+   "ROIV": {
+    "val20": 613701528,
+    "atr14": 1.36261,
+    "rsi14": 56.54,
+    "beta": 0.743,
+    "prec": 43.85,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Roivant Sciences Ltd.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 5866048
    }
   },
-  "aggiornate": "2026-12-29T18:52+01:00"
+  "aggiornate": "2026-12-29T18:57+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
