@@ -9632,19 +9632,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1606551
    },
-   "GLXY": {
-    "val20": 96575880,
-    "atr14": 1.10239,
-    "rsi14": 46.61,
-    "beta": 3.388,
-    "prec": 10.65,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Galaxy Digital",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 7859206
-   },
    "INSW": {
     "val20": 75886297,
     "atr14": 4.09244,
@@ -9983,19 +9970,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 24929237
    },
-   "TXG": {
-    "val20": 142532961,
-    "atr14": 4.7863,
-    "rsi14": 58.82,
-    "beta": 2.425,
-    "prec": 70.79,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "10x Genomics, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1695887
-   },
    "SKHY": {
     "val20": 2163339147,
     "atr14": 8.35817,
@@ -10323,19 +10297,6 @@
     "nome": "Hecla Mining Company",
     "ctrl": "2026-12-29:sera",
     "adv5": 36010243
-   },
-   "PBH": {
-    "val20": 27352591,
-    "atr14": 1.82183,
-    "rsi14": 47.93,
-    "beta": 0.686,
-    "prec": 48.12,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Prestige Consumer Healthcare Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 382810
    },
    "ET": {
     "val20": 148772152,
@@ -10675,19 +10636,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1691031
    },
-   "CSW": {
-    "val20": 36668576,
-    "atr14": 9.82226,
-    "rsi14": 52.41,
-    "beta": 1.531,
-    "prec": 288.35001,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "CSW Industrials, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 88092
-   },
    "PPTA": {
     "val20": 21377833,
     "atr14": 0.96849,
@@ -10727,19 +10675,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 611782
    },
-   "SIMO": {
-    "val20": 116492317,
-    "atr14": 10.76234,
-    "rsi14": 47.52,
-    "beta": 3.239,
-    "prec": 156.55,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Silicon Motion Technology Corporation",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 585394
-   },
    "BABA": {
     "val20": 704644798,
     "atr14": 2.43395,
@@ -10765,19 +10700,6 @@
     "nome": "Elanco Animal Health Incorporated",
     "ctrl": "2026-12-29:sera",
     "adv5": 4470538
-   },
-   "NEOG": {
-    "val20": 23403694,
-    "atr14": 0.4316,
-    "rsi14": 46.33,
-    "beta": 1.138,
-    "prec": 10.67,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Neogen Corporation",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1166047
    },
    "ALGM": {
     "val20": 73256057,
@@ -10857,19 +10779,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 607868
    },
-   "IPGP": {
-    "val20": 32040782,
-    "atr14": 2.89479,
-    "rsi14": 45.84,
-    "beta": 2.044,
-    "prec": 65.63,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "IPG Photonics Corporation",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 344757
-   },
    "FRPT": {
     "val20": 57220827,
     "atr14": 2.40595,
@@ -10921,19 +10830,6 @@
     "nome": "Match Group, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 2563728
-   },
-   "BLLN": {
-    "val20": 91687716,
-    "atr14": 5.69585,
-    "rsi14": 45.76,
-    "beta": 1.19,
-    "prec": 94.55,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "BillionToOne, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 713658
    },
    "ENTG": {
     "val20": 462478327,
@@ -10987,32 +10883,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 5866048
    },
-   "CHA": {
-    "val20": 17349173,
-    "atr14": 0.61153,
-    "rsi14": 63.02,
-    "beta": -0.385,
-    "prec": 14.3,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Chagee Holdings Limited",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1073250
-   },
-   "JD": {
-    "val20": 196961560,
-    "atr14": 0.60181,
-    "rsi14": 58.91,
-    "beta": 0.079,
-    "prec": 27.42,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "JD.com, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 6079330
-   },
    "CORZ": {
     "val20": 164345932,
     "atr14": 0.9117,
@@ -11038,19 +10908,6 @@
     "nome": "Teekay Tankers Ltd.",
     "ctrl": "2026-12-29:sera",
     "adv5": 201374
-   },
-   "ALGT": {
-    "val20": 41812650,
-    "atr14": 4.42254,
-    "rsi14": 43.76,
-    "beta": 1.262,
-    "prec": 83.84,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Allegiant Travel Company",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 345358
    },
    "IOND": {
     "val20": 21040585,
@@ -11143,19 +11000,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1592086
    },
-   "PAAS": {
-    "val20": 155552311,
-    "atr14": 1.27995,
-    "rsi14": 41.74,
-    "beta": 1.448,
-    "prec": 33.61,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Pan American Silver Corp.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 3799252
-   },
    "GFS": {
     "val20": 124777229,
     "atr14": 1.92615,
@@ -11182,21 +11026,203 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 237748
    },
-   "HQY": {
-    "val20": 85225423,
-    "atr14": 2.97202,
-    "rsi14": 59.85,
-    "beta": 0.159,
-    "prec": 103.51,
+   "VSXY": {
+    "val20": 209960248,
+    "atr14": 5.14192,
+    "rsi14": 39.85,
+    "beta": 0.472,
+    "prec": 76.41,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Victorias Secret & Co.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2187397
+   },
+   "GRAL": {
+    "val20": 111866545,
+    "atr14": 7.83438,
+    "rsi14": 38.04,
+    "beta": 2.393,
+    "prec": 88.47,
     "data_prec": "2026-12-28",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "HealthEquity, Inc.",
+    "nome": "GRAIL, Inc.",
     "ctrl": "2026-12-29:sera",
-    "adv5": 613651
+    "adv5": 1003485
+   },
+   "NTSK": {
+    "val20": 463278651,
+    "atr14": 2.35535,
+    "rsi14": 72.8,
+    "beta": 1.495,
+    "prec": 40.38,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Netskope, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 9972662
+   },
+   "CAG": {
+    "val20": 220439932,
+    "atr14": 0.46464,
+    "rsi14": 48.44,
+    "beta": -0.26,
+    "prec": 13.75,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Conagra Brands, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 13070886
+   },
+   "PSLV": {
+    "val20": 92713768,
+    "atr14": 0.50924,
+    "rsi14": 39.44,
+    "beta": 1.368,
+    "prec": 13.45,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE American",
+    "nome": "Sprott Physical Silver Trust",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 6403634
+   },
+   "IQMX": {
+    "val20": 18030849,
+    "atr14": 1.12029,
+    "rsi14": 62.18,
+    "beta": 1.906,
+    "prec": 12.73,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "IQM Quantum Computers Oyj",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1176622
+   },
+   "OUST": {
+    "val20": 59994774,
+    "atr14": 2.28948,
+    "rsi14": 47.56,
+    "beta": 4.01,
+    "prec": 28.72,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Ouster, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1660098
+   },
+   "QNT": {
+    "val20": 228467785,
+    "atr14": 5.45709,
+    "rsi14": 59.7,
+    "beta": 2.437,
+    "prec": 59.36,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Quantinuum Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 3782429
+   },
+   "TSEM": {
+    "val20": 280813386,
+    "atr14": 10.63675,
+    "rsi14": 46.29,
+    "beta": 3.505,
+    "prec": 132.37,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Tower Semiconductor Ltd.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1635206
+   },
+   "TRAX": {
+    "val20": 39248305,
+    "atr14": 2.76615,
+    "rsi14": 57.86,
+    "beta": 1.41,
+    "prec": 50.81,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "First Tracks Biotherapeutics, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 569400
+   },
+   "HUT": {
+    "val20": 260283751,
+    "atr14": 5.20062,
+    "rsi14": 49.48,
+    "beta": 2.91,
+    "prec": 58.62,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Hut 8 Corp.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 3720339
+   },
+   "NIQ": {
+    "val20": 18488668,
+    "atr14": 0.67801,
+    "rsi14": 42.8,
+    "beta": 0.727,
+    "prec": 16.36,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "NIQ Global Intelligence plc",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 825708
+   },
+   "ERAS": {
+    "val20": 126048575,
+    "atr14": 1.15307,
+    "rsi14": 56.97,
+    "beta": 1.405,
+    "prec": 18.96,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Erasca, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 4950691
+   },
+   "GDS": {
+    "val20": 34765127,
+    "atr14": 1.01984,
+    "rsi14": 41.49,
+    "beta": 2.447,
+    "prec": 13.41,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "GDS Holdings Limited",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2391190
+   },
+   "MAT": {
+    "val20": 72400507,
+    "atr14": 0.47612,
+    "rsi14": 50.87,
+    "beta": 0.457,
+    "prec": 14.35,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Mattel, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 3702448
    }
   },
-  "aggiornate": "2026-12-29T20:05+01:00"
+  "aggiornate": "2026-12-29T20:36+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
@@ -12068,7 +12094,8 @@
   "ET": "Energy|Oil & Gas Midstream",
   "DAVE": "Technology|Software—Application",
   "BABA": "Consumer Cyclical|Internet Retail",
-  "BIDU": "Communication Services|Internet Content & Information"
+  "BIDU": "Communication Services|Internet Content & Information",
+  "PSLV": "Financial Services|Asset Management"
  },
  "conti": {
   "data": "2026-12-29",
