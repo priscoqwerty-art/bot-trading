@@ -1,47 +1,47 @@
 {
- "ultimo_controllo": "2026-12-29T17:45",
+ "ultimo_controllo": "2026-12-29T18:45",
  "ultimo_riepilogo": "2026-12-27",
  "in_pausa_dal": null,
  "cambio": {
-  "valore": 1.0645,
-  "ts": 1798562924,
+  "valore": 1.0636,
+  "ts": 1798566405,
   "fonte": "Yahoo",
   "altri": {
    "GBP": {
-    "valore": 0.8349,
-    "ts": 1798562944
+    "valore": 0.835,
+    "ts": 1798566441
    },
    "CHF": {
     "valore": 0.9229,
-    "ts": 1798562945
+    "ts": 1798566442
    },
    "SEK": {
-    "valore": 11.2331,
-    "ts": 1798562942
+    "valore": 11.2302,
+    "ts": 1798566443
    },
    "DKK": {
-    "valore": 7.4759,
-    "ts": 1798562942
+    "valore": 7.4757,
+    "ts": 1798566422
    },
    "NOK": {
-    "valore": 10.6461,
-    "ts": 1798562944
+    "valore": 10.637,
+    "ts": 1798566443
    },
    "CAD": {
-    "valore": 1.5319,
-    "ts": 1798562944
+    "valore": 1.5309,
+    "ts": 1798566442
    },
    "JPY": {
-    "valore": 173.173,
-    "ts": 1798562943
+    "valore": 173.06,
+    "ts": 1798566442
    },
    "HKD": {
-    "valore": 8.3402,
-    "ts": 1798562942
+    "valore": 8.3335,
+    "ts": 1798566443
    },
    "AUD": {
-    "valore": 1.6362,
-    "ts": 1798562944
+    "valore": 1.6352,
+    "ts": 1798566442
    }
   }
  },
@@ -74,9 +74,9 @@
    "quota_pct": 15,
    "importo_eur": 1500.0,
    "margine_sp200": 0.51,
-   "sma50": 89.563,
+   "sma50": 90.1528,
    "sma200": 79.2102,
-   "rsi": 69.4,
+   "rsi": 68.0,
    "forza": 43.9,
    "conti": {
     "ricavi": 16.165353064178863,
@@ -96,14 +96,14 @@
    "chiusura_rif": 99.3,
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
-   "sedute": 3,
-   "ultimo_prezzo": 100.86,
-   "ultimo_prezzo_eur": 100.86,
-   "ultimo_il": "2026-12-29T17:48",
+   "sedute": 4,
+   "ultimo_prezzo": 100.5,
+   "ultimo_prezzo_eur": 100.5,
+   "ultimo_il": "2026-12-29T18:47",
    "cambio_ultimo": null,
-   "rend_pct": 0.645,
-   "rend_eur_pct": 0.645,
-   "risultato_eur": 7.7
+   "rend_pct": 0.283,
+   "rend_eur_pct": 0.283,
+   "risultato_eur": 2.26
   },
   {
    "ticker": "G24.DE",
@@ -133,9 +133,9 @@
    "quota_pct": 15,
    "importo_eur": 1500.0,
    "margine_sp200": 0.51,
-   "sma50": 86.632,
+   "sma50": 86.831,
    "sma200": 75.8152,
-   "rsi": 58.6,
+   "rsi": 58.8,
    "forza": 40.4,
    "conti": {
     "ricavi": 14.694529787760002,
@@ -155,14 +155,14 @@
    "chiusura_rif": 90.75,
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
-   "sedute": 2,
-   "ultimo_prezzo": 90.2,
-   "ultimo_prezzo_eur": 90.2,
-   "ultimo_il": "2026-12-29T17:48",
+   "sedute": 3,
+   "ultimo_prezzo": 90.25,
+   "ultimo_prezzo_eur": 90.25,
+   "ultimo_il": "2026-12-29T18:47",
    "cambio_ultimo": null,
-   "rend_pct": -1.242,
-   "rend_eur_pct": -1.242,
-   "risultato_eur": -20.61
+   "rend_pct": -1.187,
+   "rend_eur_pct": -1.187,
+   "risultato_eur": -19.79
   },
   {
    "ticker": "CCL",
@@ -194,7 +194,7 @@
    "margine_sp200": 0.54,
    "sma50": 28.879,
    "sma200": 26.9343,
-   "rsi": 51.8,
+   "rsi": 52.3,
    "forza": 38.2,
    "conti": {
     "ricavi": 3.4588495032503372,
@@ -215,13 +215,13 @@
    "data_rif": "2026-12-24",
    "stop_dinamico": null,
    "sedute": 1,
-   "ultimo_prezzo": 29.66,
-   "ultimo_prezzo_eur": 27.8628,
-   "ultimo_il": "2026-12-29T17:48",
-   "cambio_ultimo": 1.0645,
-   "rend_pct": -0.936,
-   "rend_eur_pct": -0.675,
-   "risultato_eur": -12.11
+   "ultimo_prezzo": 29.735,
+   "ultimo_prezzo_eur": 27.9569,
+   "ultimo_il": "2026-12-29T18:47",
+   "cambio_ultimo": 1.0636,
+   "rend_pct": -0.685,
+   "rend_eur_pct": -0.339,
+   "risultato_eur": -7.07
   }
  ],
  "zone": {
@@ -235,21 +235,21 @@
   "^STOXX50E": {
    "nome": "Euro Stoxx 50",
    "compra": true,
-   "scarto_pct": 2.34,
+   "scarto_pct": 2.39,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },
   "^FTSE": {
    "nome": "FTSE 100",
    "compra": true,
-   "scarto_pct": 3.33,
+   "scarto_pct": 3.37,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },
   "^SSMI": {
    "nome": "SMI",
    "compra": true,
-   "scarto_pct": 8.22,
+   "scarto_pct": 7.7,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },
