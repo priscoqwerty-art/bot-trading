@@ -9697,19 +9697,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 2134553
    },
-   "SMTC": {
-    "val20": 214562891,
-    "atr14": 8.59386,
-    "rsi14": 47.5,
-    "beta": 3.238,
-    "prec": 109.57,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Semtech Corporation",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1420837
-   },
    "VRNS": {
     "val20": 255445567,
     "atr14": 0.25676,
@@ -9944,19 +9931,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 33601928
    },
-   "INSW": {
-    "val20": 75886297,
-    "atr14": 4.09244,
-    "rsi14": 61.75,
-    "beta": 0.561,
-    "prec": 111.36,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "International Seaways, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 502772
-   },
    "FPS": {
     "val20": 147779454,
     "atr14": 1.67269,
@@ -9996,19 +9970,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 589119
    },
-   "MAT": {
-    "val20": 72400507,
-    "atr14": 0.47612,
-    "rsi14": 50.87,
-    "beta": 0.457,
-    "prec": 14.35,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Mattel, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 3702462
-   },
    "WULF": {
     "val20": 499906734,
     "atr14": 1.0448,
@@ -10047,9 +10008,113 @@
     "nome": "Twist Bioscience Corporation",
     "ctrl": "2026-12-29:giorno",
     "adv5": 1493342
+   },
+   "IONS": {
+    "val20": 111604102,
+    "atr14": 1.21144,
+    "rsi14": 35.13,
+    "beta": 0.328,
+    "prec": 26.85,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Ionis Pharmaceuticals, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 2777472
+   },
+   "XE": {
+    "val20": 83386038,
+    "atr14": 0.88679,
+    "rsi14": 58.92,
+    "beta": 2.799,
+    "prec": 10.61,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "X-Energy, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 7476697
+   },
+   "DHT": {
+    "val20": 84062674,
+    "atr14": 0.91873,
+    "rsi14": 64.17,
+    "beta": 0.28,
+    "prec": 24.35,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "DHT Holdings, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 3250163
+   },
+   "FROG": {
+    "val20": 324083536,
+    "atr14": 6.50096,
+    "rsi14": 54.59,
+    "beta": 2.071,
+    "prec": 116.29,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "JFrog Ltd.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 1761026
+   },
+   "AAL": {
+    "val20": 647937965,
+    "atr14": 0.46507,
+    "rsi14": 47.89,
+    "beta": 1.487,
+    "prec": 12.25,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "American Airlines Group Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 49879375
+   },
+   "CMBT": {
+    "val20": 20565057,
+    "atr14": 0.6069,
+    "rsi14": 68.05,
+    "beta": 0.717,
+    "prec": 20.83,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Cmb.Tech NV",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 856694
+   },
+   "FRO": {
+    "val20": 128655236,
+    "atr14": 2.04555,
+    "rsi14": 61.49,
+    "beta": 0.474,
+    "prec": 52.09,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Frontline plc",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 2406093
+   },
+   "ECO": {
+    "val20": 49869798,
+    "atr14": 3.73422,
+    "rsi14": 62.34,
+    "beta": 0.099,
+    "prec": 91.83,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Okeanis Eco Tankers Corp.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 515854
    }
   },
-  "aggiornate": "2026-12-29T16:35+01:00"
+  "aggiornate": "2026-12-29T16:40+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
