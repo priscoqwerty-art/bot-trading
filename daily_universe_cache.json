@@ -7560,7 +7560,7 @@
     "adv5": 2470027
    },
    "TECH": {
-    "ctrl": "2026-12-29:giorno"
+    "ctrl": "2026-12-29:sera"
    },
    "GL": {
     "val20": 107232501,
@@ -7654,7 +7654,7 @@
     "adv5": 2805339
    },
    "AES": {
-    "ctrl": "2026-12-29:giorno"
+    "ctrl": "2026-12-29:sera"
    },
    "UHS": {
     "val20": 134711136,
@@ -10321,19 +10321,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 6057662
    },
-   "BETA": {
-    "val20": 28456302,
-    "atr14": 1.17164,
-    "rsi14": 40.17,
-    "beta": 1.959,
-    "prec": 15.55,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "BETA Technologies, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1311434
-   },
    "BB": {
     "val20": 209061654,
     "atr14": 0.69227,
@@ -10425,32 +10412,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 2205775
    },
-   "ATEX": {
-    "val20": 35981533,
-    "atr14": 7.94231,
-    "rsi14": 52.07,
-    "beta": 2.336,
-    "prec": 102.9,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Anterix Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 269281
-   },
-   "AAUC": {
-    "val20": 6435560,
-    "atr14": 0.80459,
-    "rsi14": 56.34,
-    "beta": 1.22,
-    "prec": 21.82,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Allied Gold Corporation",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 231760
-   },
    "CBRS": {
     "val20": 1228053382,
     "atr14": 11.19221,
@@ -10489,9 +10450,113 @@
     "nome": "Pinterest, Inc.",
     "ctrl": "2026-12-29:giorno",
     "adv5": 10246114
+   },
+   "S": {
+    "val20": 436840884,
+    "atr14": 1.57243,
+    "rsi14": 73.38,
+    "beta": 1.154,
+    "prec": 34.83,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "SentinelOne, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 11764072
+   },
+   "ENTG": {
+    "val20": 462478327,
+    "atr14": 10.30184,
+    "rsi14": 50.33,
+    "beta": 3.134,
+    "prec": 147.53,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Entegris, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2184937
+   },
+   "ALGM": {
+    "val20": 73256057,
+    "atr14": 2.06198,
+    "rsi14": 55.93,
+    "beta": 2.904,
+    "prec": 33.37,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Allegro MicroSystems, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1702083
+   },
+   "STRL": {
+    "val20": 220997120,
+    "atr14": 20.22883,
+    "rsi14": 45.95,
+    "beta": 2.624,
+    "prec": 290.32001,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Sterling Infrastructure, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 607947
+   },
+   "CAMT": {
+    "val20": 56230175,
+    "atr14": 5.89062,
+    "rsi14": 38.35,
+    "beta": 2.558,
+    "prec": 82.15,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Camtek Ltd.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 561640
+   },
+   "FORM": {
+    "val20": 80424668,
+    "atr14": 5.59022,
+    "rsi14": 43.28,
+    "beta": 3.124,
+    "prec": 74.07,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "FormFactor, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 739003
+   },
+   "TTMI": {
+    "val20": 172909384,
+    "atr14": 5.24626,
+    "rsi14": 48.71,
+    "beta": 3.894,
+    "prec": 68.48,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "TTM Technologies, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2078910
+   },
+   "IONS": {
+    "val20": 111604102,
+    "atr14": 1.21144,
+    "rsi14": 35.13,
+    "beta": 0.328,
+    "prec": 26.85,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Ionis Pharmaceuticals, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2775668
    }
   },
-  "aggiornate": "2026-12-29T17:59+01:00"
+  "aggiornate": "2026-12-29T18:04+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
