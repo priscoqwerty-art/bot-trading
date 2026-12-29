@@ -10386,19 +10386,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 34055152
    },
-   "JMKE": {
-    "val20": 49101011,
-    "atr14": 0.83032,
-    "rsi14": 44.25,
-    "beta": 0.92,
-    "prec": 18.04,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Jersey Mike's Subs Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 2205775
-   },
    "CBRS": {
     "val20": 1228053382,
     "atr14": 11.19221,
@@ -10437,19 +10424,6 @@
     "nome": "SentinelOne, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 11764072
-   },
-   "ENTG": {
-    "val20": 462478327,
-    "atr14": 10.30184,
-    "rsi14": 50.33,
-    "beta": 3.134,
-    "prec": 147.53,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Entegris, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 2184937
    },
    "CAMT": {
     "val20": 56230175,
@@ -10568,45 +10542,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1068970
    },
-   "LGN": {
-    "val20": 40698077,
-    "atr14": 2.28972,
-    "rsi14": 56.65,
-    "beta": 2.953,
-    "prec": 40.1,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Legence Corp.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 785812
-   },
-   "DMRA": {
-    "val20": 25738639,
-    "atr14": 2.11627,
-    "rsi14": 70.65,
-    "beta": 0.659,
-    "prec": 34.34,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Damora Therapeutics, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 685210
-   },
-   "BFAM": {
-    "val20": 65274629,
-    "atr14": 1.75516,
-    "rsi14": 43.64,
-    "beta": 0.159,
-    "prec": 47.75,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Bright Horizons Family Solutions Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1079869
-   },
    "RVMD": {
     "val20": 382466158,
     "atr14": 6.72151,
@@ -10685,21 +10620,47 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1592086
    },
-   "IQMX": {
-    "val20": 18030849,
-    "atr14": 1.12029,
-    "rsi14": 62.18,
-    "beta": 1.906,
-    "prec": 12.73,
+   "NIQ": {
+    "val20": 18488668,
+    "atr14": 0.67801,
+    "rsi14": 42.8,
+    "beta": 0.727,
+    "prec": 16.36,
     "data_prec": "2026-12-28",
     "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "IQM Quantum Computers Oyj",
+    "borsa": "NYSE",
+    "nome": "NIQ Global Intelligence plc",
     "ctrl": "2026-12-29:sera",
-    "adv5": 1176622
+    "adv5": 825484
+   },
+   "DAVE": {
+    "val20": 57070366,
+    "atr14": 14.64015,
+    "rsi14": 38.76,
+    "beta": 2.042,
+    "prec": 222.27,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Dave Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 186136
+   },
+   "CSW": {
+    "val20": 36668576,
+    "atr14": 9.82226,
+    "rsi14": 52.41,
+    "beta": 1.531,
+    "prec": 288.35001,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "CSW Industrials, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 88092
    }
   },
-  "aggiornate": "2026-12-29T18:35+01:00"
+  "aggiornate": "2026-12-29T18:41+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
