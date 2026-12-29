@@ -1,47 +1,47 @@
 {
- "ultimo_controllo": "2026-12-28T21:45",
+ "ultimo_controllo": "2026-12-29T09:45",
  "ultimo_riepilogo": "2026-12-27",
  "in_pausa_dal": null,
  "cambio": {
-  "valore": 1.0672,
-  "ts": 1798490864,
+  "valore": 1.068,
+  "ts": 1798533944,
   "fonte": "Yahoo",
   "altri": {
    "GBP": {
-    "valore": 0.8353,
-    "ts": 1798490899
+    "valore": 0.8348,
+    "ts": 1798533963
    },
    "CHF": {
-    "valore": 0.9233,
-    "ts": 1798490901
+    "valore": 0.9229,
+    "ts": 1798533963
    },
    "SEK": {
-    "valore": 11.2141,
-    "ts": 1798490900
+    "valore": 11.2199,
+    "ts": 1798533962
    },
    "DKK": {
-    "valore": 7.4757,
-    "ts": 1798490881
+    "valore": 7.4755,
+    "ts": 1798533949
    },
    "NOK": {
-    "valore": 10.6018,
-    "ts": 1798490900
+    "valore": 10.5894,
+    "ts": 1798533963
    },
    "CAD": {
-    "valore": 1.5317,
-    "ts": 1798490900
+    "valore": 1.5337,
+    "ts": 1798533963
    },
    "JPY": {
-    "valore": 173.628,
-    "ts": 1798490900
+    "valore": 173.68,
+    "ts": 1798533962
    },
    "HKD": {
-    "valore": 8.363,
-    "ts": 1798490881
+    "valore": 8.3689,
+    "ts": 1798533962
    },
    "AUD": {
-    "valore": 1.6388,
-    "ts": 1798490899
+    "valore": 1.637,
+    "ts": 1798533962
    }
   }
  },
@@ -70,13 +70,13 @@
    "target": 110.981,
    "target_eur": 110.981,
    "massimo": 100.8,
-   "massimo_il": "2026-12-28",
+   "massimo_il": "2026-12-29",
    "quota_pct": 15,
    "importo_eur": 1500.0,
    "margine_sp200": 0.51,
    "sma50": 89.563,
    "sma200": 79.2102,
-   "rsi": 69.0,
+   "rsi": 68.8,
    "forza": 43.9,
    "conti": {
     "ricavi": 16.165353064178863,
@@ -97,13 +97,13 @@
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
    "sedute": 3,
-   "ultimo_prezzo": 100.68,
-   "ultimo_prezzo_eur": 100.68,
-   "ultimo_il": "2026-12-28T21:48",
+   "ultimo_prezzo": 100.64,
+   "ultimo_prezzo_eur": 100.64,
+   "ultimo_il": "2026-12-29T09:45",
    "cambio_ultimo": null,
-   "rend_pct": 0.464,
-   "rend_eur_pct": 0.464,
-   "risultato_eur": 4.98
+   "rend_pct": 0.424,
+   "rend_eur_pct": 0.424,
+   "risultato_eur": 4.38
   },
   {
    "ticker": "G24.DE",
@@ -129,13 +129,13 @@
    "target": 106.2695,
    "target_eur": 106.2695,
    "massimo": 91.3,
-   "massimo_il": "2026-12-28",
+   "massimo_il": "2026-12-29",
    "quota_pct": 15,
    "importo_eur": 1500.0,
    "margine_sp200": 0.51,
    "sma50": 86.632,
    "sma200": 75.8152,
-   "rsi": 60.8,
+   "rsi": 61.6,
    "forza": 40.4,
    "conti": {
     "ricavi": 14.694529787760002,
@@ -156,13 +156,13 @@
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
    "sedute": 2,
-   "ultimo_prezzo": 90.7,
-   "ultimo_prezzo_eur": 90.7,
-   "ultimo_il": "2026-12-28T21:48",
+   "ultimo_prezzo": 91.0,
+   "ultimo_prezzo_eur": 91.0,
+   "ultimo_il": "2026-12-29T09:45",
    "cambio_ultimo": null,
-   "rend_pct": -0.694,
-   "rend_eur_pct": -0.694,
-   "risultato_eur": -12.39
+   "rend_pct": -0.365,
+   "rend_eur_pct": -0.365,
+   "risultato_eur": -7.46
   },
   {
    "ticker": "CCL",
@@ -187,14 +187,14 @@
    "stop_eur": 27.0572,
    "target": 36.3037,
    "target_eur": 34.0145,
-   "massimo": 29.88,
-   "massimo_il": "2026-12-28",
+   "massimo": 29.92,
+   "massimo_il": "2026-12-29",
    "quota_pct": 15,
    "importo_eur": 1500.6,
    "margine_sp200": 0.54,
-   "sma50": 28.8098,
+   "sma50": 28.879,
    "sma200": 26.9343,
-   "rsi": 53.1,
+   "rsi": 53.6,
    "forza": 38.2,
    "conti": {
     "ricavi": 3.4588495032503372,
@@ -214,21 +214,21 @@
    "chiusura_rif": 30.51,
    "data_rif": "2026-12-24",
    "stop_dinamico": null,
-   "sedute": 0,
-   "ultimo_prezzo": 29.845,
-   "ultimo_prezzo_eur": 27.9657,
-   "ultimo_il": "2026-12-28T21:48",
-   "cambio_ultimo": 1.0672,
-   "rend_pct": -0.317,
-   "rend_eur_pct": -0.308,
-   "risultato_eur": -6.6
+   "sedute": 1,
+   "ultimo_prezzo": 29.92,
+   "ultimo_prezzo_eur": 28.015,
+   "ultimo_il": "2026-12-29T09:45",
+   "cambio_ultimo": 1.068,
+   "rend_pct": -0.066,
+   "rend_eur_pct": -0.132,
+   "risultato_eur": -3.96
   }
  ],
  "zone": {
   "^GSPC": {
    "nome": "S&P 500",
    "compra": true,
-   "scarto_pct": 0.54,
+   "scarto_pct": 0.32,
    "margine_pct": 0,
    "dal": "2026-12-27"
   },
@@ -263,21 +263,21 @@
   "^N225": {
    "nome": "Nikkei 225",
    "compra": false,
-   "scarto_pct": -4.42,
+   "scarto_pct": -3.17,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },
   "^HSI": {
    "nome": "Hang Seng",
    "compra": false,
-   "scarto_pct": -9.0,
+   "scarto_pct": -8.48,
    "margine_pct": 0,
    "dal": "2026-12-23"
   },
   "^AXJO": {
    "nome": "ASX 200",
    "compra": true,
-   "scarto_pct": 2.18,
+   "scarto_pct": 2.73,
    "margine_pct": 0,
    "dal": "2026-12-23"
   }
