@@ -10204,19 +10204,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 1604037
    },
-   "JMKE": {
-    "val20": 49101011,
-    "atr14": 0.83032,
-    "rsi14": 44.25,
-    "beta": 0.92,
-    "prec": 18.04,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Jersey Mike's Subs Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 2206647
-   },
    "QXO": {
     "val20": 174918779,
     "atr14": 0.61094,
@@ -10373,19 +10360,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 701108
    },
-   "TTMI": {
-    "val20": 172909384,
-    "atr14": 5.24626,
-    "rsi14": 48.71,
-    "beta": 3.894,
-    "prec": 68.48,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "TTM Technologies, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 2078895
-   },
    "CBRS": {
     "val20": 1228053382,
     "atr14": 11.19221,
@@ -10438,32 +10412,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 16149993
    },
-   "CRCL": {
-    "val20": 480731508,
-    "atr14": 3.24951,
-    "rsi14": 41.97,
-    "beta": 2.384,
-    "prec": 46.28,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Circle Internet Group",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 8947686
-   },
-   "PPTA": {
-    "val20": 21377833,
-    "atr14": 0.96849,
-    "rsi14": 48.34,
-    "beta": 1.928,
-    "prec": 16.64,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Perpetua Resources Corp.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1068977
-   },
    "DUOL": {
     "val20": 158328255,
     "atr14": 8.35675,
@@ -10477,34 +10425,86 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 705946
    },
-   "MFP": {
-    "val20": 37430243,
-    "atr14": 2.64546,
-    "rsi14": 66.5,
-    "beta": 1.398,
-    "prec": 52.75,
+   "LEGN": {
+    "val20": 70957140,
+    "atr14": 1.43991,
+    "rsi14": 41.65,
+    "beta": 1.266,
+    "prec": 15.99,
     "data_prec": "2026-12-28",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Midera Food Processing, Inc.",
+    "nome": "Legend Biotech Corporation",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 401523
+    "adv5": 3248232
    },
-   "CORZ": {
-    "val20": 164345932,
-    "atr14": 0.9117,
-    "rsi14": 49.57,
-    "beta": 3.024,
-    "prec": 11.72,
+   "SIG": {
+    "val20": 122005699,
+    "atr14": 4.57754,
+    "rsi14": 40.85,
+    "beta": 0.726,
+    "prec": 97.96,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Signet Jewelers Limited",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 943018
+   },
+   "STRL": {
+    "val20": 220997120,
+    "atr14": 20.22883,
+    "rsi14": 45.95,
+    "beta": 2.624,
+    "prec": 290.32001,
     "data_prec": "2026-12-28",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Core Scientific, Inc.",
+    "nome": "Sterling Infrastructure, Inc.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 11940889
+    "adv5": 607947
+   },
+   "LIF": {
+    "val20": 28575876,
+    "atr14": 2.02033,
+    "rsi14": 49.69,
+    "beta": 1.539,
+    "prec": 39.88,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Life360, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 566778
+   },
+   "AXSM": {
+    "val20": 114190529,
+    "atr14": 6.10497,
+    "rsi14": 44.31,
+    "beta": 0.777,
+    "prec": 140.64999,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Axsome Therapeutics, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 616533
+   },
+   "ESAB": {
+    "val20": 49937954,
+    "atr14": 3.32701,
+    "rsi14": 53.44,
+    "beta": 1.389,
+    "prec": 78.69,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "ESAB Corporation",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 450281
    }
   },
-  "aggiornate": "2026-12-29T17:33+01:00"
+  "aggiornate": "2026-12-29T17:38+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
