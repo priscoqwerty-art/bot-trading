@@ -48,19 +48,29 @@
     "volume": 31581440,
     "scambi": 998608707,
     "mese": 18.4
+   },
+   "QBTS": {
+    "solito": 9.17,
+    "volume": 21922810,
+    "scambi": 208735902,
+    "mese": 15.0
    }
   },
   "avvisati": {
    "LONG": {},
    "SHORT": {
     "IONQ": {
-     "livello": 10,
+     "livello": 12,
      "classe": "anomalo"
+    },
+    "QBTS": {
+     "livello": 8,
+     "classe": "normale"
     }
    }
   },
   "ultimo": {
-   "SHORT": 1798554644
+   "SHORT": 1798555066
   },
   "errori_consecutivi": 0
  },
@@ -100,14 +110,34 @@
    "livello": 10,
    "classe": "anomalo",
    "ieri": 29.55
+  },
+  {
+   "ora": "15:37",
+   "ts": 1798555066,
+   "tipo": "salita",
+   "ticker": "QBTS",
+   "lato": "SHORT",
+   "livello": 8,
+   "classe": "normale",
+   "ieri": 8.72
+  },
+  {
+   "ora": "15:37",
+   "ts": 1798555066,
+   "tipo": "salita",
+   "ticker": "IONQ",
+   "lato": "SHORT",
+   "livello": 12,
+   "classe": "anomalo",
+   "ieri": 29.55
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-29T15:30+01:00",
+ "ultima_scansione": "2026-12-29T15:37+01:00",
  "cambio": {
-  "valore": 1.0681477785110474,
-  "ts": 1798554644,
+  "valore": 1.068376064300537,
+  "ts": 1798555066,
   "fonte": "Yahoo"
  }
 }
