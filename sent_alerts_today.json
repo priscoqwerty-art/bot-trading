@@ -5,43 +5,65 @@
  "ombre": {},
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "15:00",
-   "ORO": "15:00"
+   "INDICI USA": "15:30",
+   "ORO": "15:30"
   },
   "previsioni": {
    "ES=F": {
     "atteso": 0.0094,
-    "sigma": 1.3408,
-    "prezzo": 7476.5,
-    "ts": 1798552200,
-    "oggi": -0.0468,
+    "sigma": 1.3405,
+    "prezzo": 7477.5,
+    "ts": 1798554000,
+    "oggi": -0.0334,
     "ora": 0.0,
-    "sma50": -0.2523
+    "sma50": -0.2554
    },
    "NQ=F": {
     "atteso": 0.0133,
-    "sigma": 1.8925,
-    "prezzo": 28115.0,
-    "ts": 1798552200,
-    "oggi": -0.3306,
-    "ora": -0.0071,
-    "sma50": 0.3552
+    "sigma": 1.8921,
+    "prezzo": 28133.75,
+    "ts": 1798554000,
+    "oggi": -0.2606,
+    "ora": -0.008,
+    "sma50": 0.3559
    },
    "GC=F": {
     "atteso": -0.0227,
-    "sigma": 1.5121,
-    "prezzo": 3604.5,
-    "ts": 1798552200,
-    "oggi": -0.5765,
-    "ora": 0.0361,
-    "sma50": -7.0553
+    "sigma": 1.5111,
+    "prezzo": 3600.5,
+    "ts": 1798554000,
+    "oggi": -0.6868,
+    "ora": -0.0916,
+    "sma50": -7.06
    }
   },
   "aperte": {},
   "chiuse": [],
   "errori_consecutivi": 0
  },
- "crolli": {},
+ "crolli": {
+  "titoli": {
+   "IONQ": {
+    "solito": 8.76,
+    "volume": 31581440,
+    "scambi": 998608707,
+    "mese": 18.4
+   }
+  },
+  "avvisati": {
+   "LONG": {},
+   "SHORT": {
+    "IONQ": {
+     "livello": 10,
+     "classe": "anomalo"
+    }
+   }
+  },
+  "ultimo": {
+   "SHORT": 1798554644
+  },
+  "errori_consecutivi": 0
+ },
  "quadri": {
   "10:30": "10:32",
   "13:30": "13:31"
@@ -68,14 +90,24 @@
    "ora": "13:31",
    "tipo": "quadro",
    "fascia": "13:30"
+  },
+  {
+   "ora": "15:30",
+   "ts": 1798554644,
+   "tipo": "salita",
+   "ticker": "IONQ",
+   "lato": "SHORT",
+   "livello": 10,
+   "classe": "anomalo",
+   "ieri": 29.55
   }
  ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-29T15:27+01:00",
+ "ultima_scansione": "2026-12-29T15:30+01:00",
  "cambio": {
-  "valore": 1.067463755607605,
-  "ts": 1798487700,
+  "valore": 1.0681477785110474,
+  "ts": 1798554644,
   "fonte": "Yahoo"
  }
 }
