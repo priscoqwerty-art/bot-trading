@@ -10220,19 +10220,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 14089882
    },
-   "FROG": {
-    "val20": 324083536,
-    "atr14": 6.50096,
-    "rsi14": 54.59,
-    "beta": 2.071,
-    "prec": 116.29,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "JFrog Ltd.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1761026
-   },
    "Z": {
     "val20": 99840262,
     "atr14": 1.24421,
@@ -10727,19 +10714,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 10141166
    },
-   "MXL": {
-    "val20": 75688005,
-    "atr14": 4.45967,
-    "rsi14": 45.46,
-    "beta": 4.366,
-    "prec": 46.41,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "MaxLinear, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1241061
-   },
    "FORM": {
     "val20": 80424668,
     "atr14": 5.59022,
@@ -11000,19 +10974,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1592086
    },
-   "GFS": {
-    "val20": 124777229,
-    "atr14": 1.92615,
-    "rsi14": 50.62,
-    "beta": 2.232,
-    "prec": 39.03,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "GLOBALFOUNDRIES Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 2445618
-   },
    "CAR": {
     "val20": 64598629,
     "atr14": 7.09766,
@@ -11091,19 +11052,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 6403634
    },
-   "IQMX": {
-    "val20": 18030849,
-    "atr14": 1.12029,
-    "rsi14": 62.18,
-    "beta": 1.906,
-    "prec": 12.73,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "IQM Quantum Computers Oyj",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1176622
-   },
    "OUST": {
     "val20": 59994774,
     "atr14": 2.28948,
@@ -11116,19 +11064,6 @@
     "nome": "Ouster, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 1660098
-   },
-   "QNT": {
-    "val20": 228467785,
-    "atr14": 5.45709,
-    "rsi14": 59.7,
-    "beta": 2.437,
-    "prec": 59.36,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Quantinuum Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 3782429
    },
    "TSEM": {
     "val20": 280813386,
@@ -11169,19 +11104,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 3720339
    },
-   "NIQ": {
-    "val20": 18488668,
-    "atr14": 0.67801,
-    "rsi14": 42.8,
-    "beta": 0.727,
-    "prec": 16.36,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "NIQ Global Intelligence plc",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 825708
-   },
    "ERAS": {
     "val20": 126048575,
     "atr14": 1.15307,
@@ -11220,9 +11142,61 @@
     "nome": "Mattel, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 3702448
+   },
+   "TXG": {
+    "val20": 142532961,
+    "atr14": 4.7863,
+    "rsi14": 58.82,
+    "beta": 2.425,
+    "prec": 70.79,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "10x Genomics, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1695856
+   },
+   "BLLN": {
+    "val20": 91687716,
+    "atr14": 5.69585,
+    "rsi14": 45.76,
+    "beta": 1.19,
+    "prec": 94.55,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "BillionToOne, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 714085
+   },
+   "W": {
+    "val20": 215634446,
+    "atr14": 4.71254,
+    "rsi14": 47.1,
+    "beta": 1.839,
+    "prec": 96.65,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Wayfair Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1833512
+   },
+   "AFRM": {
+    "val20": 291418022,
+    "atr14": 2.94016,
+    "rsi14": 56.37,
+    "beta": 1.752,
+    "prec": 68.36,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Affirm Holdings, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 3290172
    }
   },
-  "aggiornate": "2026-12-29T20:36+01:00"
+  "aggiornate": "2026-12-29T20:41+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
