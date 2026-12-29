@@ -9697,19 +9697,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 137529643
    },
-   "TWST": {
-    "val20": 261767006,
-    "atr14": 10.16237,
-    "rsi14": 51.4,
-    "beta": 2.717,
-    "prec": 121.4,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Twist Bioscience Corporation",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1493342
-   },
    "FLY": {
     "val20": 55798449,
     "atr14": 1.67215,
@@ -9905,21 +9892,47 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 3657397
    },
-   "SIMO": {
-    "val20": 116492317,
-    "atr14": 10.76234,
-    "rsi14": 47.52,
-    "beta": 3.239,
-    "prec": 156.55,
+   "OUST": {
+    "val20": 59994774,
+    "atr14": 2.28948,
+    "rsi14": 47.56,
+    "beta": 4.01,
+    "prec": 28.72,
     "data_prec": "2026-12-28",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Silicon Motion Technology Corporation",
+    "nome": "Ouster, Inc.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 585394
+    "adv5": 1660098
+   },
+   "PBF": {
+    "val20": 138021425,
+    "atr14": 2.74098,
+    "rsi14": 49.61,
+    "beta": 0.456,
+    "prec": 61.25,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "PBF Energy Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 1607773
+   },
+   "CMBT": {
+    "val20": 20565057,
+    "atr14": 0.6069,
+    "rsi14": 68.05,
+    "beta": 0.717,
+    "prec": 20.83,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Cmb.Tech NV",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 860540
    }
   },
-  "aggiornate": "2026-12-29T15:58+01:00"
+  "aggiornate": "2026-12-29T16:03+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
