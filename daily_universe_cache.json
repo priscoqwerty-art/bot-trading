@@ -10139,19 +10139,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 47389227
    },
-   "BGSI": {
-    "val20": 4866651,
-    "atr14": 2.42426,
-    "rsi14": 56.49,
-    "beta": 0.175,
-    "prec": 78.7,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Boyd Group Services Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 46462
-   },
    "FPS": {
     "val20": 147779454,
     "atr14": 1.67269,
@@ -10594,19 +10581,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 701108
    },
-   "CAMT": {
-    "val20": 56230175,
-    "atr14": 5.89062,
-    "rsi14": 38.35,
-    "beta": 2.558,
-    "prec": 82.15,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Camtek Ltd.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 561604
-   },
    "SBLK": {
     "val20": 30726975,
     "atr14": 0.69662,
@@ -10619,22 +10593,6 @@
     "nome": "Star Bulk Carriers Corp.",
     "ctrl": "2026-12-29:sera",
     "adv5": 918102
-   },
-   "CRGY": {
-    "val20": 68661570,
-    "atr14": 0.40975,
-    "rsi14": 46.03,
-    "beta": 0.106,
-    "prec": 10.13,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Crescent Energy Company",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 5124683
-   },
-   "SMDS": {
-    "ctrl": "2026-12-29:sera"
    },
    "FRPT": {
     "val20": 57220827,
@@ -10662,32 +10620,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 2573141
    },
-   "DAVE": {
-    "val20": 57070366,
-    "atr14": 14.64015,
-    "rsi14": 38.76,
-    "beta": 2.042,
-    "prec": 222.27,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Dave Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 186172
-   },
-   "HQY": {
-    "val20": 85225423,
-    "atr14": 2.97202,
-    "rsi14": 59.85,
-    "beta": 0.159,
-    "prec": 103.51,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "HealthEquity, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 613651
-   },
    "ROIV": {
     "val20": 613701528,
     "atr14": 1.36261,
@@ -10700,9 +10632,87 @@
     "nome": "Roivant Sciences Ltd.",
     "ctrl": "2026-12-29:sera",
     "adv5": 5866048
+   },
+   "CRCL": {
+    "val20": 480731508,
+    "atr14": 3.24951,
+    "rsi14": 41.97,
+    "beta": 2.384,
+    "prec": 46.28,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Circle Internet Group",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 8945834
+   },
+   "STRL": {
+    "val20": 220997120,
+    "atr14": 20.22883,
+    "rsi14": 45.95,
+    "beta": 2.624,
+    "prec": 290.32001,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Sterling Infrastructure, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 607947
+   },
+   "ONTO": {
+    "val20": 149618458,
+    "atr14": 12.54165,
+    "rsi14": 45.92,
+    "beta": 3.294,
+    "prec": 175.0,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Onto Innovation Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 631326
+   },
+   "SMTC": {
+    "val20": 214562891,
+    "atr14": 8.59386,
+    "rsi14": 47.5,
+    "beta": 3.238,
+    "prec": 109.57,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Semtech Corporation",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1420793
+   },
+   "CORZ": {
+    "val20": 164345932,
+    "atr14": 0.9117,
+    "rsi14": 49.57,
+    "beta": 3.024,
+    "prec": 11.72,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Core Scientific, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 11941027
+   },
+   "BABA": {
+    "val20": 704644798,
+    "atr14": 2.43395,
+    "rsi14": 37.91,
+    "beta": 0.711,
+    "prec": 83.26,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Alibaba Group Holding Limited",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 6932069
    }
   },
-  "aggiornate": "2026-12-29T18:57+01:00"
+  "aggiornate": "2026-12-29T19:02+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
@@ -11572,7 +11582,8 @@
   "OKLO": "Utilities|Utilities—Independent Power Producers",
   "TXG": "Healthcare|Medical Devices",
   "ET": "Energy|Oil & Gas Midstream",
-  "DAVE": "Technology|Software—Application"
+  "DAVE": "Technology|Software—Application",
+  "BABA": "Consumer Cyclical|Internet Retail"
  },
  "conti": {
   "data": "2026-12-29",
