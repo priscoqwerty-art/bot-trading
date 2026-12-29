@@ -10441,19 +10441,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 34055152
    },
-   "YOU": {
-    "val20": 108790193,
-    "atr14": 3.22251,
-    "rsi14": 58.47,
-    "beta": 0.526,
-    "prec": 58.12,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Clear Secure, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1361607
-   },
    "CORZ": {
     "val20": 164345932,
     "atr14": 0.9117,
@@ -11143,32 +11130,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1702083
    },
-   "TSEM": {
-    "val20": 280813386,
-    "atr14": 10.63675,
-    "rsi14": 46.29,
-    "beta": 3.505,
-    "prec": 132.37,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Tower Semiconductor Ltd.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1635206
-   },
-   "SA": {
-    "val20": 17656918,
-    "atr14": 1.51832,
-    "rsi14": 52.13,
-    "beta": 2.427,
-    "prec": 23.08,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Seabridge Gold Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 701757
-   },
    "JD": {
     "val20": 196961560,
     "atr14": 0.60181,
@@ -11233,9 +11194,74 @@
     "nome": "Mattel, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 3702448
+   },
+   "XENE": {
+    "val20": 92249834,
+    "atr14": 2.15228,
+    "rsi14": 70.42,
+    "beta": 0.822,
+    "prec": 53.0,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Xenon Pharmaceuticals Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1576792
+   },
+   "GRAL": {
+    "val20": 111866545,
+    "atr14": 7.83438,
+    "rsi14": 38.04,
+    "beta": 2.393,
+    "prec": 88.47,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "GRAIL, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1003490
+   },
+   "EQPT": {
+    "val20": 58334227,
+    "atr14": 1.13963,
+    "rsi14": 60.91,
+    "beta": 2.683,
+    "prec": 18.69,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "EquipmentShare.com Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2045058
+   },
+   "AUGO": {
+    "val20": 41628661,
+    "atr14": 3.63872,
+    "rsi14": 44.8,
+    "beta": 2.424,
+    "prec": 65.9,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Aura Minerals Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 480824
+   },
+   "BIDU": {
+    "val20": 167885561,
+    "atr14": 2.19222,
+    "rsi14": 37.05,
+    "beta": 1.182,
+    "prec": 60.9,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Baidu, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2158913
    }
   },
-  "aggiornate": "2026-12-29T20:52+01:00"
+  "aggiornate": "2026-12-29T20:57+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
