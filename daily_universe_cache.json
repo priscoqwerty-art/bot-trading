@@ -9814,19 +9814,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 1316614
    },
-   "FLY": {
-    "val20": 55798449,
-    "atr14": 1.67215,
-    "rsi14": 45.58,
-    "beta": 3.228,
-    "prec": 19.2,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Firefly Aerospace Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 2134566
-   },
    "LEGN": {
     "val20": 70957140,
     "atr14": 1.43991,
@@ -9930,19 +9917,6 @@
     "nome": "SoFi Technologies, Inc.",
     "ctrl": "2026-12-29:giorno",
     "adv5": 49206151
-   },
-   "QNT": {
-    "val20": 228428311,
-    "atr14": 5.45709,
-    "rsi14": 59.7,
-    "beta": 2.437,
-    "prec": 59.36,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGM",
-    "nome": "Quantinuum Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 3782429
    },
    "VRNS": {
     "val20": 255445567,
@@ -10139,21 +10113,34 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 28887794
    },
-   "OKLO": {
-    "val20": 177739412,
-    "atr14": 1.6904,
-    "rsi14": 46.95,
-    "beta": 2.881,
-    "prec": 20.44,
+   "IONS": {
+    "val20": 111604102,
+    "atr14": 1.21144,
+    "rsi14": 35.13,
+    "beta": 0.328,
+    "prec": 26.85,
     "data_prec": "2026-12-28",
     "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Oklo Inc.",
+    "borsa": "NasdaqGS",
+    "nome": "Ionis Pharmaceuticals, Inc.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 7487378
+    "adv5": 2777472
+   },
+   "ET": {
+    "val20": 148772152,
+    "atr14": 0.34752,
+    "rsi14": 57.41,
+    "beta": 0.095,
+    "prec": 19.58,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "TXSE",
+    "nome": "Energy Transfer LP",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 7050714
    }
   },
-  "aggiornate": "2026-12-29T16:50+01:00"
+  "aggiornate": "2026-12-29T16:56+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
@@ -11021,7 +11008,8 @@
   "QNT": "Technology|Software—Application",
   "BEP": "Utilities|Utilities—Renewable",
   "OKLO": "Utilities|Utilities—Independent Power Producers",
-  "TXG": "Healthcare|Medical Devices"
+  "TXG": "Healthcare|Medical Devices",
+  "ET": "Energy|Oil & Gas Midstream"
  },
  "conti": {
   "data": "2026-12-29",
