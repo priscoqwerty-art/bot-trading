@@ -10883,19 +10883,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 1635160
    },
-   "FRHC": {
-    "val20": 54854628,
-    "atr14": 13.80389,
-    "rsi14": 53.58,
-    "beta": 0.625,
-    "prec": 186.37,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "Freedom Holdings Corp.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 305452
-   },
    "SIMO": {
     "val20": 116492317,
     "atr14": 10.76234,
@@ -10908,32 +10895,6 @@
     "nome": "Silicon Motion Technology Corporation",
     "ctrl": "2026-12-29:sera",
     "adv5": 585394
-   },
-   "YOU": {
-    "val20": 108790193,
-    "atr14": 3.22251,
-    "rsi14": 58.47,
-    "beta": 0.526,
-    "prec": 58.12,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Clear Secure, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1361607
-   },
-   "VSXY": {
-    "val20": 209960248,
-    "atr14": 5.14192,
-    "rsi14": 39.85,
-    "beta": 0.472,
-    "prec": 76.41,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Victorias Secret & Co.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 2187925
    },
    "IOND": {
     "val20": 21040585,
@@ -10973,19 +10934,6 @@
     "nome": "Dave Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 186136
-   },
-   "UFPT": {
-    "val20": 28006696,
-    "atr14": 12.03589,
-    "rsi14": 59.01,
-    "beta": 1.327,
-    "prec": 329.88,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "UFP Technologies, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 68331
    },
    "ENPH": {
     "val20": 90607569,
@@ -11077,9 +11025,139 @@
     "nome": "Rambus Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 1201260
+   },
+   "LPG": {
+    "val20": 28427938,
+    "atr14": 1.92515,
+    "rsi14": 54.2,
+    "beta": 0.56,
+    "prec": 49.52,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Dorian LPG Ltd.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 403242
+   },
+   "ELAN": {
+    "val20": 174945930,
+    "atr14": 0.79256,
+    "rsi14": 45.75,
+    "beta": 0.489,
+    "prec": 26.38,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Elanco Animal Health Incorporated",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 4468533
+   },
+   "AG": {
+    "val20": 164632868,
+    "atr14": 0.6398,
+    "rsi14": 40.23,
+    "beta": 1.794,
+    "prec": 11.25,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "First Majestic Silver Corp.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 12437243
+   },
+   "NEOG": {
+    "val20": 23403694,
+    "atr14": 0.4316,
+    "rsi14": 46.33,
+    "beta": 1.138,
+    "prec": 10.67,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Neogen Corporation",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1166665
+   },
+   "IPGP": {
+    "val20": 32040782,
+    "atr14": 2.89479,
+    "rsi14": 45.84,
+    "beta": 2.044,
+    "prec": 65.63,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "IPG Photonics Corporation",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 344064
+   },
+   "MDLN": {
+    "val20": 513192688,
+    "atr14": 1.34914,
+    "rsi14": 61.29,
+    "beta": 0.813,
+    "prec": 42.05,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Medline Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 6990385
+   },
+   "ESAB": {
+    "val20": 49937954,
+    "atr14": 3.32701,
+    "rsi14": 53.44,
+    "beta": 1.389,
+    "prec": 78.69,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "ESAB Corporation",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 450281
+   },
+   "MTZ": {
+    "val20": 287973769,
+    "atr14": 10.18571,
+    "rsi14": 58.48,
+    "beta": 1.988,
+    "prec": 193.75999,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "MasTec, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 1188800
+   },
+   "TTMI": {
+    "val20": 172909384,
+    "atr14": 5.24626,
+    "rsi14": 48.71,
+    "beta": 3.894,
+    "prec": 68.48,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "TTM Technologies, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2078910
+   },
+   "HQY": {
+    "val20": 85225423,
+    "atr14": 2.97202,
+    "rsi14": 59.85,
+    "beta": 0.159,
+    "prec": 103.51,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "HealthEquity, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 613651
    }
   },
-  "aggiornate": "2026-12-29T19:39+01:00"
+  "aggiornate": "2026-12-29T19:44+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
