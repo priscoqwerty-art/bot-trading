@@ -9606,19 +9606,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 69065162
    },
-   "WULF": {
-    "val20": 499906734,
-    "atr14": 1.0448,
-    "rsi14": 49.85,
-    "beta": 3.355,
-    "prec": 10.82,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqCM",
-    "nome": "TeraWulf Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 43305031
-   },
    "RGTI": {
     "val20": 259903987,
     "atr14": 1.03461,
@@ -9801,19 +9788,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 1493342
    },
-   "AVAH": {
-    "val20": 25974960,
-    "atr14": 0.48838,
-    "rsi14": 60.25,
-    "beta": 0.513,
-    "prec": 13.3,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Aveanna Healthcare Holdings Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1384444
-   },
    "BEP": {
     "val20": 70700061,
     "atr14": 1.15064,
@@ -9853,21 +9827,60 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 3720390
    },
-   "OUST": {
-    "val20": 59994774,
-    "atr14": 2.28948,
-    "rsi14": 47.56,
-    "beta": 4.01,
-    "prec": 28.72,
+   "MAAS": {
+    "val20": 2259987,
+    "atr14": 2.36516,
+    "rsi14": 62.34,
+    "beta": 0.613,
+    "prec": 20.33,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Maase Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 115920
+   },
+   "TSEM": {
+    "val20": 280813386,
+    "atr14": 10.63675,
+    "rsi14": 46.29,
+    "beta": 3.505,
+    "prec": 132.37,
     "data_prec": "2026-12-28",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Ouster, Inc.",
+    "nome": "Tower Semiconductor Ltd.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 1660103
+    "adv5": 1635206
+   },
+   "MP": {
+    "val20": 492961579,
+    "atr14": 3.22925,
+    "rsi14": 61.63,
+    "beta": 1.872,
+    "prec": 42.09,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "MP Materials Corp.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 11481076
+   },
+   "FROG": {
+    "val20": 324083536,
+    "atr14": 6.50096,
+    "rsi14": 54.59,
+    "beta": 2.071,
+    "prec": 116.29,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "JFrog Ltd.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 1761146
    }
   },
-  "aggiornate": "2026-12-29T15:37+01:00"
+  "aggiornate": "2026-12-29T15:42+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
