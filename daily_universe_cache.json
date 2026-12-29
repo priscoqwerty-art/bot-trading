@@ -10139,19 +10139,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 1001013
    },
-   "TWST": {
-    "val20": 261767006,
-    "atr14": 10.16237,
-    "rsi14": 51.4,
-    "beta": 2.717,
-    "prec": 121.4,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Twist Bioscience Corporation",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1493757
-   },
    "ZG": {
     "val20": 24270709,
     "atr14": 1.2371,
@@ -10308,32 +10295,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 13496762
    },
-   "STRL": {
-    "val20": 220997120,
-    "atr14": 20.22883,
-    "rsi14": 45.95,
-    "beta": 2.624,
-    "prec": 290.32001,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Sterling Infrastructure, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 607947
-   },
-   "TTMI": {
-    "val20": 172909384,
-    "atr14": 5.24626,
-    "rsi14": 48.71,
-    "beta": 3.894,
-    "prec": 68.48,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "TTM Technologies, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 2078910
-   },
    "DLB": {
     "val20": 63754640,
     "atr14": 1.60747,
@@ -10399,19 +10360,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 1362065
    },
-   "ENTG": {
-    "val20": 462478327,
-    "atr14": 10.30184,
-    "rsi14": 50.33,
-    "beta": 3.134,
-    "prec": 147.53,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Entegris, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 2184937
-   },
    "SIG": {
     "val20": 122005699,
     "atr14": 4.57754,
@@ -10438,19 +10386,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 16110637
    },
-   "PBH": {
-    "val20": 27352591,
-    "atr14": 1.82183,
-    "rsi14": 47.93,
-    "beta": 0.686,
-    "prec": 48.12,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Prestige Consumer Healthcare Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 381963
-   },
    "HL": {
     "val20": 477942775,
     "atr14": 0.53702,
@@ -10476,9 +10411,87 @@
     "nome": "Rocket Companies, Inc.",
     "ctrl": "2026-12-29:giorno",
     "adv5": 34055152
+   },
+   "JMKE": {
+    "val20": 49101011,
+    "atr14": 0.83032,
+    "rsi14": 44.25,
+    "beta": 0.92,
+    "prec": 18.04,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Jersey Mike's Subs Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 2205775
+   },
+   "ATEX": {
+    "val20": 35981533,
+    "atr14": 7.94231,
+    "rsi14": 52.07,
+    "beta": 2.336,
+    "prec": 102.9,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqCM",
+    "nome": "Anterix Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 269281
+   },
+   "AAUC": {
+    "val20": 6435560,
+    "atr14": 0.80459,
+    "rsi14": 56.34,
+    "beta": 1.22,
+    "prec": 21.82,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Allied Gold Corporation",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 231760
+   },
+   "CBRS": {
+    "val20": 1228053382,
+    "atr14": 11.19221,
+    "rsi14": 53.54,
+    "beta": 3.47,
+    "prec": 124.55,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Cerebras Systems Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 8354559
+   },
+   "CORZ": {
+    "val20": 164345932,
+    "atr14": 0.9117,
+    "rsi14": 49.57,
+    "beta": 3.024,
+    "prec": 11.72,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Core Scientific, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 11941027
+   },
+   "PINS": {
+    "val20": 267048427,
+    "atr14": 0.91136,
+    "rsi14": 54.43,
+    "beta": 1.09,
+    "prec": 20.51,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Pinterest, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 10246114
    }
   },
-  "aggiornate": "2026-12-29T17:54+01:00"
+  "aggiornate": "2026-12-29T17:59+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
