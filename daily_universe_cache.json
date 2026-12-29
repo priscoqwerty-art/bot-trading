@@ -9567,19 +9567,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 115920
    },
-   "NGL": {
-    "val20": 2937523,
-    "atr14": 0.71778,
-    "rsi14": 55.45,
-    "beta": 0.649,
-    "prec": 15.39,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "NGL Energy Partners LP",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 155020
-   },
    "SITM": {
     "val20": 228710347,
     "atr14": 11.43402,
@@ -9762,19 +9749,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 5722792
    },
-   "LYNX": {
-    "val20": 9294538,
-    "atr14": 0.97579,
-    "rsi14": 66.88,
-    "beta": 0.153,
-    "prec": 16.84,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Lyntris Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 380376
-   },
    "OLED": {
     "val20": 49501191,
     "atr14": 3.09484,
@@ -9879,19 +9853,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 24929036
    },
-   "CMBT": {
-    "val20": 20565057,
-    "atr14": 0.6069,
-    "rsi14": 68.05,
-    "beta": 0.717,
-    "prec": 20.83,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Cmb.Tech NV",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 860540
-   },
    "CDE": {
     "val20": 443686128,
     "atr14": 0.61033,
@@ -9956,19 +9917,6 @@
     "nome": "Semtech Corporation",
     "ctrl": "2026-12-29:giorno",
     "adv5": 1420793
-   },
-   "ECO": {
-    "val20": 49869798,
-    "atr14": 3.73422,
-    "rsi14": 62.34,
-    "beta": 0.099,
-    "prec": 91.83,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Okeanis Eco Tankers Corp.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 516054
    },
    "BDC": {
     "val20": 46399511,
@@ -10035,32 +9983,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 47400217
    },
-   "DHT": {
-    "val20": 84062674,
-    "atr14": 0.91873,
-    "rsi14": 64.17,
-    "beta": 0.28,
-    "prec": 24.35,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "DHT Holdings, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 3249004
-   },
-   "FRO": {
-    "val20": 128655236,
-    "atr14": 2.04555,
-    "rsi14": 61.49,
-    "beta": 0.474,
-    "prec": 52.09,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Frontline plc",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 2408559
-   },
    "AAL": {
     "val20": 647937965,
     "atr14": 0.46507,
@@ -10126,21 +10048,112 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 2777472
    },
-   "ET": {
-    "val20": 148772152,
-    "atr14": 0.34752,
-    "rsi14": 57.41,
-    "beta": 0.095,
-    "prec": 19.58,
+   "CDNA": {
+    "val20": 162815207,
+    "atr14": 4.89209,
+    "rsi14": 48.57,
+    "beta": 1.262,
+    "prec": 81.28,
     "data_prec": "2026-12-28",
     "valuta": "USD",
-    "borsa": "TXSE",
-    "nome": "Energy Transfer LP",
+    "borsa": "NasdaqGM",
+    "nome": "CareDx, Inc.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 7050714
+    "adv5": 1320538
+   },
+   "REPL": {
+    "val20": 59531565,
+    "atr14": 1.21574,
+    "rsi14": 52.07,
+    "beta": 1.355,
+    "prec": 23.24,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Replimune Group, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 1835952
+   },
+   "FLY": {
+    "val20": 55798449,
+    "atr14": 1.67215,
+    "rsi14": 45.58,
+    "beta": 3.228,
+    "prec": 19.2,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Firefly Aerospace Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 2134566
+   },
+   "S": {
+    "val20": 436840884,
+    "atr14": 1.57243,
+    "rsi14": 73.38,
+    "beta": 1.154,
+    "prec": 34.83,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "SentinelOne, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 11764072
+   },
+   "QNT": {
+    "val20": 228428311,
+    "atr14": 5.45709,
+    "rsi14": 59.7,
+    "beta": 2.437,
+    "prec": 59.36,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGM",
+    "nome": "Quantinuum Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 3782429
+   },
+   "DLB": {
+    "val20": 63754640,
+    "atr14": 1.60747,
+    "rsi14": 25.36,
+    "beta": 0.398,
+    "prec": 50.56,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Dolby Laboratories, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 921266
+   },
+   "LMND": {
+    "val20": 51357009,
+    "atr14": 2.13755,
+    "rsi14": 58.73,
+    "beta": 1.944,
+    "prec": 43.75,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Lemonade, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 1001013
+   },
+   "Z": {
+    "val20": 99840262,
+    "atr14": 1.24421,
+    "rsi14": 45.61,
+    "beta": 1.072,
+    "prec": 27.77,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Zillow Group, Inc.",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 2665635
    }
   },
-  "aggiornate": "2026-12-29T16:56+01:00"
+  "aggiornate": "2026-12-29T17:01+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
