@@ -10922,19 +10922,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 3525517
    },
-   "DUOL": {
-    "val20": 158328255,
-    "atr14": 8.35675,
-    "rsi14": 58.43,
-    "beta": 0.83,
-    "prec": 172.67999,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Duolingo, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 705946
-   },
    "MTCH": {
     "val20": 151818320,
     "atr14": 1.24426,
@@ -10960,19 +10947,6 @@
     "nome": "BillionToOne, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 713658
-   },
-   "JSM": {
-    "val20": 553009,
-    "atr14": 0.56967,
-    "rsi14": 18.57,
-    "beta": 0.357,
-    "prec": 11.38,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Navient Corporation SR NT 6% 121543",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 37973
    },
    "ENTG": {
     "val20": 462478327,
@@ -11000,19 +10974,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 7824689
    },
-   "W": {
-    "val20": 215634446,
-    "atr14": 4.71254,
-    "rsi14": 47.1,
-    "beta": 1.839,
-    "prec": 96.65,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Wayfair Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1831192
-   },
    "PRM": {
     "val20": 98176986,
     "atr14": 1.47306,
@@ -11025,32 +10986,6 @@
     "nome": "Perimeter Group Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 1757709
-   },
-   "ENVA": {
-    "val20": 46569590,
-    "atr14": 5.16193,
-    "rsi14": 58.99,
-    "beta": 0.859,
-    "prec": 174.34,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Enova International, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 198932
-   },
-   "VSNT": {
-    "val20": 82014012,
-    "atr14": 1.47143,
-    "rsi14": 77.08,
-    "beta": 0.162,
-    "prec": 43.37,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Versant Media Group, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 1590107
    },
    "ROIV": {
     "val20": 613701528,
@@ -11104,32 +11039,6 @@
     "ctrl": "2026-12-29:sera",
     "adv5": 3767147
    },
-   "ALK": {
-    "val20": 101082873,
-    "atr14": 1.59115,
-    "rsi14": 50.18,
-    "beta": 1.53,
-    "prec": 36.95,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NYSE",
-    "nome": "Alaska Air Group, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 2240777
-   },
-   "CAR": {
-    "val20": 64598629,
-    "atr14": 7.09766,
-    "rsi14": 59.45,
-    "beta": 0.516,
-    "prec": 145.27,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Avis Budget Group, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 237726
-   },
    "DNTH": {
     "val20": 141168745,
     "atr14": 5.57481,
@@ -11142,19 +11051,6 @@
     "nome": "Dianthus Therapeutics, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 1220296
-   },
-   "ROAD": {
-    "val20": 38725975,
-    "atr14": 3.56611,
-    "rsi14": 46.59,
-    "beta": 2.075,
-    "prec": 73.48,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Construction Partners, Inc.",
-    "ctrl": "2026-12-29:sera",
-    "adv5": 395972
    },
    "MAT": {
     "val20": 72400507,
@@ -11194,9 +11090,74 @@
     "nome": "Core Scientific, Inc.",
     "ctrl": "2026-12-29:sera",
     "adv5": 11940889
+   },
+   "TNK": {
+    "val20": 26279854,
+    "atr14": 3.0525,
+    "rsi14": 61.92,
+    "beta": 0.537,
+    "prec": 96.14,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NYSE",
+    "nome": "Teekay Tankers Ltd.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 201374
+   },
+   "EEFT": {
+    "val20": 64817136,
+    "atr14": 2.37429,
+    "rsi14": 56.76,
+    "beta": 0.44,
+    "prec": 71.01,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Euronet Worldwide, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 506671
+   },
+   "ALGT": {
+    "val20": 41812650,
+    "atr14": 4.42254,
+    "rsi14": 43.76,
+    "beta": 1.262,
+    "prec": 83.84,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Allegiant Travel Company",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 345358
+   },
+   "BIDU": {
+    "val20": 167885561,
+    "atr14": 2.19222,
+    "rsi14": 37.05,
+    "beta": 1.182,
+    "prec": 60.9,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Baidu, Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 2159577
+   },
+   "IOND": {
+    "val20": 21040585,
+    "atr14": 3.88631,
+    "rsi14": 52.01,
+    "beta": 1.579,
+    "prec": 59.03,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Ionic Digital Inc.",
+    "ctrl": "2026-12-29:sera",
+    "adv5": 296413
    }
   },
-  "aggiornate": "2026-12-29T19:54+01:00"
+  "aggiornate": "2026-12-29T20:00+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
