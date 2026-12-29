@@ -9827,19 +9827,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 10515963
    },
-   "VIAV": {
-    "val20": 139340954,
-    "atr14": 2.12561,
-    "rsi14": 50.74,
-    "beta": 2.951,
-    "prec": 32.94,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "Viavi Solutions Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 3272939
-   },
    "APLD": {
     "val20": 344211387,
     "atr14": 1.26623,
@@ -9865,19 +9852,6 @@
     "nome": "Clear Secure, Inc.",
     "ctrl": "2026-12-29:giorno",
     "adv5": 1361607
-   },
-   "AVAV": {
-    "val20": 229901431,
-    "atr14": 8.23787,
-    "rsi14": 54.55,
-    "beta": 1.972,
-    "prec": 130.62,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "AeroVironment, Inc.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1544530
    },
    "OKLO": {
     "val20": 177739412,
@@ -9905,19 +9879,6 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 11476072
    },
-   "FROG": {
-    "val20": 324083536,
-    "atr14": 6.50096,
-    "rsi14": 54.59,
-    "beta": 2.071,
-    "prec": 116.29,
-    "data_prec": "2026-12-28",
-    "valuta": "USD",
-    "borsa": "NasdaqGS",
-    "nome": "JFrog Ltd.",
-    "ctrl": "2026-12-29:giorno",
-    "adv5": 1761026
-   },
    "LYNX": {
     "val20": 9294538,
     "atr14": 0.97579,
@@ -9931,21 +9892,34 @@
     "ctrl": "2026-12-29:giorno",
     "adv5": 380582
    },
-   "LI": {
-    "val20": 46281031,
-    "atr14": 0.43623,
-    "rsi14": 54.2,
-    "beta": 0.197,
-    "prec": 12.03,
+   "BILI": {
+    "val20": 48536758,
+    "atr14": 0.50535,
+    "rsi14": 46.02,
+    "beta": 0.533,
+    "prec": 12.3,
     "data_prec": "2026-12-28",
     "valuta": "USD",
     "borsa": "NasdaqGS",
-    "nome": "Li Auto Inc.",
+    "nome": "Bilibili Inc.",
     "ctrl": "2026-12-29:giorno",
-    "adv5": 3555062
+    "adv5": 3657397
+   },
+   "SIMO": {
+    "val20": 116492317,
+    "atr14": 10.76234,
+    "rsi14": 47.52,
+    "beta": 3.239,
+    "prec": 156.55,
+    "data_prec": "2026-12-28",
+    "valuta": "USD",
+    "borsa": "NasdaqGS",
+    "nome": "Silicon Motion Technology Corporation",
+    "ctrl": "2026-12-29:giorno",
+    "adv5": 585394
    }
   },
-  "aggiornate": "2026-12-29T15:53+01:00"
+  "aggiornate": "2026-12-29T15:58+01:00"
  },
  "profili": {
   "data_rif": "2026-12-28",
