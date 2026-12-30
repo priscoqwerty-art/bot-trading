@@ -5,35 +5,35 @@
  "ombre": {},
  "ogni_ora": {
   "decisioni": {
-   "INDICI USA": "10:00",
-   "ORO": "10:00"
+   "INDICI USA": "10:30",
+   "ORO": "10:30"
   },
   "previsioni": {
    "ES=F": {
     "atteso": 0.0078,
     "sigma": 1.3411,
-    "prezzo": 7455.75,
-    "ts": 1798620600,
-    "oggi": -0.057,
-    "ora": -0.057,
+    "prezzo": 7456.25,
+    "ts": 1798622400,
+    "oggi": -0.0503,
+    "ora": 0.0268,
     "sma50": -0.4998
    },
    "NQ=F": {
     "atteso": 0.0122,
     "sigma": 1.8902,
-    "prezzo": 28075.75,
-    "ts": 1798620600,
-    "oggi": -0.0534,
-    "ora": -0.0534,
+    "prezzo": 28084.25,
+    "ts": 1798622400,
+    "oggi": -0.0231,
+    "ora": 0.0829,
     "sma50": -0.0599
    },
    "GC=F": {
-    "atteso": -0.0075,
+    "atteso": 0.0032,
     "sigma": 1.5401,
-    "prezzo": 3568.3999,
-    "ts": 1798620600,
-    "oggi": -0.1399,
-    "ora": -0.1399,
+    "prezzo": 3560.8999,
+    "ts": 1798622400,
+    "oggi": -0.3498,
+    "ora": -0.2242,
     "sma50": -8.1233
    }
   },
@@ -42,16 +42,24 @@
   "errori_consecutivi": 0
  },
  "crolli": {},
- "quadri": {},
+ "quadri": {
+  "10:30": "10:34"
+ },
  "idee": {},
  "promemoria": {},
  "stop_di_fila": [],
  "sospeso": null,
  "pausa": null,
- "invii": [],
+ "invii": [
+  {
+   "ora": "10:34",
+   "tipo": "quadro",
+   "fascia": "10:30"
+  }
+ ],
  "errori_consecutivi": 0,
  "avviso_errori": null,
- "ultima_scansione": "2026-12-30T10:29+01:00",
+ "ultima_scansione": "2026-12-30T10:34+01:00",
  "cambio": {
   "valore": 1.062699317932129,
   "ts": 1798574257,
