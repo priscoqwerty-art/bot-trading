@@ -1,47 +1,47 @@
 {
- "ultimo_controllo": "2026-12-30T12:45",
+ "ultimo_controllo": "2026-12-30T13:45",
  "ultimo_riepilogo": "2026-12-27",
  "in_pausa_dal": null,
  "cambio": {
-  "valore": 1.0609,
-  "ts": 1798631142,
+  "valore": 1.061,
+  "ts": 1798634863,
   "fonte": "Yahoo",
   "altri": {
    "GBP": {
-    "valore": 0.8346,
-    "ts": 1798631164
+    "valore": 0.8343,
+    "ts": 1798634917
    },
    "CHF": {
-    "valore": 0.9207,
-    "ts": 1798631163
+    "valore": 0.9208,
+    "ts": 1798634917
    },
    "SEK": {
-    "valore": 11.22,
-    "ts": 1798631164
+    "valore": 11.2208,
+    "ts": 1798634917
    },
    "DKK": {
     "valore": 7.4757,
-    "ts": 1798631161
+    "ts": 1798634911
    },
    "NOK": {
-    "valore": 10.6115,
-    "ts": 1798631164
+    "valore": 10.6181,
+    "ts": 1798634917
    },
    "CAD": {
-    "valore": 1.531,
-    "ts": 1798631164
+    "valore": 1.5307,
+    "ts": 1798634917
    },
    "JPY": {
-    "valore": 172.316,
-    "ts": 1798631163
+    "valore": 172.368,
+    "ts": 1798634917
    },
    "HKD": {
     "valore": 8.3173,
-    "ts": 1798631161
+    "ts": 1798634916
    },
    "AUD": {
-    "valore": 1.6373,
-    "ts": 1798631164
+    "valore": 1.6371,
+    "ts": 1798634917
    }
   }
  },
@@ -99,7 +99,7 @@
    "sedute": 4,
    "ultimo_prezzo": 100.82,
    "ultimo_prezzo_eur": 100.82,
-   "ultimo_il": "2026-12-30T12:46",
+   "ultimo_il": "2026-12-30T13:48",
    "cambio_ultimo": null,
    "rend_pct": 0.605,
    "rend_eur_pct": 0.605,
@@ -135,7 +135,7 @@
    "margine_sp200": 0.51,
    "sma50": 86.831,
    "sma200": 75.8152,
-   "rsi": 57.5,
+   "rsi": 57.1,
    "forza": 40.4,
    "conti": {
     "ricavi": 14.694529787760002,
@@ -156,13 +156,13 @@
    "data_rif": "2026-12-22",
    "stop_dinamico": null,
    "sedute": 3,
-   "ultimo_prezzo": 89.95,
-   "ultimo_prezzo_eur": 89.95,
-   "ultimo_il": "2026-12-30T12:46",
+   "ultimo_prezzo": 89.85,
+   "ultimo_prezzo_eur": 89.85,
+   "ultimo_il": "2026-12-30T13:48",
    "cambio_ultimo": null,
-   "rend_pct": -1.517,
-   "rend_eur_pct": -1.517,
-   "risultato_eur": -24.73
+   "rend_pct": -1.626,
+   "rend_eur_pct": -1.626,
+   "risultato_eur": -26.37
   },
   {
    "ticker": "CCL",
@@ -216,12 +216,12 @@
    "stop_dinamico": null,
    "sedute": 2,
    "ultimo_prezzo": 29.85,
-   "ultimo_prezzo_eur": 28.1365,
-   "ultimo_il": "2026-12-30T12:46",
-   "cambio_ultimo": 1.0609,
+   "ultimo_prezzo_eur": 28.1338,
+   "ultimo_il": "2026-12-30T13:48",
+   "cambio_ultimo": 1.061,
    "rend_pct": -0.3,
-   "rend_eur_pct": 0.302,
-   "risultato_eur": 2.55
+   "rend_eur_pct": 0.293,
+   "risultato_eur": 2.42
   }
  ],
  "zone": {
