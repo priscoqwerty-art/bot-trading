@@ -71,7 +71,6 @@ import paper_portfolio as PP
 import signal_engine as SE
 
 UNIVERSO = ("sp500", "nasdaq100", "dax", "eurostoxx50")
-MONDO = "world_universe.json"               # i titoli fuori da questi indici, con settore e ISIN: sta con il codice, non è memoria
 RIF = "^GSPC"
 REGOLE = {"rsi_min": 50.0, "rsi_max": 68.0, "forza_sedute": 63, "rsi_estremo": 78.0, "trailing_da_pct": 8.0,
           "trailing_pct": 4.0, "target_min_pct": 8.0, "limite_pct": 1.0, "posizioni_max": 5, "per_tipo": 3, "per_settore": 2,
@@ -174,12 +173,6 @@ def fra_sedute(sym, giorno, n):
         giorno += dt.timedelta(days=1)
         n -= int(seduta_di(sym, giorno) is not None)
     return giorno.isoformat()
-
-
-def carica_mondo():
-    """world_universe.json: {"titoli": {simbolo: [nome, "settore|industria", ISIN]}, "isin": {simbolo degli indici: ISIN}}."""
-    with open(os.path.join(CE.HERE, MONDO), encoding="utf-8") as fh:
-        return json.load(fh)
 
 
 def isin_di(M, sym):
@@ -488,7 +481,7 @@ class Fonte:
         return self.U
 
     def mondo(self):
-        return carica_mondo()
+        return MD.carica_mondo()
 
     def giornaliere(self, simboli):
         dati = completa(MD.in_parallelo(lambda s: MD.grafico(s, "2y", "1d"), simboli), log=self.log)
@@ -1061,7 +1054,7 @@ def prova_storica(R, da, a, tasse=0.0, filtro=True, forza_min=0.0, margine_pct=0
 
 def dati_prova(log=print):
     """Le storie dal 2005 di tutti i titoli, degli indici e dei cambi, pronte per prova_storica()."""
-    U, M = MD.carica_universo(), carica_mondo()
+    U, M = MD.carica_universo(), MD.carica_mondo()
     simboli, settori = titoli_del_mondo(U, M), {**{s: x[1] for s, x in M["titoli"].items()}, **(U.get("settori") or {})}
     T = storie([*ZONE, *simboli])
     for s, x in T.items():

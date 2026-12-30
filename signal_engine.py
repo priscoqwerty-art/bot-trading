@@ -14,6 +14,8 @@ dato un guadagno netto medio positivo in ogni gruppo di titoli provato, dopo 0,2
                                      vicino al minimo della seduta. Stop-loss a 0,5 ATR, target a R:R netto 1,65.
   Per tutte: volume relativo ≥ 1,25 e prezzo dalla parte giusta dell'apertura e del VWAP; se non scatta né lo stop né il
   target si esce alla chiusura.
+  Sulle grandi società della zona euro fuori dagli indici CROLLO EUROPA ha reso molto meno: lì un segnale è al massimo MODERATO e
+  riporta la loro prova storica ("prova_altri").
 
 ATTENZIONE: il passato non garantisce niente. Le regole sono le sopravvissute di quasi 1,9 milioni di combinazioni provate:
 con così tante prove qualcuna resta positiva per caso. Le combinazioni scelte su un periodo e provate su quello dopo hanno
@@ -96,7 +98,11 @@ REGOLE = {
         "condizioni": {"rvol": [1.25, None], "movimento": [0.25, None], "forza_relativa": [None, -4.0],
                        "posizione": [0.85, None], "beta": [1.0, None]},
         "prova": {"dal": "2024-04-22", "al": "2026-12-21", "sedute": 689, "casi": 163, "titoli": 71, "giorni": 98,
-                  "in_guadagno_pct": 56.4, "netto_medio_pct": 0.498, "ev_r": 0.212}},
+                  "in_guadagno_pct": 56.4, "netto_medio_pct": 0.498, "ev_r": 0.212},
+        # Le grandi società della zona euro fuori dagli indici (MD.altri_europei), aggiunte il 30/12/2026: prova a parte, con la
+        # forza misurata sul DAX come dal vivo. Gli stessi conti sui titoli degli indici danno 71 casi, 63,4% e +0,797%.
+        "prova_altri": {"dal": "2024-04-26", "al": "2026-12-29", "sedute": 676, "casi": 31, "titoli": 11, "giorni": 28,
+                        "in_guadagno_pct": 54.8, "netto_medio_pct": 0.227, "ev_r": 0.078}},
 }
 # Le idee del Quadro del mercato (idee(), qui sotto), provate a ogni ora sulle stesse 689 sedute: ingresso all'ora dopo, stop-loss a 1
 # ATR, uscita alla chiusura, netto dello 0,20%. Perdono circa lo spread: per questo non sono mai segnali.
@@ -542,9 +548,10 @@ def notizie_critiche(notizie, sym, nome):
 def valuta(x, B, T, live, W, sessione, indice=None, settore=None, macro=None, scudo=None, conti=None, quota=None,
            meta=None, ritardo=0.0):
     """Valuta un candidato all'istante T (datetime). x: ticker, nome, mercato, borsa, valuta, rvol_giorno, gruppo (settore
-    per il limite di concentrazione), crescita (True se sensibile ai tassi) e, dalle statistiche giornaliere, prec (chiusura
-    di ieri), atr_giorno, rsi_ieri, beta. B: barre a 5 minuti (indici: volumi dell'ETF). indice, settore: {"ticker", "var",
-    "oggi"} dei riferimenti (None se non c'è). macro: stato_macro(). scudo: scudo_liquidita() del mercato. conti: {"inizio",
+    per il limite di concentrazione), crescita (True se sensibile ai tassi), altri (True per le società europee fuori dagli
+    indici: mai FORTE) e, dalle statistiche giornaliere, prec (chiusura di ieri), atr_giorno, rsi_ieri, beta. B: barre a 5
+    minuti (indici: volumi dell'ETF). indice, settore: {"ticker", "var", "oggi"} dei riferimenti (None se non c'è). macro:
+    stato_macro(). scudo: scudo_liquidita() del mercato. conti: {"inizio",
     "fine"} dei prossimi conti trimestrali. sessione: (apertura, chiusura) di oggi del mercato. ritardo: minuti di ritardo
     dei dati del mercato (borse europee: circa 15); le misure si fanno all'ora dei dati, le scadenze all'ora vera.
     Ritorna il dizionario con tutti i campi dell'avviso."""
@@ -656,7 +663,7 @@ def valuta(x, B, T, live, W, sessione, indice=None, settore=None, macro=None, sc
             mancano.insert(0, f"fuori dalla sua fascia oraria ({da:%H:%M}-{fino:%H:%M})")
             v["vicinanza"] = 0.0
             media *= 0.5 + 0.5 * _c(1 - max(lo - misure["minuti"], misure["minuti"] - hi) / 60)
-        v.update(regola=nome, prova=r["prova"], mancano=mancano)
+        v.update(regola=nome, prova=r["prova_altri"] if x.get("altri") else r["prova"], mancano=mancano)
     if v["mancano"]:
         ferma("; ".join(v["mancano"]), "veto")
     # 4. conferme e blocchi
@@ -670,7 +677,7 @@ def valuta(x, B, T, live, W, sessione, indice=None, settore=None, macro=None, sc
     v["punti"] = punteggio(media, rvol, orizzonti, side, idx["stato"], sett["stato"], W, v["tassi"], penalita)
     v["score"] = _c(sum(v["punti"].values()) * (SENZA_REGOLA if v["mancano"] else 1.0), 0.0, 100.0)
     soglia, forte = soglie(W, macro.get("vix"))
-    v["classe"] = "FLAT" if v["score"] < soglia else "FORTE" if v["score"] >= forte else "MODERATO"
+    v["classe"] = "FLAT" if v["score"] < soglia else "FORTE" if v["score"] >= forte and not x.get("altri") else "MODERATO"
     if v["classe"] == "FLAT" and not v["mancano"]:
         ferma(f"score sotto la soglia: {NT.punti(v['score'], 1)} < {NT.num(soglia, 0)}"
               + (f" (VIX {NT.num(macro['vix'])} sopra {NT.num(filtri['vix_max'], 0)})" if soglia != soglie(W)[0] else ""), grave=False)
@@ -1100,7 +1107,7 @@ def esegui_scansione(ora, storico=False, fonte=None, log=print):
 
 def _valuta_tutti(fonte, U, cand, dati, rif, ora, live, W, aperti, macro, scudo, ritardo, log):
     """La valutazione di tutti i candidati con le barre disponibili."""
-    T = (U.get("statistiche") or {}).get("titoli") or {}
+    T, altri = (U.get("statistiche") or {}).get("titoli") or {}, MD.altri_europei(U)
     quote = fonte.quote([t for t in cand if t in dati and not t.startswith("^")]) if live else {}
     out = []
     for tic, c in cand.items():
@@ -1111,7 +1118,7 @@ def _valuta_tutti(fonte, U, cand, dati, rif, ora, live, W, aperti, macro, scudo,
         x = {"ticker": tic, "nome": MD.nome_di(U, tic), "mercato": m,
              "borsa": st.get("borsa") or meta.get("fullExchangeName") or "", "valuta": st.get("valuta") or meta.get("currency") or "",
              "rvol_giorno": c.get("rvol_giorno"), "atr_giorno": st.get("atr14"), "rsi_ieri": st.get("rsi14"), "beta": st.get("beta"),
-             "gruppo": MD.gruppo_settore(U, tic), "crescita": MD.sensibile_ai_tassi(U, tic),
+             "gruppo": MD.gruppo_settore(U, tic), "crescita": MD.sensibile_ai_tassi(U, tic), "altri": tic in altri,
              "prec": MD.prec_di(st, ieri) or (MD.chiusura_del(meta, ieri, m) if live else None)}
         try:
             out.append(valuta(x, dati[tic][0], ora, live, W, aperti[m], indice=rif.get(MD.indice_rif(U, tic)),

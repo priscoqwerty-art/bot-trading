@@ -840,7 +840,8 @@ def prepara_domani(ora, log=print):
                 if isinstance(d, dict) and d.get("data_prec")]
         ultima = f"{dt.date.fromisoformat(max(date)):%d/%m/%Y}" if date else "dato non disponibile"
         return (f"Universo per domani: {len(MD.simboli_universo(U, con_screener=False))} titoli ("
-                + ", ".join(f"{k} {len(v)}" for k, v in comp.items()) + f"), statistiche alla chiusura del {ultima}.")
+                + ", ".join(f"{k} {len(v)}" for k, v in comp.items()) + f", altri della zona euro {len(MD.altri_europei(U))}), "
+                f"statistiche alla chiusura del {ultima}.")
     except Exception as e:
         info = f"Universo per domani non aggiornato ({type(e).__name__}): resta quello di oggi."
         log(info)

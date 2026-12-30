@@ -592,6 +592,14 @@ def prova_storica(p):
             f"lo garantisce: può perdere")
 
 
+def _riga_prova(v):
+    """La prova storica della regola del segnale; per le società europee fuori dagli indici è la loro, più debole."""
+    if v.get("altri"):
+        return (f"Prova storica della regola sulle società europee fuori dai grandi indici, come questa: {prova_storica(v['prova'])}. "
+                f"Qui ha reso meno che sugli altri titoli: per questo il segnale è al massimo MODERATO")
+    return f"Prova storica della regola: {prova_storica(v['prova'])}"
+
+
 def testo_segnale(v, motivo="", cambio=None, W=None):
     """Avviso di un segnale FORTE o MODERATO. I prezzi dei titoli in dollari hanno accanto il controvalore in euro al
     cambio EUR/USD `cambio` (quello della scansione)."""
@@ -621,7 +629,7 @@ def testo_segnale(v, motivo="", cambio=None, W=None):
               f"{pct(-v['perdita_stop_pct'], 1)} del capitale investito, al target {pct(v['guadagno_target_pct'], 1)} "
               f"(su un conto di €{num(conto, 0)}: {eur(-v['perdita_stop_pct'])} e {eur(v['guadagno_target_pct'])}{meno_ordini})",
               f"Perché: regola {v['regola']} · {_misure(v)}",
-              f"Prova storica della regola: {prova_storica(v['prova'])}",
+              _riga_prova(v),
               "Conferme: " + ", ".join(f"{k} {'al rialzo' if s > 0 else 'al ribasso' if s < 0 else 'piatto'}" for k, s in v["orizzonti"].items())
               + f" · {v['indice']['testo']} · {v['settore']['testo']}"]
     m = v.get("macro") or {}

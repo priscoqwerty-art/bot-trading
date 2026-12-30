@@ -148,13 +148,13 @@ IDEALI = {
 
 
 def caso(regola, W=None, live=False, volume=2000.0, giorno=GIORNO, crescita=True, macro=None, scudo=None, conti=None, quota=None,
-         meta=None, ticker=None, **cambia):
+         meta=None, ticker=None, altri=False, **cambia):
     """La valutazione della situazione ideale di una regola, con qualche ingrediente cambiato."""
     c, m = dict(IDEALI[regola], **cambia), SE.REGOLE[regola]["mercato"]
     T, ritardo = ora(f"{giorno} {c['ora']}"), MD.RITARDO_STORICO.get(m, 0)
     rif = lambda q: q and dict(zip(("ticker", "var", "oggi"), q))          # noqa: E731
     x = {"ticker": ticker or ("TEST" if m == "US" else "TEST.DE"), "nome": "Prova SpA", "mercato": m, "borsa": "Borsa di prova",
-         "valuta": "USD" if m == "US" else "EUR", "rvol_giorno": 1.8, "gruppo": "Technology", "crescita": crescita,
+         "valuta": "USD" if m == "US" else "EUR", "rvol_giorno": 1.8, "gruppo": "Technology", "crescita": crescita, "altri": altri,
          "prec": c["prec"], "atr_giorno": c["atr"], "rsi_ieri": c["rsi"], "beta": c["beta"]}
     return SE.valuta(x, barre(c["apertura"], c["chiusure"], m, giorno, volume), T, live, W or pesi(), CE.seduta(giorno, m),
                      indice=rif(c["indice"]), settore=rif(c["settore"]), macro=macro, scudo=scudo, conti=conti, quota=quota,
@@ -418,6 +418,41 @@ def test_crollo_europa():
     assert v["segnale"] and v["regola"] == "CROLLO EUROPA" and v["lato"] == "SHORT" and v["valuta"] == "EUR", (v["veto"], v["blocchi"])
     assert abs(v["misure"]["forza_relativa"] + 5.1) < 1e-9 and v["misure"]["posizione"] > 0.99
     assert v["ritardo"] == 15 and v["misure"]["minuti"] == 120 and v["valido_fino"] == ora("2026-11-18 11:25")         # scade all'ora vera
+
+
+def test_europee_fuori_dagli_indici():
+    """Le grandi società della zona euro fuori dagli indici si seguono come le altre, ma un segnale su di loro è al massimo MODERATO (3x) e
+    porta la prova storica loro, più debole."""
+    v, a = caso("CROLLO EUROPA"), caso("CROLLO EUROPA", altri=True)
+    assert (v["classe"], v["leva"], v["segnale"]) == ("FORTE", 5, True) and (a["classe"], a["leva"], a["segnale"]) == ("MODERATO", 3, True)
+    assert a["score"] == v["score"] >= 80 and [a[k] for k in ("ingresso", "stop", "target", "limite")] == [v[k] for k in ("ingresso", "stop", "target", "limite")]
+    p = SE.REGOLE["CROLLO EUROPA"]
+    assert v["prova"] is p["prova"] and a["prova"] is p["prova_altri"] and SE.N_MIN <= a["prova"]["casi"] < v["prova"]["casi"] and 0 < a["prova"]["netto_medio_pct"] < v["prova"]["netto_medio_pct"]
+    basso = pesi()
+    basso["pesi"]["regola"] = 40
+    assert caso("CROLLO EUROPA", altri=True, W=basso)["classe"] == caso("CROLLO EUROPA", W=basso)["classe"] == "FLAT"          # la soglia resta 65
+    assert caso("CROLLO EUROPA", altri=True, scudo={"motivo": "prova"})["leva"] == 3 and caso("FORZA USA")["classe"] == "FORTE"
+    t, normale = (NT.testo_segnale(x, "", None, pesi()).split("\n") for x in (a, v))
+    assert t[1] == "SEGNALE MODERATO · score 94/100 · leva massima 3x" and normale[1] == "SEGNALE FORTE · score 94/100 · leva massima 5x"
+    assert ("Prova storica della regola sulle società europee fuori dai grandi indici, come questa: 31 casi in 676 sedute: in guadagno il 54,8%, in media +0,23% a "
+            "operazione (senza leva, spread compreso). È un margine piccolo e il passato non lo garantisce: può perdere. Qui ha reso meno che sugli altri titoli: "
+            "per questo il segnale è al massimo MODERATO") in t
+    assert "Prova storica della regola: " + NT.prova_storica(p["prova"]) in normale and len(t) == len(normale)
+
+    class Fuori(GiornataFinta):                                            # la scansione intera: TEST.DE non è in nessun indice
+        def universo(self, o):
+            return dict(super().universo(o), componenti={"indici": {"dax": ["SAP.DE"]}})
+    azzera_memoria()
+    giorno, log = dt.date(2026, 11, 26), []
+    with Sostituisci(MD, carica_mondo=lambda: {"titoli": {"TEST.DE": ["Prova", "", ""], "SAP.DE": ["SAP", "", ""], "VOD.L": ["Vodafone", "", ""]}}):
+        F = Fuori("CROLLO EUROPA", giorno, fine=91.0, ritardo=15)
+        assert MD.simboli_universo(F.universo(None)) == ["SAP.DE", "TEST.DE"] and MD.altri_europei(F.universo(None)) == {"TEST.DE"}
+        assert SE.esegui_scansione(ora(f"{giorno} 11:15"), fonte=F, log=log.append) == 0
+        with Sostituisci(MD, prepara_universo=lambda *a, **k: F.universo(None), aggiorna_settori=lambda *a: 0):
+            assert DT.prepara_domani(ora(f"{giorno} 22:30"), SILENZIO).startswith("Universo per domani: 2 titoli (dax 1, altri della zona euro 1), statistiche alla chiusura del ")
+    r = SE.leggi_registro()
+    assert "SEGNALE MODERATO" in messaggi(log)[0] and "31 casi in 676 sedute" in messaggi(log)[0] and (r[0]["ticker"], r[0]["classe"], r[0]["leva"], r[0]["inviato"]) == ("TEST.DE", "MODERATO", "3", "sì"), (r[0], log)
+    azzera_memoria()
 
 
 # Una condizione alla volta appena oltre la soglia: niente segnale, il motivo giusto e uno score sotto 65.
@@ -755,6 +790,10 @@ def test_scudo_liquidita():
     assert abs(MD.volume_mercato(U, stato, meta, aperti, {"US": 15})["US"] - 0.6 * f / f15) < 1e-9
     assert MD.volume_mercato(U, stato, ora("2026-11-18 15:40"), aperti) == {}                    # troppo presto
     assert MD.volume_mercato(U, dict(list(stato.items())[:19]), meta, aperti) == {}              # troppo pochi titoli
+    europa, T = [f"T{i}.DE" for i in range(30)], ora("2026-11-18 12:15")                         # in Europa contano solo gli indici, non le società aggiunte
+    U = {"componenti": {"indici": {"dax": europa}}, "profili": {}, "statistiche": {"titoli": {x: {"adv5": 1_000_000} for x in europa + ["KER.PA"]}}}
+    stato = dict({x: {"data": "2026-11-18", "prezzo": 20.0, "volume": 0.6e6 * MD.frazione(None, 195, "EU")} for x in europa}, **{"KER.PA": {"data": "2026-11-18", "prezzo": 500.0, "volume": 9e9}})
+    assert "KER.PA" in MD.simboli_universo(U) and abs(MD.volume_mercato(U, stato, T, {"EU": CE.seduta(GIORNO, "EU")})["EU"] - 0.6) < 1e-9
 
 
 def test_scudo_macro():
@@ -2309,7 +2348,7 @@ def test_borse_del_mondo():
 
 def test_elenco_mondiale():
     """world_universe.json è integro: borse conosciute, nomi e settori, ISIN con la cifra di controllo giusta; i costi stimati seguono l'ISIN."""
-    M = IE.carica_mondo()
+    M = MD.carica_mondo()
     assert 350 <= len(M["titoli"]) <= 450 and all(len(x) == 3 and x[0].strip() for x in M["titoli"].values()) and all(IE.borsa_di(s) and "." in s for s in M["titoli"])
     settori = {x[1].partition("|")[0] for x in M["titoli"].values()} - {""}
     assert settori <= {x[0] for x in MD.SETTORI["US"]} and sum(1 for x in M["titoli"].values() if not x[1] or not x[2]) <= 3, settori
@@ -4445,15 +4484,18 @@ def test_candidati():
     U = {"componenti": {"indici": {"dax": ["A.DE", "B.DE", "C.DE"], "sp500": ["USA"]}}, "statistiche": {"titoli": {f"{x}.DE": dict(st) for x in "ABC"}}, "profili": {}}
     F, W, log, eu, us = Paniere(), pesi(), [], {"EU": CE.seduta(GIORNO, "EU")}, {"US": CE.seduta(GIORNO, "US")}
     cerca = lambda o, aperti, ritardo: SE._candidati(F, U, ora(f"2026-11-18 {o}"), aperti, ritardo, {}, W, log.append)          # noqa: E731
-    for o, aperti, ritardo, quanti in (("09:04", eu, {}, None), ("09:05", eu, {}, 3), ("09:19", eu, {"EU": 15}, None), ("09:20", eu, {"EU": 15}, 3), ("15:31", us, {"EU": 15}, None), ("15:31", dict(eu, **us), {"EU": 15}, 4)):
-        if quanti:
-            assert errore(cerca, o, aperti, ritardo) == f"nessun prezzo disponibile per i {quanti} titoli dei mercati aperti", (o, ritardo)
-        else:
-            assert cerca(o, aperti, ritardo) == ({}, {}) and "borse appena aperte" in log[-1]
+    fuori = Sostituisci(MD, carica_mondo=lambda: {"titoli": {"C.DE": [], "E.PA": [], "F.L": [], "G.T": []}})          # C.DE è già nel DAX, Londra e Tokyo restano fuori
+    for o, aperti, ritardo, quanti in (("09:04", eu, {}, None), ("09:05", eu, {}, 4), ("09:19", eu, {"EU": 15}, None), ("09:20", eu, {"EU": 15}, 4), ("15:31", us, {"EU": 15}, None), ("15:31", dict(eu, **us), {"EU": 15}, 5)):
+        with fuori:
+            if quanti:
+                assert errore(cerca, o, aperti, ritardo) == f"nessun prezzo disponibile per i {quanti} titoli dei mercati aperti", (o, ritardo)
+            else:
+                assert cerca(o, aperti, ritardo) == ({}, {}) and "borse appena aperte" in log[-1]
     f = MD.frazione(None, 180, "EU")
     F.stato = {f"{x}.DE": {"data": "2026-11-18", "apertura": a, "prezzo": p, "massimo": 103.0, "minimo": 96.0, "volume": 3e6 * f} for x, a, p in (("A", 100.5, 102.0), ("B", 100.5, 101.5), ("C", 99.5, 97.0))}
-    cand, stato = cerca("12:00", eu, {})
-    assert F.chiesti == ["A.DE", "B.DE", "C.DE"] and stato is F.stato and set(cand) == {"A.DE", "B.DE", "C.DE", "^GDAXI", "^STOXX50E"} and cand["^GDAXI"] == {"ticker": "^GDAXI", "mercato": "EU"}
+    with fuori:
+        cand, stato = cerca("12:00", eu, {})
+    assert F.chiesti == ["A.DE", "B.DE", "C.DE", "E.PA"] and stato is F.stato and set(cand) == {"A.DE", "B.DE", "C.DE", "^GDAXI", "^STOXX50E"} and cand["^GDAXI"] == {"ticker": "^GDAXI", "mercato": "EU"}
     assert "selezionati 3 (2 al rialzo, 1 al ribasso, 0 vicini a una regola)" in log[-1]
 
 
@@ -4592,7 +4634,10 @@ def test_componenti_e_simboli():
     with open(os.path.join(HERE, MD.UNIVERSO_FILE), encoding="utf-8") as fh:      # la memoria consegnata con il bot
         U = json.load(fh)
     n = {k: len(v) for k, v in U["componenti"]["indici"].items()}
-    assert n["sp500"] >= 495 and n["nasdaq100"] >= 95 and n["dax"] == 40 and n["eurostoxx50"] == 50 and len(MD.simboli_universo(U, con_screener=False)) >= 600
+    assert n["sp500"] >= 495 and n["nasdaq100"] >= 95 and n["dax"] == 40 and n["eurostoxx50"] == 50 and len(MD.simboli_universo(U, con_screener=False, con_altri=False)) >= 600
+    tutti, altri = MD.simboli_universo(U, con_screener=False), MD.altri_europei(U)          # e le altre grandi società della zona euro, una volta sola
+    assert len(tutti) == len(set(tutti)) and 60 <= len(altri) <= 114 and {"KER.PA", "GLE.PA", "ASM.AS"} <= altri <= set(tutti) and not altri & {x for v in U["componenti"]["indici"].values() for x in v}
+    assert {MD.mercato_di(x) for x in altri} == {"EU"} and all(x in MD.carica_mondo()["titoli"] for x in altri)
     attesi = {"NVDA": "SMH", "AMD": "SMH", "AAPL": "XLK", "MSFT": "XLK", "JPM": "XLF", "UCG.MI": "SX7P.Z", "SAP.DE": "SX8P.Z", "^NDX": None}
     assert {sym: MD.settore_rif(U, sym) for sym in attesi} == attesi
 

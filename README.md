@@ -2,7 +2,7 @@
 
 Il bot gira da solo su GitHub, con il PC spento, e scrive su Telegram. Ha due motori separati:
 
-- ⚡ **Intraday a leva:** ogni 5 minuti scansiona circa 600 titoli e manda segnali LEVA LONG o LEVA SHORT da chiudere in
+- ⚡ **Intraday a leva:** ogni 5 minuti scansiona circa 700 titoli e manda segnali LEVA LONG o LEVA SHORT da chiudere in
   giornata; ogni mezz'ora, dalle 10:00 alle 20:30, cerca un segnale di 3 ore su S&P 500 e Nasdaq 100. Quattro volte al giorno, e ogni
   volta che lo chiedi con `/occasioni`, manda il Quadro del mercato: indici, oro, azioni più forti e più deboli del momento. Avvisa anche
   quando uno di otto titoli americani molto mossi crolla: a −5%, −8% e −10% da ieri.
@@ -76,9 +76,10 @@ del bot» fallisce con un errore 403, in Settings → Actions → General → Wo
 
 ## 4. Motore intraday a leva
 
-**Titoli.** A ogni giro il bot filtra i componenti di S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50 e FTSE MIB, più i migliori, i
-peggiori e i più scambiati del giorno negli USA. Tiene i 18 più interessanti, al rialzo e al ribasso, con prezzo sopra 10 e
-volume relativo sopra 1,25; in più guarda S&P 500, Nasdaq 100, DAX ed Euro Stoxx 50.
+**Titoli.** A ogni giro il bot filtra i componenti di S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50 e FTSE MIB, altre 81 grandi
+società della zona euro (Kering, Société Générale, ASM, BE Semiconductor...) e i migliori, i peggiori e i più scambiati del giorno
+negli USA. Tiene i 18 più interessanti, al rialzo e al ribasso, con prezzo sopra 10 e volume relativo sopra 1,25; in più guarda
+S&P 500, Nasdaq 100, DAX ed Euro Stoxx 50.
 
 **Le tre regole di ingresso.** Un segnale parte solo se vale una di queste, tutta intera:
 
@@ -93,6 +94,8 @@ chiude a fine seduta. Queste tre regole valgono solo nelle loro fasce orarie: ne
 settimana, con almeno un segnale nel 43% delle giornate. Le altre ore le copre il motore qui sotto.
 
 - In Europa nessuna regola LONG ha retto alle prove, e sugli indici nessuna di queste supera lo spread.
+- Sulle società europee fuori dagli indici CROLLO EUROPA ha reso molto meno (punto 7): lì un segnale è al massimo MODERATO, con leva
+  fino a 3x, e l'avviso riporta la loro prova storica.
 - **Score.** 70 punti per la regola, fino a 10 per i volumi, poi indice, settore, orizzonti a 5 minuti, 15 minuti e 1 ora,
   tassi, correzioni dell'allenamento. Di base da 80 SEGNALE FORTE (leva fino a 5x), da 65 MODERATO (fino a 3x), sotto 65
   niente. Con il VIX sopra 25 servono 75 punti.
@@ -334,6 +337,11 @@ aprile 2024 al 21 dicembre 2026. Risultati senza leva, al netto dello 0,20% di s
   in guadagno, +0,395% in media (incertezza ±0,253%). Con 2 posizioni e un segnale per settore erano 451, +0,342% in media.
 - **Allargare le regole le peggiora.** I casi aggiunti da condizioni un po' più larghe perdono: FORZA USA −0,203%, RIMBALZO FALLITO
   −0,065%, CROLLO EUROPA −0,229% in media.
+- **Più titoli europei, più segnali, quasi lo stesso guadagno.** Dal 30 dicembre 2026 il bot guarda anche 81 società della zona euro fuori
+  dagli indici. CROLLO EUROPA rifatta come la misura dal vivo, contro il DAX, su 676 sedute fino al 29 dicembre 2026: sui titoli degli
+  indici 71 casi, 63,4% in guadagno, +0,797% in media; sulle società aggiunte 31 casi, 54,8%, +0,227%, che non si distingue da zero; a
+  Londra e Zurigo 16 casi, 37,5%, −0,663%: quelle borse restano fuori. Con i limiti di portafoglio le operazioni passano da 66 a 92 e la
+  somma dei guadagni senza leva da +46% a +51%.
 - **Le azioni più forti e più deboli a qualsiasi ora perdono.** 40.494 casi su 689 sedute, tenuti fino a 3 ore: 40,6% in guadagno, −0,179%
   in media, cioè circa lo spread. Per questo il Quadro del mercato le chiama idee, non segnali.
 - **Non sono una prova di guadagno futuro.** Con così tante combinazioni qualcuna resta positiva per caso. Quando le migliori

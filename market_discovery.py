@@ -1,7 +1,8 @@
 """Scoperta dei titoli su tutto il mercato (pilastro 1). Nessuna lista personale: l'elenco si ricostruisce ogni giorno.
 
-1. Universo (oltre 600 titoli liquidi): componenti ufficiali di S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50 e FTSE MIB,
-   scaricati una volta al giorno e salvati in daily_universe_cache.json, più i titoli del giorno negli USA: i migliori
+1. Universo (circa 700 titoli liquidi): componenti ufficiali di S&P 500, Nasdaq 100, DAX 40, Euro Stoxx 50 e FTSE MIB,
+   scaricati una volta al giorno e salvati in daily_universe_cache.json; le altre grandi società della zona euro, come
+   Kering o ASM (world_universe.json); e i titoli del giorno negli USA: i migliori
    (day_gainers), i peggiori (day_losers) e i più scambiati (most_actives) degli screener di Yahoo, presi con yfinance e,
    se non risponde, con una richiesta diretta. Se mancano anche quelli restano i componenti degli indici; se la fonte di
    un indice non risponde, o dà un elenco troppo diverso da quello di ieri, resta l'elenco salvato.
@@ -65,6 +66,7 @@ import cloud_entrypoint as CE
 HERE = CE.HERE
 C5 = os.environ.get("BOT_CACHE") or os.path.join(HERE, "cache_5m")     # BOT_CACHE: cartella di prova
 UNIVERSO_FILE = "daily_universe_cache.json"
+MONDO = "world_universe.json"     # le grandi società fuori dagli indici, con settore e ISIN: sta con il codice, non è memoria
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "*/*"}
 THREADS = 24                      # richieste parallele a Yahoo
 TIMEOUT = 10                      # secondi per richiesta
@@ -526,14 +528,31 @@ def aggiorna_screener(U, ora, log=print):
     return U
 
 
-def simboli_universo(U, con_screener=True):
+def carica_mondo():
+    """world_universe.json: {"titoli": {simbolo: [nome, "settore|industria", ISIN]}, "isin": {simbolo degli indici: ISIN}}."""
+    with open(os.path.join(HERE, MONDO), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def simboli_universo(U, con_screener=True, con_altri=True):
+    """I titoli del motore intraday: componenti degli indici, altre grandi società della zona euro (con_altri) e titoli del
+    giorno degli screener USA."""
     comp = (U.get("componenti") or {}).get("indici") or {}
     tutti = []
     for k in ("sp500", "nasdaq100", "dax", "eurostoxx50", "ftsemib"):
         tutti += comp.get(k) or []
+    if con_altri:
+        tutti += list(carica_mondo()["titoli"])                   # l'ultima riga tiene solo quelli della zona euro
     if con_screener:
         tutti += (U.get("screener") or {}).get("simboli") or []
     return [s for s in dict.fromkeys(tutti) if mercato_di(s) in ("US", "EU")]
+
+
+def altri_europei(U):
+    """Le grandi società della zona euro che oggi non sono in nessuno degli indici: su di loro la regola CROLLO EUROPA ha una
+    prova storica a parte, più debole ("prova_altri" in signal_engine.py)."""
+    dentro = set(simboli_universo(U, con_screener=False, con_altri=False))
+    return {s for s in simboli_universo(U, con_screener=False) if s not in dentro}
 
 
 def nome_di(U, sym):
@@ -987,7 +1006,7 @@ def volume_mercato(U, stato, ora, aperti, ritardo=None):
     di ritardo dei dati di ogni mercato."""
     T = (U.get("statistiche") or {}).get("titoli") or {}
     prof = U.get("profili") or {}
-    componenti, oggi = set(simboli_universo(U, con_screener=False)), ora.date().isoformat()
+    componenti, oggi = set(simboli_universo(U, con_screener=False, con_altri=False)), ora.date().isoformat()
     out = {}
     for m, (apertura, _) in aperti.items():
         minuti = (ora - apertura).total_seconds() / 60 - (ritardo or {}).get(m, 0)
@@ -1576,7 +1595,8 @@ def main(argv):
     U = fonte.universo(ora)
     comp = (U.get("componenti") or {}).get("indici") or {}
     print("universo: " + ", ".join(f"{k} {len(v)}" for k, v in comp.items())
-          + f", screener {len((U.get('screener') or {}).get('simboli') or [])} -> {len(simboli_universo(U))} titoli unici")
+          + f", altri della zona euro {len(altri_europei(U))}, screener {len((U.get('screener') or {}).get('simboli') or [])} -> "
+          + f"{len(simboli_universo(U))} titoli unici")
     aperti = CE.mercati_aperti(ora)
     if not aperti:
         print("nessuna borsa aperta adesso: niente selezione")
