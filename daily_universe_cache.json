@@ -1,7 +1,7 @@
 {
  "versione": 1,
  "componenti": {
-  "data": "2026-12-29",
+  "data": "2026-12-30",
   "indici": {
    "sp500": [
     "AAPL",
@@ -749,11 +749,11 @@
    ]
   },
   "fonti": {
-   "sp500": "yfiua (2026-12-29)",
-   "nasdaq100": "yfiua (2026-12-29)",
-   "dax": "yfiua (2026-12-29)",
-   "ftsemib": "yfiua (2026-12-29)",
-   "eurostoxx50": "Wikipedia (2026-12-29)"
+   "sp500": "yfiua (2026-12-30)",
+   "nasdaq100": "yfiua (2026-12-30)",
+   "dax": "yfiua (2026-12-30)",
+   "ftsemib": "yfiua (2026-12-30)",
+   "eurostoxx50": "Wikipedia (2026-12-30)"
   },
   "nomi": {
    "AAPL": "Apple Inc.",
@@ -8992,7 +8992,7 @@
     "valuta": "EUR",
     "borsa": "Milan",
     "nome": "Recordati Industria Chimica e Farmaceutica S.p.A.",
-    "ctrl": "2026-12-29:sera",
+    "ctrl": "2026-12-30:giorno",
     "adv5": null
    },
    "SPM.MI": {
@@ -9139,29 +9139,29 @@
     "adv5": 2299116406
    },
    "^GDAXI": {
-    "val20": 1505553370562,
-    "atr14": 344.32651,
-    "rsi14": 62.23,
+    "val20": 1483614336862,
+    "atr14": 327.65361,
+    "rsi14": 62.7,
     "beta": 0.938,
-    "prec": 26454.58008,
-    "data_prec": "2026-12-28",
+    "prec": 26493.64062,
+    "data_prec": "2026-12-29",
     "valuta": "EUR",
     "borsa": "XETRA",
     "nome": "DAX P",
-    "ctrl": "2026-12-29:giorno",
+    "ctrl": "2026-12-30:giorno",
     "adv5": null
    },
    "^STOXX50E": {
-    "val20": 131917730542,
-    "atr14": 79.08737,
-    "rsi14": 60.35,
+    "val20": 130699976166,
+    "atr14": 75.29794,
+    "rsi14": 60.7,
     "beta": 0.923,
-    "prec": 6290.64014,
-    "data_prec": "2026-12-28",
+    "prec": 6296.87988,
+    "data_prec": "2026-12-29",
     "valuta": "",
     "borsa": "Zurich",
     "nome": "EURO STOXX 50 I",
-    "ctrl": "2026-12-29:giorno",
+    "ctrl": "2026-12-30:giorno",
     "adv5": null
    },
    "ADYEN.AS": {
@@ -9542,7 +9542,7 @@
     "adv5": 1303633
    }
   },
-  "aggiornate": "2026-12-29T22:27+01:00"
+  "aggiornate": "2026-12-30T09:16+01:00"
  },
  "profili": {
   "data_rif": "2026-12-29",
@@ -10419,7 +10419,7 @@
   "INSW": "Energy|Oil & Gas Midstream"
  },
  "conti": {
-  "data": "2026-12-29",
+  "data": "2026-12-30",
   "eventi": {}
  },
  "lungo": {
